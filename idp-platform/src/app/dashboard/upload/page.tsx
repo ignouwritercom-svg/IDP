@@ -1,0 +1,23 @@
+import { auth } from "@clerk/nextjs/server";
+import { prisma } from "@/lib/prisma";
+import { UploadPortal } from "@/components/dashboard/UploadPortal";
+
+export default async function UploadPage() {
+  const { userId } = await auth();
+  const user = await prisma.user.findUnique({
+    where: { clerkId: userId! },
+    include: {
+      applications: {
+        where: { status: { in: ["PENDING", "UNDER_REVIEW"] } },
+        orderBy: { createdAt: "desc" },
+      },
+    },
+  });
+
+  return (
+    <div className="max-w-3xl space-y-6">
+      <h1 className="font-sora font-black text-navy text-2xl">Upload Documents</h1>
+      <UploadPortal applications={user?.applications ?? []} />
+    </div>
+  );
+}

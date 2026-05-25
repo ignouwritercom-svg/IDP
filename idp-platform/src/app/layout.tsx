@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { Inter, DM_Sans, Sora, Geist_Mono } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
+import { GeoProvider } from "@/components/GeoProvider";
+import { OrganizationJsonLd } from "@/components/JsonLd";
+import "./globals.css";
+
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
+
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const dmSans = DM_Sans({ variable: "--font-dmsans", subsets: ["latin"], display: "swap" });
+const sora = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(APP_URL),
+  title: {
+    default: "International Driving Permit (IDP) | Apply Online | Driving International Association",
+    template: "%s | Driving International Association",
+  },
+  description:
+    "Apply for your International Driving Permit online. Accepted in 189+ countries. Fast digital delivery in 2–4 hours. 100% money-back guarantee.",
+  keywords: [
+    "international driving permit",
+    "IDP online",
+    "driving permit abroad",
+    "international drivers license",
+    "idp apply online",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "Driving International Association",
+    title: "International Driving Permit (IDP) | Apply Online",
+    description:
+      "Apply for your International Driving Permit online. Accepted in 189+ countries.",
+    url: APP_URL,
+    images: [{ url: "/og-home.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "International Driving Permit (IDP) | Apply Online",
+    description: "Apply for your IDP online. Accepted in 189+ countries.",
+    images: ["/og-home.jpg"],
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <ClerkProvider>
+      <html
+        lang="en"
+        className={`${inter.variable} ${dmSans.variable} ${sora.variable} ${geistMono.variable} h-full antialiased`}
+      >
+        <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
+          <OrganizationJsonLd />
+          <GeoProvider>{children}</GeoProvider>
+        </body>
+      </html>
+    </ClerkProvider>
+  );
+}

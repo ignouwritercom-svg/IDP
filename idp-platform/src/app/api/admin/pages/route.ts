@@ -1,0 +1,110 @@
+import { NextRequest, NextResponse } from "next/server";
+import { checkRoleApi } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import slugify from "slugify";
+
+export async function GET(req: NextRequest) {
+  const isAdmin = await checkRoleApi("ADMIN");
+  if (!isAdmin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const pages = await prisma.page.findMany({
+    orderBy: { updatedAt: "desc" },
+  });
+
+  return NextResponse.json(pages);
+}
+
+export async function POST(req: NextRequest) {
+  const isAdmin = await checkRoleApi("ADMIN");
+  if (!isAdmin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  try {
+    const body = await req.json();
+    const { title, content, seoTitle, seoDescription, status } = body;
+
+    if (!title || !content) {
+      return NextResponse.json({ error: "Title and content are required" }, { status: 400 });
+    }
+
+    const baseSlug = slugify(title, { lower: true, strict: true });
+    let slug = baseSlug;
+    let count = 1;
+
+    while (await prisma.page.findUnique({ where: { slug } })) {
+      slug = `${baseSlug}-${count}`;
+      count++;
+    }
+
+    const page = await prisma.page.create({
+      data: {
+        title,
+        slug,
+        content,
+        seoTitle: seoTitle || title.slice(0, 60),
+        seoDescription: seoDescription || content.slice(0, 160),
+        isActive: status === "PUBLISHED",
+      },
+    });
+
+    return NextResponse.json(page);
+  } catch (error: any) {
+    console.error("Page creation failed:", error);
+    return NextResponse.json({ error: error.message || "Failed to create page" }, { status: 500 });
+  }
+}
+
+export async function PUT(req: NextRequest) {
+  const isAdmin = await checkRoleApi("ADMIN");
+  if (!isAdmin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  try {
+    const body = await req.json();
+    const { id, title, content, seoTitle, seoDescription, status } = body;
+
+    const existing = await prisma.page.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ error: "Page not found" }, { status: 404 });
+    }
+
+    let slug = existing.slug;
+    if (title && title !== existing.title) {
+      const baseSlug = slugify(title, { lower: true, strict: true });
+      slug = baseSlug;
+      let count = 1;
+      while (await prisma.page.findUnique({ where: { slug, NOT: { id } } })) {
+        slug = `${baseSlug}-${count}`;
+        count++;
+      }
+    }
+
+    const updated = await prisma.page.update({
+      where: { id },
+      data: {
+        title: title || existing.title,
+        slug,
+        content: content || existing.content,
+        seoTitle: seoTitle || existing.seoTitle,
+        seoDescription: seoDescription || existing.seoDescription,
+        isActive: status !== undefined ? (status === "PUBLISHED") : existing.isActive,
+      },
+    });
+
+    return NextResponse.json(updated);
+  } catch (error: any) {
+    console.error("Page update failed:", error);
+    return NextResponse.json({ error: error.message || "Failed to update page" }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  const isAdmin = await checkRoleApi("ADMIN");
+  if (!isAdmin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  try {
+    const { id } = await req.json();
+    await prisma.page.delete({ where: { id } });
+    return NextResponse.json({ success: true });
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}

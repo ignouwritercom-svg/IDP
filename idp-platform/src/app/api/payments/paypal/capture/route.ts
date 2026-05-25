@@ -1,0 +1,123 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { auth } from '@clerk/nextjs/server';
+import { z } from 'zod';
+import { captureOrder } from '@/lib/paypal';
+import { prisma } from '@/lib/prisma';
+import { sendEmail, applicationConfirmationEmail } from '@/lib/ses';
+
+const schema = z.object({
+  orderId: z.string(),
+  applicationData: z.object({
+    productType: z.enum(['DIGITAL', 'NFC_KIT']),
+    validity: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+    fullName: z.string(),
+    email: z.string().email(),
+    phone: z.string(),
+    dob: z.string().optional(),
+    country: z.string(),
+    address: z.string().optional(),
+    destinationCountry: z.string().optional(),
+    licenseNumber: z.string().optional(),
+    licenseIssueDate: z.string().optional(),
+    licenseExpiryDate: z.string().optional(),
+    currency: z.string().default('USD'),
+    baseAmount: z.number(),
+    finalAmount: z.number(),
+    couponCode: z.string().optional(),
+    discountAmount: z.number().default(0),
+  }),
+});
+
+export async function POST(req: NextRequest) {
+  const { userId } = await auth();
+  if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+  const body = await req.json();
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
+
+  const { orderId, applicationData } = parsed.data;
+
+  const capture = await captureOrder(orderId);
+  const captureStatus = (capture as { status?: string }).status;
+  if (captureStatus !== 'COMPLETED') {
+    return NextResponse.json({ error: 'PayPal capture failed', details: capture }, { status: 400 });
+  }
+
+  let user = await prisma.user.findUnique({ where: { clerkId: userId } });
+  if (!user) {
+    user = await prisma.user.create({
+      data: {
+        clerkId: userId,
+        email: applicationData.email,
+        name: applicationData.fullName,
+        phone: applicationData.phone,
+        country: applicationData.country,
+      },
+    });
+  }
+
+  const application = await prisma.application.create({
+    data: {
+      userId: user.id,
+      productType: applicationData.productType,
+      validity: applicationData.validity,
+      status: 'PENDING',
+      fullName: applicationData.fullName,
+      email: applicationData.email,
+      phone: applicationData.phone,
+      dob: applicationData.dob ? new Date(applicationData.dob) : null,
+      country: applicationData.country,
+      address: applicationData.address,
+      destinationCountry: applicationData.destinationCountry,
+      licenseNumber: applicationData.licenseNumber,
+      licenseIssueDate: applicationData.licenseIssueDate ? new Date(applicationData.licenseIssueDate) : null,
+      licenseExpiryDate: applicationData.licenseExpiryDate ? new Date(applicationData.licenseExpiryDate) : null,
+      currency: applicationData.currency,
+      baseAmount: applicationData.baseAmount,
+      finalAmount: applicationData.finalAmount,
+      couponCode: applicationData.couponCode,
+      discountAmount: applicationData.discountAmount,
+      payment: {
+        create: {
+          provider: 'PAYPAL',
+          amount: applicationData.finalAmount,
+          currency: applicationData.currency,
+          status: 'COMPLETED',
+          providerPaymentId: orderId,
+          providerOrderId: orderId,
+        },
+      },
+    },
+  });
+
+  const payment = await prisma.payment.findUnique({
+    where: { applicationId: application.id },
+  });
+
+  if (applicationData.couponCode && payment) {
+    await prisma.coupon.update({
+      where: { code: applicationData.couponCode },
+      data: { usedCount: { increment: 1 } },
+    });
+
+    try {
+      const { processReferralCommission } = await import("@/lib/referrals");
+      await processReferralCommission(applicationData.couponCode, payment.id, applicationData.finalAmount);
+    } catch (refErr) {
+      console.error("Referral processing failed:", refErr);
+    }
+  }
+
+  try {
+    await sendEmail(
+      applicationData.email,
+      `Your IDP Application #${application.id.slice(-8).toUpperCase()} — Payment Confirmed ✅`,
+      applicationConfirmationEmail({ ...applicationData, id: application.id })
+    );
+  } catch (err) {
+    console.error('Email send failed:', err);
+  }
+
+  return NextResponse.json({ applicationId: application.id, success: true });
+}

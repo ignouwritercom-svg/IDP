@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Driving International Association</title>
+<meta name="description" content="Learn about Driving International Association — a global private association providing International Driving Permit (IDP) assistance and multilingual driving documentation services worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#001A66;--blue:#0033CC;--blt:#eff6ff;--bbd:#dbeafe;--green:#22c55e;--glt:#f0fdf4;--gbd:#bbf7d0;--gold:#e8a020;--bg:#f2f4f8;--tx:#0a1628;--mu:#64748b;--bd:#e2e8f0;}
+html{scroll-behavior:smooth;}
+body{font-family:"DM Sans",sans-serif;color:var(--tx);background:#fff;}
+a{text-decoration:none;color:inherit;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.nav{background:var(--navy);height:62px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:500;box-shadow:0 2px 20px rgba(0,0,0,.25);}
+.nav-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;box-shadow:0 0 6px #4ade80;animation:pulse 2s infinite;}
+.nl1{font-family:"Sora",sans-serif;font-size:13px;font-weight:800;color:#fff;line-height:1.2;}
+.nl2{font-family:"Sora",sans-serif;font-size:13px;font-weight:800;color:var(--gold);line-height:1.2;}
+.nav-links{display:flex;align-items:center;gap:18px;}
+.nav-link{font-family:"Sora",sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.8);transition:.2s;}
+.nav-link:hover{color:#fff;}
+.nav-apply{background:var(--green);color:#fff;padding:9px 20px;border-radius:8px;font-family:"Sora",sans-serif;font-size:13px;font-weight:800;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#0033CC 55%,#1a56e0 100%);padding:72px 20px 90px;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:60px;background:#fff;clip-path:ellipse(55% 100% at 50% 100%);}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 18px;border-radius:50px;font-size:12px;font-weight:700;color:rgba(255,255,255,.9);font-family:"Sora",sans-serif;margin-bottom:22px;}
+.hero h1{font-family:"Sora",sans-serif;font-size:48px;font-weight:900;color:#fff;line-height:1.15;max-width:800px;margin:0 auto 18px;}
+.hero h1 .gd{color:#FFD700;}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.88);max-width:640px;margin:0 auto;line-height:1.8;}
+.section{max-width:1100px;margin:0 auto;padding:80px 20px;}
+.bg-gray{background:var(--bg);}
+.divider{height:1px;background:var(--bd);}
+.sec-head{text-align:center;margin-bottom:52px;}
+.eyebrow{display:inline-block;background:var(--blt);color:var(--blue);font-family:"Sora",sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:14px;}
+.sec-head h2{font-family:"Sora",sans-serif;font-size:38px;font-weight:900;color:var(--navy);line-height:1.2;margin-bottom:12px;}
+.sec-head h2 em{color:var(--blue);font-style:normal;}
+.sec-sub{font-size:16px;color:var(--mu);max-width:680px;margin:0 auto;line-height:1.8;}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.mission-text h2{font-family:"Sora",sans-serif;font-size:36px;font-weight:900;color:var(--navy);line-height:1.2;margin-bottom:16px;}
+.mission-text h2 em{color:var(--blue);font-style:normal;}
+.mission-text p{font-size:15.5px;color:#374151;line-height:1.85;margin-bottom:14px;}
+.mission-vis{background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:24px;padding:40px 36px;color:#fff;}
+.mv-num{font-family:"Sora",sans-serif;font-size:48px;font-weight:900;color:#FFD700;line-height:1;}
+.mv-lbl{font-size:14px;color:rgba(255,255,255,.8);margin-top:4px;font-weight:600;}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;}
+.mv-item{text-align:center;}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.val-c{background:#fff;border:1.5px solid var(--bd);border-radius:18px;padding:28px 24px;transition:.25s;position:relative;overflow:hidden;}
+.val-c::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),#60a5fa);opacity:0;transition:.25s;}
+.val-c:hover{border-color:var(--blue);box-shadow:0 10px 32px rgba(0,51,204,.1);transform:translateY(-3px);}
+.val-c:hover::before{opacity:1;}
+.val-ico{width:52px;height:52px;background:var(--blt);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px;}
+.val-c h3{font-family:"Sora",sans-serif;font-size:17px;font-weight:800;color:var(--navy);margin-bottom:9px;}
+.val-c p{font-size:13.5px;color:var(--mu);line-height:1.7;}
+.moa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.moa-c{background:#fff;border:1.5px solid var(--bd);border-radius:14px;padding:22px 18px;transition:.2s;}
+.moa-c:hover{border-color:var(--blue);transform:translateY(-2px);}
+.moa-ico{font-size:28px;margin-bottom:10px;}
+.moa-c h4{font-family:"Sora",sans-serif;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:7px;}
+.moa-c p{font-size:13px;color:var(--mu);line-height:1.65;}
+.jv-banner{background:var(--blt);border:2px solid var(--bbd);border-radius:16px;padding:28px 32px;text-align:center;margin-top:20px;}
+.jv-banner h3{font-family:"Sora",sans-serif;font-size:20px;font-weight:900;color:var(--navy);margin-bottom:10px;}
+.jv-banner p{font-size:14.5px;color:var(--mu);line-height:1.8;max-width:700px;margin:0 auto;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:820px;margin:0 auto;}
+.contact-card{background:#fff;border:1.5px solid var(--bd);border-radius:16px;padding:28px 24px;text-align:center;transition:.2s;}
+.contact-card:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(0,51,204,.09);}
+.cc-ico{font-size:36px;margin-bottom:12px;}
+.cc-label{font-family:"Sora",sans-serif;font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.cc-val{font-family:"Sora",sans-serif;font-size:18px;font-weight:900;color:var(--navy);margin-bottom:6px;}
+.cc-note{font-size:12.5px;color:var(--mu);}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:12px 22px;border-radius:10px;font-family:"Sora",sans-serif;font-size:14px;font-weight:800;margin-top:12px;}
+.cta{background:linear-gradient(135deg,var(--navy),var(--blue));padding:72px 20px;text-align:center;}
+.cta h2{font-family:"Sora",sans-serif;font-size:38px;font-weight:900;color:#fff;margin-bottom:16px;}
+.cta h2 em{color:#FFD700;font-style:normal;}
+.cta p{font-size:17px;color:rgba(255,255,255,.85);max-width:640px;margin:0 auto 30px;line-height:1.8;}
+.btn-hero{background:var(--green);color:#fff;padding:16px 34px;border-radius:12px;font-family:"Sora",sans-serif;font-size:16px;font-weight:800;display:inline-block;}
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:999;background:#25D366;color:#fff;font-size:13px;font-weight:800;padding:12px 18px;border-radius:50px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 20px rgba(37,211,102,.5);font-family:"Sora",sans-serif;animation:bob 3s ease-in-out infinite;}
+@media(max-width:900px){.hero h1{font-size:34px;}.mission-grid{grid-template-columns:1fr;}.values-grid,.moa-grid{grid-template-columns:1fr 1fr;}.contact-grid{grid-template-columns:1fr;}.mv-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.hero h1{font-size:28px;}.values-grid,.moa-grid{grid-template-columns:1fr;}.nav-links{display:none;}.sec-head h2{font-size:28px;}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-badge"><span class="nav-dot"></span> A Global IDP Assistance Organisation</div>
+  <h1>Driving Your Global Journey<br>with <span class="gd">Confidence</span></h1>
+  <p class="hero-sub">Driving International Association is a private international organisation dedicated to making global driving accessibility a reality. We provide fast, reliable International Driving Permit (IDP) assistance and multilingual driving documentation services to travellers worldwide.</p>
+</section>
+<section class="section">
+  <div class="mission-grid">
+    <div class="mission-text">
+      <div style="display:inline-block;background:var(--blt);color:var(--blue);font-family:Sora,sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:18px;">Our Mission</div>
+      <h2>Making Global Driving<br><em>Accessible to Everyone</em></h2>
+      <p>At Driving International Association, our mission is straightforward: to ensure that every traveller who needs to drive abroad can do so with complete confidence, legal clarity, and without administrative difficulty.</p>
+      <p>We believe that international mobility should be simple. Language barriers, unfamiliar documentation requirements, and complex rental counter procedures should never stand between a traveller and their destination. We exist to eliminate those barriers.</p>
+      <p>Through our International Driving Permit (IDP) assistance services, we provide a globally recognised multilingual travel document that allows holders to drive and rent vehicles at all major international car rental agencies in 189+ countries — all through a fast, fully online application process.</p>
+    </div>
+    <div class="mission-vis">
+      <div style="font-family:Sora,sans-serif;font-size:14px;font-weight:800;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;">Our Global Reach</div>
+      <div class="mv-grid">
+        <div class="mv-item"><div class="mv-num">189<span style="font-size:24px;">+</span></div><div class="mv-lbl">Countries Recognised</div></div>
+        <div class="mv-item"><div class="mv-num">50K<span style="font-size:24px;">+</span></div><div class="mv-lbl">IDPs Issued</div></div>
+        <div class="mv-item"><div class="mv-num">8<span style="font-size:24px;">min</span></div><div class="mv-lbl">Avg. Application</div></div>
+        <div class="mv-item"><div class="mv-num">24/7</div><div class="mv-lbl">Support Available</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:16px;margin-top:22px;font-size:14px;color:rgba(255,255,255,.9);line-height:1.7;">
+        <strong style="color:#FFD700;">🛡️ Our Guarantee:</strong><br>If your IDP is not accepted anywhere in the world, we offer a 100% full refund — no questions asked.
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<div class="bg-gray">
+<section class="section">
+  <div class="sec-head">
+    <div class="eyebrow">Our Associations</div>
+    <h2>Two Global Associations.<br><em>One Shared Purpose.</em></h2>
+    <p class="sec-sub">Our IDP services are delivered through a joint operational framework between two internationally active private associations.</p>
+  </div>
+  <div class="jv-banner">
+    <h3>🤝 Joint Operational Framework</h3>
+    <p>Driving International Association and Conduccion International Association operate under a collaborative joint framework. Together, we combine our respective expertise in global driving documentation, road safety, and international travel assistance to deliver the most comprehensive and widely recognised IDP service available to travellers worldwide.</p>
+  </div>
+</section>
+</div>
+<section class="section">
+  <div class="sec-head">
+    <div class="eyebrow">Our Values</div>
+    <h2>What We Stand For</h2>
+    <p class="sec-sub">Every aspect of our service is guided by a core set of principles that put travellers first.</p>
+  </div>
+  <div class="values-grid">
+    <div class="val-c"><div class="val-ico">⚡</div><h3>Speed & Convenience</h3><p>We believe your IDP should arrive before you need to pack. Our streamlined online application and fast digital delivery means you receive your document within hours — not days.</p></div>
+    <div class="val-c"><div class="val-ico">🛡️</div><h3>Reliability & Trust</h3><p>Your IDP is only valuable if it is accepted. We ensure every document we provide meets the requirements of car rental agencies and road authorities in 189+ countries.</p></div>
+    <div class="val-c"><div class="val-ico">🔒</div><h3>Security & Privacy</h3><p>All applications are processed through SSL-secured, 256-bit encrypted systems. Your personal information is handled with the highest standards of data security and privacy.</p></div>
+    <div class="val-c"><div class="val-ico">💬</div><h3>Exceptional Support</h3><p>Travel does not stop at 5pm. Our 24/7 WhatsApp support team is available around the clock to assist with applications, queries and any concerns before or during your journey.</p></div>
+    <div class="val-c"><div class="val-ico">🌍</div><h3>Global Accessibility</h3><p>Our mission is rooted in the belief that language and documentation barriers should never prevent anyone from driving safely and legally in a foreign country.</p></div>
+    <div class="val-c"><div class="val-ico">📋</div><h3>Transparency</h3><p>We operate with complete transparency — clear pricing, no hidden charges, and straightforward documentation. What you see is exactly what you receive.</p></div>
+  </div>
+</section>
+<div class="divider"></div>
+<div class="bg-gray">
+<section class="section">
+  <div class="sec-head">
+    <div class="eyebrow">Our Services &amp; Objectives</div>
+    <h2>What Driving International Association <em>Does</em></h2>
+    <p class="sec-sub">Our organisation pursues a clear set of objectives centred on global driving accessibility, road safety, and international travel documentation assistance.</p>
+  </div>
+  <div class="moa-grid">
+    <div class="moa-c"><div class="moa-ico">🪪</div><h4>International Driving Permit (IDP) Assistance</h4><p>We provide assistance services for obtaining International Driving Permits — including documentation support, preparation and processing of IDP applications, and multilingual translation of driving authorisation documents for international use.</p></div>
+    <div class="moa-c"><div class="moa-ico">🌐</div><h4>Global Driving Accessibility</h4><p>We work to facilitate the translation of domestic driving authorisations into universally understood multilingual formats — enabling drivers to travel freely and safely across international borders with recognised documentation.</p></div>
+    <div class="moa-c"><div class="moa-ico">🛣️</div><h4>Road Safety Education</h4><p>We provide guidance on road safety, international traffic rules, and country-specific driving regulations — helping travellers understand the rules of the road before driving in an unfamiliar country.</p></div>
+    <div class="moa-c"><div class="moa-ico">📋</div><h4>International Travel Documentation</h4><p>We offer travel-related information and guidance on international documentation requirements — including advisory services for destination-specific driving requirements and documentation compliance.</p></div>
+    <div class="moa-c"><div class="moa-ico">✅</div><h4>Verification &amp; Facilitation</h4><p>We provide verification and facilitation of driving documentation for international travel — including cross-border driving compliance guidance and document processing support.</p></div>
+    <div class="moa-c"><div class="moa-ico">💡</div><h4>Driving Education &amp; Awareness</h4><p>We educate travellers about safe international driving practices, conduct road safety awareness campaigns, and provide practical guidance on driving abroad.</p></div>
+  </div>
+</section>
+</div>
+<div class="divider"></div>
+<div class="bg-gray">
+<section class="section">
+  <div class="sec-head">
+    <div class="eyebrow">Get in Touch</div>
+    <h2>Contact <em>Driving International Association</em></h2>
+    <p class="sec-sub">Our team is available 24/7 to assist with IDP applications, queries, and any questions about international driving documentation.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="cc-ico">💬</div>
+      <div class="cc-label">WhatsApp Support (24/7)</div>
+      <div class="cc-val">+66 934 531 077</div>
+      <div class="cc-note">Available around the clock for IDP applications, order updates, and travel document queries</div>
+      <a href="https://wa.me/66934531077" class="btn-wa" target="_blank">💬 Chat on WhatsApp</a>
+    </div>
+    <div class="contact-card">
+      <div class="cc-ico">📧</div>
+      <div class="cc-label">Email Support</div>
+      <div class="cc-val">info@drivinginternationalassociation.com</div>
+      <div class="cc-note">For IDP enquiries, application support, refund requests, and general questions</div>
+      <a href="mailto:info@drivinginternationalassociation.com" class="btn-wa" style="background:var(--blue);" target="_blank">📧 Send Email</a>
+    </div>
+  </div>
+</section>
+</div>
+<div class="cta">
+  <h2>Ready to Drive <em>Abroad with Confidence?</em></h2>
+  <p>Apply for your International Driving Permit online today. Fast delivery, recognised in 189+ countries, and backed by our 100% money-back guarantee.</p>
+  <a href="#" class="btn-hero">Apply for IDP Now →</a>
+</div>
+<a href="https://wa.me/66934531077" class="wa-float" target="_blank">💬 WhatsApp Support</a>
+</body>
+</html>

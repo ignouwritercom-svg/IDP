@@ -1,0 +1,198 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Search, Save, Settings, Loader2, Check } from "lucide-react";
+
+interface SeoClientProps {
+  seoRecords: any[];
+}
+
+export function SeoClient({ seoRecords }: SeoClientProps) {
+  const router = useRouter();
+  const [selectedKey, setSelectedKey] = useState(seoRecords[0]?.pageKey || "home");
+  
+  const currentRecord = seoRecords.find((r) => r.pageKey === selectedKey) || {
+    pageKey: selectedKey,
+    title: "",
+    description: "",
+    ogTitle: "",
+    ogDescription: "",
+    ogImage: "",
+    twitterCard: "summary_large_image",
+  };
+
+  const [title, setTitle] = useState(currentRecord.title);
+  const [description, setDescription] = useState(currentRecord.description);
+  const [ogTitle, setOgTitle] = useState(currentRecord.ogTitle || "");
+  const [ogDescription, setOgDescription] = useState(currentRecord.ogDescription || "");
+  const [ogImage, setOgImage] = useState(currentRecord.ogImage || "");
+  const [twitterCard, setTwitterCard] = useState(currentRecord.twitterCard || "summary_large_image");
+
+  const [isSaving, setIsSaving] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
+
+  // When selected key changes, load record state
+  const handleKeyChange = (key: string) => {
+    setSelectedKey(key);
+    const found = seoRecords.find((r) => r.pageKey === key) || {
+      pageKey: key,
+      title: "",
+      description: "",
+      ogTitle: "",
+      ogDescription: "",
+      ogImage: "",
+      twitterCard: "summary_large_image",
+    };
+    setTitle(found.title);
+    setDescription(found.description);
+    setOgTitle(found.ogTitle || "");
+    setOgDescription(found.ogDescription || "");
+    setOgImage(found.ogImage || "");
+    setTwitterCard(found.twitterCard || "summary_large_image");
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSaving(true);
+
+    try {
+      const response = await fetch("/api/admin/seo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pageKey: selectedKey,
+          title,
+          description,
+          ogTitle,
+          ogDescription,
+          ogImage,
+          twitterCard,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Save failed");
+
+      setIsSaved(true);
+      setTimeout(() => setIsSaved(false), 2000);
+      router.refresh();
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6 max-w-4xl text-xs font-bold text-navy">
+      <div>
+        <h1 className="font-sora font-black text-navy text-2xl font-black">Search Engine SEO</h1>
+        <p className="text-muted text-[10px]">Optimize public web indexing tags, Twitter cards and graph headers.</p>
+      </div>
+
+      <div className="grid md:grid-cols-4 gap-6">
+        {/* Page selector sidebar */}
+        <div className="bg-white border border-border-custom rounded-3xl p-4 shadow-sm h-fit space-y-1">
+          <h3 className="text-[10px] text-muted uppercase font-black tracking-widest pl-2 mb-2">Public Pages</h3>
+          {["home", "about", "pricing", "faqs", "contact", "terms", "privacy", "refunds"].map((key) => (
+            <button
+              key={key}
+              onClick={() => handleKeyChange(key)}
+              className={`w-full text-left px-3 py-2.5 rounded-xl transition-all capitalize ${
+                selectedKey === key
+                  ? "bg-navy text-white"
+                  : "text-navy hover:bg-bg-custom/60"
+              }`}
+            >
+              {key} Page
+            </button>
+          ))}
+        </div>
+
+        {/* SEO Parameters Form */}
+        <form onSubmit={handleSave} className="md:col-span-3 bg-white border border-border-custom rounded-3xl p-6 shadow-sm space-y-5">
+          <h3 className="font-sora font-black text-navy text-sm capitalize border-b border-border-custom pb-2 flex items-center gap-1.5">
+            <Settings className="w-4.5 h-4.5 text-blue" /> Meta tags for: {selectedKey}
+          </h3>
+
+          <div className="space-y-2">
+            <label className="text-muted">Meta Title</label>
+            <input
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="e.g. International Driving Permit online | Driving International Association"
+              className="w-full border border-border-custom bg-bg-custom rounded-xl px-4 py-2.5 outline-none focus:border-blue font-bold"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-muted">Meta Description</label>
+            <textarea
+              rows={3}
+              required
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="e.g. Apply online in minutes. Get your digital translation immediately..."
+              className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue font-bold resize-none"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 border-t border-border-custom pt-4">
+            <div className="space-y-2">
+              <label className="text-muted">OpenGraph Title (Optional)</label>
+              <input
+                type="text"
+                value={ogTitle}
+                onChange={(e) => setOgTitle(e.target.value)}
+                placeholder="e.g. Apply for IDP online"
+                className="w-full border border-border-custom bg-bg-custom rounded-xl px-4 py-2.5 outline-none focus:border-blue font-bold"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-muted">OpenGraph Image (Optional URL)</label>
+              <input
+                type="text"
+                value={ogImage}
+                onChange={(e) => setOgImage(e.target.value)}
+                placeholder="e.g. https://domain.com/og.jpg"
+                className="w-full border border-border-custom bg-bg-custom rounded-xl px-4 py-2.5 outline-none focus:border-blue font-bold"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-muted">OpenGraph Description (Optional)</label>
+            <textarea
+              rows={2}
+              value={ogDescription}
+              onChange={(e) => setOgDescription(e.target.value)}
+              placeholder="Custom graph indexing card summary..."
+              className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue font-bold resize-none"
+            />
+          </div>
+
+          <div className="flex justify-end pt-2">
+            <button
+              type="submit"
+              disabled={isSaving}
+              className={`btn-primary py-2.5 px-6 font-black flex items-center gap-1.5 ${
+                isSaved ? "bg-green-500 hover:bg-green-600 border-green-500" : ""
+              }`}
+            >
+              {isSaving ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : isSaved ? (
+                <Check className="w-4 h-4" />
+              ) : (
+                <Save className="w-4 h-4" />
+              )}
+              {isSaved ? "Saved Metadata" : "Update Meta Tags"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
