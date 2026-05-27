@@ -51,5 +51,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   } catch { /* DB not available during build, skip */ }
 
-  return [...staticPages, ...countryPages, ...blogPages];
+  // Destination pages
+  let destinationPages: MetadataRoute.Sitemap = [
+    // Listing page
+    { url: `${APP_URL}/idp`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
+  ];
+  try {
+    const destinations = await prisma.destinationPage.findMany({
+      where: { isActive: true },
+      select: { slug: true, updatedAt: true, pageType: true },
+    });
+    destinationPages = [
+      ...destinationPages,
+      ...destinations.map((d) => ({
+        url: `${APP_URL}/idp/${d.slug}`,
+        lastModified: d.updatedAt,
+        changeFrequency: 'monthly' as const,
+        priority: d.pageType === 'HUB' ? 0.9 : 0.8,
+      })),
+    ];
+  } catch { /* DB not available during build, skip */ }
+
+  return [...staticPages, ...countryPages, ...blogPages, ...destinationPages];
 }

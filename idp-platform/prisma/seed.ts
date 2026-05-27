@@ -1,4 +1,6 @@
 import { PrismaClient } from '@prisma/client';
+import * as XLSX from 'xlsx';
+import path from 'path';
 
 const prisma = new PrismaClient();
 
@@ -229,6 +231,81 @@ async function main() {
   }
 
   console.log('Seeding complete.');
+
+  await seedDestinationPages();
+}
+
+async function seedDestinationPages() {
+  const filePath = path.join(process.cwd(), 'reference', 'content', 'DIA_Region1_SoutheastAsia_Compliant.xlsx');
+  
+  let workbook: XLSX.WorkBook;
+  try {
+    workbook = XLSX.readFile(filePath);
+  } catch {
+    console.warn('⚠️  Excel file not found at', filePath, '— skipping destination page seed.');
+    return;
+  }
+
+  const sheetName = workbook.SheetNames[0];
+  const sheet = workbook.Sheets[sheetName];
+  const rows = XLSX.utils.sheet_to_json(sheet) as Record<string, string>[];
+
+  // Only process rows with a valid URL slug and Compliant status
+  const validRows = rows.filter(row =>
+    row['Page URL Slug'] &&
+    String(row['Page URL Slug']).startsWith('/') &&
+    String(row['Status'] ?? '').includes('Compliant')
+  );
+
+  console.log(`Seeding ${validRows.length} destination pages...`);
+
+  for (const row of validRows) {
+    const urlPath = String(row['Page URL Slug']).trim();        // "/idp-indonesia-bali"
+    const slug = urlPath.replace('/', '');                       // "idp-indonesia-bali"
+    const pageType = String(row['Page Type'] ?? '').trim() === 'Hub' ? 'HUB' : 'CITY';
+
+    // Parse internal links — match patterns like /idp-xxx-yyy
+    const linkText = String(row['Internal Link Logic'] ?? '');
+    const linkMatches = linkText.match(/\/idp-[a-z-]+/g) ?? [];
+    const internalLinks = JSON.stringify([...new Set(linkMatches)]);
+
+    // Column names with special characters
+    const metaTitle = String(row['Meta Title (≤60 chars)'] ?? row['Meta Title'] ?? '').trim();
+    const metaDescription = String(row['Meta Description (≤160 chars)'] ?? row['Meta Description'] ?? '').trim();
+
+    await prisma.destinationPage.upsert({
+      where: { slug },
+      create: {
+        slug,
+        urlPath,
+        pageType,
+        region: String(row['Region'] ?? 'Southeast Asia').trim(),
+        country: String(row['Country'] ?? '').trim(),
+        cityName: String(row['City / Hub Name'] ?? '').trim(),
+        metaTitle,
+        metaDescription,
+        h1: String(row['H1 Heading'] ?? '').trim(),
+        bodyContent: String(row['Main Content Body'] ?? '').trim(),
+        insiderTip: String(row['Local Insider Tip'] ?? '').trim(),
+        internalLinks,
+        disclaimer: String(row['Disclaimer / Compliance Note'] ?? '').trim(),
+        isActive: true,
+      },
+      update: {
+        metaTitle,
+        metaDescription,
+        h1: String(row['H1 Heading'] ?? '').trim(),
+        bodyContent: String(row['Main Content Body'] ?? '').trim(),
+        insiderTip: String(row['Local Insider Tip'] ?? '').trim(),
+        internalLinks,
+        isActive: true,
+      },
+    });
+
+    console.log(`  ✓ ${urlPath}`);
+  }
+
+  console.log('✅ Destination pages seeded successfully.');
 }
 
 main()

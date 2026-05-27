@@ -18,6 +18,7 @@ import {
   Search,
   Image,
   Settings,
+  MapPin,
 } from "lucide-react";
 
 const sidebarSections = [
@@ -48,6 +49,7 @@ const sidebarSections = [
       { href: "/admin/pages", label: "Pages", icon: Layout },
       { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
       { href: "/admin/countries", label: "Countries", icon: Globe },
+      { href: "/admin/destinations", label: "Destinations", icon: MapPin },
     ],
   },
   {
