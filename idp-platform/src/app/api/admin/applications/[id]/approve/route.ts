@@ -36,22 +36,57 @@ export async function POST(
       console.warn("Internal PDF generate call failed or was unauthorized. Running generator directly...");
       
       const { generateQRCode } = await import("@/lib/qr");
-      const { generateIDPBooklet, generateIDCard } = await import("@/lib/pdf");
+      const { generateIDPBooklet, generateIDPCard } = await import("@/lib/pdf");
       const { uploadFile, getPresignedDownloadUrl } = await import("@/lib/s3");
-      const { sendEmail, applicationApprovedEmail } = await import("@/lib/ses");
-      const { nanoid } = await import("nanoid");
-      const { format } = await import("date-fns");
+      const { sendApplicationApprovedEmail } = await import("@/lib/ses");
+      const { generateIDPNumber } = await import("@/lib/utils");
 
-      const idpNumber = `IDP-${format(new Date(), "yyyyMMdd")}-${nanoid(5).toUpperCase()}`;
-      const qrDataUrl = await generateQRCode(application.id);
+      const idpNumber = generateIDPNumber();
+      const qrBytes = await generateQRCode(application.id);
+      const qrCodeDataUrl = `data:image/png;base64,${qrBytes.toString('base64')}`;
+
+      let profilePhotoBytes: Buffer | null = null;
+      if (application.profilePhotoUrl) {
+        try {
+          const photoDownloadUrl = await getPresignedDownloadUrl(application.profilePhotoUrl, 300);
+          const res = await fetch(photoDownloadUrl);
+          if (res.ok) {
+            profilePhotoBytes = Buffer.from(await res.arrayBuffer());
+          }
+        } catch (err) {
+          console.error("Failed to fetch profile photo in approve fallback:", err);
+        }
+      }
+
+      const issueDate = new Date();
+      const expiryDate = new Date();
+      expiryDate.setFullYear(issueDate.getFullYear() + application.validity);
+
+      const appForPDF = {
+        id: application.id,
+        idpNumber,
+        fullName: application.fullName,
+        address: application.address || '',
+        country: application.country,
+        dob: application.dob || new Date(),
+        gender: (application as any).gender || 'MALE',
+        licenseNumber: application.licenseNumber || '',
+        profilePhotoUrl: application.profilePhotoUrl || '',
+        issueDate,
+        expiryDate,
+        validity: application.validity,
+        destinationCountry: application.destinationCountry || '',
+      };
 
       const bookletBuffer = await generateIDPBooklet(
-        { ...application, idpNumber },
-        qrDataUrl
+        appForPDF,
+        qrBytes,
+        profilePhotoBytes
       );
-      const idCardBuffer = await generateIDCard(
-        { ...application, idpNumber },
-        qrDataUrl
+      const idCardBuffer = await generateIDPCard(
+        appForPDF,
+        qrBytes,
+        profilePhotoBytes
       );
 
       const bookletKey = `idps/${application.id}/booklet.pdf`;
@@ -64,24 +99,20 @@ export async function POST(
         where: { id: application.id },
         data: {
           idpNumber,
-          qrCode: qrDataUrl,
+          qrCode: qrCodeDataUrl,
           pdfBookletUrl: bookletKey,
           pdfIdCardUrl: idCardKey,
           status: "APPROVED",
         },
       });
 
-      const bookletUrl = await getPresignedDownloadUrl(bookletKey);
-      const idCardUrl = await getPresignedDownloadUrl(idCardKey);
+      const bookletUrl = await getPresignedDownloadUrl(bookletKey, 604800);
+      const idCardUrl = await getPresignedDownloadUrl(idCardKey, 604800);
 
-      await sendEmail(
-        application.email,
-        "Your IDP is Ready — Download Now 🎉",
-        applicationApprovedEmail(
-          { ...updated, idpNumber: updated.idpNumber! },
-          bookletUrl,
-          idCardUrl
-        )
+      await sendApplicationApprovedEmail(
+        updated,
+        idCardUrl,
+        bookletUrl
       );
 
       return NextResponse.json({ success: true, idpNumber });

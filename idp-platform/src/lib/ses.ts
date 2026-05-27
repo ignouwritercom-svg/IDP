@@ -87,6 +87,7 @@ type ApplicationData = {
   pdfBookletUrl?: string | null;
   pdfIdCardUrl?: string | null;
   rejectionReason?: string | null;
+  phone?: string | null;
 };
 
 export function applicationConfirmationEmail(app: ApplicationData): string {
@@ -148,6 +149,30 @@ export function applicationApprovedEmail(
   `;
   return baseTemplate(content, 'Your IDP is Ready');
 }
+
+export async function sendApplicationApprovedEmail(
+  app: any,
+  cardUrl: string,
+  bookletUrl: string
+): Promise<void> {
+  const html = applicationApprovedEmail(
+    {
+      id: app.id,
+      fullName: app.fullName,
+      email: app.email,
+      phone: app.phone,
+      productType: app.productType,
+      validity: app.validity,
+      finalAmount: app.finalAmount,
+      currency: app.currency,
+      idpNumber: app.idpNumber || '',
+    },
+    bookletUrl,
+    cardUrl
+  );
+  await sendEmail(app.email, 'Your IDP is Ready — Download Now 🎉', html);
+}
+
 
 // ── 4. Application Rejected ──────────────────────────────────────────────────
 export function applicationRejectedEmail(app: ApplicationData): string {

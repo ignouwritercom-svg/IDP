@@ -203,7 +203,7 @@ async function main() {
     where: { email: adminEmail },
     update: { role: 'ADMIN' },
     create: {
-      clerkId: 'admin_placeholder_clerk',
+      clerkId: `admin_placeholder_${adminEmail.split('@')[0]}`,
       email: adminEmail,
       name: 'Super Admin',
       role: 'ADMIN',

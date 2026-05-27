@@ -33,6 +33,9 @@ export async function uploadFile(
   return getCloudFrontUrl(key);
 }
 
+export const uploadToS3 = uploadFile;
+
+
 export async function getPresignedUploadUrl(
   key: string,
   mimeType: string,

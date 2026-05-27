@@ -8,9 +8,39 @@ export async function requireRole(role: "ADMIN" | "PARTNER" | "USER") {
     redirect("/sign-in");
   }
 
-  const user = await prisma.user.findUnique({
+  let user = await prisma.user.findUnique({
     where: { clerkId: userId },
   });
+
+  // Auto-provision user in the database if they don't exist
+  if (!user) {
+    const clerkUser = await currentUser();
+    if (clerkUser) {
+      const email = clerkUser.emailAddresses[0]?.emailAddress;
+      const adminEmail = process.env.ADMIN_EMAIL || 'admin@drivinginternationalassociation.com';
+      const isSystemAdmin = email?.toLowerCase() === adminEmail.toLowerCase();
+
+      user = await prisma.user.create({
+        data: {
+          clerkId: userId,
+          email: email || '',
+          name: `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || 'User',
+          role: isSystemAdmin ? 'ADMIN' : 'USER',
+        },
+      });
+    }
+  }
+
+  // Auto-promote if the email matches the admin email configuration
+  if (user && user.role !== "ADMIN") {
+    const adminEmail = process.env.ADMIN_EMAIL || 'admin@drivinginternationalassociation.com';
+    if (user.email.toLowerCase() === adminEmail.toLowerCase()) {
+      user = await prisma.user.update({
+        where: { id: user.id },
+        data: { role: 'ADMIN' },
+      });
+    }
+  }
 
   if (!user || user.role !== role) {
     if (role === "ADMIN") {
@@ -29,9 +59,39 @@ export async function checkRoleApi(role: "ADMIN" | "PARTNER" | "USER"): Promise<
   const { userId } = await auth();
   if (!userId) return false;
 
-  const user = await prisma.user.findUnique({
+  let user = await prisma.user.findUnique({
     where: { clerkId: userId },
   });
+
+  // Auto-provision user in the database if they don't exist
+  if (!user) {
+    const clerkUser = await currentUser();
+    if (clerkUser) {
+      const email = clerkUser.emailAddresses[0]?.emailAddress;
+      const adminEmail = process.env.ADMIN_EMAIL || 'admin@drivinginternationalassociation.com';
+      const isSystemAdmin = email?.toLowerCase() === adminEmail.toLowerCase();
+
+      user = await prisma.user.create({
+        data: {
+          clerkId: userId,
+          email: email || '',
+          name: `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || 'User',
+          role: isSystemAdmin ? 'ADMIN' : 'USER',
+        },
+      });
+    }
+  }
+
+  // Auto-promote if the email matches the admin email configuration
+  if (user && user.role !== "ADMIN") {
+    const adminEmail = process.env.ADMIN_EMAIL || 'admin@drivinginternationalassociation.com';
+    if (user.email.toLowerCase() === adminEmail.toLowerCase()) {
+      user = await prisma.user.update({
+        where: { id: user.id },
+        data: { role: 'ADMIN' },
+      });
+    }
+  }
 
   return !!(user && user.role === role);
 }
