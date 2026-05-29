@@ -47,6 +47,22 @@ export async function PUT(req: NextRequest) {
       },
     });
 
+    // Seamlessly sync matching checkout Coupon with partner updates
+    const existingCoupon = await prisma.coupon.findFirst({
+      where: { partnerId: id },
+    });
+
+    if (existingCoupon) {
+      await prisma.coupon.update({
+        where: { id: existingCoupon.id },
+        data: {
+          code: (referralCode || existing.referralCode).toUpperCase().replace(/\s+/g, ""),
+          commissionRate: commissionRate !== undefined ? parseFloat(commissionRate) : existing.commissionRate,
+          isActive: isActive !== undefined ? isActive : existing.isActive,
+        },
+      });
+    }
+
     return NextResponse.json(updated);
   } catch (error: any) {
     console.error("Partner update failed:", error);

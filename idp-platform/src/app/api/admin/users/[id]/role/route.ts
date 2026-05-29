@@ -42,11 +42,23 @@ export async function POST(
           count++;
         }
 
-        await prisma.partner.create({
+        const newPartner = await prisma.partner.create({
           data: {
             userId: id,
             referralCode,
             commissionRate: 10.0, // Default 10% commission rate
+            isActive: true,
+          },
+        });
+
+        // Automatically create matching 10% customer discount Coupon linked to this partner
+        await prisma.coupon.create({
+          data: {
+            code: referralCode.toUpperCase().replace(/\s+/g, ""),
+            discountType: "PERCENT",
+            discountValue: 10.0, // 10% off for customers using a partner code
+            commissionRate: 10.0,
+            partnerId: newPartner.id,
             isActive: true,
           },
         });

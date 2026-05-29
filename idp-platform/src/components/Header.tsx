@@ -20,6 +20,7 @@ export async function Header() {
         <nav className="hidden md:flex items-center gap-6 text-sm font-bold text-muted">
           <Link href="/" className="hover:text-blue transition-colors">Countries</Link>
           <Link href="/pricing" className="hover:text-blue transition-colors">Pricing</Link>
+          <Link href="/blog" className="hover:text-blue transition-colors">Blog</Link>
           <Link href="/faq" className="hover:text-blue transition-colors">FAQ</Link>
           <Link href="/contact" className="hover:text-blue transition-colors">Contact</Link>
         </nav>
