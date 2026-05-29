@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "International Driving Permit (IDP) | Apply Online | Driving International Association",
-    template: "%s | Driving International Association",
+    default: "International Driving Permit | DIA",
+    template: "%s | DIA",
   },
   description:
     "Apply for your International Driving Permit online. Accepted in 189+ countries. Fast digital delivery in 2–4 hours. 100% money-back guarantee.",
@@ -27,6 +27,11 @@ export const metadata: Metadata = {
     "international drivers license",
     "idp apply online",
   ],
+  icons: {
+    icon: "/images/dia-logo.png",
+    shortcut: "/images/dia-logo.png",
+    apple: "/images/dia-logo.png",
+  },
   openGraph: {
     type: "website",
     siteName: "Driving International Association",
