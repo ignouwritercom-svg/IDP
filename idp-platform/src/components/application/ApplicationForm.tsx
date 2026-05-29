@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
+import Script from "next/script";
 import { useCartStore } from "@/store/cartStore";
 import { BASE_PRICES } from "@/config/pricing";
 import { DocumentUploader } from "./DocumentUploader";
@@ -385,7 +386,7 @@ function Step3({
       </button>
 
       {/* Load Razorpay script */}
-      <script src="https://checkout.razorpay.com/v1/checkout.js" />
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" />
     </div>
   );
 }
