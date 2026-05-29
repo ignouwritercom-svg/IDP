@@ -3,11 +3,11 @@ import { BlogForm } from "@/components/admin/BlogForm";
 import { notFound } from "next/navigation";
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export default async function EditBlogPostPage({ params }: PageProps) {
-  const { id } = params;
+  const { id } = await params;
   const blog = await prisma.blog.findUnique({
     where: { id },
   });

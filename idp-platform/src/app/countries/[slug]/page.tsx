@@ -6,8 +6,9 @@ import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
 import { ChevronRight, ShieldAlert, FileWarning, AlertTriangle, ArrowLeft } from "lucide-react";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const country = await prisma.country.findUnique({ where: { slug: params.slug } });
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const country = await prisma.country.findUnique({ where: { slug } });
   if (!country) return { title: 'Not Found' };
   return {
     title: country.seoTitle || `International Driving Permit for ${country.name}`,
@@ -15,8 +16,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function CountryPage({ params }: { params: { slug: string } }) {
-  const country = await prisma.country.findUnique({ where: { slug: params.slug } });
+export default async function CountryPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const country = await prisma.country.findUnique({ where: { slug } });
   
   if (!country) {
     notFound();

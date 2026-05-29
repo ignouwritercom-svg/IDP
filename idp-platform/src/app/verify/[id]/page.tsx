@@ -2,9 +2,10 @@ import { prisma } from "@/lib/prisma";
 import { CheckCircle, AlertTriangle, XCircle } from "lucide-react";
 import { format } from "date-fns";
 
-export async function generateMetadata({ params }: { params: { id: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const app = await prisma.application.findUnique({
-    where: { id: params.id },
+    where: { id },
     select: { fullName: true },
   });
   return {
@@ -12,9 +13,10 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
   };
 }
 
-export default async function VerifyPage({ params }: { params: { id: string } }) {
+export default async function VerifyPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const application = await prisma.application.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: { user: true },
   });
 

@@ -306,3 +306,8 @@
   font-weight: 900;
   color: #001A66;
 }
+
+/* Ensure text-muted uses a highly legible, medium-slate gray instead of the extremely light background gray */
+.text-muted {
+  color: #64748b !important;
+}
