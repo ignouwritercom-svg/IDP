@@ -270,7 +270,7 @@ export function CountriesClient({ countries }: CountriesClientProps) {
               {filtered.length === 0 && (
                 <tr>
                   <td colSpan={8} className="text-center py-12 text-muted font-bold">
-                    No countries mapped yet. Click "Add Country" to begin seeding records.
+                    No countries mapped yet. Click &quot;Add Country&quot; to begin seeding records.
                   </td>
                 </tr>
               )}

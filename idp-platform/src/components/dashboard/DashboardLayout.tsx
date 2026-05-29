@@ -25,11 +25,13 @@ const navLinks = [
   { href: "/dashboard/profile", label: "Profile", icon: User },
 ];
 
-export function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+interface SidebarProps {
+  pathname: string;
+  setSidebarOpen: (open: boolean) => void;
+}
 
-  const Sidebar = () => (
+function Sidebar({ pathname, setSidebarOpen }: SidebarProps) {
+  return (
     <aside className="flex flex-col h-full bg-navy text-white">
       {/* Logo */}
       <div className="px-5 pt-6 pb-5 border-b border-white/10">
@@ -82,19 +84,24 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       </div>
     </aside>
   );
+}
+
+export function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className="flex h-screen overflow-hidden bg-bg-custom">
       {/* Desktop Sidebar */}
       <div className="hidden md:flex md:w-60 md:flex-shrink-0 flex-col">
-        <Sidebar />
+        <Sidebar pathname={pathname} setSidebarOpen={setSidebarOpen} />
       </div>
 
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
           <div className="w-60 flex-shrink-0 flex flex-col shadow-2xl">
-            <Sidebar />
+            <Sidebar pathname={pathname} setSidebarOpen={setSidebarOpen} />
           </div>
           <div className="flex-1 bg-black/50" onClick={() => setSidebarOpen(false)} />
         </div>

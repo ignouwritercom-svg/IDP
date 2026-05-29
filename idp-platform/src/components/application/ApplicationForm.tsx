@@ -426,7 +426,7 @@ function Step4({ applicationId }: { applicationId: string }) {
         <div className="text-3xl">🎉</div>
         <div>
           <h3 className="font-sora font-black text-green-800 text-lg">Payment Confirmed!</h3>
-          <p className="text-green-700 text-sm mt-1">Now upload your documents so we can process your IDP. We'll have it ready within 24 hours.</p>
+          <p className="text-green-700 text-sm mt-1">Now upload your documents so we can process your IDP. We&apos;ll have it ready within 24 hours.</p>
         </div>
       </div>
 

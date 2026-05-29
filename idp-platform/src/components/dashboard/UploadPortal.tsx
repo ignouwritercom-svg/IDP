@@ -63,7 +63,7 @@ export function UploadPortal({ applications }: { applications: Application[] }) 
               <CheckCircle className="w-8 h-8 text-green-600 shrink-0" />
               <div>
                 <p className="font-bold text-green-800">Documents submitted!</p>
-                <p className="text-sm text-green-600">We'll review your application within 24 hours.</p>
+                <p className="text-sm text-green-600">We&apos;ll review your application within 24 hours.</p>
               </div>
             </div>
           );
