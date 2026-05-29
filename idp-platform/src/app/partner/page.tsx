@@ -6,6 +6,8 @@ import { format } from "date-fns";
 import { Award, DollarSign, Clock, CheckCircle, Gift, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 export default async function PartnerDashboard() {
   const { userId } = await auth();
   if (!userId) redirect("/sign-in");
