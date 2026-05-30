@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { SafeImage } from "./SafeImage";
 
 type Country = {
   id: string;
@@ -86,7 +86,7 @@ export function CountryList({ countries }: { countries: Country[] }) {
                     <div className="custom-card h-full group overflow-hidden cursor-pointer flex flex-col">
                       <div className="h-28 w-full bg-blue/10 relative">
                         {c.heroImageUrl ? (
-                          <Image src={c.heroImageUrl} alt={c.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                          <SafeImage src={c.heroImageUrl} alt={c.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-4xl">{c.flag}</div>
                         )}

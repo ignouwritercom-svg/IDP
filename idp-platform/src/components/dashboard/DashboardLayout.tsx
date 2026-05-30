@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { UserButton } from "@clerk/nextjs";
+import { ClerkUserButton } from "@/components/ClerkUserButton";
 import {
   LayoutDashboard,
   FileText,
@@ -47,7 +47,7 @@ function Sidebar({ pathname, setSidebarOpen }: SidebarProps) {
 
       {/* User */}
       <div className="px-5 py-4 border-b border-white/10 flex items-center gap-3">
-              <UserButton />
+              <ClerkUserButton />
         <div className="min-w-0">
           <p className="text-xs font-bold text-white/60">Signed in</p>
         </div>
@@ -122,7 +122,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               <PlusCircle className="w-4 h-4" /> New IDP
             </Link>
             <div className="md:hidden">
-                    <UserButton />
+                    <ClerkUserButton />
             </div>
           </div>
         </header>

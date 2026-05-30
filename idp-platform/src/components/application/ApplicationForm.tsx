@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -384,9 +384,6 @@ function Step3({
       <button onClick={onBack} className="w-full border border-border-custom rounded-xl py-3 font-bold text-muted hover:border-blue hover:text-blue transition-colors">
         ← Back
       </button>
-
-      {/* Load Razorpay script */}
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" />
     </div>
   );
 }
@@ -414,6 +411,16 @@ function Step4({ applicationId }: { applicationId: string }) {
         status: "UNDER_REVIEW",
       }),
     });
+    
+    // Clear persisted application state upon successful submission
+    try {
+      localStorage.removeItem("idp_apply_step");
+      localStorage.removeItem("idp_apply_personal_data");
+      localStorage.removeItem("idp_apply_app_id");
+    } catch (e) {
+      console.error("Failed to clear application progress storage:", e);
+    }
+
     reset();
     router.push("/dashboard/applications");
   };
@@ -470,9 +477,86 @@ export function ApplicationForm() {
   const [step, setStep] = useState(0);
   const [personalData, setPersonalData] = useState<PersonalForm | null>(null);
   const [applicationId, setApplicationId] = useState<string | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Load saved application draft from localStorage on mount
+  useEffect(() => {
+    try {
+      const savedStep = localStorage.getItem("idp_apply_step");
+      const savedData = localStorage.getItem("idp_apply_personal_data");
+      const savedAppId = localStorage.getItem("idp_apply_app_id");
+
+      if (savedStep) {
+        setStep(parseInt(savedStep, 10));
+      }
+      if (savedData) {
+        setPersonalData(JSON.parse(savedData));
+      }
+      if (savedAppId) {
+        setApplicationId(savedAppId);
+      }
+    } catch (e) {
+      console.error("Failed to load saved application progress:", e);
+    }
+    setIsLoaded(true);
+  }, []);
+
+  // Save current progress to localStorage as draft whenever state changes
+  useEffect(() => {
+    if (!isLoaded) return;
+    try {
+      localStorage.setItem("idp_apply_step", step.toString());
+      if (personalData) {
+        localStorage.setItem("idp_apply_personal_data", JSON.stringify(personalData));
+      } else {
+        localStorage.removeItem("idp_apply_personal_data");
+      }
+      if (applicationId) {
+        localStorage.setItem("idp_apply_app_id", applicationId);
+      } else {
+        localStorage.removeItem("idp_apply_app_id");
+      }
+    } catch (e) {
+      console.error("Failed to persist application progress:", e);
+    }
+  }, [step, personalData, applicationId, isLoaded]);
+
+  const clearProgress = () => {
+    if (window.confirm("Are you sure you want to clear your current progress and start a new application?")) {
+      try {
+        localStorage.removeItem("idp_apply_step");
+        localStorage.removeItem("idp_apply_personal_data");
+        localStorage.removeItem("idp_apply_app_id");
+      } catch (e) {
+        console.error(e);
+      }
+      setStep(0);
+      setPersonalData(null);
+      setApplicationId(null);
+    }
+  };
+
+  if (!isLoaded) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-12">
+        <div className="text-center mb-10">
+          <span className="eyebrow-pill mb-4">Apply Online</span>
+          <h1 className="section-heading mt-3">Get Your IDP in 4 Steps</h1>
+          <p className="text-muted mt-2">Fast · Secure · 100% Money-Back Guarantee</p>
+        </div>
+        <div className="bg-white border border-border-custom rounded-3xl shadow-xl shadow-navy/5 p-6 md:p-8 flex flex-col items-center justify-center min-h-[350px]">
+          <div className="w-10 h-10 border-4 border-blue border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm font-bold text-muted mt-4">Loading your application...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
+      {/* Preload Razorpay checkout script early in the checkout flow */}
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
+
       <div className="text-center mb-10">
         <span className="eyebrow-pill mb-4">Apply Online</span>
         <h1 className="section-heading mt-3">Get Your IDP in 4 Steps</h1>
@@ -499,6 +583,17 @@ export function ApplicationForm() {
         )}
         {step === 3 && applicationId && <Step4 applicationId={applicationId} />}
       </div>
+
+      {step > 0 && (
+        <div className="text-center mt-6">
+          <button
+            onClick={clearProgress}
+            className="text-xs text-muted hover:text-red-500 font-bold transition-colors underline"
+          >
+            Clear progress and start new application
+          </button>
+        </div>
+      )}
     </div>
   );
 }

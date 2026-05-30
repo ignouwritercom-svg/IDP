@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { UserButton, useUser } from "@clerk/nextjs";
+import { useUser } from "@clerk/nextjs";
+import { ClerkUserButton } from "@/components/ClerkUserButton";
 import { Bell, ChevronRight, Home } from "lucide-react";
 import Link from "next/link";
 
@@ -68,7 +69,7 @@ export function AdminHeader({ pendingCount }: AdminHeaderProps) {
             </p>
             <p className="text-[10px] font-bold text-muted mt-0.5">Administrator</p>
           </div>
-          <UserButton />
+          <ClerkUserButton />
         </div>
       </div>
     </header>

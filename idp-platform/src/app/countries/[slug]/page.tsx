@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import { SafeImage } from "@/components/SafeImage";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -52,7 +52,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
       {/* Hero */}
       <section className="relative min-h-[400px] flex flex-col items-center justify-center text-center py-16 px-4 overflow-hidden">
         {country.heroImageUrl && (
-          <Image src={country.heroImageUrl} alt={country.name} fill className="object-cover absolute inset-0 z-0" priority />
+          <SafeImage src={country.heroImageUrl} alt={country.name} fill className="object-cover absolute inset-0 z-0" priority />
         )}
         <div className="absolute inset-0 bg-gradient-to-br from-navy/95 to-blue/85 z-10" />
         

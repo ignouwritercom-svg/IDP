@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { UserButton } from "@clerk/nextjs";
+import { ClerkUserButton } from "@/components/ClerkUserButton";
 import { auth } from "@clerk/nextjs/server";
 import { Button } from "@/components/ui/button";
 
@@ -30,7 +30,7 @@ export async function Header() {
               <Link href="/admin" className="text-sm font-bold text-navy hover:text-blue transition-colors hidden sm:block">
                 Dashboard
               </Link>
-              <UserButton />
+              <ClerkUserButton />
             </>
           ) : (
             <>
