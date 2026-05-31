@@ -109,11 +109,15 @@ export async function POST(
       const bookletUrl = await getPresignedDownloadUrl(bookletKey, 604800);
       const idCardUrl = await getPresignedDownloadUrl(idCardKey, 604800);
 
-      await sendApplicationApprovedEmail(
-        updated,
-        idCardUrl,
-        bookletUrl
-      );
+      try {
+        await sendApplicationApprovedEmail(
+          updated,
+          idCardUrl,
+          bookletUrl
+        );
+      } catch (emailErr) {
+        console.error("Failed to send approval email:", emailErr);
+      }
 
       return NextResponse.json({ success: true, idpNumber });
     }

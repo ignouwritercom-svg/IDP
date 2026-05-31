@@ -24,12 +24,17 @@ export async function POST(req: NextRequest) {
   const baseAmount = BASE_PRICES[productType][validity];
   const finalAmount = Math.max(0, baseAmount - discountAmount);
 
-  const order = await createOrder(finalAmount, currency, `IDP-${Date.now()}`);
+  // Razorpay test accounts created in India do not have international card payments enabled by default,
+  // causing USD payments to fail during local testing. We map USD to INR for test transactions.
+  const isTestKey = process.env.RAZORPAY_KEY_ID?.startsWith('rzp_test_');
+  const gatewayCurrency = (currency === 'USD' && isTestKey) ? 'INR' : currency;
+
+  const order = await createOrder(finalAmount, gatewayCurrency, `IDP-${Date.now()}`);
 
   return NextResponse.json({
     orderId: order.id,
     amount: finalAmount,
-    currency,
+    currency: gatewayCurrency,
     keyId: process.env.RAZORPAY_KEY_ID,
   });
 }

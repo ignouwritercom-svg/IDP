@@ -377,6 +377,27 @@ export function ApplicationReviewPanel({
                       {isSubmittingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />} Regenerate PDFs
                     </button>
 
+                    {app.pdfBookletUrl && (
+                      <div className="grid grid-cols-2 gap-2 mt-1">
+                        <a
+                          href={getMediaUrl(app.pdfBookletUrl)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex items-center justify-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white rounded-xl py-2.5 font-black text-[10px] transition-all bg-white"
+                        >
+                          <FileText className="w-3.5 h-3.5" /> View Booklet
+                        </a>
+                        <a
+                          href={getMediaUrl(app.pdfIdCardUrl)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex items-center justify-center gap-1.5 border-2 border-blue text-blue hover:bg-blue hover:text-white rounded-xl py-2.5 font-black text-[10px] transition-all bg-white"
+                        >
+                          <FileText className="w-3.5 h-3.5" /> View ID Card
+                        </a>
+                      </div>
+                    )}
+
                     <div className="border-t border-border-custom pt-3 space-y-1.5">
                       <span className="text-[10px] text-muted font-bold block mb-1">Resend SES Notification</span>
                       <div className="grid grid-cols-2 gap-1.5">

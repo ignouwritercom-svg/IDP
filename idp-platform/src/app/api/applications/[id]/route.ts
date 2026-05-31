@@ -31,17 +31,30 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const user = await prisma.user.findUnique({ where: { clerkId: userId } });
   if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 });
 
-  const body = await req.json();
+  const application = await prisma.application.findUnique({
+    where: { id: id },
+  });
 
-  // Only admins can change status
-  if (body.status && user.role !== 'ADMIN') {
+  if (!application) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  }
+
+  // Ensure user owns this application or is an admin
+  if (application.userId !== user.id && user.role !== 'ADMIN') {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
-  const application = await prisma.application.update({
+  const body = await req.json();
+
+  // Only admins can change status (except allowing users to submit their documents by setting it to 'UNDER_REVIEW')
+  if (body.status && body.status !== 'UNDER_REVIEW' && user.role !== 'ADMIN') {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+
+  const updatedApplication = await prisma.application.update({
     where: { id: id },
     data: body,
   });
 
-  return NextResponse.json({ application });
+  return NextResponse.json({ application: updatedApplication });
 }

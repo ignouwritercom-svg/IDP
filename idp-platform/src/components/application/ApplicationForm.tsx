@@ -307,12 +307,12 @@ function Step3({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ productType, validity, currency, discountAmount: discount }),
       });
-      const { orderId, amount, keyId } = await createRes.json();
+      const { orderId, amount, keyId, currency: gatewayCurrency } = await createRes.json();
 
       const options = {
         key: keyId,
         amount: amount * 100,
-        currency,
+        currency: gatewayCurrency || currency,
         name: "Driving International Association",
         description: `IDP — ${productType === "NFC_KIT" ? "NFC Smart Kit" : "Digital IDP"}`,
         order_id: orderId,
