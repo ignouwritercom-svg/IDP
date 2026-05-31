@@ -288,9 +288,18 @@ function Step3({
   const [error, setError] = useState<string | null>(null);
 
   const buildApplicationData = () => ({
-    ...personalData,
     productType: productType!,
     validity: validity!,
+    fullName: personalData.fullName,
+    email: personalData.email,
+    phone: personalData.phone,
+    dob: personalData.dob || undefined,
+    country: personalData.country,
+    address: personalData.address || undefined,
+    destinationCountry: personalData.destinationCountry || undefined,
+    licenseNumber: personalData.licenseNumber || undefined,
+    licenseIssueDate: personalData.licenseIssueDate || undefined,
+    licenseExpiryDate: personalData.licenseExpiryDate || undefined,
     currency,
     baseAmount,
     finalAmount,
@@ -307,6 +316,10 @@ function Step3({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ productType, validity, currency, discountAmount: discount }),
       });
+      if (!createRes.ok) {
+        const errorData = await createRes.json().catch(() => ({}));
+        throw new Error(errorData.error || "Payment creation failed");
+      }
       const { orderId, amount, keyId, currency: gatewayCurrency } = await createRes.json();
 
       const options = {
@@ -331,12 +344,94 @@ function Step3({
 
       const Razorpay = (window as unknown as { Razorpay: new (opts: typeof options) => { open(): void } }).Razorpay;
       new Razorpay(options).open();
-    } catch {
-      setError("Payment initialization failed");
+    } catch (err: any) {
+      setError(err.message || "Payment initialization failed");
     } finally {
       setPaymentLoading(false);
     }
   };
+
+  useEffect(() => {
+    const container = document.getElementById("paypal-button-container");
+    if (!container) return;
+
+    const renderButtons = () => {
+      const paypal = (window as any).paypal;
+      if (!paypal) return;
+
+      container.innerHTML = ""; // Clear placeholder
+      
+      paypal.Buttons({
+        createOrder: async () => {
+          setError(null);
+          try {
+            const res = await fetch("/api/payments/paypal/create", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ amount: finalAmount, currency: "USD" }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Failed to initialize PayPal");
+            return data.orderId;
+          } catch (err: any) {
+            setError(err.message || "Failed to start PayPal transaction");
+            throw err;
+          }
+        },
+        onApprove: async (data: any) => {
+          setPaymentLoading(true);
+          try {
+            const res = await fetch("/api/payments/paypal/capture", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                orderId: data.orderID,
+                applicationData: buildApplicationData(),
+              }),
+            });
+            const result = await res.json();
+            if (!res.ok) throw new Error(result.error || "PayPal payment capture failed");
+            if (result.success) {
+              onNext(result.applicationId);
+            } else {
+              setError("Payment confirmation failed");
+            }
+          } catch (err: any) {
+            setError(err.message || "Failed to confirm payment");
+          } finally {
+            setPaymentLoading(false);
+          }
+        },
+        onError: (err: any) => {
+          setError("PayPal transaction failed. Please try again.");
+          console.error(err);
+        },
+        style: {
+          layout: "vertical",
+          color: "gold",
+          shape: "rect",
+          label: "paypal",
+        },
+      }).render("#paypal-button-container");
+    };
+
+    if ((window as any).paypal) {
+      renderButtons();
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.id = "paypal-sdk-script";
+    script.src = `https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AR_s4pGeZg3kLI0CVJt9M5T2yr_lRExkT4EdF9jEP2fGvgLwUl3gaVQ01Qz0Mx-X6nN2ACYjrp6Tw_9d"}&currency=USD`;
+    script.async = true;
+    script.onload = renderButtons;
+    document.body.appendChild(script);
+
+    return () => {
+      // Clear buttons but keep script so we don't reload multiple times
+      if (container) container.innerHTML = "";
+    };
+  }, [finalAmount]);
 
   return (
     <div className="space-y-6">
@@ -368,16 +463,18 @@ function Step3({
         <button
           onClick={handleRazorpay}
           disabled={paymentLoading}
-          className="w-full btn-secondary py-4 flex items-center justify-center gap-3 text-base disabled:opacity-60"
+          className="w-full btn-secondary py-4 flex items-center justify-center gap-3 text-base disabled:opacity-60 font-black"
         >
           {paymentLoading ? "Processing..." : "💳 Pay with Card / UPI / Razorpay"}
         </button>
 
         <div className="text-center text-xs text-muted font-bold">or</div>
 
-        {/* PayPal placeholder */}
-        <div id="paypal-button-container" className="w-full min-h-[50px] flex items-center justify-center border border-border-custom rounded-xl p-3 text-muted text-sm">
-          <span>PayPal — available after selecting payment above</span>
+        {/* PayPal container */}
+        <div id="paypal-button-container" className="w-full min-h-[50px] transition-all duration-300">
+          <div className="animate-pulse bg-gray-100 rounded-xl h-14 flex items-center justify-center text-xs font-bold text-muted border border-border-custom">
+            Loading PayPal Secure checkout...
+          </div>
         </div>
       </div>
 
