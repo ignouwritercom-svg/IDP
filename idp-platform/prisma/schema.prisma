@@ -56,6 +56,10 @@ model Application {
   user               User      @relation(fields: [userId], references: [id])
   payment            Payment?
   shipment           Shipment?
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([productType])
 }
 
 model Payment {
@@ -70,6 +74,8 @@ model Payment {
   createdAt         DateTime    @default(now())
   commission        Commission?
   application       Application @relation(fields: [applicationId], references: [id])
+
+  @@index([status, createdAt])
 }
 
 model Shipment {
@@ -86,6 +92,8 @@ model Shipment {
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
   application      Application @relation(fields: [applicationId], references: [id])
+
+  @@index([dispatchedAt])
 }
 
 model Country {
