@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { ApplicationsClient } from "@/components/admin/ApplicationsClient";
+import { getPresignedDownloadUrl } from "@/lib/s3";
 
 interface PageProps {
   searchParams: Promise<{
@@ -40,7 +41,7 @@ export default async function AdminApplicationsPage({ searchParams }: PageProps)
     ];
   }
 
-  const [applications, totalCount] = await Promise.all([
+  const [applicationsRaw, totalCount] = await Promise.all([
     prisma.application.findMany({
       where,
       orderBy: { [sortBy]: sortDir },
@@ -50,6 +51,44 @@ export default async function AdminApplicationsPage({ searchParams }: PageProps)
     }),
     prisma.application.count({ where }),
   ]);
+
+  // Convert raw private S3 keys into secure, temporary presigned download URLs for the admin view
+  const applications = await Promise.all(
+    applicationsRaw.map(async (app) => {
+      let passportPresigned = app.passportUrl;
+      let licensePresigned = app.licenseUrl;
+      let profilePhotoPresigned = app.profilePhotoUrl;
+
+      if (app.passportUrl && !app.passportUrl.startsWith("http")) {
+        try {
+          passportPresigned = await getPresignedDownloadUrl(app.passportUrl, 3600); // 1 hour
+        } catch (e) {
+          console.error("Failed to generate passport presigned URL:", e);
+        }
+      }
+      if (app.licenseUrl && !app.licenseUrl.startsWith("http")) {
+        try {
+          licensePresigned = await getPresignedDownloadUrl(app.licenseUrl, 3600);
+        } catch (e) {
+          console.error("Failed to generate license presigned URL:", e);
+        }
+      }
+      if (app.profilePhotoUrl && !app.profilePhotoUrl.startsWith("http")) {
+        try {
+          profilePhotoPresigned = await getPresignedDownloadUrl(app.profilePhotoUrl, 3600);
+        } catch (e) {
+          console.error("Failed to generate profile photo presigned URL:", e);
+        }
+      }
+
+      return {
+        ...app,
+        passportUrl: passportPresigned,
+        licenseUrl: licensePresigned,
+        profilePhotoUrl: profilePhotoPresigned,
+      };
+    })
+  );
 
   return (
     <ApplicationsClient
