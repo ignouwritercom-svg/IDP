@@ -1,15 +1,6 @@
-import {
-  SESClient,
-  SendEmailCommand,
-} from '@aws-sdk/client-ses';
+import { Resend } from 'resend';
 
-const ses = new SESClient({
-  region: process.env.AWS_SES_REGION || process.env.AWS_REGION!,
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
-  },
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const FROM_EMAIL = process.env.SES_FROM_EMAIL!;
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL!;
@@ -23,16 +14,25 @@ export async function sendEmail(
   subject: string,
   html: string
 ): Promise<void> {
-  await ses.send(
-    new SendEmailCommand({
-      Source: `Driving International Association <${FROM_EMAIL}>`,
-      Destination: { ToAddresses: [to] },
-      Message: {
-        Subject: { Data: subject, Charset: 'UTF-8' },
-        Body: { Html: { Data: html, Charset: 'UTF-8' } },
-      },
-    })
-  );
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.warn("RESEND_API_KEY is not defined. Simulating email sending.");
+    console.log(`[SIMULATION] Email to: ${to}`);
+    console.log(`[SIMULATION] Subject: ${subject}`);
+    return;
+  }
+
+  const { error } = await resend.emails.send({
+    from: `Driving International Association <${FROM_EMAIL}>`,
+    to: [to],
+    subject: subject,
+    html: html,
+  });
+
+  if (error) {
+    console.error("Resend email sending failed:", error);
+    throw new Error(`Email sending failed: ${error.message}`);
+  }
 }
 
 function baseTemplate(content: string, title: string): string {
