@@ -75,7 +75,7 @@ export function HeaderClient({ userId }: HeaderClientProps) {
     { name: "About", href: "/about" },
     { name: "Apply now", href: "/apply" },
     { name: "Plans & Pricing", href: "/pricing" },
-    { name: "IDP Countries", href: "/#countries" },
+    { name: "IDP Countries", href: "/idp" },
     { name: "FAQs", href: "/faq" },
     { name: "Contact", href: "/contact" },
     { name: "Blogs", href: "/blog" }
