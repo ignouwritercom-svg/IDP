@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { ExternalLink, Eye, EyeOff, Edit2, RefreshCw, MapPin, Globe } from 'lucide-react';
+import { ExternalLink, Eye, EyeOff, Edit2, RefreshCw, MapPin, Globe, Plus } from 'lucide-react';
 
 interface DestinationPage {
   id: string;
@@ -34,6 +34,30 @@ export default function AdminDestinationsPage() {
   const [search, setSearch] = useState('');
   const [editModal, setEditModal] = useState<EditModal | null>(null);
   const [saving, setSaving] = useState(false);
+  const [addModalOpen, setAddModalOpen] = useState(false);
+  const [newDest, setNewDest] = useState({
+    pageType: 'HUB' as 'HUB' | 'CITY',
+    region: 'Southeast Asia',
+    country: '',
+    cityName: '',
+    slug: '',
+    urlPath: '',
+    metaTitle: '',
+    metaDescription: '',
+    h1: '',
+    bodyContent: '',
+    insiderTip: '',
+    internalLinks: '[]',
+    disclaimer: 'Driving International Association (DIA) is a private independent travel documentation support platform providing International Driving Permit (IDP) assistance and multilingual translation support services. DIA is not affiliated with any government authority, RTO, DMV, or licensing agency. Travelers should verify local regulations independently and always carry a valid domestic driving license.',
+  });
+  const [isManual, setIsManual] = useState({
+    slug: false,
+    urlPath: false,
+    metaTitle: false,
+    metaDescription: false,
+    h1: false,
+    cityName: false,
+  });
 
   const fetchPages = useCallback(async () => {
     setLoading(true);
@@ -84,6 +108,112 @@ export default function AdminDestinationsPage() {
     finally { setSaving(false); }
   };
 
+  useEffect(() => {
+    if (!addModalOpen) return;
+
+    setNewDest((prev) => {
+      const countrySlug = prev.country.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+      const citySlug = prev.cityName.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+
+      let generatedCityName = prev.cityName;
+      if (prev.pageType === 'HUB' && !isManual.cityName) {
+        generatedCityName = prev.country ? `${prev.country} Hub` : '';
+      }
+
+      let generatedSlug = '';
+      if (prev.pageType === 'HUB') {
+        generatedSlug = countrySlug ? `idp-${countrySlug}` : '';
+      } else {
+        generatedSlug = countrySlug && citySlug ? `idp-${countrySlug}-${citySlug}` : '';
+      }
+
+      const generatedUrlPath = generatedSlug ? `/${generatedSlug}` : '';
+      
+      let generatedMetaTitle = '';
+      if (prev.pageType === 'HUB') {
+        generatedMetaTitle = prev.country ? `IDP for ${prev.country} – Driving International Association` : '';
+      } else {
+        generatedMetaTitle = prev.cityName && prev.country ? `IDP for ${prev.cityName} – Drive in ${prev.country} Legally` : '';
+      }
+
+      let generatedMetaDescription = '';
+      if (prev.pageType === 'HUB') {
+        generatedMetaDescription = prev.country ? `Applying for your International Driving Permit in ${prev.country}. Valid in 189+ countries. WhatsApp delivery in 2 hours.` : '';
+      } else {
+        generatedMetaDescription = prev.cityName && prev.country ? `Find IDP rules, driving tips, and requirements for ${prev.cityName}, ${prev.country}. Apply online now.` : '';
+      }
+
+      let generatedH1 = '';
+      if (prev.pageType === 'HUB') {
+        generatedH1 = prev.country ? `Get Your International Driving Permit for ${prev.country}` : '';
+      } else {
+        generatedH1 = prev.cityName && prev.country ? `Get Your International Driving Permit in ${prev.cityName}, ${prev.country}` : '';
+      }
+
+      return {
+        ...prev,
+        cityName: isManual.cityName ? prev.cityName : generatedCityName,
+        slug: isManual.slug ? prev.slug : generatedSlug,
+        urlPath: isManual.urlPath ? prev.urlPath : generatedUrlPath,
+        metaTitle: isManual.metaTitle ? prev.metaTitle : generatedMetaTitle,
+        metaDescription: isManual.metaDescription ? prev.metaDescription : generatedMetaDescription,
+        h1: isManual.h1 ? prev.h1 : generatedH1,
+      };
+    });
+  }, [newDest.country, newDest.cityName, newDest.pageType, addModalOpen, isManual]);
+
+  const createDestination = async () => {
+    if (!newDest.country || (newDest.pageType === 'CITY' && !newDest.cityName) || !newDest.slug) {
+      alert('Please fill out all required fields (Country, City, Slug)');
+      return;
+    }
+    setSaving(true);
+    try {
+      const res = await fetch('/api/admin/destinations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newDest),
+      });
+      if (res.ok) {
+        const createdPage = await res.json();
+        setPages((prev) => [createdPage, ...prev]);
+        setAddModalOpen(false);
+        // Reset form
+        setNewDest({
+          pageType: 'HUB',
+          region: 'Southeast Asia',
+          country: '',
+          cityName: '',
+          slug: '',
+          urlPath: '',
+          metaTitle: '',
+          metaDescription: '',
+          h1: '',
+          bodyContent: '',
+          insiderTip: '',
+          internalLinks: '[]',
+          disclaimer: 'Driving International Association (DIA) is a private independent travel documentation support platform providing International Driving Permit (IDP) assistance and multilingual translation support services. DIA is not affiliated with any government authority, RTO, DMV, or licensing agency. Travelers should verify local regulations independently and always carry a valid domestic driving license.',
+        });
+        setIsManual({
+          slug: false,
+          urlPath: false,
+          metaTitle: false,
+          metaDescription: false,
+          h1: false,
+          cityName: false,
+        });
+      } else {
+        const err = await res.json();
+        alert(`Error creating destination: ${err.error || 'Unknown error'}`);
+      }
+    } catch (e) {
+      console.error(e);
+      alert('Failed to connect to server');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const filtered = pages.filter((p) => {
     const matchType = filter === 'ALL' || p.pageType === filter;
     const matchSearch = !search || p.country.toLowerCase().includes(search.toLowerCase()) ||
@@ -104,13 +234,22 @@ export default function AdminDestinationsPage() {
           <h1 className="font-sora text-2xl font-black text-navy">Destination Pages</h1>
           <p className="text-sm text-muted mt-1">SEO-optimized IDP landing pages by country and city</p>
         </div>
-        <button
-          onClick={fetchPages}
-          className="flex items-center gap-2 px-4 py-2 bg-navy text-white rounded-xl font-bold text-sm hover:bg-blue transition-colors"
-          id="refresh-destinations-btn"
-        >
-          <RefreshCw className="w-4 h-4" /> Refresh
-        </button>
+        <div className="flex gap-3">
+          <button
+            onClick={() => setAddModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-xl font-bold text-sm hover:bg-green-700 transition-colors"
+            id="add-destination-btn"
+          >
+            <Plus className="w-4 h-4" /> Add Destination
+          </button>
+          <button
+            onClick={fetchPages}
+            className="flex items-center gap-2 px-4 py-2 bg-navy text-white rounded-xl font-bold text-sm hover:bg-blue transition-colors"
+            id="refresh-destinations-btn"
+          >
+            <RefreshCw className="w-4 h-4" /> Refresh
+          </button>
+        </div>
       </div>
 
       {/* Stats */}
@@ -292,6 +431,214 @@ export default function AdminDestinationsPage() {
                 id="save-edit-btn"
               >
                 {saving ? 'Saving...' : 'Save Changes'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add Modal */}
+      {addModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={() => setAddModalOpen(false)}>
+          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="p-6 border-b border-border-custom text-left">
+              <h2 className="font-sora text-xl font-black text-navy">Add Destination Page</h2>
+              <p className="text-sm text-muted mt-1">Create a new country hub or city landing page</p>
+            </div>
+            <div className="p-6 space-y-4 text-left">
+              {/* Type and Region */}
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Page Type</label>
+                  <select
+                    value={newDest.pageType}
+                    onChange={(e) => setNewDest({ ...newDest, pageType: e.target.value as 'HUB' | 'CITY' })}
+                    className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue bg-white font-bold"
+                    id="add-pageType"
+                  >
+                    <option value="HUB">🏛️ Hub (Country)</option>
+                    <option value="CITY">🏙️ City</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Region</label>
+                  <input
+                    type="text"
+                    value={newDest.region}
+                    onChange={(e) => setNewDest({ ...newDest, region: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue"
+                    id="add-region"
+                  />
+                </div>
+              </div>
+
+              {/* Country and City Name */}
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Country *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Spain"
+                    value={newDest.country}
+                    onChange={(e) => setNewDest({ ...newDest, country: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue"
+                    id="add-country"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">City Name {newDest.pageType === 'CITY' ? '*' : '(Auto-generated)'}</label>
+                  <input
+                    type="text"
+                    required={newDest.pageType === 'CITY'}
+                    placeholder={newDest.pageType === 'HUB' ? 'e.g. Spain Hub' : 'e.g. Madrid'}
+                    value={newDest.cityName}
+                    onChange={(e) => {
+                      setIsManual({ ...isManual, cityName: true });
+                      setNewDest({ ...newDest, cityName: e.target.value });
+                    }}
+                    className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue"
+                    id="add-cityName"
+                  />
+                </div>
+              </div>
+
+              {/* Slug and URL Path */}
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Slug *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. idp-spain"
+                    value={newDest.slug}
+                    onChange={(e) => {
+                      setIsManual({ ...isManual, slug: true });
+                      setNewDest({ ...newDest, slug: e.target.value });
+                    }}
+                    className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue font-mono text-xs"
+                    id="add-slug"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">URL Path</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. /idp-spain"
+                    value={newDest.urlPath}
+                    onChange={(e) => {
+                      setIsManual({ ...isManual, urlPath: true });
+                      setNewDest({ ...newDest, urlPath: e.target.value });
+                    }}
+                    className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue font-mono text-xs"
+                    id="add-urlPath"
+                  />
+                </div>
+              </div>
+
+              {/* Meta Title */}
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Meta Title (≤60 chars)</label>
+                <input
+                  type="text"
+                  value={newDest.metaTitle}
+                  onChange={(e) => {
+                    setIsManual({ ...isManual, metaTitle: true });
+                    setNewDest({ ...newDest, metaTitle: e.target.value });
+                  }}
+                  className={`w-full px-3 py-2 rounded-xl border text-sm focus:outline-none focus:border-blue ${newDest.metaTitle.length > 60 ? 'border-red-400' : 'border-border-custom'}`}
+                  id="add-metaTitle"
+                />
+                <p className={`text-xs mt-1 ${newDest.metaTitle.length > 60 ? 'text-red-500 font-bold' : 'text-muted'}`}>
+                  {newDest.metaTitle.length}/60 chars
+                </p>
+              </div>
+
+              {/* Meta Description */}
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Meta Description (≤160 chars)</label>
+                <input
+                  type="text"
+                  value={newDest.metaDescription}
+                  onChange={(e) => {
+                    setIsManual({ ...isManual, metaDescription: true });
+                    setNewDest({ ...newDest, metaDescription: e.target.value });
+                  }}
+                  className={`w-full px-3 py-2 rounded-xl border text-sm focus:outline-none focus:border-blue ${newDest.metaDescription.length > 160 ? 'border-red-400' : 'border-border-custom'}`}
+                  id="add-metaDescription"
+                />
+                <p className={`text-xs mt-1 ${newDest.metaDescription.length > 160 ? 'text-red-500 font-bold' : 'text-muted'}`}>
+                  {newDest.metaDescription.length}/160 chars
+                </p>
+              </div>
+
+              {/* H1 */}
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">H1 Heading</label>
+                <input
+                  type="text"
+                  value={newDest.h1}
+                  onChange={(e) => {
+                    setIsManual({ ...isManual, h1: true });
+                    setNewDest({ ...newDest, h1: e.target.value });
+                  }}
+                  className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue"
+                  id="add-h1"
+                />
+              </div>
+
+              {/* Body Content */}
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Body Content</label>
+                <textarea
+                  rows={6}
+                  value={newDest.bodyContent}
+                  onChange={(e) => setNewDest({ ...newDest, bodyContent: e.target.value })}
+                  placeholder="Describe driving conditions, rental guidelines, etc..."
+                  className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue resize-none"
+                  id="add-bodyContent"
+                />
+              </div>
+
+              {/* Insider Tip */}
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Insider Tip</label>
+                <textarea
+                  rows={2}
+                  value={newDest.insiderTip}
+                  onChange={(e) => setNewDest({ ...newDest, insiderTip: e.target.value })}
+                  placeholder="Local driving tips..."
+                  className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue resize-none"
+                  id="add-insiderTip"
+                />
+              </div>
+
+              {/* Disclaimer */}
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Disclaimer</label>
+                <textarea
+                  rows={2}
+                  value={newDest.disclaimer}
+                  onChange={(e) => setNewDest({ ...newDest, disclaimer: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue resize-none"
+                  id="add-disclaimer"
+                />
+              </div>
+            </div>
+            <div className="p-6 border-t border-border-custom flex gap-3 justify-end">
+              <button
+                onClick={() => setAddModalOpen(false)}
+                className="px-5 py-2.5 rounded-xl border border-border-custom text-sm font-black text-navy hover:bg-bg-custom transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={createDestination}
+                disabled={saving}
+                className="px-5 py-2.5 rounded-xl bg-green-600 text-white text-sm font-black hover:bg-green-700 transition-colors disabled:opacity-50"
+                id="create-destination-btn"
+              >
+                {saving ? 'Creating...' : 'Create Destination'}
               </button>
             </div>
           </div>

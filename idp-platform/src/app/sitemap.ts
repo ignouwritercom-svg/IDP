@@ -29,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       select: { slug: true, updatedAt: true },
     });
     countryPages = countries.map((c) => ({
-      url: `${APP_URL}/country/${c.slug}`,
+      url: `${APP_URL}/countries/${c.slug}`,
       lastModified: c.updatedAt,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
