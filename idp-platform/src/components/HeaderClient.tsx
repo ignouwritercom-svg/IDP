@@ -318,13 +318,13 @@ export function HeaderClient({ userId }: HeaderClientProps) {
           
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 shrink-0">
-            <div className="relative h-14 w-14 transition-transform hover:scale-105 duration-200">
+            <div className="relative h-14 w-14 transition-transform hover:scale-105 duration-200 bg-white rounded-full overflow-hidden shadow-md">
               <Image
                 src="/images/dia-logo.png"
                 alt="Driving International Association Logo"
                 fill
                 priority
-                className="object-contain"
+                className="object-cover"
               />
             </div>
             <span className="font-sora text-sm md:text-base font-black tracking-wider text-white hidden xl:inline-block leading-tight uppercase">
