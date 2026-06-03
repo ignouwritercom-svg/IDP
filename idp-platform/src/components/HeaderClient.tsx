@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import { ClerkUserButton } from "@/components/ClerkUserButton";
+import { useAuth } from "@clerk/nextjs";
 import {
   X,
   ArrowRight,
@@ -16,17 +17,24 @@ import {
   CheckCircle2,
   XCircle,
   QrCode,
-  LayoutDashboard
+  LayoutDashboard,
+  Globe
 } from "lucide-react";
 import { Html5Qrcode } from "html5-qrcode";
+import { useGeoStore } from "@/store/geoStore";
+import { useTranslation } from "@/hooks/useTranslation";
 
 interface HeaderClientProps {
-  userId: string | null;
+  userId?: string | null;
 }
 
-export function HeaderClient({ userId }: HeaderClientProps) {
+export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
+  const { userId: authUserId } = useAuth();
+  const userId = propUserId || authUserId;
   const pathname = usePathname();
   const router = useRouter();
+  const { language, setGeo } = useGeoStore();
+  const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scannerOpen, setScannerOpen] = useState(false);
   
@@ -71,14 +79,14 @@ export function HeaderClient({ userId }: HeaderClientProps) {
 
   // Navigation Items
   const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Apply now", href: "/apply" },
-    { name: "Plans & Pricing", href: "/pricing" },
-    { name: "IDP Countries", href: "/idp" },
-    { name: "FAQs", href: "/faq" },
-    { name: "Contact", href: "/contact" },
-    { name: "Blogs", href: "/blog" }
+    { name: t("nav.home") || "Home", href: "/" },
+    { name: t("nav.about") || "About", href: "/about" },
+    { name: t("nav.apply") || "Apply now", href: "/apply" },
+    { name: t("nav.pricing") || "Plans & Pricing", href: "/pricing" },
+    { name: t("nav.countries") || "IDP Countries", href: "/idp" },
+    { name: t("nav.faq") || "FAQs", href: "/faq" },
+    { name: t("nav.contact") || "Contact", href: "/contact" },
+    { name: t("nav.blog") || "Blogs", href: "/blog" }
   ];
 
   // Helper to check if link is active
@@ -369,6 +377,26 @@ export function HeaderClient({ userId }: HeaderClientProps) {
               </div>
             )}
 
+            {/* Manual Language Selector */}
+            <div className="relative flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-[12px] px-3 py-2 text-white transition-all cursor-pointer notranslate">
+              <Globe className="w-3.5 h-3.5 text-white/85 shrink-0" />
+              <select
+                value={language}
+                onChange={(e) => setGeo({ language: e.target.value })}
+                className="bg-transparent text-white font-black text-xs outline-none border-none cursor-pointer pr-1"
+                style={{ WebkitAppearance: "none", MozAppearance: "none" }}
+              >
+                <option value="en" className="text-navy bg-white">EN</option>
+                <option value="es" className="text-navy bg-white">ES</option>
+                <option value="fr" className="text-navy bg-white">FR</option>
+                <option value="ar" className="text-navy bg-white">AR</option>
+                <option value="de" className="text-navy bg-white">DE</option>
+                <option value="it" className="text-navy bg-white">IT</option>
+                <option value="ja" className="text-navy bg-white">JA</option>
+                <option value="hi" className="text-navy bg-white">HI</option>
+              </select>
+            </div>
+
             {/* Outlined Verify IDP CTA Button */}
             <button
               onClick={() => setScannerOpen(true)}
@@ -410,6 +438,28 @@ export function HeaderClient({ userId }: HeaderClientProps) {
                 );
               })}
             </nav>
+
+            {/* Mobile Language Selector */}
+            <div className="mt-6 flex items-center justify-between border border-white/10 rounded-xl p-4 bg-white/5 notranslate">
+              <span className="text-white/80 font-bold text-sm flex items-center gap-2">
+                <Globe className="w-4 h-4 text-white/60" />
+                Language
+              </span>
+              <select
+                value={language}
+                onChange={(e) => setGeo({ language: e.target.value })}
+                className="bg-transparent text-white font-bold text-sm outline-none border-none cursor-pointer pr-1"
+              >
+                <option value="en" className="text-navy bg-white">English (EN)</option>
+                <option value="es" className="text-navy bg-white">Español (ES)</option>
+                <option value="fr" className="text-navy bg-white">Français (FR)</option>
+                <option value="ar" className="text-navy bg-white">العربية (AR)</option>
+                <option value="de" className="text-navy bg-white">Deutsch (DE)</option>
+                <option value="it" className="text-navy bg-white">Italiano (IT)</option>
+                <option value="ja" className="text-navy bg-white">日本語 (JA)</option>
+                <option value="hi" className="text-navy bg-white">हिन्दी (HI)</option>
+              </select>
+            </div>
 
             <div className="mt-auto border-t border-white/10 pt-8 flex flex-col gap-4">
               {userId ? (

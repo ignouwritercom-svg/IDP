@@ -30,7 +30,30 @@ export const useGeoStore = create<GeoState>()(
       symbol: '$',
       language: 'en',
       exchangeRates: null,
-      setGeo: (geo) => set((state) => ({ ...state, ...geo })),
+      setGeo: (geo) => set((state) => {
+        const nextState = { ...state, ...geo };
+        if (typeof window !== 'undefined') {
+          try {
+            const cached = localStorage.getItem('idp_geo');
+            const parsed = cached ? JSON.parse(cached) : {};
+            localStorage.setItem(
+              'idp_geo',
+              JSON.stringify({
+                ...parsed,
+                country_code: nextState.country,
+                country_name: nextState.countryName,
+                currency: nextState.currency,
+                symbol: nextState.symbol,
+                language: nextState.language,
+                fetchedAt: Date.now(),
+              })
+            );
+          } catch (e) {
+            // ignore errors
+          }
+        }
+        return nextState;
+      }),
       setRates: (rates) => set({ exchangeRates: rates }),
     }),
     { name: 'idp-geo' }

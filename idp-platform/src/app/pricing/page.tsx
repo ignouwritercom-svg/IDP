@@ -1,11 +1,9 @@
+"use client";
+
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PriceDisplay } from "@/components/PriceDisplay";
 import Link from "next/link";
-
-export const metadata = {
-  title: "IDP Pricing — Driving International Association",
-  description: "International Driving Permit pricing. Digital IDP from $21. NFC Smart Kit from $32. 100% money-back guarantee.",
-};
 
 const plans = [
   {
@@ -110,7 +108,7 @@ export default function PricingPage() {
                           </span>
                         )}
                       </span>
-                      <span className="font-sora font-black text-xl text-navy">${price} USD</span>
+                      <PriceDisplay usd={price} className="font-sora font-black text-xl text-navy" />
                     </div>
                   ))}
                 </div>

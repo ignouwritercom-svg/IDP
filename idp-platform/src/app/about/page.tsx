@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { PriceDisplay } from "@/components/PriceDisplay";
 import {
   ShieldCheck,
   Zap,
@@ -21,10 +24,7 @@ import {
   AlertTriangle
 } from "lucide-react";
 
-export const metadata = {
-  title: "About Us — Driving International Association",
-  description: "Learn about Driving International Association — the fastest way to get your IDP online.",
-};
+
 
 export default function AboutPage() {
   const partners = ["Hertz", "Avis", "Sixt", "Enterprise", "Europcar", "Budget"];
@@ -340,9 +340,9 @@ export default function AboutPage() {
 
             <div className="mt-8 pt-6 border-t border-slate-100 space-y-4">
               <div className="flex items-baseline gap-2">
-                <span className="text-slate-400 text-xs line-through">₹3,999</span>
-                <span className="text-navy font-sora text-3xl font-black">₹2,999</span>
-                <span className="text-slate-400 text-xs">/ plan (~$32 USD)</span>
+                <PriceDisplay usd={45} className="text-slate-400 text-xs line-through" />
+                <PriceDisplay usd={32} className="text-navy font-sora text-3xl font-black" />
+                <span className="text-slate-400 text-xs">/ plan</span>
               </div>
               <Link
                 href="/apply"
@@ -385,9 +385,9 @@ export default function AboutPage() {
 
             <div className="mt-8 pt-6 border-t border-slate-100 space-y-4">
               <div className="flex items-baseline gap-2">
-                <span className="text-slate-400 text-xs line-through">₹2,499</span>
-                <span className="text-navy font-sora text-3xl font-black">₹1,999</span>
-                <span className="text-slate-400 text-xs">/ plan (~$21 USD)</span>
+                <PriceDisplay usd={30} className="text-slate-400 text-xs line-through" />
+                <PriceDisplay usd={21} className="text-navy font-sora text-3xl font-black" />
+                <span className="text-slate-400 text-xs">/ plan</span>
               </div>
               <Link
                 href="/apply"
@@ -455,18 +455,24 @@ export default function AboutPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-xs">
                   {[
-                    { name: "📦 1 Year NFC Smart Kit (Physical + Digital IDP)", regular: "$45", price: "$32", save: "$13", highlight: false },
-                    { name: "📦 2 Year NFC Smart Kit (Physical + Digital IDP)", regular: "$50", price: "$37", save: "$13", highlight: false },
-                    { name: "📦 3 Year NFC Smart Kit (Physical + Digital IDP) ⭐ Best Value", regular: "$55", price: "$42", save: "$13", highlight: true },
-                    { name: "📱 1 Year Digital IDP Only", regular: "—", price: "$21", save: "—", highlight: false },
-                    { name: "📱 2 Year Digital IDP Only", regular: "—", price: "$26", save: "—", highlight: false },
-                    { name: "📱 3 Year Digital IDP Only", regular: "—", price: "$32", save: "—", highlight: false }
+                    { name: "📦 1 Year NFC Smart Kit (Physical + Digital IDP)", regular: 45, price: 32, save: 13, highlight: false },
+                    { name: "📦 2 Year NFC Smart Kit (Physical + Digital IDP)", regular: 50, price: 37, save: 13, highlight: false },
+                    { name: "📦 3 Year NFC Smart Kit (Physical + Digital IDP) ⭐ Best Value", regular: 55, price: 42, save: 13, highlight: true },
+                    { name: "📱 1 Year Digital IDP Only", regular: null, price: 21, save: null, highlight: false },
+                    { name: "📱 2 Year Digital IDP Only", regular: null, price: 26, save: null, highlight: false },
+                    { name: "📱 3 Year Digital IDP Only", regular: null, price: 32, save: null, highlight: false }
                   ].map((row, idx) => (
                     <tr key={idx} className={`hover:bg-slate-50/50 ${row.highlight ? "bg-green/5 font-bold" : ""}`}>
                       <td className="p-5 font-medium text-navy">{row.name}</td>
-                      <td className="p-5 text-center text-slate-400 line-through">{row.regular}</td>
-                      <td className={`p-5 text-center text-sm ${row.highlight ? "text-green font-black" : "text-navy font-bold"}`}>{row.price}</td>
-                      <td className="p-5 text-center text-green font-bold">{row.save}</td>
+                      <td className="p-5 text-center text-slate-400 line-through">
+                        {row.regular ? <PriceDisplay usd={row.regular} /> : "—"}
+                      </td>
+                      <td className={`p-5 text-center text-sm ${row.highlight ? "text-green font-black" : "text-navy font-bold"}`}>
+                        <PriceDisplay usd={row.price} />
+                      </td>
+                      <td className="p-5 text-center text-green font-bold">
+                        {row.save ? <PriceDisplay usd={row.save} /> : "—"}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

@@ -50,6 +50,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+import { LanguageTranslator } from "@/components/LanguageTranslator";
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -61,7 +63,10 @@ export default function RootLayout({
       >
         <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
           <OrganizationJsonLd />
-          <GeoProvider>{children}</GeoProvider>
+          <GeoProvider>
+            {children}
+            <LanguageTranslator />
+          </GeoProvider>
         </body>
       </html>
     </ClerkProvider>

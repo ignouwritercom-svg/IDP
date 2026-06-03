@@ -1,9 +1,8 @@
-import { auth } from "@clerk/nextjs/server";
+"use client";
+
 import { HeaderClient } from "./HeaderClient";
 
-export async function Header() {
-  const { userId } = await auth();
-
-  return <HeaderClient userId={userId} />;
+export function Header() {
+  return <HeaderClient />;
 }
 
