@@ -313,7 +313,7 @@ export function HeaderClient({ userId }: HeaderClientProps) {
       }} />
 
       {/* Main Navbar */}
-      <header className="sticky top-0 z-50 w-full bg-[#0b005b] border-b border-white/5 shadow-lg shadow-black/10">
+      <header className="sticky top-0 z-50 w-full bg-[#0033cc] border-b border-white/5 shadow-lg shadow-black/10">
         <div className="container mx-auto flex h-[80px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           
           {/* Logo */}
@@ -391,7 +391,7 @@ export function HeaderClient({ userId }: HeaderClientProps) {
 
         {/* Mobile Dropdown Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-0 top-[80px] z-40 bg-[#0b005b]/98 backdrop-blur-lg flex flex-col px-6 py-8 border-t border-white/5 animate-fade-in">
+          <div className="lg:hidden fixed inset-0 top-[80px] z-40 bg-[#0033cc]/98 backdrop-blur-lg flex flex-col px-6 py-8 border-t border-white/5 animate-fade-in">
             <nav className="flex flex-col gap-6 text-base font-bold text-white/80">
               {navLinks.map((link) => {
                 const active = isLinkActive(link.href);

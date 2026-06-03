@@ -103,12 +103,11 @@ export default function AboutPage() {
     <main className="flex-1 flex flex-col bg-bg-custom">
       <Header />
 
-      {/* Styled Inline Dynamic Pattern Overlay for dark segments */}
       <style dangerouslySetInnerHTML={{
         __html: `
           .dark-bg-pattern {
-            background-color: #0b1329;
-            background-image: radial-gradient(circle, rgba(255,255,255,0.035) 1px, transparent 1px);
+            background-color: #0033cc;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 8v8m-4-4h8' stroke='rgba(255,255,255,0.08)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
             background-size: 24px 24px;
           }
           .custom-shadow-glow {
