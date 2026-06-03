@@ -26,9 +26,9 @@ export default function Home() {
 
   const stats = [
     { num: "189+", label: "Countries Recognised" },
-    { num: "50K+", label: "Applications Processed" },
-    { num: "8 min", label: "Average Application" },
-    { num: "3 yr", label: "Maximum IDP Validity" }
+    { num: "50K+", label: "IDP Applications Processed" },
+    { num: "8min", label: "Average Application Time" },
+    { num: "3yr", label: "Maximum IDP Validity" }
   ];
 
   const steps = [
@@ -167,30 +167,43 @@ export default function Home() {
       </section>
 
       {/* SECTION 3: Rental Partners Logo Band */}
-      <section className="-mt-1 bg-slate-100 border-b border-slate-200/50 py-8 px-4 text-center">
+      <section className="-mt-1 bg-[#001A66] py-8 px-4 text-center">
         <div className="max-w-5xl mx-auto">
-          <p className="text-[10px] uppercase tracking-widest text-slate-400 font-extrabold mb-4">
-            ACCEPTED BY ALL MAJOR CAR RENTAL BRANDS WORLDWIDE
+          <p className="text-[10px] uppercase tracking-[0.2em] text-white/70 font-extrabold mb-5">
+            INTERNATIONAL DRIVING PERMIT ACCEPTED AT ALL MAJOR CAR RENTAL COMPANIES WORLDWIDE
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 opacity-55 grayscale contrast-200">
-            {partners.map((partner) => (
-              <span key={partner} className="font-sora text-base md:text-xl font-black text-slate-900 tracking-wider">
-                {partner.toUpperCase()}
-              </span>
-            ))}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+            <span className="bg-[#006e44] text-white font-sora font-black text-xs md:text-sm px-5 py-2 rounded-md tracking-wide">
+              Enterprise
+            </span>
+            <span className="bg-[#ffcc00] text-black font-sora font-black text-xs md:text-sm px-5 py-2 rounded-md tracking-wide">
+              HERTZ
+            </span>
+            <span className="bg-[#d71920] text-white font-sora font-black text-xs md:text-sm px-5 py-2 rounded-md tracking-wide">
+              Avis
+            </span>
+            <span className="bg-[#002f6c] text-white font-sora font-black text-xs md:text-sm px-5 py-2 rounded-md tracking-wide">
+              Budget
+            </span>
+            <span className="bg-[#ff5a00] text-white font-sora font-black text-xs md:text-sm px-5 py-2 rounded-md tracking-wide">
+              SIXT
+            </span>
+            <span className="bg-[#252525] text-white font-sora font-black text-xs md:text-sm px-5 py-2 rounded-md tracking-wide">
+              Europcar
+            </span>
           </div>
         </div>
       </section>
 
       {/* SECTION 4: Core Statistics Banner */}
-      <section className="py-14 px-4 bg-white border-b border-slate-200/50">
+      <section className="py-14 px-4 bg-[#f0f4ff] border-b border-slate-200/50">
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((stat, idx) => (
             <div key={idx} className="text-center space-y-1">
-              <div className="font-sora text-3xl md:text-4xl font-black text-blue leading-none">
+              <div className="font-sora text-3xl md:text-4xl font-black text-[#0033cc] leading-none">
                 {stat.num}
               </div>
-              <div className="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-widest">
+              <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wide">
                 {stat.label}
               </div>
             </div>
@@ -201,51 +214,56 @@ export default function Home() {
       {/* SECTION 5: "What is an IDP?" Showcase Card */}
       <section id="what-is-idp" className="py-20 px-4 scroll-mt-20">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 text-white rounded-[32px] p-8 md:p-14 shadow-2xl relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="bg-[#0033cc] text-white rounded-[32px] p-8 md:p-14 shadow-2xl relative overflow-hidden flex flex-col gap-8">
             <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
             
-            {/* Left Block */}
-            <div className="space-y-5 lg:col-span-5">
-              <span className="bg-blue-500/20 text-blue-300 font-extrabold text-[10px] px-3.5 py-1 rounded-full uppercase tracking-wider">
-                THE ESSENTIAL TRAVEL COMPANION
-              </span>
-              <h2 className="font-sora text-3xl md:text-4xl font-black leading-tight">
-                What is an <br />
-                <span className="text-[#FFDE59]">International Driving Permit</span>?
+            {/* Title & Paragraphs */}
+            <div className="space-y-6">
+              <h2 className="font-sora text-2xl md:text-4xl font-black leading-tight text-white">
+                <span className="text-slate-900/60">What is an </span>
+                <span className="text-[#FFDE59]">International Driving Permit (IDP)?</span>
               </h2>
-              <p className="text-white/70 text-sm leading-relaxed">
-                An IDP is a legal document created by United Nations treaties to translate domestic driving licenses into 12 major world languages. It certifies that you possess a valid driver’s license in your home country, removing foreign language barriers.
-              </p>
+              
+              <div className="space-y-4 text-white/90 text-sm md:text-base max-w-4xl leading-relaxed">
+                <p>
+                  An <span className="font-bold">International Driving Permit (IDP)</span> is a standardised multilingual translation document that presents the information from your existing domestic driving authorisation in multiple languages. When you travel abroad, car rental companies and road authorities can understand your entitlement to drive without needing to read your home country&apos;s script or language.
+                </p>
+                <p>
+                  The IDP <span className="font-bold">does not replace</span> your domestic driving authorisation. Both documents must be carried together at all times when driving abroad. Together, they allow you to legally drive and rent vehicles in 189+ countries worldwide.
+                </p>
+              </div>
             </div>
 
-            {/* Right Grid Block */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:col-span-7">
+            {/* 2x2 Grid of cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
                 {
                   emoji: "🚗",
-                  title: "Why Rental Agencies Need It",
-                  desc: "Car rental companies worldwide require an IDP to translate your license. It prevents communication difficulties with local highway police and traffic authorities."
+                  title: "Why Rental Agencies Need It:",
+                  desc: "All major international car rental companies — including Hertz, Avis, Enterprise, SIXT and Budget — require an IDP for foreign drivers. Without one, your rental may be refused at the counter even with a confirmed booking."
                 },
                 {
-                  emoji: "🌍",
-                  title: "Where It's Recognised",
-                  desc: "Your permit is fully compliant with the 1949 Geneva and 1968 Vienna Conventions, making it widely accepted in over 189 countries globally."
+                  emoji: "🌏",
+                  title: "Where It's Recognised:",
+                  desc: "Our IDP is recognised by rental agencies and road authorities in 189+ countries including UAE, Thailand, USA, UK, Germany, Australia, Malaysia, Indonesia, and across Europe and Southeast Asia."
                 },
                 {
                   emoji: "⚡",
-                  title: "How Fast You Receive It",
-                  desc: "Our online processing is complete in under 8 minutes. You receive a verified digital copy via email in 2 hours, and a physical booklet printed and shipped immediately."
+                  title: "How Fast You Receive It:",
+                  desc: "Your Digital IDP arrives by email within 2–4 hours. The physical NFC Smart Kit digital copy is sent instantly, with the physical booklet and card dispatched within 5–7 working days by courier."
                 },
                 {
                   emoji: "🛡️",
-                  title: "Guaranteed or Refunded",
-                  desc: "We stand by our product. If your IDP is refused at any major international rental desk or by traffic police, we will refund your fee in full."
+                  title: "Guaranteed or Refunded:",
+                  desc: "We offer a 100% money-back guarantee. If your International Driving Permit is not accepted at any car rental agency or road authority anywhere in the world, you may be eligible for a refund. Please review our Terms & Conditions and Refund Policy carefully, or contact our support team for assistance regarding your refund request.."
                 }
               ].map((item, idx) => (
-                <div key={idx} className="space-y-2 bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-white/20 transition-all">
-                  <div className="text-2xl">{item.emoji}</div>
-                  <h4 className="font-sora text-sm font-black text-white">{item.title}</h4>
-                  <p className="text-white/60 text-xs leading-relaxed">{item.desc}</p>
+                <div key={idx} className="space-y-2 bg-[#001f80]/30 border border-white/10 rounded-2xl p-6.5 hover:border-white/20 transition-all">
+                  <h4 className="font-sora text-sm md:text-base font-black text-[#FFDE59] flex items-center gap-2">
+                    <span>{item.emoji}</span>
+                    <span>{item.title}</span>
+                  </h4>
+                  <p className="text-white/90 text-xs md:text-sm leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
