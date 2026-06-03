@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { ExternalLink, Eye, EyeOff, Edit2, RefreshCw, MapPin, Globe, Plus } from 'lucide-react';
+import { ExternalLink, Eye, EyeOff, Edit2, RefreshCw, MapPin, Globe, Plus, Trash2 } from 'lucide-react';
 
 interface DestinationPage {
   id: string;
@@ -87,6 +87,26 @@ export default function AdminDestinationsPage() {
     } catch (e) { console.error(e); }
   };
 
+  const deleteDestination = async (id: string, name: string) => {
+    if (!confirm(`Are you sure you want to delete the destination guide for ${name}?`)) {
+      return;
+    }
+    try {
+      const res = await fetch(`/api/admin/destinations/${id}`, {
+        method: 'DELETE',
+      });
+      if (res.ok) {
+        setPages((prev) => prev.filter((p) => p.id !== id));
+      } else {
+        const err = await res.json();
+        alert(`Error deleting destination: ${err.error || 'Unknown error'}`);
+      }
+    } catch (e) {
+      console.error(e);
+      alert('Failed to connect to server');
+    }
+  };
+
   const saveEdit = async () => {
     if (!editModal) return;
     setSaving(true);
@@ -127,7 +147,7 @@ export default function AdminDestinationsPage() {
         generatedSlug = countrySlug && citySlug ? `idp-${countrySlug}-${citySlug}` : '';
       }
 
-      const generatedUrlPath = generatedSlug ? `/${generatedSlug}` : '';
+      const generatedUrlPath = generatedSlug ? `/idp/${generatedSlug}` : '';
       
       let generatedMetaTitle = '';
       if (prev.pageType === 'HUB') {
@@ -354,7 +374,7 @@ export default function AdminDestinationsPage() {
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <Link
-                          href={page.urlPath}
+                          href={page.urlPath.startsWith('/idp/') ? page.urlPath : `/idp${page.urlPath}`}
                           target="_blank"
                           id={`preview-${page.slug}`}
                           className="p-1.5 rounded-lg text-muted hover:bg-bg-custom transition-colors"
@@ -362,6 +382,14 @@ export default function AdminDestinationsPage() {
                         >
                           <ExternalLink className="w-4 h-4" />
                         </Link>
+                        <button
+                          onClick={() => deleteDestination(page.id, page.cityName || page.country)}
+                          id={`delete-${page.slug}`}
+                          className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors"
+                          title="Delete page"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -524,7 +552,7 @@ export default function AdminDestinationsPage() {
                   <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">URL Path</label>
                   <input
                     type="text"
-                    placeholder="e.g. /idp-spain"
+                    placeholder="e.g. /idp/idp-spain"
                     value={newDest.urlPath}
                     onChange={(e) => {
                       setIsManual({ ...isManual, urlPath: true });
