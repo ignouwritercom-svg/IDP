@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useGeoStore } from "@/store/geoStore";
 
 // ── sessionStorage guard key ────────────────────────────────────────────────
-// Set BEFORE a reload-to-reset-English. Cleared immediately on the next load.
-// This single flag breaks the reload loop while still allowing one intentional
-// reload when the user explicitly switches back from a translated language to EN.
+// Set BEFORE a reload-to-reset-English. Cleared immediately on next load.
+// Breaks the reload loop while still allowing one intentional reload when the
+// user explicitly switches back from a translated language to EN.
 const RESET_GUARD_KEY = "idp_lang_reset_done";
 
 const setCookie = (name: string, value: string) => {
@@ -39,7 +40,7 @@ const getCookie = (name: string) => {
 // Switch Google Translate language in-place.
 // Tries the hidden combo select first, falls back to doGTranslate().
 function applyGoogleTranslate(lang: string, attempt = 0) {
-  if (attempt > 12) return;
+  if (attempt > 15) return;
 
   const select = document.querySelector("select.goog-te-combo") as HTMLSelectElement | null;
   if (select) {
@@ -58,10 +59,40 @@ function applyGoogleTranslate(lang: string, attempt = 0) {
   setTimeout(() => applyGoogleTranslate(lang, attempt + 1), 400);
 }
 
+// Force GT to re-translate the page content. Needed after React re-renders
+// new DOM nodes (e.g. client components, tab switches) that GT hasn't seen.
+function retranslateCurrentPage(lang: string) {
+  const win = window as any;
+  try {
+    // Method 1: fire change event on the combo select
+    const select = document.querySelector("select.goog-te-combo") as HTMLSelectElement | null;
+    if (select) {
+      select.value = lang === "en" ? "" : lang;
+      select.dispatchEvent(new Event("change"));
+      return;
+    }
+    // Method 2: doGTranslate
+    if (typeof win.doGTranslate === "function") {
+      win.doGTranslate(`en|${lang}`);
+      return;
+    }
+    // Method 3: trigger the GT element directly
+    if (win.google?.translate?.TranslateElement) {
+      const el = document.getElementById("google_translate_element");
+      if (el) {
+        win.googleTranslateElementInit?.();
+      }
+    }
+  } catch (e) {
+    // ignore
+  }
+}
+
 export function LanguageTranslator() {
   const { language } = useGeoStore();
   const [hydrated, setHydrated] = useState(false);
   const gtInitialized = useRef(false);
+  const pathname = usePathname();
 
   // Wait for Zustand persist to load the real stored language before doing anything.
   useEffect(() => {
@@ -106,24 +137,20 @@ export function LanguageTranslator() {
     } else {
       // ── Switch BACK to English ─────────────────────────────────────────────
       // Google Translate deeply transforms the DOM; the only reliable way to
-      // restore English is a page reload. However, GT also injects the class
+      // restore original English is a page reload. However GT also injects
       // `.translated-ltr` on init (even with autoDisplay:false), so a naive
-      // reload check would loop forever.
-      //
-      // Solution: write a sessionStorage flag BEFORE reloading. On the next
-      // load we detect the flag, clear it, and skip the reload. This allows
-      // exactly one intentional reload while permanently breaking the loop.
+      // reload check always fires. The sessionStorage flag breaks that loop:
+      // we set it BEFORE reloading, detect it on the next load, then clear it.
 
       deleteCookie("googtrans");
 
       const justReset = sessionStorage.getItem(RESET_GUARD_KEY);
       if (justReset) {
-        // We already reloaded once to reset — do NOT reload again.
+        // We already reloaded once to reset — skip further reloads.
         sessionStorage.removeItem(RESET_GUARD_KEY);
         return;
       }
 
-      // Check whether the page is currently showing translated content.
       const isTranslated =
         document.documentElement.classList.contains("translated-ltr") ||
         document.documentElement.classList.contains("translated-rtl") ||
@@ -132,16 +159,28 @@ export function LanguageTranslator() {
         !!getCookie("googtrans");
 
       if (isTranslated) {
-        // Set the guard flag then reload once to restore original English DOM.
+        // Set the guard then do one reload to restore original English DOM.
         sessionStorage.setItem(RESET_GUARD_KEY, "1");
         window.location.reload();
       } else {
-        // Page is already English — just ping GT to be sure.
+        // Already English — ping GT to be sure.
         const timer = setTimeout(() => applyGoogleTranslate("en"), 150);
         return () => clearTimeout(timer);
       }
     }
   }, [language, hydrated]);
+
+  // Re-apply translation after every client-side route change.
+  // React re-renders new DOM on navigation; GT has no MutationObserver by
+  // default, so newly rendered nodes (e.g. LegalContent clauses, HomeClient
+  // sections) remain in English until we explicitly tell GT to re-scan.
+  useEffect(() => {
+    if (!hydrated || !language || language === "en") return;
+
+    // Give React time to commit the new page's DOM before re-translating
+    const timer = setTimeout(() => retranslateCurrentPage(language), 600);
+    return () => clearTimeout(timer);
+  }, [pathname, hydrated, language]);
 
   return (
     <>

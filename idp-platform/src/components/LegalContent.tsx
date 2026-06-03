@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { 
   ShieldCheck, 
@@ -51,9 +51,36 @@ interface LegalContentProps {
   initialTab?: PolicyTab;
 }
 
+// Helper to re-trigger Google Translate on freshly-rendered DOM nodes.
+function retranslateIfNeeded() {
+  const win = window as any;
+  try {
+    const select = document.querySelector("select.goog-te-combo") as HTMLSelectElement | null;
+    if (select && select.value && select.value !== "") {
+      select.dispatchEvent(new Event("change"));
+      return;
+    }
+    if (typeof win.doGTranslate === "function") {
+      const lang = select?.value || "";
+      if (lang) win.doGTranslate(`en|${lang}`);
+    }
+  } catch (e) {
+    // ignore
+  }
+}
+
 export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
   const [activeTab, setActiveTab] = useState<PolicyTab>(initialTab);
   const [searchQuery, setSearchQuery] = useState("");
+
+  // Re-trigger GT translation whenever the active tab changes.
+  // Google Translate doesn't observe React re-renders, so new clause nodes
+  // rendered after a tab switch remain in the original language until GT
+  // is explicitly asked to re-scan the page.
+  useEffect(() => {
+    const timer = setTimeout(retranslateIfNeeded, 600);
+    return () => clearTimeout(timer);
+  }, [activeTab]);
 
   // Tabs metadata
   const tabs = [
