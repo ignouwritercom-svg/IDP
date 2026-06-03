@@ -67,6 +67,8 @@ export function LanguageTranslator() {
   const gtReady = useRef(false);
   const pathname = usePathname();
 
+  const prevLangRef = useRef<string | null>(null);
+
   /* Wait for Zustand persist hydration */
   useEffect(() => {
     if (useGeoStore.persist.hasHydrated()) {
@@ -99,6 +101,9 @@ export function LanguageTranslator() {
   useEffect(() => {
     if (!hydrated) return;
 
+    const prevLang = prevLangRef.current;
+    prevLangRef.current = language;
+
     if (language && language !== "en") {
       /* ── Switch TO non-English ── */
       setGTCookie(language);
@@ -115,41 +120,12 @@ export function LanguageTranslator() {
       return;
     }
 
-    if (!isPageTranslated() && !getGTCookie()) {
-      // Page is already English — nothing to do
+    const wasTranslated = prevLang && prevLang !== "en";
+    if (wasTranslated || isPageTranslated() || getGTCookie()) {
+      sessionStorage.setItem(RESET_GUARD, "1");
+      window.location.reload();
       return;
     }
-
-    // Try in-place reset first (works when GT combo select exists)
-    const select = document.querySelector("select.goog-te-combo") as HTMLSelectElement | null;
-    if (select) {
-      select.value = "";
-      select.dispatchEvent(new Event("change"));
-      // Verify it worked after 1.2s; reload only if still translated
-      const check = setTimeout(() => {
-        if (isPageTranslated() || getGTCookie()) {
-          sessionStorage.setItem(RESET_GUARD, "1");
-          window.location.reload();
-        }
-      }, 1200);
-      return () => clearTimeout(check);
-    }
-
-    const w = window as any;
-    if (typeof w.doGTranslate === "function") {
-      w.doGTranslate("en|en");
-      const check = setTimeout(() => {
-        if (isPageTranslated() || getGTCookie()) {
-          sessionStorage.setItem(RESET_GUARD, "1");
-          window.location.reload();
-        }
-      }, 1200);
-      return () => clearTimeout(check);
-    }
-
-    // GT not initialized yet — reload is the only option
-    sessionStorage.setItem(RESET_GUARD, "1");
-    window.location.reload();
   }, [language, hydrated]);
 
   /* Re-apply translation after client-side navigation */
