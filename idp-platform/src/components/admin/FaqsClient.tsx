@@ -1,23 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Edit, Trash2, ArrowUp, ArrowDown, HelpCircle, Save, X, Loader2 } from "lucide-react";
+import { Plus, Edit, Trash2, ArrowUp, ArrowDown, HelpCircle, Save, X, Loader2, Search } from "lucide-react";
 
 interface FaqsClientProps {
   faqs: any[];
 }
 
+const CATEGORY_MAP: Record<string, { label: string; bg: string; text: string }> = {
+  basics: { label: "IDP Basics", bg: "bg-[#E8EEFF]", text: "text-[#0033CC]" },
+  countries: { label: "Country Guides", bg: "bg-[#FFF3E0]", text: "text-[#E65100]" },
+  apply: { label: "How to Apply", bg: "bg-[#E8FFF0]", text: "text-[#00AA44]" },
+  pricing: { label: "Plans & Pricing", bg: "bg-[#F3E5F5]", text: "text-[#6A1B9A]" },
+  policy: { label: "Refund & Policy", bg: "bg-[#FFEBEE]", text: "text-[#CC0000]" },
+};
+
 export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
   const router = useRouter();
   const [faqs, setFaqs] = useState(initialFaqs);
+  const [searchQuery, setSearchQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [editingFaq, setEditingFaq] = useState<any | null>(null);
 
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
-  const [category, setCategory] = useState("General");
+  const [category, setCategory] = useState("basics");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Sync state when props change
+  useEffect(() => {
+    setFaqs(initialFaqs);
+  }, [initialFaqs]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,7 +41,7 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
       const url = "/api/admin/faqs";
       const method = isEdit ? "PUT" : "POST";
       const payload = isEdit 
-        ? { id: editingFaq.id, question, answer, category }
+        ? { id: editingFaq.id, question, answer, category, order: editingFaq.order }
         : { question, answer, category };
 
       const response = await fetch(url, {
@@ -43,6 +57,7 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
       setEditingFaq(null);
       setQuestion("");
       setAnswer("");
+      setCategory("basics");
       router.refresh();
     } catch (err: any) {
       alert(err.message);
@@ -55,7 +70,7 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
     setEditingFaq(faq);
     setQuestion(faq.question);
     setAnswer(faq.answer);
-    setCategory(faq.category);
+    setCategory(faq.category || "basics");
     setIsOpen(true);
   };
 
@@ -106,6 +121,23 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
     }
   };
 
+  const getCategoryDetails = (catId: string | null) => {
+    const defaultDetails = { label: "General", bg: "bg-gray-100", text: "text-gray-600" };
+    if (!catId) return defaultDetails;
+    return CATEGORY_MAP[catId] || { label: catId, bg: "bg-gray-100", text: "text-gray-600" };
+  };
+
+  // Filter FAQs by search query
+  const filteredFaqs = faqs.filter((faq) => {
+    const searchLower = searchQuery.toLowerCase();
+    const catDetails = getCategoryDetails(faq.category);
+    return (
+      faq.question.toLowerCase().includes(searchLower) ||
+      faq.answer.toLowerCase().includes(searchLower) ||
+      catDetails.label.toLowerCase().includes(searchLower)
+    );
+  });
+
   return (
     <div className="space-y-6 max-w-4xl text-xs font-bold text-navy">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -118,79 +150,135 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
             setEditingFaq(null);
             setQuestion("");
             setAnswer("");
+            setCategory("basics");
             setIsOpen(true);
           }}
-          className="btn-primary py-2.5 px-6 font-black flex items-center gap-1.5 self-start sm:self-auto"
+          className="btn-primary py-2.5 px-6 font-black flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Add FAQ
         </button>
       </div>
 
+      {/* Search Filter */}
+      <div className="relative">
+        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <Search className="h-4 w-4 text-gray-400" />
+        </div>
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Filter FAQs by question, content, or category..."
+          className="block w-full pl-9 pr-3 py-2.5 bg-white border border-border-custom rounded-xl outline-none focus:border-blue text-navy placeholder-gray-400"
+        />
+      </div>
+
       <div className="bg-white border border-border-custom rounded-3xl overflow-hidden shadow-sm">
         <div className="p-4 bg-bg-custom border-b border-border-custom text-muted text-[10px]">
-          Use Up & Down arrows to visually reorder FAQs. Tiptap support is available for answers.
+          Use Up & Down arrows to visually reorder FAQs. HTML markup is supported for rich text formatting.
         </div>
         <div className="divide-y divide-border-custom">
-          {faqs.map((faq, index) => (
-            <div key={faq.id} className="p-5 hover:bg-bg-custom/30 transition-all flex items-start gap-4">
-              {/* Order Controls */}
-              <div className="flex flex-col gap-1 shrink-0 pt-1">
-                <button
-                  type="button"
-                  disabled={index === 0}
-                  onClick={() => handleMove(index, "up")}
-                  className="p-1 hover:bg-white border border-border-custom rounded-lg disabled:opacity-30 disabled:pointer-events-none transition-all text-navy"
-                >
-                  <ArrowUp className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  disabled={index === faqs.length - 1}
-                  onClick={() => handleMove(index, "down")}
-                  className="p-1 hover:bg-white border border-border-custom rounded-lg disabled:opacity-30 disabled:pointer-events-none transition-all text-navy"
-                >
-                  <ArrowDown className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              {/* FAQ Body */}
-              <div className="flex-1 space-y-1.5">
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                    {faq.category}
-                  </span>
-                  <HelpCircle className="w-4 h-4 text-blue shrink-0" />
-                  <h4 className="font-sora font-black text-navy text-sm">{faq.question}</h4>
+          {filteredFaqs.map((faq, index) => {
+            const catDetails = getCategoryDetails(faq.category);
+            return (
+              <div key={faq.id} className="p-5 hover:bg-bg-custom/30 transition-all flex items-start gap-4">
+                {/* Order Controls */}
+                <div className="flex flex-col gap-1 shrink-0 pt-1">
+                  <button
+                    type="button"
+                    disabled={index === 0}
+                    onClick={() => handleMove(index, "up")}
+                    className="p-1 hover:bg-white border border-border-custom rounded-lg disabled:opacity-30 disabled:pointer-events-none transition-all text-navy cursor-pointer"
+                  >
+                    <ArrowUp className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={index === filteredFaqs.length - 1}
+                    onClick={() => handleMove(index, "down")}
+                    className="p-1 hover:bg-white border border-border-custom rounded-lg disabled:opacity-30 disabled:pointer-events-none transition-all text-navy cursor-pointer"
+                  >
+                    <ArrowDown className="w-3.5 h-3.5" />
+                  </button>
                 </div>
-                <p className="text-muted font-bold text-xs leading-relaxed max-w-3xl pl-6">
-                  {faq.answer}
-                </p>
-              </div>
 
-              {/* Actions */}
-              <div className="flex gap-1 shrink-0">
-                <button
-                  onClick={() => handleEditClick(faq)}
-                  className="p-2 hover:bg-white border border-border-custom rounded-xl text-navy transition-all"
-                >
-                  <Edit className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => handleDelete(faq.id)}
-                  className="p-2 hover:bg-red-50 border border-red-100 rounded-xl text-red-600 transition-all"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                {/* FAQ Body */}
+                <div className="flex-1 space-y-1.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className={`text-[9px] font-sora font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${catDetails.bg} ${catDetails.text}`}>
+                      {catDetails.label}
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <HelpCircle className="w-4 h-4 text-blue shrink-0" />
+                      <h4 className="font-sora font-black text-navy text-sm">{faq.question}</h4>
+                    </div>
+                  </div>
+                  <div 
+                    className="text-muted font-bold text-xs leading-relaxed max-w-3xl pl-6 faq-admin-answer-markup space-y-2"
+                    dangerouslySetInnerHTML={{ __html: faq.answer }}
+                  />
+                </div>
+
+                {/* Actions */}
+                <div className="flex gap-1 shrink-0">
+                  <button
+                    onClick={() => handleEditClick(faq)}
+                    className="p-2 hover:bg-white border border-border-custom rounded-xl text-navy transition-all cursor-pointer"
+                  >
+                    <Edit className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(faq.id)}
+                    className="p-2 hover:bg-red-50 border border-red-100 rounded-xl text-red-600 transition-all cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
-          {faqs.length === 0 && (
+            );
+          })}
+          {filteredFaqs.length === 0 && (
             <div className="text-center py-12 text-muted font-bold">
-              No FAQs recorded. Add questions to get started!
+              {faqs.length === 0 ? "No FAQs recorded. Add questions to get started!" : "No FAQs matching search criteria."}
             </div>
           )}
         </div>
       </div>
+
+      {/* CSS styling injection for previewing rich text answers */}
+      <style jsx global>{`
+        .faq-admin-answer-markup strong {
+          color: #001A66;
+          font-weight: 800;
+        }
+        .faq-admin-answer-markup ul {
+          list-style-type: disc;
+          padding-left: 1rem;
+          margin-top: 0.25rem;
+          margin-bottom: 0.25rem;
+        }
+        .faq-admin-answer-markup li {
+          margin-bottom: 0.15rem;
+        }
+        .faq-admin-answer-markup .tip {
+          background: #E8EEFF;
+          border-left: 2px solid #0033CC;
+          padding: 6px 10px;
+          border-radius: 0 6px 6px 0;
+          margin-top: 6px;
+          font-size: 11px;
+          color: #001A66;
+        }
+        .faq-admin-answer-markup .warn {
+          background: #fff8e1;
+          border-left: 2px solid #F9A825;
+          padding: 6px 10px;
+          border-radius: 0 6px 6px 0;
+          margin-top: 6px;
+          font-size: 11px;
+          color: #7B5800;
+        }
+      `}</style>
 
       {/* Editor Modal overlay */}
       {isOpen && (
@@ -200,21 +288,25 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
               <h3 className="font-sora font-black text-navy text-sm flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-blue" /> {editingFaq ? "Modify FAQ Entry" : "Create FAQ Entry"}
               </h3>
-              <button onClick={() => setIsOpen(false)} className="text-muted hover:text-navy">
+              <button onClick={() => setIsOpen(false)} className="text-muted hover:text-navy cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="space-y-4 text-xs font-bold text-navy">
               <div>
                 <label className="block text-muted mb-1">Display Category</label>
-                <input
-                  type="text"
+                <select
                   required
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  placeholder="General / Shipping / Requirements"
-                  className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue"
-                />
+                  className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold text-navy"
+                >
+                  <option value="basics">IDP Basics</option>
+                  <option value="countries">Country Guides</option>
+                  <option value="apply">How to Apply</option>
+                  <option value="pricing">Plans & Pricing</option>
+                  <option value="policy">Refund & Policy</option>
+                </select>
               </div>
 
               <div>
@@ -233,26 +325,29 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
                 <label className="block text-muted mb-1">Answer</label>
                 <textarea
                   required
-                  rows={4}
+                  rows={6}
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
-                  placeholder="Yes, the driving permit booklet fully adheres to regulatory guidelines..."
-                  className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue resize-none font-bold"
+                  placeholder="Enter the FAQ answer. HTML tags like <strong>, <ul>, <li>, <div class='tip'>...</div>, and <div class='warn'>...</div> are fully supported."
+                  className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue resize-none font-bold text-navy"
                 />
+                <span className="text-[9px] text-muted font-normal block mt-1">
+                  HTML tags are allowed. Use &lt;strong&gt;, &lt;ul&gt;, &lt;li&gt;, &lt;div class=&quot;tip&quot;&gt;💡 ...&lt;/div&gt;, or &lt;div class=&quot;warn&quot;&gt;⚠️ ...&lt;/div&gt; to style alerts.
+                </span>
               </div>
 
               <div className="flex gap-2 justify-end border-t border-border-custom pt-3">
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="bg-bg-custom text-navy border border-border-custom font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-border-custom"
+                  className="bg-bg-custom text-navy border border-border-custom font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-border-custom cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-blue hover:bg-navy text-white font-black text-xs px-6 py-2.5 rounded-xl transition-all shadow-md shadow-blue/10 flex items-center gap-1.5"
+                  className="bg-blue hover:bg-navy text-white font-black text-xs px-6 py-2.5 rounded-xl transition-all shadow-md shadow-blue/10 flex items-center gap-1.5 cursor-pointer"
                 >
                   {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   Save FAQ
