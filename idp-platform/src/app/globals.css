@@ -149,6 +149,22 @@
   }
 }
 
+/* ── Google Translate Scroll & Layout Fix ────────────────────────────────────
+   GT injects `body { top: -Xpx; position: relative; }` and an iframe toolbar.
+   Since we hide the toolbar, the offset breaks scrolling on the live site.
+   Force-reset all GT layout side-effects here. */
+body.translated-ltr,
+body.translated-rtl {
+  top: 0px !important;
+  position: static !important;
+}
+.goog-te-banner-frame,
+.skiptranslate,
+#goog-gt-tt {
+  display: none !important;
+  visibility: hidden !important;
+}
+
 /* UI Patterns CSS */
 @keyframes bob {
   0%, 100% { transform: translateY(0); }

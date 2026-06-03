@@ -99,21 +99,12 @@ export function LanguageTranslator() {
       const timer = setTimeout(() => applyGoogleTranslate(language), 150);
       return () => clearTimeout(timer);
     } else {
-      const hasGoogtransCookie = !!getCookie("googtrans");
-      const isTranslated =
-        document.documentElement.classList.contains("translated-ltr") ||
-        document.documentElement.classList.contains("translated-rtl") ||
-        document.body.classList.contains("translated-ltr") ||
-        document.body.classList.contains("translated-rtl");
-
+      // Reset to English in-place — never reload (reload causes infinite loop
+      // on production because GT injects .translated-ltr class on init even
+      // when autoDisplay:false, making every page load trigger a reload).
       deleteCookie("googtrans");
-
-      if (hasGoogtransCookie || isTranslated) {
-        window.location.reload();
-      } else {
-        const timer = setTimeout(() => applyGoogleTranslate("en"), 150);
-        return () => clearTimeout(timer);
-      }
+      const timer = setTimeout(() => applyGoogleTranslate("en"), 150);
+      return () => clearTimeout(timer);
     }
   }, [language, hydrated]);
 
