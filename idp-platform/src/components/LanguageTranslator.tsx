@@ -69,12 +69,24 @@ export function LanguageTranslator() {
 
   const prevLangRef = useRef<string | null>(null);
 
-  /* Wait for Zustand persist hydration */
+  /* Wait for Zustand persist hydration and reset to English on full page load */
   useEffect(() => {
-    if (useGeoStore.persist.hasHydrated()) {
+    const handleHydration = () => {
+      // Force language to English on full page load / refresh
+      useGeoStore.getState().setGeo({ language: "en" });
+      clearGTCookie();
+      
+      // Remove any leftover translated classes from the document
+      document.documentElement.classList.remove("translated-ltr", "translated-rtl");
+      document.body.classList.remove("translated-ltr", "translated-rtl");
+      
       setHydrated(true);
+    };
+
+    if (useGeoStore.persist.hasHydrated()) {
+      handleHydration();
     } else {
-      const unsub = useGeoStore.persist.onFinishHydration(() => setHydrated(true));
+      const unsub = useGeoStore.persist.onFinishHydration(() => handleHydration());
       return unsub;
     }
   }, []);
