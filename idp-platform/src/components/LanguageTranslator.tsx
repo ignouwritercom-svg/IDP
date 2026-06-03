@@ -17,16 +17,22 @@ const setGTCookie = (lang: string) => {
 };
 
 const clearGTCookie = () => {
-  const h = window.location.hostname;
-  const base = `googtrans=; path=/; max-age=0`;
-  document.cookie = base;
-  document.cookie = `${base}; domain=${h}`;
-  document.cookie = `${base}; domain=.${h}`;
-  // Also try expires-based deletion
-  const exp = `googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
-  document.cookie = exp;
-  document.cookie = `${exp}; domain=${h}`;
-  document.cookie = `${exp}; domain=.${h}`;
+  // Clear host-only (no domain specified)
+  document.cookie = "googtrans=; path=/; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+  document.cookie = "googtrans=; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+  
+  // Clear on all subdomains and parent domains
+  const host = window.location.hostname;
+  const parts = host.split('.');
+  for (let i = 0; i < parts.length; i++) {
+    const domain = parts.slice(i).join('.');
+    if (domain) {
+      document.cookie = `googtrans=; path=/; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=${domain}`;
+      document.cookie = `googtrans=; path=/; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=.${domain}`;
+      document.cookie = `googtrans=; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=${domain}`;
+      document.cookie = `googtrans=; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=.${domain}`;
+    }
+  }
 };
 
 const getGTCookie = () => {
