@@ -325,7 +325,7 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
         <div className="container mx-auto flex h-[80px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+          <Link href="/" className="flex items-center shrink-0">
             <div className="relative h-14 w-14 transition-transform hover:scale-105 duration-200 bg-white rounded-full overflow-hidden shadow-md">
               <Image
                 src="/images/dia-logo.png"
@@ -335,9 +335,6 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
                 className="object-cover"
               />
             </div>
-            <span className="font-sora text-sm md:text-base font-black tracking-wider text-white hidden xl:inline-block leading-tight uppercase">
-              Driving International <br /> Association
-            </span>
           </Link>
 
           {/* Desktop Navigation Links */}

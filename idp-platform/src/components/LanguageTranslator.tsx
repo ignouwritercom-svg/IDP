@@ -1,15 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGeoStore } from "@/store/geoStore";
+
+const setCookie = (name: string, value: string) => {
+  const hostname = window.location.hostname;
+  const base = `${name}=${value}; path=/; max-age=31536000`;
+  document.cookie = base;
+  document.cookie = `${base}; domain=${hostname}`;
+  document.cookie = `${base}; domain=.${hostname}`;
+};
+
+const deleteCookie = (name: string) => {
+  const hostname = window.location.hostname;
+  const base = `${name}=; path=/; max-age=-99999999`;
+  document.cookie = base;
+  document.cookie = `${base}; domain=${hostname}`;
+  document.cookie = `${base}; domain=.${hostname}`;
+};
+
+// Switch Google Translate language in-place — no page reload.
+// Tries the hidden combo select first, falls back to doGTranslate().
+function applyGoogleTranslate(lang: string, attempt = 0) {
+  if (attempt > 12) return;
+
+  const select = document.querySelector("select.goog-te-combo") as HTMLSelectElement | null;
+  if (select) {
+    select.value = lang === "en" ? "" : lang;
+    select.dispatchEvent(new Event("change"));
+    return;
+  }
+
+  const win = window as any;
+  if (typeof win.doGTranslate === "function") {
+    win.doGTranslate(lang === "en" ? "en|en" : `en|${lang}`);
+    return;
+  }
+
+  // GT not ready yet — retry
+  setTimeout(() => applyGoogleTranslate(lang, attempt + 1), 400);
+}
 
 export function LanguageTranslator() {
   const { language } = useGeoStore();
   const [hydrated, setHydrated] = useState(false);
+  const gtInitialized = useRef(false);
 
-  // Don't act on language until Zustand persist has loaded the stored value.
-  // Without this, the effect fires with the default 'en' before the persisted
-  // language (e.g. 'ar') is ready, causing a cookie mismatch → reload → loop.
+  // Wait for Zustand persist to load the real stored language before doing anything.
   useEffect(() => {
     if (useGeoStore.persist.hasHydrated()) {
       setHydrated(true);
@@ -19,105 +56,54 @@ export function LanguageTranslator() {
     }
   }, []);
 
+  // Initialize Google Translate script once after hydration.
+  useEffect(() => {
+    if (!hydrated || gtInitialized.current) return;
+    gtInitialized.current = true;
+
+    (window as any).googleTranslateElementInit = () => {
+      new (window as any).google.translate.TranslateElement(
+        { pageLanguage: "en", autoDisplay: false },
+        "google_translate_element"
+      );
+    };
+
+    if (!document.getElementById("google-translate-script")) {
+      const script = document.createElement("script");
+      script.id = "google-translate-script";
+      script.src =
+        "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      document.body.appendChild(script);
+    }
+  }, [hydrated]);
+
+  // Apply language change in-place whenever the stored language changes.
+  // Cookie is updated for persistence; doGTranslate / combo-select handles
+  // the current page — zero reloads, zero white flashes.
   useEffect(() => {
     if (!hydrated) return;
-    // Helper to set cookie
-    const setCookie = (name: string, value: string, days?: number) => {
-      let expires = "";
-      if (days) {
-        const date = new Date();
-        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-        expires = "; expires=" + date.toUTCString();
-      }
-      document.cookie = name + "=" + (value || "") + expires + "; path=/";
-      const hostname = window.location.hostname;
-      document.cookie = name + "=" + (value || "") + expires + "; path=/; domain=" + hostname;
-      document.cookie = name + "=" + (value || "") + expires + "; path=/; domain=." + hostname;
-    };
 
-    // Helper to delete cookie
-    const deleteCookie = (name: string) => {
-      document.cookie = name + '=; Max-Age=-99999999; path=/;';
-      const hostname = window.location.hostname;
-      document.cookie = name + '=; Max-Age=-99999999; path=/; domain=' + hostname;
-      document.cookie = name + '=; Max-Age=-99999999; path=/; domain=.' + hostname;
-    };
-
-    // Helper to read cookie
-    const getCookie = (name: string) => {
-      const nameEQ = name + "=";
-      const ca = document.cookie.split(';');
-      for (let i = 0; i < ca.length; i++) {
-        let c = ca[i];
-        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
-      }
-      return null;
-    };
-
-    const currentCookie = getCookie("googtrans");
-    const targetCookie = language && language !== "en" ? `/en/${language}` : null;
-
-    if (currentCookie !== targetCookie) {
-      if (targetCookie) {
-        setCookie("googtrans", targetCookie);
-      } else {
-        deleteCookie("googtrans");
-      }
-      window.location.reload();
-      return;
+    if (language && language !== "en") {
+      setCookie("googtrans", `/en/${language}`);
+    } else {
+      deleteCookie("googtrans");
     }
 
-    // Initialize Google Translate element
-    const initGoogleTranslate = () => {
-      if (!(window as any).googleTranslateElementInit) {
-        (window as any).googleTranslateElementInit = () => {
-          new (window as any).google.translate.TranslateElement(
-            {
-              pageLanguage: "en",
-              autoDisplay: false,
-              layout: (window as any).google.translate.TranslateElement.InlineLayout.SIMPLE,
-            },
-            "google_translate_element"
-          );
-        };
-      }
-
-      // Check if script is already added
-      const existingScript = document.getElementById("google-translate-script");
-      if (!existingScript) {
-        const addScript = document.createElement("script");
-        addScript.setAttribute("src", "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit");
-        addScript.setAttribute("id", "google-translate-script");
-        document.body.appendChild(addScript);
-      }
-    };
-
-    initGoogleTranslate();
+    // Give GT a short head-start on the very first render, then apply.
+    const timer = setTimeout(() => applyGoogleTranslate(language || "en"), 150);
+    return () => clearTimeout(timer);
   }, [language, hydrated]);
 
   return (
     <>
       <div id="google_translate_element" style={{ display: "none" }} />
       <style jsx global>{`
-        .skiptranslate {
-          display: none !important;
-        }
-        body {
-          top: 0px !important;
-        }
-        #goog-gt-tt {
-          display: none !important;
-        }
-        .goog-te-banner-frame {
-          display: none !important;
-        }
-        .goog-tooltip {
-          display: none !important;
-        }
-        .goog-tooltip:hover {
-          display: none !important;
-        }
+        .skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+        #goog-gt-tt { display: none !important; }
+        .goog-te-banner-frame { display: none !important; }
+        .goog-tooltip,
+        .goog-tooltip:hover { display: none !important; }
         .goog-text-highlight {
           background-color: transparent !important;
           border: none !important;
