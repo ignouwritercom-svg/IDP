@@ -1,0 +1,1137 @@
+"use client";
+
+import React, { useState, useRef, FormEvent } from "react";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+
+export function ContactClientPage() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    inquiryType: "",
+    countryOfLicense: "",
+    message: "",
+  });
+
+  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+  const successMsgRef = useRef<HTMLDivElement>(null);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setStatus("sending");
+
+    // Simulate standard 1.3 seconds network delay matching the artifact
+    setTimeout(() => {
+      setStatus("success");
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        inquiryType: "",
+        countryOfLicense: "",
+        message: "",
+      });
+
+      // Scroll to success message
+      setTimeout(() => {
+        if (successMsgRef.current) {
+          successMsgRef.current.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+        }
+      }, 100);
+    }, 1300);
+  };
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  return (
+    <main className="flex-1 flex flex-col">
+      <Header />
+
+      <div className="contact-page-wrapper">
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            .contact-page-wrapper {
+              --bg:         #f2f4f8;
+              --blue:       #0033CC;
+              --blue-dark:  #001A66;
+              --blue-mid:   #0040ff;
+              --blue-pale:  #e8eeff;
+              --blue-soft:  #c7d4ff;
+              --green:      #22c55e;
+              --green-dark: #16a34a;
+              --white:      #ffffff;
+              --border:     #e2e8f0;
+              --text:       #0f172a;
+              --text-mid:   #334155;
+              --text-muted: #64748b;
+              --shadow-sm:  0 1px 3px rgba(0,51,204,0.07),0 1px 2px rgba(0,0,0,0.04);
+              --shadow-md:  0 4px 20px rgba(0,51,204,0.09),0 2px 8px rgba(0,0,0,0.05);
+              --shadow-lg:  0 12px 40px rgba(0,51,204,0.13),0 4px 16px rgba(0,0,0,0.07);
+              
+              font-family: 'Inter', sans-serif;
+              background: var(--bg);
+              color: var(--text);
+              min-height: 100vh;
+            }
+
+            .contact-page-wrapper *,
+            .contact-page-wrapper *::before,
+            .contact-page-wrapper *::after {
+              box-sizing: border-box;
+            }
+
+            .contact-page-wrapper .hero {
+              background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, #1a4fff 100%);
+              padding: 80px 52px 80px;
+              text-align: center;
+              position: relative;
+              overflow: hidden;
+            }
+
+            .contact-page-wrapper .hero::before {
+              content: '';
+              position: absolute;
+              inset: 0;
+              background: radial-gradient(circle at 20% 50%, rgba(255,255,255,.04), transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,.06), transparent 40%);
+              pointer-events: none;
+            }
+
+            .contact-page-wrapper .hero::after {
+              content: '';
+              position: absolute;
+              inset: 0;
+              background-image: radial-gradient(rgba(255,255,255,.11) 1px, transparent 1px);
+              background-size: 28px 28px;
+              pointer-events: none;
+            }
+
+            .contact-page-wrapper .hero-inner {
+              position: relative;
+              z-index: 1;
+            }
+
+            .contact-page-wrapper .hero-eyebrow {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              font-size: 11px;
+              font-weight: 600;
+              letter-spacing: .16em;
+              text-transform: uppercase;
+              color: rgba(255,255,255,.75);
+              background: rgba(255,255,255,.1);
+              border: 1px solid rgba(255,255,255,.18);
+              padding: 6px 16px;
+              border-radius: 40px;
+              margin-bottom: 24px;
+            }
+
+            .contact-page-wrapper .hero-eyebrow span {
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: var(--green);
+              box-shadow: 0 0 6px rgba(34,197,94,.6);
+            }
+
+            .contact-page-wrapper .hero h1 {
+              font-family: 'Sora', sans-serif;
+              font-size: clamp(36px, 5.5vw, 62px);
+              font-weight: 800;
+              line-height: 1.1;
+              color: #fff;
+              margin-bottom: 16px;
+              letter-spacing: -.025em;
+            }
+
+            .contact-page-wrapper .hero h1 em {
+              color: #7dd3fc;
+              font-style: normal;
+            }
+
+            .contact-page-wrapper .hero p {
+              color: rgba(255,255,255,.72);
+              font-size: 16px;
+              max-width: 500px;
+              margin: 0 auto 36px;
+              line-height: 1.7;
+            }
+
+            .contact-page-wrapper .hero-badges {
+              display: flex;
+              justify-content: center;
+              gap: 24px;
+              flex-wrap: wrap;
+            }
+
+            .contact-page-wrapper .badge {
+              display: flex;
+              align-items: center;
+              gap: 7px;
+              font-size: 13px;
+              color: rgba(255,255,255,.8);
+              font-weight: 500;
+            }
+
+            .contact-page-wrapper .badge-dot {
+              width: 7px;
+              height: 7px;
+              border-radius: 50%;
+              background: var(--green);
+              flex-shrink: 0;
+            }
+
+            .contact-page-wrapper .main {
+              max-width: 1160px;
+              margin: 0 auto;
+              padding: 64px 24px 80px;
+            }
+
+            .contact-page-wrapper .quick-cards {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 18px;
+              margin-bottom: 56px;
+            }
+
+            .contact-page-wrapper .qcard {
+              background: var(--white);
+              border: 1px solid var(--border);
+              border-radius: 16px;
+              padding: 32px 28px;
+              position: relative;
+              overflow: hidden;
+              transition: transform .22s, box-shadow .22s, border-color .22s;
+            }
+
+            .contact-page-wrapper .qcard::after {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              height: 3px;
+              background: linear-gradient(90deg, var(--blue), var(--blue-mid));
+              transform: scaleX(0);
+              transform-origin: left;
+              transition: transform .3s ease;
+            }
+
+            .contact-page-wrapper .qcard:hover {
+              transform: translateY(-4px);
+              box-shadow: var(--shadow-lg);
+              border-color: var(--blue-soft);
+            }
+
+            .contact-page-wrapper .qcard:hover::after {
+              transform: scaleX(1);
+            }
+
+            .contact-page-wrapper .qcard-icon {
+              width: 48px;
+              height: 48px;
+              border-radius: 12px;
+              background: var(--blue-pale);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 20px;
+              margin-bottom: 18px;
+            }
+
+            .contact-page-wrapper .qcard h3 {
+              font-size: 10.5px;
+              text-transform: uppercase;
+              letter-spacing: .13em;
+              color: var(--blue);
+              font-weight: 700;
+              margin-bottom: 10px;
+            }
+
+            .contact-page-wrapper .qcard p {
+              color: var(--text);
+              font-size: 14.5px;
+              font-weight: 500;
+              line-height: 1.65;
+            }
+
+            .contact-page-wrapper .qcard small {
+              color: var(--text-muted);
+              font-size: 12.5px;
+              display: block;
+              margin-top: 6px;
+            }
+
+            .contact-page-wrapper .qcard a {
+              color: var(--blue);
+              text-decoration: none;
+            }
+
+            .contact-page-wrapper .qcard a:hover {
+              text-decoration: underline;
+            }
+
+            .contact-page-wrapper .grid-main {
+              display: grid;
+              grid-template-columns: 1fr 400px;
+              gap: 28px;
+              align-items: start;
+            }
+
+            .contact-page-wrapper .form-card {
+              background: var(--white);
+              border: 1px solid var(--border);
+              border-radius: 20px;
+              padding: 44px;
+              box-shadow: var(--shadow-md);
+            }
+
+            .contact-page-wrapper .form-card h2 {
+              font-family: 'Sora', sans-serif;
+              font-size: 26px;
+              font-weight: 700;
+              color: var(--blue-dark);
+              margin-bottom: 6px;
+            }
+
+            .contact-page-wrapper .form-subtitle {
+              color: var(--text-muted);
+              font-size: 14px;
+              line-height: 1.6;
+              margin-bottom: 32px;
+            }
+
+            .contact-page-wrapper .form-row {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 16px;
+            }
+
+            .contact-page-wrapper .field {
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+              margin-bottom: 18px;
+            }
+
+            .contact-page-wrapper .field label {
+              font-size: 11.5px;
+              font-weight: 600;
+              letter-spacing: .05em;
+              text-transform: uppercase;
+              color: var(--text-mid);
+            }
+
+            .contact-page-wrapper .field input,
+            .contact-page-wrapper .field select,
+            .contact-page-wrapper .field textarea {
+              background: var(--bg);
+              border: 1.5px solid var(--border);
+              border-radius: 10px;
+              color: var(--text);
+              font-family: 'Inter', sans-serif;
+              font-size: 14.5px;
+              padding: 13px 15px;
+              outline: none;
+              transition: border-color .2s, box-shadow .2s, background .2s;
+              width: 100%;
+            }
+
+            .contact-page-wrapper .field input::placeholder,
+            .contact-page-wrapper .field textarea::placeholder {
+              color: #b0bec5;
+            }
+
+            .contact-page-wrapper .field input:focus,
+            .contact-page-wrapper .field select:focus,
+            .contact-page-wrapper .field textarea:focus {
+              border-color: var(--blue);
+              background: var(--white);
+              box-shadow: 0 0 0 3px rgba(0, 51, 204, .08);
+            }
+
+            .contact-page-wrapper .field select {
+              appearance: none;
+              cursor: pointer;
+              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+              background-repeat: no-repeat;
+              background-position: right 14px center;
+            }
+
+            .contact-page-wrapper .field textarea {
+              resize: vertical;
+              min-height: 110px;
+            }
+
+            .contact-page-wrapper .submit-btn {
+              width: 100%;
+              background: linear-gradient(135deg, var(--blue), #0044ee);
+              color: #fff;
+              font-family: 'Inter', sans-serif;
+              font-size: 15px;
+              font-weight: 700;
+              letter-spacing: .02em;
+              border: none;
+              border-radius: 12px;
+              padding: 16px;
+              cursor: pointer;
+              transition: transform .18s, box-shadow .18s, background .18s;
+              box-shadow: 0 4px 16px rgba(0, 51, 204, .35);
+              margin-top: 6px;
+            }
+
+            .contact-page-wrapper .submit-btn:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 8px 24px rgba(0, 51, 204, .4);
+            }
+
+            .contact-page-wrapper .submit-btn:active {
+              transform: translateY(0);
+            }
+
+            .contact-page-wrapper .arrow {
+              display: inline-block;
+              margin-left: 8px;
+              transition: transform .2s;
+            }
+
+            .contact-page-wrapper .submit-btn:hover .arrow {
+              transform: translateX(5px);
+            }
+
+            .contact-page-wrapper .form-trust {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 20px;
+              margin-top: 16px;
+              flex-wrap: wrap;
+            }
+
+            .contact-page-wrapper .trust-item {
+              display: flex;
+              align-items: center;
+              gap: 5px;
+              font-size: 12px;
+              color: var(--text-muted);
+            }
+
+            .contact-page-wrapper .trust-item svg {
+              color: var(--blue);
+            }
+
+            .contact-page-wrapper .success-msg {
+              display: flex;
+              margin-top: 14px;
+              background: #f0fdf4;
+              border: 1px solid #bbf7d0;
+              border-radius: 10px;
+              padding: 14px 18px;
+              color: var(--green-dark);
+              font-size: 14px;
+              font-weight: 500;
+              align-items: center;
+              gap: 8px;
+            }
+
+            .contact-page-wrapper .info-side {
+              display: flex;
+              flex-direction: column;
+              gap: 18px;
+            }
+
+            .contact-page-wrapper .info-box {
+              background: var(--white);
+              border: 1px solid var(--border);
+              border-radius: 16px;
+              padding: 28px;
+              box-shadow: var(--shadow-sm);
+            }
+
+            .contact-page-wrapper .info-box h3 {
+              font-size: 10.5px;
+              text-transform: uppercase;
+              letter-spacing: .13em;
+              color: var(--blue);
+              font-weight: 700;
+              margin-bottom: 16px;
+            }
+
+            .contact-page-wrapper .hours-row {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding: 9px 0;
+              border-bottom: 1px solid var(--border);
+              font-size: 13.5px;
+            }
+
+            .contact-page-wrapper .hours-row:last-child {
+              border-bottom: none;
+            }
+
+            .contact-page-wrapper .hours-row span:first-child {
+              color: var(--text-muted);
+            }
+
+            .contact-page-wrapper .hours-row span:last-child {
+              color: var(--text);
+              font-weight: 500;
+              display: flex;
+              align-items: center;
+              gap: 7px;
+            }
+
+            .contact-page-wrapper .badge-open {
+              background: #dcfce7;
+              color: var(--green-dark);
+              font-size: 9.5px;
+              font-weight: 700;
+              padding: 2px 8px;
+              border-radius: 20px;
+              letter-spacing: .07em;
+            }
+
+            .contact-page-wrapper .wa-btn {
+              width: 100%;
+              background: linear-gradient(135deg, #1fcc5c, #22c55e);
+              color: #fff;
+              font-weight: 700;
+              font-size: 13.5px;
+              border: none;
+              border-radius: 10px;
+              padding: 14px;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 9px;
+              text-decoration: none;
+              transition: transform .18s, box-shadow .18s;
+              box-shadow: 0 4px 14px rgba(34,197,94,.32);
+            }
+
+            .contact-page-wrapper .wa-btn:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 8px 20px rgba(34,197,94,.4);
+            }
+
+            .contact-page-wrapper .social-row {
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+            }
+
+            .contact-page-wrapper .social-btn {
+              display: flex;
+              align-items: center;
+              gap: 7px;
+              padding: 9px 14px;
+              border-radius: 9px;
+              border: 1px solid var(--border);
+              background: var(--bg);
+              color: var(--text-mid);
+              font-size: 13px;
+              font-weight: 500;
+              text-decoration: none;
+              transition: border-color .2s, color .2s, background .2s;
+            }
+
+            .contact-page-wrapper .social-btn:hover {
+              border-color: var(--blue);
+              color: var(--blue);
+              background: var(--blue-pale);
+            }
+
+            .contact-page-wrapper .map-wrap {
+              border-radius: 12px;
+              overflow: hidden;
+              border: 1px solid var(--border);
+              height: 160px;
+              background: var(--blue-pale);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin-top: 4px;
+            }
+
+            .contact-page-wrapper .map-placeholder {
+              text-align: center;
+            }
+
+            .contact-page-wrapper .map-placeholder p {
+              color: var(--text-muted);
+              font-size: 12.5px;
+              margin-top: 6px;
+              line-height: 1.5;
+            }
+
+            .contact-page-wrapper .map-placeholder a {
+              color: var(--blue);
+              font-size: 12px;
+              font-weight: 600;
+              text-decoration: none;
+              display: inline-block;
+              margin-top: 6px;
+            }
+
+            .contact-page-wrapper .map-placeholder a:hover {
+              text-decoration: underline;
+            }
+
+            .contact-page-wrapper .stats-bar {
+              display: grid;
+              grid-template-columns: repeat(4, 1fr);
+              background: var(--white);
+              border: 1px solid var(--border);
+              border-radius: 18px;
+              overflow: hidden;
+              margin-top: 52px;
+              box-shadow: var(--shadow-md);
+            }
+
+            .contact-page-wrapper .stat-cell {
+              padding: 30px 20px;
+              text-align: center;
+              border-right: 1px solid var(--border);
+            }
+
+            .contact-page-wrapper .stat-cell:last-child {
+              border-right: none;
+            }
+
+            .contact-page-wrapper .stat-cell strong {
+              display: block;
+              font-family: 'Sora', sans-serif;
+              font-size: 34px;
+              font-weight: 800;
+              color: var(--blue);
+              line-height: 1;
+              margin-bottom: 6px;
+            }
+
+            .contact-page-wrapper .stat-cell span {
+              font-size: 13px;
+              color: var(--text-muted);
+              font-weight: 500;
+            }
+
+            .contact-page-wrapper .trust-strip {
+              background: var(--blue-dark);
+              border-radius: 16px;
+              padding: 28px 36px;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 20px;
+              flex-wrap: wrap;
+              margin-top: 24px;
+            }
+
+            .contact-page-wrapper .trust-strip p {
+              color: rgba(255, 255, 255, .8);
+              font-size: 13.5px;
+              line-height: 1.55;
+              max-width: 560px;
+              text-align: left;
+            }
+
+            .contact-page-wrapper .trust-strip a {
+              background: var(--green);
+              color: #fff;
+              padding: 12px 28px;
+              border-radius: 10px;
+              text-decoration: none;
+              font-weight: 700;
+              font-size: 14px;
+              white-space: nowrap;
+              flex-shrink: 0;
+              transition: background .2s;
+            }
+
+            .contact-page-wrapper .trust-strip a:hover {
+              background: var(--green-dark);
+            }
+
+            .contact-page-wrapper .floating-wa {
+              position: fixed;
+              bottom: 28px;
+              right: 28px;
+              z-index: 999;
+              background: linear-gradient(135deg, #1fcc5c, #22c55e);
+              color: #fff;
+              border-radius: 50px;
+              padding: 13px 22px;
+              display: flex;
+              align-items: center;
+              gap: 9px;
+              text-decoration: none;
+              font-weight: 700;
+              font-size: 13.5px;
+              box-shadow: 0 6px 20px rgba(34,197,94,.45);
+              transition: transform .2s, box-shadow .2s;
+            }
+
+            .contact-page-wrapper .floating-wa:hover {
+              transform: scale(1.05);
+              box-shadow: 0 10px 28px rgba(34,197,94,.5);
+            }
+
+            @keyframes fadeUp {
+              from {
+                opacity: 0;
+                transform: translateY(22px);
+              }
+              to {
+                opacity: 1;
+                transform: translateY(0);
+              }
+            }
+
+            .contact-page-wrapper .hero-inner > * {
+              animation: fadeUp .65s ease both;
+            }
+
+            .contact-page-wrapper .hero-eyebrow {
+              animation-delay: .05s;
+            }
+
+            .contact-page-wrapper .hero h1 {
+              animation-delay: .15s;
+            }
+
+            .contact-page-wrapper .hero p {
+              animation-delay: .22s;
+            }
+
+            .contact-page-wrapper .hero-badges {
+              animation-delay: .30s;
+            }
+
+            @media(max-width:960px) {
+              .contact-page-wrapper .hero {
+                padding: 80px 20px 60px;
+              }
+              .contact-page-wrapper .main {
+                padding: 44px 16px 60px;
+              }
+              .contact-page-wrapper .quick-cards {
+                grid-template-columns: 1fr;
+              }
+              .contact-page-wrapper .grid-main {
+                grid-template-columns: 1fr;
+              }
+              .contact-page-wrapper .form-row {
+                grid-template-columns: 1fr;
+              }
+              .contact-page-wrapper .form-card {
+                padding: 28px 20px;
+              }
+              .contact-page-wrapper .stats-bar {
+                grid-template-columns: 1fr 1fr;
+              }
+              .contact-page-wrapper .stat-cell {
+                border-bottom: 1px solid var(--border);
+              }
+              .contact-page-wrapper .stat-cell:nth-child(n+3) {
+                border-bottom: none;
+              }
+              .contact-page-wrapper .trust-strip {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px 20px;
+              }
+            }
+          `
+        }} />
+
+        {/* HERO */}
+        <section className="hero">
+          <div className="hero-inner">
+            <div className="hero-eyebrow">
+              <span /> 24/7 Global Support — We're Always Here
+            </div>
+            <h1>
+              Contact <em>Driving International</em>
+              <br />
+              Association
+            </h1>
+            <p>
+              Questions about your IDP, application status, or documentation? Our team responds within 2 hours, every day of the week.
+            </p>
+            <div className="hero-badges">
+              <div className="badge">
+                <span className="badge-dot" /> Reply in under 2 hours
+              </div>
+              <div className="badge">
+                <span className="badge-dot" /> 150+ Countries Covered
+              </div>
+              <div className="badge">
+                <span className="badge-dot" /> WhatsApp 24/7
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* MAIN CONTAINER */}
+        <div className="main">
+          {/* QUICK CARDS */}
+          <div className="quick-cards">
+            <div className="qcard">
+              <div className="qcard-icon">📞</div>
+              <h3>Call Us</h3>
+              <p>
+                <a href="tel:+918810206718">+91 88102 06718</a>
+                <br />
+                <a href="tel:+66934531077">+66 93 453 1077</a>
+              </p>
+              <small>Mon–Sun · 9 AM – 9 PM IST</small>
+            </div>
+            <div className="qcard">
+              <div className="qcard-icon">✉️</div>
+              <h3>Email Us</h3>
+              <p>
+                <a href="mailto:info@drivinginternationalassociation.com">
+                  info@drivinginternationalassociation.com
+                </a>
+              </p>
+              <small>Response within 2 business hours</small>
+            </div>
+            <div className="qcard">
+              <div className="qcard-icon">📍</div>
+              <h3>Our Office</h3>
+              <p>
+                A-25 Guru Nanak Pura, Laxmi Nagar
+                <br />
+                East Delhi — 110092
+              </p>
+              <small>India · GMT +5:30</small>
+            </div>
+          </div>
+
+          {/* GRID: FORM + SIDEBAR */}
+          <div className="grid-main">
+            {/* CONTACT FORM */}
+            <div className="form-card">
+              <h2>Send Us a Message</h2>
+              <p className="form-subtitle">
+                Fill in the details below and our team will get back to you promptly. All enquiries are fully confidential.
+              </p>
+
+              <form onSubmit={handleSubmit}>
+                <div className="form-row">
+                  <div className="field">
+                    <label>First Name</label>
+                    <input
+                      type="text"
+                      name="firstName"
+                      value={formData.firstName}
+                      onChange={handleInputChange}
+                      placeholder="John"
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Last Name</label>
+                    <input
+                      type="text"
+                      name="lastName"
+                      value={formData.lastName}
+                      onChange={handleInputChange}
+                      placeholder="Doe"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="field">
+                    <label>Email Address</label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      placeholder="john@example.com"
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Phone Number</label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      placeholder="+91 98765 43210"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label>Inquiry Type</label>
+                  <select
+                    name="inquiryType"
+                    value={formData.inquiryType}
+                    onChange={handleInputChange}
+                    required
+                  >
+                    <option value="" disabled>
+                      Select a topic…
+                    </option>
+                    <option value="IDP Application Status">IDP Application Status</option>
+                    <option value="Document Upload Help">Document Upload Help</option>
+                    <option value="Plans & Pricing">Plans & Pricing</option>
+                    <option value="Refund / Cancellation">Refund / Cancellation</option>
+                    <option value="IDP Validity Query">IDP Validity Query</option>
+                    <option value="Partner / Affiliate Program">Partner / Affiliate Program</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div className="field">
+                  <label>Country of License Issued</label>
+                  <input
+                    type="text"
+                    name="countryOfLicense"
+                    value={formData.countryOfLicense}
+                    onChange={handleInputChange}
+                    placeholder="e.g. India"
+                    required
+                  />
+                </div>
+
+                <div className="field">
+                  <label>Your Message</label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    placeholder="Describe your query in detail so we can assist you faster…"
+                    required
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="submit-btn"
+                  style={
+                    status === "success"
+                      ? { background: "linear-gradient(135deg,#16a34a,#22c55e)", opacity: 1 }
+                      : status === "sending"
+                      ? { opacity: 0.75 }
+                      : {}
+                  }
+                  disabled={status === "sending" || status === "success"}
+                >
+                  {status === "idle" && (
+                    <>
+                      Send Message <span className="arrow">→</span>
+                    </>
+                  )}
+                  {status === "sending" && "Sending…"}
+                  {status === "success" && "Message Sent ✓"}
+                </button>
+              </form>
+
+              {status === "success" && (
+                <div className="success-msg" id="successMsg" ref={successMsgRef}>
+                  ✅ &nbsp; Your message has been sent! We'll get back to you within 2 hours.
+                </div>
+              )}
+
+              <div className="form-trust">
+                <div className="trust-item">
+                  <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z" />
+                  </svg>
+                  256-bit SSL Secured
+                </div>
+                <div className="trust-item">
+                  <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Privacy Protected
+                </div>
+                <div className="trust-item">
+                  <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                  Reply in 2 Hours
+                </div>
+              </div>
+            </div>
+
+            {/* SIDEBAR */}
+            <div className="info-side">
+              {/* WhatsApp Support Box */}
+              <div className="info-box">
+                <h3>Instant WhatsApp Support</h3>
+                <p style={{ color: "var(--text-muted)", fontSize: "13.5px", lineHeight: "1.6", marginBottom: "14px" }}>
+                  Get real-time help with your IDP application — fastest way to reach our support team.
+                </p>
+                <a href="https://wa.me/66934531077" className="wa-btn" target="_blank" rel="noopener noreferrer">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.122 1.532 5.857L.057 23.882a.5.5 0 00.613.612l6.083-1.47A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-4.99-1.366l-.357-.213-3.701.895.934-3.617-.233-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" />
+                  </svg>
+                  WhatsApp — +66 934 531 077
+                </a>
+              </div>
+
+              {/* Support Hours Box */}
+              <div className="info-box">
+                <h3>Support Hours</h3>
+                <div className="hours-row">
+                  <span>Monday – Friday</span>
+                  <span>
+                    9 AM – 9 PM <span className="badge-open">OPEN</span>
+                  </span>
+                </div>
+                <div className="hours-row">
+                  <span>Saturday</span>
+                  <span>10 AM – 6 PM</span>
+                </div>
+                <div className="hours-row">
+                  <span>Sunday</span>
+                  <span>10 AM – 4 PM</span>
+                </div>
+                <div className="hours-row">
+                  <span>WhatsApp</span>
+                  <span>
+                    24 / 7 <span className="badge-open">ALWAYS</span>
+                  </span>
+                </div>
+                <p style={{ fontSize: "11.5px", color: "var(--text-muted)", marginTop: "12px" }}>
+                  All times in IST — India Standard Time
+                </p>
+              </div>
+
+              {/* Social Box */}
+              <div className="info-box">
+                <h3>Follow Us</h3>
+                <div className="social-row">
+                  <a
+                    className="social-btn"
+                    href="https://www.facebook.com/share/1FTZ2V9vnJ/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+                    </svg>{" "}
+                    Facebook
+                  </a>
+                  <a
+                    className="social-btn"
+                    href="https://www.instagram.com/theofficial_idp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <circle cx="12" cy="12" r="5" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>{" "}
+                    Instagram
+                  </a>
+                  <a className="social-btn" href="mailto:info@drivinginternationalassociation.com">
+                    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>{" "}
+                    Email
+                  </a>
+                </div>
+              </div>
+
+              {/* Office Box */}
+              <div className="info-box">
+                <h3>Visit Our Office</h3>
+                <p style={{ color: "var(--text-muted)", fontSize: "13.5px", lineHeight: "1.65", marginBottom: "12px" }}>
+                  A-25 Guru Nanak Pura, Laxmi Nagar
+                  <br />
+                  East Delhi, PIN — 110092, India
+                </p>
+                <div className="map-wrap">
+                  <div className="map-placeholder">
+                    <div style={{ fontSize: "30px" }}>📍</div>
+                    <p>
+                      Laxmi Nagar, East Delhi
+                      <br />
+                      PIN — 110092
+                    </p>
+                    <a
+                      href="https://maps.google.com/?q=A-25+Guru+Nanak+Pura+Laxmi+Nagar+East+Delhi+110092"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open in Google Maps →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* STATS BAR */}
+          <div className="stats-bar">
+            <div className="stat-cell">
+              <strong>150+</strong>
+              <span>Countries Accepted</span>
+            </div>
+            <div className="stat-cell">
+              <strong>50K+</strong>
+              <span>IDPs Issued</span>
+            </div>
+            <div className="stat-cell">
+              <strong>&lt;2 hrs</strong>
+              <span>Avg Response Time</span>
+            </div>
+            <div className="stat-cell">
+              <strong>24/7</strong>
+              <span>WhatsApp Support</span>
+            </div>
+          </div>
+
+          {/* TRUST STRIP */}
+          <div className="trust-strip">
+            <p>
+              <strong style={{ color: "#fff", fontSize: "15px" }}>100% Money-Back Guarantee</strong>
+              <br />
+              If your IDP is not accepted anywhere in the world, we issue a full refund — no questions asked. Trusted by 50,000+ international drivers.
+            </p>
+            <a href="https://drivinginternationalassociation.com/driver-license-app/">Apply for Your IDP →</a>
+          </div>
+        </div>
+
+        {/* FLOATING WHATSAPP BUTTON */}
+        <a href="https://wa.me/66934531077" target="_blank" rel="noopener noreferrer" className="floating-wa">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.122 1.532 5.857L.057 23.882a.5.5 0 00.613.612l6.083-1.47A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-4.99-1.366l-.357-.213-3.701.895.934-3.617-.233-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" />
+          </svg>
+          Chat with us
+        </a>
+      </div>
+
+      <Footer />
+    </main>
+  );
+}

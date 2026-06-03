@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us — Driving International Association</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:         #f2f4f8;
+    --blue:       #0033CC;
+    --blue-dark:  #001A66;
+    --blue-mid:   #0040ff;
+    --blue-pale:  #e8eeff;
+    --blue-soft:  #c7d4ff;
+    --green:      #22c55e;
+    --green-dark: #16a34a;
+    --white:      #ffffff;
+    --border:     #e2e8f0;
+    --text:       #0f172a;
+    --text-mid:   #334155;
+    --text-muted: #64748b;
+    --shadow-sm:  0 1px 3px rgba(0,51,204,0.07),0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md:  0 4px 20px rgba(0,51,204,0.09),0 2px 8px rgba(0,0,0,0.05);
+    --shadow-lg:  0 12px 40px rgba(0,51,204,0.13),0 4px 16px rgba(0,0,0,0.07);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 52px;height:68px;box-shadow:var(--shadow-sm)}
+  .nav-logo{display:flex;align-items:center;text-decoration:none}
+  .nav-logo img{height:36px}
+  .nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--text-mid);font-size:13.5px;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--blue)}
+  .nav-links a.active{color:var(--blue);font-weight:600}
+  .nav-cta{background:var(--green)!important;color:#fff!important;padding:9px 22px;border-radius:8px;font-weight:600!important;font-size:13.5px!important;box-shadow:0 2px 8px rgba(34,197,94,.3);transition:background .2s!important,transform .15s!important}
+  .nav-cta:hover{background:var(--green-dark)!important;transform:translateY(-1px)}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 60%,#1a4fff 100%);padding:140px 52px 80px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.04),transparent 50%),radial-gradient(circle at 80% 20%,rgba(255,255,255,.06),transparent 40%);pointer-events:none}
+  .hero::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.11) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+  .hero-inner{position:relative;z-index:1}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 16px;border-radius:40px;margin-bottom:24px}
+  .hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px rgba(34,197,94,.6)}
+  .hero h1{font-family:'Sora',sans-serif;font-size:clamp(36px,5.5vw,62px);font-weight:800;line-height:1.1;color:#fff;margin-bottom:16px;letter-spacing:-.025em}
+  .hero h1 em{color:#7dd3fc;font-style:normal}
+  .hero p{color:rgba(255,255,255,.72);font-size:16px;max-width:500px;margin:0 auto 36px;line-height:1.7}
+  .hero-badges{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+  .badge{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.8);font-weight:500}
+  .badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+  /* MAIN */
+  .main{max-width:1160px;margin:0 auto;padding:64px 24px 80px}
+
+  /* QUICK CARDS */
+  .quick-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:56px}
+  .qcard{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px 28px;position:relative;overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s}
+  .qcard::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue-mid));transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+  .qcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--blue-soft)}
+  .qcard:hover::after{transform:scaleX(1)}
+  .qcard-icon{width:48px;height:48px;border-radius:12px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px}
+  .qcard h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);font-weight:700;margin-bottom:10px}
+  .qcard p{color:var(--text);font-size:14.5px;font-weight:500;line-height:1.65}
+  .qcard small{color:var(--text-muted);font-size:12.5px;display:block;margin-top:6px}
+  .qcard a{color:var(--blue);text-decoration:none}
+  .qcard a:hover{text-decoration:underline}
+
+  /* GRID */
+  .grid-main{display:grid;grid-template-columns:1fr 400px;gap:28px;align-items:start}
+
+  /* FORM */
+  .form-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:44px;box-shadow:var(--shadow-md)}
+  .form-card h2{font-family:'Sora',sans-serif;font-size:26px;font-weight:700;color:var(--blue-dark);margin-bottom:6px}
+  .form-subtitle{color:var(--text-muted);font-size:14px;line-height:1.6;margin-bottom:32px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+  .field label{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid)}
+  .field input,.field select,.field textarea{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:14.5px;padding:13px 15px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;width:100%}
+  .field input::placeholder,.field textarea::placeholder{color:#b0bec5}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);background:var(--white);box-shadow:0 0 0 3px rgba(0,51,204,.08)}
+  .field select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  .field textarea{resize:vertical;min-height:110px}
+  .submit-btn{width:100%;background:linear-gradient(135deg,var(--blue),#0044ee);color:#fff;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;letter-spacing:.02em;border:none;border-radius:12px;padding:16px;cursor:pointer;transition:transform .18s,box-shadow .18s;box-shadow:0 4px 16px rgba(0,51,204,.35);margin-top:6px}
+  .submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,51,204,.4)}
+  .submit-btn:active{transform:translateY(0)}
+  .arrow{display:inline-block;margin-left:8px;transition:transform .2s}
+  .submit-btn:hover .arrow{transform:translateX(5px)}
+  .form-trust{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px;flex-wrap:wrap}
+  .trust-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted)}
+  .trust-item svg{color:var(--blue)}
+  .success-msg{display:none;margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 18px;color:var(--green-dark);font-size:14px;font-weight:500;align-items:center;gap:8px}
+
+  /* SIDEBAR */
+  .info-side{display:flex;flex-direction:column;gap:18px}
+  .info-box{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:var(--shadow-sm)}
+  .info-box h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);font-weight:700;margin-bottom:16px}
+  .hours-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+  .hours-row:last-child{border-bottom:none}
+  .hours-row span:first-child{color:var(--text-muted)}
+  .hours-row span:last-child{color:var(--text);font-weight:500;display:flex;align-items:center;gap:7px}
+  .badge-open{background:#dcfce7;color:var(--green-dark);font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.07em}
+  .wa-btn{width:100%;background:linear-gradient(135deg,#1fcc5c,#22c55e);color:#fff;font-weight:700;font-size:13.5px;border:none;border-radius:10px;padding:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;transition:transform .18s,box-shadow .18s;box-shadow:0 4px 14px rgba(34,197,94,.32)}
+  .wa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(34,197,94,.4)}
+  .social-row{display:flex;gap:10px;flex-wrap:wrap}
+  .social-btn{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text-mid);font-size:13px;font-weight:500;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+  .social-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-pale)}
+  .map-wrap{border-radius:12px;overflow:hidden;border:1px solid var(--border);height:160px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .map-placeholder{text-align:center}
+  .map-placeholder p{color:var(--text-muted);font-size:12.5px;margin-top:6px;line-height:1.5}
+  .map-placeholder a{color:var(--blue);font-size:12px;font-weight:600;text-decoration:none;display:inline-block;margin-top:6px}
+  .map-placeholder a:hover{text-decoration:underline}
+
+  /* STATS */
+  .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-top:52px;box-shadow:var(--shadow-md)}
+  .stat-cell{padding:30px 20px;text-align:center;border-right:1px solid var(--border)}
+  .stat-cell:last-child{border-right:none}
+  .stat-cell strong{display:block;font-family:'Sora',sans-serif;font-size:34px;font-weight:800;color:var(--blue);line-height:1;margin-bottom:6px}
+  .stat-cell span{font-size:13px;color:var(--text-muted);font-weight:500}
+
+  /* TRUST STRIP */
+  .trust-strip{background:var(--blue-dark);border-radius:16px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px}
+  .trust-strip p{color:rgba(255,255,255,.8);font-size:13.5px;line-height:1.55;max-width:560px}
+  .trust-strip a{background:var(--green);color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;flex-shrink:0;transition:background .2s}
+  .trust-strip a:hover{background:var(--green-dark)}
+
+  /* FOOTER */
+  .footer-wrap{background:var(--blue-dark);margin-top:80px;padding:60px 52px 0}
+  footer{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-brand img{height:34px;margin-bottom:14px;filter:brightness(0) invert(1)}
+  .footer-brand p{color:rgba(255,255,255,.5);font-size:13px;line-height:1.7;max-width:280px}
+  .footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.4);font-weight:600;margin-bottom:14px}
+  .footer-col a{display:block;color:rgba(255,255,255,.7);font-size:13.5px;text-decoration:none;margin-bottom:9px;transition:color .2s}
+  .footer-col a:hover{color:#fff}
+  .footer-bottom{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:12.5px;color:rgba(255,255,255,.38);flex-wrap:wrap;gap:10px}
+  .footer-bottom a{color:rgba(255,255,255,.5);text-decoration:none}
+  .footer-bottom a:hover{color:#fff}
+  .green-txt{color:var(--green)}
+
+  /* FLOATING WA */
+  .floating-wa{position:fixed;bottom:28px;right:28px;z-index:999;background:linear-gradient(135deg,#1fcc5c,#22c55e);color:#fff;border-radius:50px;padding:13px 22px;display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:13.5px;box-shadow:0 6px 20px rgba(34,197,94,.45);transition:transform .2s,box-shadow .2s}
+  .floating-wa:hover{transform:scale(1.05);box-shadow:0 10px 28px rgba(34,197,94,.5)}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  .hero-inner>*{animation:fadeUp .65s ease both}
+  .hero-eyebrow{animation-delay:.05s}
+  .hero h1{animation-delay:.15s}
+  .hero p{animation-delay:.22s}
+  .hero-badges{animation-delay:.30s}
+
+  /* RESPONSIVE */
+  @media(max-width:960px){
+    nav{padding:0 20px}
+    .nav-links{display:none}
+    .hero{padding:120px 20px 60px}
+    .main{padding:44px 16px 60px}
+    .quick-cards{grid-template-columns:1fr}
+    .grid-main{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .form-card{padding:28px 20px}
+    .stats-bar{grid-template-columns:1fr 1fr}
+    .stat-cell{border-bottom:1px solid var(--border)}
+    footer{grid-template-columns:1fr 1fr;padding:40px 0 32px}
+    .footer-wrap{padding:40px 20px 0}
+    .footer-bottom{flex-direction:column;text-align:center}
+    .trust-strip{flex-direction:column;text-align:center;padding:24px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://drivinginternationalassociation.com" class="nav-logo">
+    <img src="https://drivinginternationalassociation.com/wp-content/uploads/2025/11/Driving-International-Logo-e1770202602474.png" alt="DIA Logo" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="https://drivinginternationalassociation.com/">Home</a></li>
+    <li><a href="https://drivinginternationalassociation.com/legal-idp-facilitation-india/">About</a></li>
+    <li><a href="https://drivinginternationalassociation.com/plans-pricing/">Plans &amp; Pricing</a></li>
+    <li><a href="https://drivinginternationalassociation.com/idp-countries/">IDP Countries</a></li>
+    <li><a href="https://drivinginternationalassociation.com/faqs/">FAQs</a></li>
+    <li><a href="https://drivinginternationalassociation.com/contact-us/" class="active">Contact</a></li>
+    <li><a href="https://drivinginternationalassociation.com/driver-license-app/" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span></span> 24/7 Global Support — We're Always Here</div>
+    <h1>Contact <em>Driving International</em><br>Association</h1>
+    <p>Questions about your IDP, application status, or documentation? Our team responds within 2 hours, every day of the week.</p>
+    <div class="hero-badges">
+      <div class="badge"><span class="badge-dot"></span> Reply in under 2 hours</div>
+      <div class="badge"><span class="badge-dot"></span> 150+ Countries Covered</div>
+      <div class="badge"><span class="badge-dot"></span> WhatsApp 24/7</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- QUICK CARDS -->
+  <div class="quick-cards">
+    <div class="qcard">
+      <div class="qcard-icon">📞</div>
+      <h3>Call Us</h3>
+      <p><a href="tel:+918810206718">+91 88102 06718</a><br><a href="tel:+66934531077">+66 93 453 1077</a></p>
+      <small>Mon–Sun · 9 AM – 9 PM IST</small>
+    </div>
+    <div class="qcard">
+      <div class="qcard-icon">✉️</div>
+      <h3>Email Us</h3>
+      <p><a href="mailto:info@drivinginternationalassociation.com">info@drivinginternationalassociation.com</a></p>
+      <small>Response within 2 business hours</small>
+    </div>
+    <div class="qcard">
+      <div class="qcard-icon">📍</div>
+      <h3>Our Office</h3>
+      <p>A-25 Guru Nanak Pura, Laxmi Nagar<br>East Delhi — 110092</p>
+      <small>India · GMT +5:30</small>
+    </div>
+  </div>
+
+  <!-- FORM + SIDEBAR -->
+  <div class="grid-main">
+
+    <div class="form-card">
+      <h2>Send Us a Message</h2>
+      <p class="form-subtitle">Fill in the details below and our team will get back to you promptly. All enquiries are fully confidential.</p>
+
+      <div class="form-row">
+        <div class="field"><label>First Name</label><input type="text" placeholder="John" /></div>
+        <div class="field"><label>Last Name</label><input type="text" placeholder="Doe" /></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Email Address</label><input type="email" placeholder="john@example.com" /></div>
+        <div class="field"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" /></div>
+      </div>
+      <div class="field">
+        <label>Inquiry Type</label>
+        <select>
+          <option value="" disabled selected>Select a topic…</option>
+          <option>IDP Application Status</option>
+          <option>Document Upload Help</option>
+          <option>Plans &amp; Pricing</option>
+          <option>Refund / Cancellation</option>
+          <option>IDP Validity Query</option>
+          <option>Partner / Affiliate Program</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Country of License Issued</label><input type="text" placeholder="e.g. India" /></div>
+      <div class="field"><label>Your Message</label><textarea placeholder="Describe your query in detail so we can assist you faster…"></textarea></div>
+
+      <button class="submit-btn" onclick="handleSubmit(event)">Send Message <span class="arrow">→</span></button>
+
+      <div class="success-msg" id="successMsg">✅ &nbsp; Your message has been sent! We'll get back to you within 2 hours.</div>
+
+      <div class="form-trust">
+        <div class="trust-item">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/></svg>
+          256-bit SSL Secured
+        </div>
+        <div class="trust-item">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Privacy Protected
+        </div>
+        <div class="trust-item">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Reply in 2 Hours
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="info-side">
+
+      <div class="info-box">
+        <h3>Instant WhatsApp Support</h3>
+        <p style="color:var(--text-muted);font-size:13.5px;line-height:1.6;margin-bottom:14px;">Get real-time help with your IDP application — fastest way to reach our support team.</p>
+        <a href="https://wa.me/66934531077" class="wa-btn" target="_blank">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.122 1.532 5.857L.057 23.882a.5.5 0 00.613.612l6.083-1.47A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-4.99-1.366l-.357-.213-3.701.895.934-3.617-.233-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          WhatsApp — +66 934 531 077
+        </a>
+      </div>
+
+      <div class="info-box">
+        <h3>Support Hours</h3>
+        <div class="hours-row"><span>Monday – Friday</span><span>9 AM – 9 PM <span class="badge-open">OPEN</span></span></div>
+        <div class="hours-row"><span>Saturday</span><span>10 AM – 6 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>10 AM – 4 PM</span></div>
+        <div class="hours-row"><span>WhatsApp</span><span>24 / 7 <span class="badge-open">ALWAYS</span></span></div>
+        <p style="font-size:11.5px;color:var(--text-muted);margin-top:12px;">All times in IST — India Standard Time</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Follow Us</h3>
+        <div class="social-row">
+          <a class="social-btn" href="https://www.facebook.com/share/1FTZ2V9vnJ/" target="_blank">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg> Facebook
+          </a>
+          <a class="social-btn" href="https://www.instagram.com/theofficial_idp" target="_blank">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram
+          </a>
+          <a class="social-btn" href="mailto:info@drivinginternationalassociation.com">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Email
+          </a>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>Visit Our Office</h3>
+        <p style="color:var(--text-muted);font-size:13.5px;line-height:1.65;margin-bottom:12px;">A-25 Guru Nanak Pura, Laxmi Nagar<br>East Delhi, PIN — 110092, India</p>
+        <div class="map-wrap">
+          <div class="map-placeholder">
+            <div style="font-size:30px">📍</div>
+            <p>Laxmi Nagar, East Delhi<br>PIN — 110092</p>
+            <a href="https://maps.google.com/?q=A-25+Guru+Nanak+Pura+Laxmi+Nagar+East+Delhi+110092" target="_blank">Open in Google Maps →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-cell"><strong>150+</strong><span>Countries Accepted</span></div>
+    <div class="stat-cell"><strong>50K+</strong><span>IDPs Issued</span></div>
+    <div class="stat-cell"><strong>&lt;2 hrs</strong><span>Avg Response Time</span></div>
+    <div class="stat-cell"><strong>24/7</strong><span>WhatsApp Support</span></div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <p><strong style="color:#fff;font-size:15px;">100% Money-Back Guarantee</strong><br>If your IDP is not accepted anywhere in the world, we issue a full refund — no questions asked. Trusted by 50,000+ international drivers.</p>
+    <a href="https://drivinginternationalassociation.com/driver-license-app/">Apply for Your IDP →</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer-wrap">
+  <footer>
+    <div class="footer-brand">
+      <img src="https://drivinginternationalassociation.com/wp-content/uploads/2025/11/Driving-International-Logo-e1770202602474.png" alt="DIA Logo" />
+      <p>A private international association providing IDP assistance and global driving documentation services. Recognised in 150+ countries worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="https://drivinginternationalassociation.com/">Home</a>
+      <a href="https://drivinginternationalassociation.com/legal-idp-facilitation-india/">About Us</a>
+      <a href="https://drivinginternationalassociation.com/plans-pricing/">Plans &amp; Pricing</a>
+      <a href="https://drivinginternationalassociation.com/idp-countries/">IDP Countries</a>
+      <a href="https://drivinginternationalassociation.com/faqs/">FAQs</a>
+    </div>
+    <div class="footer-col">
+      <h4>Apply for IDP</h4>
+      <a href="https://drivinginternationalassociation.com/driver-license-app/">Apply Online</a>
+      <a href="https://drivinginternationalassociation.com/driver-license-app/license-verify.php">Verify IDP</a>
+      <a href="https://wa.me/66934531077" target="_blank">24/7 Support</a>
+      <a href="https://drivinginternationalassociation.com/contact-us/partner-portal-complete.html">Partner Program</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="https://drivinginternationalassociation.com/privacy-security/">Privacy Policy</a>
+      <a href="https://drivinginternationalassociation.com/term-conditions/">Terms &amp; Conditions</a>
+      <a href="https://drivinginternationalassociation.com/refund-policy/">Refund Policy</a>
+      <a href="https://drivinginternationalassociation.com/legal-disclaimer/">Legal Disclaimer</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <div>© 2026 Driving International Association. All Rights Reserved. <span class="green-txt">™ Trademark Protected</span></div>
+    <div style="display:flex;gap:18px">
+      <a href="https://drivinginternationalassociation.com/privacy-security/">Privacy</a>
+      <a href="https://drivinginternationalassociation.com/term-conditions/">Terms</a>
+      <a href="https://wa.me/66934531077" style="color:var(--green)">💬 WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/66934531077" target="_blank" class="floating-wa">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.122 1.532 5.857L.057 23.882a.5.5 0 00.613.612l6.083-1.47A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-4.99-1.366l-.357-.213-3.701.895.934-3.617-.233-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+  Chat with us
+</a>
+
+<script>
+function handleSubmit(e) {
+  const btn = e.currentTarget;
+  btn.innerHTML = 'Sending…';
+  btn.disabled = true;
+  btn.style.opacity = '0.75';
+  setTimeout(() => {
+    btn.innerHTML = 'Message Sent ✓';
+    btn.style.background = 'linear-gradient(135deg,#16a34a,#22c55e)';
+    btn.style.opacity = '1';
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'flex';
+    msg.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }, 1300);
+}
+</script>
+</body>
+</html>

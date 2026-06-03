@@ -19,6 +19,17 @@ const deleteCookie = (name: string) => {
   document.cookie = `${base}; domain=.${hostname}`;
 };
 
+const getCookie = (name: string) => {
+  if (typeof document === "undefined") return null;
+  const nameEQ = name + "=";
+  const ca = document.cookie.split(";");
+  for (let i = 0; i < ca.length; i++) {
+    let c = ca[i].trim();
+    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+  }
+  return null;
+};
+
 // Switch Google Translate language in-place — no page reload.
 // Tries the hidden combo select first, falls back to doGTranslate().
 function applyGoogleTranslate(lang: string, attempt = 0) {
@@ -85,13 +96,25 @@ export function LanguageTranslator() {
 
     if (language && language !== "en") {
       setCookie("googtrans", `/en/${language}`);
+      const timer = setTimeout(() => applyGoogleTranslate(language), 150);
+      return () => clearTimeout(timer);
     } else {
-      deleteCookie("googtrans");
-    }
+      const hasGoogtransCookie = !!getCookie("googtrans");
+      const isTranslated =
+        document.documentElement.classList.contains("translated-ltr") ||
+        document.documentElement.classList.contains("translated-rtl") ||
+        document.body.classList.contains("translated-ltr") ||
+        document.body.classList.contains("translated-rtl");
 
-    // Give GT a short head-start on the very first render, then apply.
-    const timer = setTimeout(() => applyGoogleTranslate(language || "en"), 150);
-    return () => clearTimeout(timer);
+      deleteCookie("googtrans");
+
+      if (hasGoogtransCookie || isTranslated) {
+        window.location.reload();
+      } else {
+        const timer = setTimeout(() => applyGoogleTranslate("en"), 150);
+        return () => clearTimeout(timer);
+      }
+    }
   }, [language, hydrated]);
 
   return (
