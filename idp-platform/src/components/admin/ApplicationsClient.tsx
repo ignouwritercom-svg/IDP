@@ -155,6 +155,11 @@ export function ApplicationsClient({
     },
   ];
 
+  // Keep selectedApp updated when applications array changes
+  const activeApp = selectedApp
+    ? applications.find((a) => a.id === selectedApp.id) || selectedApp
+    : null;
+
   return (
     <div className="space-y-6">
       {/* Header section */}
@@ -228,7 +233,7 @@ export function ApplicationsClient({
       {/* Detail Slide-over panel */}
       {selectedApp && (
         <ApplicationReviewPanel
-          application={selectedApp}
+          application={activeApp}
           onClose={() => setSelectedApp(null)}
           onRefresh={() => router.refresh()}
         />

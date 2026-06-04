@@ -41,7 +41,7 @@ export async function POST(
       const { sendApplicationApprovedEmail } = await import("@/lib/ses");
       const { generateIDPNumber } = await import("@/lib/utils");
 
-      const idpNumber = generateIDPNumber();
+      const idpNumber = application.idpNumber || generateIDPNumber();
       const qrBytes = await generateQRCode(application.id);
       const qrCodeDataUrl = `data:image/png;base64,${qrBytes.toString('base64')}`;
 
@@ -58,8 +58,9 @@ export async function POST(
         }
       }
 
-      const issueDate = new Date();
-      const expiryDate = new Date();
+      // Map application properties to ApplicationForPDF type using stable dates
+      const issueDate = application.createdAt;
+      const expiryDate = new Date(application.createdAt);
       expiryDate.setFullYear(issueDate.getFullYear() + application.validity);
 
       const appForPDF = {
@@ -89,8 +90,28 @@ export async function POST(
         profilePhotoBytes
       );
 
-      const bookletKey = `idps/${application.id}/booklet.pdf`;
-      const idCardKey = `idps/${application.id}/idcard.pdf`;
+      // Delete old files from S3 if they exist to prevent clutter
+      if (application.pdfBookletUrl) {
+        try {
+          const { deleteObject } = await import("@/lib/s3");
+          await deleteObject(application.pdfBookletUrl);
+        } catch (err) {
+          console.error("Failed to delete old booklet PDF in fallback:", err);
+        }
+      }
+      if (application.pdfIdCardUrl) {
+        try {
+          const { deleteObject } = await import("@/lib/s3");
+          await deleteObject(application.pdfIdCardUrl);
+        } catch (err) {
+          console.error("Failed to delete old idcard PDF in fallback:", err);
+        }
+      }
+
+      // Define unique S3 paths with a timestamp cache-buster
+      const timestamp = Date.now();
+      const bookletKey = `idps/${application.id}/booklet_${timestamp}.pdf`;
+      const idCardKey = `idps/${application.id}/idcard_${timestamp}.pdf`;
 
       await uploadFile(bookletKey, Buffer.from(bookletBuffer), "application/pdf");
       await uploadFile(idCardKey, Buffer.from(idCardBuffer), "application/pdf");
@@ -103,6 +124,7 @@ export async function POST(
           pdfBookletUrl: bookletKey,
           pdfIdCardUrl: idCardKey,
           status: "APPROVED",
+          pdfRegeneratedAt: application.idpNumber ? new Date() : null,
         },
       });
 

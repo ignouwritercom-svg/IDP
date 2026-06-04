@@ -43,6 +43,7 @@ model Application {
   profilePhotoUrl    String?
   pdfBookletUrl      String?
   pdfIdCardUrl       String?
+  pdfRegeneratedAt   DateTime?
   qrCode             String?
   idpNumber          String?   @unique
   couponCode         String?

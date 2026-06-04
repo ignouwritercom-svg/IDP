@@ -43,8 +43,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Application not found' }, { status: 404 });
     }
 
-    // 4. Auto-generate IDP number
-    const idpNumber = generateIDPNumber();
+    // 4. Auto-generate IDP number or reuse existing
+    const idpNumber = application.idpNumber || generateIDPNumber();
 
     // 5. Generate high-quality QR code returning Buffer
     const qrBytes = await generateQRCode(application.id);
@@ -68,9 +68,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Map application properties to ApplicationForPDF type
-    const issueDate = new Date();
-    const expiryDate = new Date();
+    // Map application properties to ApplicationForPDF type using stable dates
+    const issueDate = application.createdAt;
+    const expiryDate = new Date(application.createdAt);
     expiryDate.setFullYear(issueDate.getFullYear() + application.validity);
 
     const appForPDF: ApplicationForPDF = {
@@ -95,9 +95,28 @@ export async function POST(req: NextRequest) {
       generateIDPCard(appForPDF, qrBytes, profilePhotoBytes),
     ]);
 
-    // Define S3 paths
-    const bookletKey = `idps/${application.id}/booklet.pdf`;
-    const idCardKey = `idps/${application.id}/idcard.pdf`;
+    // Delete old files from S3 if they exist to prevent clutter
+    if (application.pdfBookletUrl) {
+      try {
+        const { deleteObject } = await import('@/lib/s3');
+        await deleteObject(application.pdfBookletUrl);
+      } catch (err) {
+        console.error('Failed to delete old booklet PDF:', err);
+      }
+    }
+    if (application.pdfIdCardUrl) {
+      try {
+        const { deleteObject } = await import('@/lib/s3');
+        await deleteObject(application.pdfIdCardUrl);
+      } catch (err) {
+        console.error('Failed to delete old idcard PDF:', err);
+      }
+    }
+
+    // Define unique S3 paths with a timestamp cache-buster
+    const timestamp = Date.now();
+    const bookletKey = `idps/${application.id}/booklet_${timestamp}.pdf`;
+    const idCardKey = `idps/${application.id}/idcard_${timestamp}.pdf`;
 
     // 8. Upload to S3
     await Promise.all([
@@ -114,6 +133,7 @@ export async function POST(req: NextRequest) {
         pdfBookletUrl: bookletKey,
         pdfIdCardUrl: idCardKey,
         status: 'APPROVED',
+        pdfRegeneratedAt: application.idpNumber ? new Date() : null,
       },
     });
 

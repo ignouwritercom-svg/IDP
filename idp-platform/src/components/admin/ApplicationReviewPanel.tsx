@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, Check, AlertCircle, Mail, FileText, Truck, ArrowRight, Loader2 } from "lucide-react";
 import Image from "next/image";
 
@@ -24,6 +24,11 @@ export function ApplicationReviewPanel({
   const [isSubmittingApproval, setIsSubmittingApproval] = useState(false);
   const [isSubmittingPdf, setIsSubmittingPdf] = useState(false);
   const [isResendingEmail, setIsResendingEmail] = useState(false);
+
+  useEffect(() => {
+    setApp(initialApp);
+    setNotes(initialApp.adminNotes || "");
+  }, [initialApp]);
 
   // Re-upload state
   const [isReuploading, setIsReuploading] = useState(false);
@@ -431,24 +436,32 @@ export function ApplicationReviewPanel({
                     </button>
 
                     {app.pdfBookletUrl && (
-                      <div className="grid grid-cols-2 gap-2 mt-1">
-                        <a
-                          href={getMediaUrl(app.pdfBookletUrl)}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center justify-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white rounded-xl py-2.5 font-black text-[10px] transition-all bg-white"
-                        >
-                          <FileText className="w-3.5 h-3.5" /> View Booklet
-                        </a>
-                        <a
-                          href={getMediaUrl(app.pdfIdCardUrl)}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center justify-center gap-1.5 border-2 border-blue text-blue hover:bg-blue hover:text-white rounded-xl py-2.5 font-black text-[10px] transition-all bg-white"
-                        >
-                          <FileText className="w-3.5 h-3.5" /> View ID Card
-                        </a>
-                      </div>
+                      <>
+                        <div className="grid grid-cols-2 gap-2 mt-1">
+                          <a
+                            href={getMediaUrl(app.pdfBookletUrl)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center justify-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white rounded-xl py-2.5 font-black text-[10px] transition-all bg-white"
+                          >
+                            <FileText className="w-3.5 h-3.5" /> View Booklet
+                          </a>
+                          <a
+                            href={getMediaUrl(app.pdfIdCardUrl)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center justify-center gap-1.5 border-2 border-blue text-blue hover:bg-blue hover:text-white rounded-xl py-2.5 font-black text-[10px] transition-all bg-white"
+                          >
+                            <FileText className="w-3.5 h-3.5" /> View ID Card
+                          </a>
+                        </div>
+                        {app.pdfRegeneratedAt && (
+                          <div className="text-[9px] text-orange-600 font-black text-center mt-2 bg-orange-50 border border-orange-200 rounded-xl py-2 px-2.5">
+                            🔄 PDFs last regenerated on:<br />
+                            {new Date(app.pdfRegeneratedAt).toLocaleString()}
+                          </div>
+                        )}
+                      </>
                     )}
 
                     <div className="border-t border-border-custom pt-3 space-y-1.5">
