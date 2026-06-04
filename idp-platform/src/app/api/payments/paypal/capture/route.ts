@@ -47,6 +47,7 @@ export async function POST(req: NextRequest) {
 
   // Get or create user record
   let userIdToLink = '';
+  let plainPassword: string | null = null;
   if (userId) {
     let user = await prisma.user.findUnique({ where: { clerkId: userId } });
     if (!user) {
@@ -61,6 +62,7 @@ export async function POST(req: NextRequest) {
       });
     }
     userIdToLink = user.id;
+    plainPassword = user.plainPassword;
   } else {
     const guestUser = await getOrCreateGuestUser({
       email: applicationData.email,
@@ -69,6 +71,7 @@ export async function POST(req: NextRequest) {
       country: applicationData.country,
     });
     userIdToLink = guestUser.userId;
+    plainPassword = guestUser.generatedPassword || null;
   }
 
   const application = await prisma.application.create({
@@ -127,7 +130,7 @@ export async function POST(req: NextRequest) {
     await sendEmail(
       applicationData.email,
       `Your IDP Application #${application.id.slice(-8).toUpperCase()} — Payment Confirmed ✅`,
-      applicationConfirmationEmail({ ...applicationData, id: application.id })
+      applicationConfirmationEmail({ ...applicationData, id: application.id, password: plainPassword })
     );
   } catch (err) {
     console.error('Email send failed:', err);

@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@clerk/nextjs/server';
 import { z } from 'zod';
 import { createOrder } from '@/lib/razorpay';
 import { BASE_PRICES } from '@/config/pricing';
@@ -13,9 +12,6 @@ const schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const { userId } = await auth();
-  if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
   const body = await req.json();
   const parsed = schema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
@@ -24,16 +20,26 @@ export async function POST(req: NextRequest) {
   const baseAmount = BASE_PRICES[productType][validity];
   const finalAmount = Math.max(0, baseAmount - discountAmount);
 
-  // Razorpay test accounts created in India do not have international card payments enabled by default,
-  // causing USD payments to fail during local testing. We map USD to INR for test transactions.
+  // Razorpay test accounts created in India cannot process USD payments.
+  // In test mode: we convert USD → INR (approximate rate) so the modal shows
+  // a realistic rupee figure. With LIVE keys this block is skipped entirely
+  // and the customer is charged the exact USD amount they see on screen.
   const isTestKey = process.env.RAZORPAY_KEY_ID?.startsWith('rzp_test_');
-  const gatewayCurrency = (currency === 'USD' && isTestKey) ? 'INR' : currency;
+  let gatewayCurrency = currency;
+  let gatewayAmount = finalAmount;
 
-  const order = await createOrder(finalAmount, gatewayCurrency, `IDP-${Date.now()}`);
+  if (currency === 'USD' && isTestKey) {
+    gatewayCurrency = 'INR';
+    // Use a fixed approximate conversion rate for test only
+    const USD_TO_INR = 84;
+    gatewayAmount = Math.round(finalAmount * USD_TO_INR);
+  }
+
+  const order = await createOrder(gatewayAmount, gatewayCurrency, `IDP-${Date.now()}`);
 
   return NextResponse.json({
     orderId: order.id,
-    amount: finalAmount,
+    amount: gatewayAmount,
     currency: gatewayCurrency,
     keyId: process.env.RAZORPAY_KEY_ID,
   });

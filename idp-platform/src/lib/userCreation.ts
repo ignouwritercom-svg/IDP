@@ -15,6 +15,7 @@ export function generateRandomPassword(): string {
 interface CreateGuestUserResult {
   userId: string;
   clerkId: string;
+  generatedPassword?: string | null;
 }
 
 export async function getOrCreateGuestUser(applicationData: {
@@ -25,13 +26,27 @@ export async function getOrCreateGuestUser(applicationData: {
 }): Promise<CreateGuestUserResult> {
   const { email, fullName, phone, country } = applicationData;
 
+  console.log(`[userCreation] Processing guest user for: ${email}`);
+
   // 1. Check if user already exists in local database
-  let dbUser = await prisma.user.findUnique({
-    where: { email },
-  });
+  let dbUser = await prisma.user.findUnique({ where: { email } });
 
   if (dbUser) {
-    return { userId: dbUser.id, clerkId: dbUser.clerkId };
+    console.log(`[userCreation] Existing user found in DB: ${dbUser.id}`);
+    // User already exists — re-send credentials if we have a stored password
+    if (dbUser.plainPassword) {
+      try {
+        await sendEmail(
+          email,
+          "Your Account Credentials 🔑 | Driving International Association",
+          userCredentialsEmail(email, dbUser.plainPassword)
+        );
+        console.log(`[userCreation] Re-sent credentials email to ${email}`);
+      } catch (emailErr) {
+        console.error("[userCreation] Failed to re-send credentials email:", emailErr);
+      }
+    }
+    return { userId: dbUser.id, clerkId: dbUser.clerkId, generatedPassword: dbUser.plainPassword };
   }
 
   // 2. Check if user already exists in Clerk
@@ -42,10 +57,12 @@ export async function getOrCreateGuestUser(applicationData: {
 
   if (list.data && list.data.length > 0) {
     clerkId = list.data[0].id;
+    console.log(`[userCreation] Found existing Clerk user: ${clerkId}`);
   } else {
     // 3. Create user programmatically in Clerk
     generatedPassword = generateRandomPassword();
-    
+    console.log(`[userCreation] Creating new Clerk user with generated password`);
+
     const nameParts = fullName.trim().split(/\s+/);
     const firstName = nameParts[0] || "User";
     const lastName = nameParts.slice(1).join(" ") || " ";
@@ -58,6 +75,7 @@ export async function getOrCreateGuestUser(applicationData: {
       publicMetadata: { role: "user" },
     });
     clerkId = newClerkUser.id;
+    console.log(`[userCreation] Created Clerk user: ${clerkId}`);
   }
 
   // 4. Create User record in Prisma
@@ -71,6 +89,7 @@ export async function getOrCreateGuestUser(applicationData: {
       plainPassword: generatedPassword || null,
     },
   });
+  console.log(`[userCreation] Created DB user: ${dbUser.id}`);
 
   // 5. Send credentials email if we generated a password
   if (generatedPassword) {
@@ -80,11 +99,13 @@ export async function getOrCreateGuestUser(applicationData: {
         "Your Account Credentials 🔑 | Driving International Association",
         userCredentialsEmail(email, generatedPassword)
       );
-      console.log(`Credentials email sent to ${email}`);
+      console.log(`[userCreation] Credentials email sent to ${email}`);
     } catch (emailErr) {
-      console.error("Failed to send credentials email:", emailErr);
+      console.error("[userCreation] Failed to send credentials email:", emailErr);
     }
+  } else {
+    console.warn(`[userCreation] No password generated — credentials email skipped for ${email}`);
   }
 
-  return { userId: dbUser.id, clerkId };
+  return { userId: dbUser.id, clerkId, generatedPassword: generatedPassword || null };
 }

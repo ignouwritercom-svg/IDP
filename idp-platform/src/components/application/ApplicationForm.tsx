@@ -1,58 +1,208 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { useCartStore } from "@/store/cartStore";
-import { BASE_PRICES } from "@/config/pricing";
-import { DocumentUploader } from "./DocumentUploader";
-import { Check, ChevronRight, ShieldCheck, Package, Smartphone } from "lucide-react";
+import { Check, ChevronRight, ShieldCheck, HelpCircle, ArrowRight, ArrowLeft } from "lucide-react";
+
+// Pricing Configs
+const USD_PRICES = {
+  DIGITAL: { 1: 21, 2: 26, 3: 32 },
+  NFC_KIT: { 1: 32, 2: 37, 3: 42 },
+} as const;
+
+const INR_PRICES = {
+  DIGITAL: { 1: 1999, 2: 2499, 3: 2999 },
+  NFC_KIT: { 1: 2999, 2: 3499, 3: 3999 },
+} as const;
+
+const FALLBACK_COUNTRIES = [
+  { name: "India", flag: "🇮🇳" },
+  { name: "Belize", flag: "🇧🇿" },
+  { name: "United States", flag: "🇺🇸" },
+  { name: "United Kingdom", flag: "🇬🇧" },
+  { name: "Canada", flag: "🇨🇦" },
+  { name: "Australia", flag: "🇦🇺" },
+  { name: "Germany", flag: "🇩🇪" },
+  { name: "France", flag: "🇫🇷" },
+  { name: "Spain", flag: "🇪🇸" },
+  { name: "United Arab Emirates", flag: "🇦🇪" },
+  { name: "Thailand", flag: "🇹🇭" },
+  { name: "Singapore", flag: "🇸🇬" },
+  { name: "Malaysia", flag: "🇲🇾" },
+  { name: "Indonesia", flag: "🇮🇩" },
+  { name: "Saudi Arabia", flag: "🇸🇦" },
+  { name: "Qatar", flag: "🇶🇦" },
+  { name: "Oman", flag: "🇴🇲" },
+  { name: "Kuwait", flag: "🇰🇼" },
+  { name: "Bahrain", flag: "🇧🇭" },
+  { name: "Sri Lanka", flag: "🇱🇰" },
+  { name: "Nepal", flag: "🇳🇵" },
+  { name: "Bangladesh", flag: "🇧🇩" },
+];
+
+const LICENSE_CLASSES = [
+  { code: "A", label: "A — Motorcycle", desc: "Two-wheelers, scooters" },
+  { code: "B", label: "B — Car", desc: "Passenger car, up to 8 seats" },
+  { code: "C", label: "C — Truck", desc: "Vehicle over 3500 kg" },
+  { code: "D", label: "D — Bus", desc: "Vehicle over 8 seats" },
+  { code: "E", label: "E — Trailer", desc: "Vehicle with trailer" },
+];
+
+const PHONE_CODES = [
+  { code: "+91", country: "IN", flag: "🇮🇳" },
+  { code: "+1", country: "US/CA", flag: "🇺🇸" },
+  { code: "+44", country: "UK", flag: "🇬🇧" },
+  { code: "+61", country: "AU", flag: "🇦🇺" },
+  { code: "+971", country: "AE", flag: "🇦🇪" },
+  { code: "+66", country: "TH", flag: "🇹🇭" },
+  { code: "+65", country: "SG", flag: "🇸🇬" },
+  { code: "+966", country: "SA", flag: "🇸🇦" },
+  { code: "+33", country: "FR", flag: "🇫🇷" },
+  { code: "+49", country: "DE", flag: "🇩🇪" },
+  { code: "+34", country: "ES", flag: "🇪🇸" },
+];
+
+// Zod schemas
+const personalSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  phoneCode: z.string().min(1, "Phone code is required"),
+  phone: z.string().min(7, "Phone number is too short"),
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().optional(),
+  parentName: z.string().optional(),
+  dob: z.string().refine((d) => {
+    const date = new Date(d);
+    const today = new Date();
+    const age = today.getFullYear() - date.getFullYear();
+    return age >= 18;
+  }, "You must be at least 18 years old"),
+  sex: z.string().min(1, "Sex is required"),
+  countryOfBirth: z.string().min(1, "Country of birth is required"),
+  countryOfResidence: z.string().min(1, "Country of residence is required"),
+  licenseNumber: z.string().optional(),
+  licenseClass: z.array(z.string()).min(1, "Select at least one vehicle category"),
+  // Shipping details
+  streetAddress: z.string().optional(),
+  city: z.string().optional(),
+  state: z.string().optional(),
+  zipCode: z.string().optional(),
+  shippingCountry: z.string().optional(),
+});
+
+type PersonalForm = z.infer<typeof personalSchema>;
 
 // ── STEP INDICATOR ─────────────────────────────────────────────────────────
-const STEPS = ["Select Product", "Personal Details", "Payment", "Upload Documents"];
-
 function StepIndicator({ current }: { current: number }) {
   return (
-    <div className="flex items-center justify-between mb-10">
-      {STEPS.map((step, i) => (
-        <div key={step} className="flex items-center flex-1">
-          <div className="flex flex-col items-center">
-            <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center font-sora font-black text-sm transition-all ${
-                i < current
-                  ? "bg-green text-white"
-                  : i === current
-                  ? "bg-navy text-white ring-4 ring-navy/20"
-                  : "bg-gray-100 text-muted"
-              }`}
-            >
-              {i < current ? <Check className="w-4 h-4" /> : i + 1}
-            </div>
-            <span className={`text-[10px] font-bold mt-1.5 text-center hidden sm:block ${i === current ? "text-navy" : "text-muted"}`}>
-              {step}
-            </span>
-          </div>
-          {i < STEPS.length - 1 && (
-            <div className={`flex-1 h-0.5 mx-2 ${i < current ? "bg-green" : "bg-gray-200"}`} />
-          )}
+    <div className="flex items-center justify-center gap-4 mb-8">
+      {/* Step 1 */}
+      <div className="flex items-center gap-2">
+        <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+          current > 0 ? "bg-[#22c55e] text-white" : current === 0 ? "bg-blue text-white ring-4 ring-blue/20" : "bg-slate-200 text-slate-500"
+        }`}>
+          {current > 0 ? "✓" : "1"}
         </div>
-      ))}
+        <span className={`text-xs font-black ${current === 0 ? "text-navy" : "text-slate-400"}`}>Start</span>
+      </div>
+
+      <div className={`w-12 h-0.5 transition-all ${current > 0 ? "bg-[#22c55e]" : "bg-slate-200"}`} />
+
+      {/* Step 2 */}
+      <div className="flex items-center gap-2">
+        <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+          current > 1 ? "bg-[#22c55e] text-white" : current === 1 ? "bg-blue text-white ring-4 ring-blue/20" : "bg-slate-200 text-slate-500"
+        }`}>
+          {current > 1 ? "✓" : "2"}
+        </div>
+        <span className={`text-xs font-black ${current === 1 ? "text-navy" : "text-slate-400"}`}>Driver Info</span>
+      </div>
+
+      <div className={`w-12 h-0.5 transition-all ${current > 1 ? "bg-[#22c55e]" : "bg-slate-200"}`} />
+
+      {/* Step 3 */}
+      <div className="flex items-center gap-2">
+        <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+          current === 2 ? "bg-blue text-white ring-4 ring-blue/20" : "bg-slate-200 text-slate-500"
+        }`}>
+          3
+        </div>
+        <span className={`text-xs font-black ${current === 2 ? "text-navy" : "text-slate-400"}`}>Payment</span>
+      </div>
     </div>
   );
 }
 
-// ── STEP 1: PRODUCT SELECTOR ─────────────────────────────────────────────
-function Step1({ onNext }: { onNext: () => void }) {
-  const { productType, validity, setProduct, setValidity, couponCode, discount, setAmounts, setCoupon } = useCartStore();
-  const [couponInput, setCouponInput] = useState(couponCode || "");
+// ── MINI HEADER ────────────────────────────────────────────────────────────
+function MiniHeader() {
+  return (
+    <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+      <div className="flex items-center gap-2">
+        <div className="w-8 h-8 bg-blue rounded-lg flex items-center justify-center text-white font-bold text-lg">D</div>
+        <span className="font-sora font-black text-xs text-navy leading-tight">
+          Driving International<br /><span className="text-blue">Association</span>
+        </span>
+      </div>
+      <div className="flex items-center gap-1.5 bg-green-50 border border-green-200 px-3 py-1 rounded-full text-[10px] font-black text-green-700">
+        <span className="w-1.5 h-1.5 rounded-full bg-green animate-pulse" />
+        24/7 Support
+      </div>
+    </div>
+  );
+}
+
+// ── STEP 1: START ──────────────────────────────────────────────────────────
+function Step1({
+  countries,
+  onNext,
+  issuingCountry,
+  setIssuingCountry,
+  destinationCountry,
+  setDestinationCountry,
+}: {
+  countries: any[];
+  onNext: () => void;
+  issuingCountry: string;
+  setIssuingCountry: (c: string) => void;
+  destinationCountry: string;
+  setDestinationCountry: (c: string) => void;
+}) {
+  const { productType, validity, setProduct, setValidity, discount, setAmounts, currency, setCoupon } = useCartStore();
+  const [couponInput, setCouponInput] = useState("");
   const [couponStatus, setCouponStatus] = useState<"idle" | "valid" | "invalid">("idle");
   const [couponMsg, setCouponMsg] = useState("");
 
-  const basePrice = productType && validity ? BASE_PRICES[productType][validity] : 0;
+  const currentYear = new Date().getFullYear();
+
+  // Set default product and validity on mount if not set
+  useEffect(() => {
+    if (!productType) setProduct("NFC_KIT");
+    if (!validity) setValidity(1);
+  }, []);
+
+  const prices = currency === "INR" ? INR_PRICES : USD_PRICES;
+  const activeProduct = productType || "NFC_KIT";
+  const activeValidity = validity || 1;
+  const basePrice = prices[activeProduct][activeValidity];
   const finalPrice = Math.max(0, basePrice - discount);
+
+  useEffect(() => {
+    setAmounts(basePrice, finalPrice, currency);
+  }, [productType, validity, discount, currency]);
+
+  const handleCurrencyChange = (newCurrency: string) => {
+    setCoupon(null, 0); // Reset coupon to avoid conflicts
+    setCouponStatus("idle");
+    setCouponMsg("");
+    setCouponInput("");
+    const newPrices = newCurrency === "INR" ? INR_PRICES : USD_PRICES;
+    const base = newPrices[activeProduct][activeValidity];
+    setAmounts(base, base, newCurrency);
+  };
 
   const applyCoupon = async () => {
     if (!couponInput.trim()) return;
@@ -62,7 +212,7 @@ function Step1({ onNext }: { onNext: () => void }) {
       const disc = data.discountType === "PERCENT" ? (basePrice * data.discountValue) / 100 : data.discountValue;
       setCoupon(couponInput.toUpperCase(), disc);
       setCouponStatus("valid");
-      setCouponMsg(`Coupon applied! ${data.discountType === "PERCENT" ? data.discountValue + "% off" : "$" + data.discountValue + " off"}`);
+      setCouponMsg(`Coupon applied! ${data.discountType === "PERCENT" ? data.discountValue + "% off" : (currency === "INR" ? "₹" : "$") + data.discountValue + " off"}`);
     } else {
       setCoupon(null, 0);
       setCouponStatus("invalid");
@@ -70,242 +220,604 @@ function Step1({ onNext }: { onNext: () => void }) {
     }
   };
 
-  const canProceed = productType && validity;
+  const destCountryObj = countries.find((c) => c.name === destinationCountry);
+  const requiresPhysical = destCountryObj?.requiresPhysical || false;
 
   return (
-    <div className="space-y-8">
-      {/* Product Cards */}
+    <div className="space-y-6">
+      {/* Order Summary Box */}
+      <div className="bg-[#fef8e6] border border-[#f5dca0] rounded-2xl px-5 py-3 flex items-center justify-between text-xs font-bold text-navy">
+        <div className="space-y-0.5">
+          <div className="text-[10px] text-muted uppercase">Order Summary</div>
+          <div>{activeValidity} Year — {activeProduct === "NFC_KIT" ? "Print + Digital IDP" : "Digital IDP Only"}</div>
+        </div>
+        <div className="text-base font-black text-blue">
+          {currency === "INR" ? "₹" : "$"}{finalPrice}
+        </div>
+      </div>
+
+      {/* Currency & Region Selector */}
+      <div className="flex gap-2 justify-center bg-slate-100 p-1 rounded-xl max-w-[240px] mx-auto">
+        <button
+          type="button"
+          onClick={() => handleCurrencyChange("INR")}
+          className={`flex-1 py-1.5 rounded-lg text-xs font-black transition-colors ${
+            currency === "INR" ? "bg-white text-navy shadow-sm" : "text-muted hover:text-navy"
+          }`}
+        >
+          🇮🇳 INR (₹)
+        </button>
+        <button
+          type="button"
+          onClick={() => handleCurrencyChange("USD")}
+          className={`flex-1 py-1.5 rounded-lg text-xs font-black transition-colors ${
+            currency === "USD" ? "bg-white text-navy shadow-sm" : "text-muted hover:text-navy"
+          }`}
+        >
+          🇺🇸 USD ($)
+        </button>
+      </div>
+
+      <div className="space-y-4">
+        <h2 className="font-sora font-black text-navy text-xl text-center">Start Your Application</h2>
+        <p className="text-muted text-xs text-center max-w-sm mx-auto">Apply online, get verified in minutes, and receive your permit wherever you are.</p>
+      </div>
+
+      {/* Issuing Country Dropdown */}
       <div>
-        <h3 className="font-sora font-black text-navy text-lg mb-4">Choose Your Product</h3>
-        <div className="grid md:grid-cols-2 gap-4">
-          {[
-            { type: "NFC_KIT" as const, icon: Package, title: "NFC Smart Kit", badge: "⭐ Most Popular", includes: ["Physical IDP booklet", "NFC smart card", "QR verification", "Digital PDF copy", "5–7 day delivery"], note: "Accepted in ALL countries including Physical-only" },
-            { type: "DIGITAL" as const, icon: Smartphone, title: "Digital IDP", badge: "⚡ Instant", includes: ["Digital PDF copy", "QR verification", "Email delivery 2–4hrs"], note: "NOT valid in countries requiring physical only (e.g. Thailand, UAE, Spain)" },
-          ].map(({ type, icon: Icon, title, badge, includes, note }) => (
-            <div
-              key={type}
-              onClick={() => setProduct(type)}
-              className={`border-2 rounded-2xl p-5 cursor-pointer transition-all ${
-                productType === type ? "border-blue bg-blue/5 shadow-lg shadow-blue/10" : "border-border-custom hover:border-blue/50"
+        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Which country issued your license?</label>
+        <select
+          value={issuingCountry}
+          onChange={(e) => setIssuingCountry(e.target.value)}
+          className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
+        >
+          {countries.map((c) => (
+            <option key={c.id || c.name} value={c.name}>
+              {c.flag} {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Destination Country Dropdown */}
+      <div>
+        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Select Destination Country</label>
+        <select
+          value={destinationCountry}
+          onChange={(e) => setDestinationCountry(e.target.value)}
+          className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
+        >
+          {countries.map((c) => (
+            <option key={c.id || c.name} value={c.name}>
+              {c.flag} {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Country Specific Validity Warning / Description */}
+      <div className={`p-4 rounded-xl text-xs font-bold ${requiresPhysical ? "bg-orange-50 border border-orange-200 text-orange-800" : "bg-blue/5 border border-blue/10 text-navy"}`}>
+        {requiresPhysical ? (
+          <div>
+            ⚠️ <strong>{destinationCountry}</strong> requires a PHYSICAL printed IDP booklet. A digital-only permit will NOT be accepted.
+          </div>
+        ) : (
+          <div>
+            🌐 <strong>{destinationCountry}</strong>: Printed + Digital IDP ({activeValidity} Year validity) or Digital-only format available. Accepted in 189+ countries.
+          </div>
+        )}
+      </div>
+
+      {/* Permit Validity Selector */}
+      <div>
+        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Permit Validity</label>
+        <div className="grid grid-cols-3 gap-3">
+          {([1, 2, 3] as const).map((yr) => (
+            <button
+              key={yr}
+              type="button"
+              onClick={() => setValidity(yr)}
+              className={`border-2 rounded-xl p-4 text-center font-sora font-black transition-all ${
+                activeValidity === yr ? "border-blue bg-blue/5 text-blue ring-2 ring-blue/10" : "border-border-custom hover:border-blue text-navy bg-white"
               }`}
             >
-              <div className="flex items-start justify-between mb-3">
-                <div className={`p-2 rounded-xl ${productType === type ? "bg-blue text-white" : "bg-gray-100 text-muted"}`}>
-                  <Icon className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-black text-blue bg-blue/10 px-2 py-0.5 rounded-full">{badge}</span>
-              </div>
-              <h4 className="font-sora font-black text-navy text-base mb-1">{title}</h4>
-              {validity && <div className="font-sora font-black text-2xl text-blue mb-2">${BASE_PRICES[type][validity]}</div>}
-              <ul className="space-y-1 mb-3">
-                {includes.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-xs text-text-custom">
-                    <Check className="w-3 h-3 text-green shrink-0" /> {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="text-[10px] text-muted italic border-t border-border-custom pt-2">{note}</p>
-            </div>
+              <div className="text-lg">{yr} Year{yr > 1 ? "s" : ""}</div>
+              <div className="text-[10px] text-muted mt-0.5">expires {currentYear + yr}</div>
+            </button>
           ))}
         </div>
       </div>
 
-      {/* Validity Selector */}
-      {productType && (
+      {/* Permit Type Selector */}
+      <div>
+        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-3">Choose Your Permit Type</label>
+        <div className="grid md:grid-cols-2 gap-4">
+          {/* NFC Kit */}
+          <div
+            onClick={() => setProduct("NFC_KIT")}
+            className={`border-2 rounded-2xl p-5 cursor-pointer relative transition-all bg-white ${
+              activeProduct === "NFC_KIT" ? "border-blue bg-blue/5 shadow-lg" : "border-border-custom hover:border-blue/50"
+            }`}
+          >
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-navy text-[9px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+              ⭐ Best Value
+            </div>
+            <div className="flex items-center justify-between mb-3 mt-2">
+              <span className="font-sora font-black text-navy text-sm">NFC Smart Kit — Print + Digital</span>
+              <span className="font-sora font-black text-blue text-base">
+                {currency === "INR" ? "₹" : "$"}{prices.NFC_KIT[activeValidity]}
+              </span>
+            </div>
+            <ul className="space-y-1.5 text-[11px] text-slate-600">
+              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Physical NFC card + IDP Booklet</li>
+              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Required for UAE, USA, Thailand, Spain</li>
+              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> NFC Tap to Verify - Live QR Code</li>
+              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Instant digital + physical kit in 5–7 days</li>
+            </ul>
+          </div>
+
+          {/* Digital Only */}
+          <div
+            onClick={() => {
+              if (requiresPhysical) {
+                alert(`${destinationCountry} requires a physical permit. We highly recommend selecting the NFC Smart Kit.`);
+              }
+              setProduct("DIGITAL");
+            }}
+            className={`border-2 rounded-2xl p-5 cursor-pointer transition-all bg-white ${
+              activeProduct === "DIGITAL" ? "border-blue bg-blue/5 shadow-lg" : "border-border-custom hover:border-blue/50"
+            }`}
+          >
+            <div className="flex items-center justify-between mb-3 mt-2">
+              <span className="font-sora font-black text-navy text-sm">Digital IDP Only</span>
+              <span className="font-sora font-black text-blue text-base">
+                {currency === "INR" ? "₹" : "$"}{prices.DIGITAL[activeValidity]}
+              </span>
+            </div>
+            <ul className="space-y-1.5 text-[11px] text-slate-600">
+              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Instant email delivery</li>
+              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Digital IDP booklet (multiple languages)</li>
+              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Digital English ID card included</li>
+              <li className="flex items-center gap-1.5 text-red-500 font-bold"><Check className="w-3.5 h-3.5 text-red-500 shrink-0" /> ⚠️ Not valid alone in UAE, Spain, Thailand</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Coupon Field */}
+      <div>
+        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Coupon Code</label>
+        <div className="flex gap-2">
+          <input
+            value={couponInput}
+            onChange={(e) => { setCouponInput(e.target.value.toUpperCase()); setCouponStatus("idle"); }}
+            placeholder="Enter coupon code..."
+            className="flex-1 border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+          />
+          <button onClick={applyCoupon} className="btn-secondary px-5 py-2 text-xs">Apply</button>
+        </div>
+        {couponStatus === "valid" && <p className="text-green-600 text-[11px] font-bold mt-1.5">✓ {couponMsg}</p>}
+        {couponStatus === "invalid" && <p className="text-red-500 text-[11px] font-bold mt-1.5">✗ {couponMsg}</p>}
+      </div>
+
+      {/* Submit Button */}
+      <button
+        onClick={onNext}
+        className="btn-primary w-full py-4 text-sm font-black flex items-center justify-center gap-2 hover:scale-[1.01] transition-transform"
+      >
+        Continue <ChevronRight className="w-4 h-4" />
+      </button>
+
+      {/* Trust & Badges */}
+      <div className="border-t border-slate-100 pt-6 space-y-4">
+        <div className="grid grid-cols-3 gap-2 text-center text-navy font-sora font-black">
+          <div>
+            <div className="text-base text-blue">189+</div>
+            <div className="text-[9px] text-muted uppercase">Countries Covered</div>
+          </div>
+          <div>
+            <div className="text-base text-blue">8min</div>
+            <div className="text-[9px] text-muted uppercase">Application Time</div>
+          </div>
+          <div>
+            <div className="text-base text-blue">3yr</div>
+            <div className="text-[9px] text-muted uppercase">Max Validity</div>
+          </div>
+        </div>
+
+        {/* Brand Logos mock */}
+        <div className="flex items-center justify-center gap-3 opacity-60 grayscale hover:grayscale-0 transition-all py-1.5 border-y border-slate-100 text-[10px] font-black text-slate-500">
+          <span>Enterprise</span><span>|</span><span>Hertz</span><span>|</span><span>Avis</span><span>|</span><span>Budget</span><span>|</span><span>Sixt</span>
+        </div>
+
+        {/* Security badges */}
+        <div className="flex items-center justify-center gap-2.5 text-[9px] font-bold text-muted">
+          <span className="bg-slate-150 px-2 py-1 rounded">🔒 SSL Secure</span>
+          <span className="bg-slate-150 px-2 py-1 rounded">🛡️ GDPR</span>
+          <span className="bg-slate-150 px-2 py-1 rounded">💳 PCI DSS</span>
+          <span className="bg-slate-150 px-2 py-1 rounded">⭐ 50K+ Drivers</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── STEP 2: DRIVER INFO ────────────────────────────────────────────────────
+function Step2({
+  countries,
+  onNext,
+  onBack,
+  savedData,
+}: {
+  countries: any[];
+  onNext: (data: PersonalForm) => void;
+  onBack: () => void;
+  savedData?: Partial<PersonalForm>;
+}) {
+  const { productType } = useCartStore();
+  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<PersonalForm>({
+    resolver: zodResolver(personalSchema),
+    defaultValues: {
+      phoneCode: "+91",
+      sex: "Male",
+      licenseClass: ["B"],
+      ...savedData,
+    },
+  });
+
+  const watchSex = watch("sex");
+  const watchLicenseClass = watch("licenseClass") || [];
+  const watchPhoneCode = watch("phoneCode");
+
+  const handleClassToggle = (code: string) => {
+    const current = [...watchLicenseClass];
+    const index = current.indexOf(code);
+    if (index > -1) {
+      if (current.length > 1) {
+        current.splice(index, 1);
+      }
+    } else {
+      current.push(code);
+    }
+    setValue("licenseClass", current);
+  };
+
+  const onSubmitForm = (data: PersonalForm) => {
+    // If NFC Kit, shipping details are required
+    if (productType === "NFC_KIT") {
+      if (!data.streetAddress || !data.city || !data.state || !data.zipCode || !data.shippingCountry) {
+        alert("Please complete all shipping address fields for the NFC Smart Kit delivery.");
+        return;
+      }
+    }
+    onNext(data);
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmitForm)} className="space-y-5">
+      <div className="space-y-1">
+        <h2 className="font-sora font-black text-navy text-xl">Driver Information</h2>
+        <p className="text-muted text-xs">Make sure information matches your driver&apos;s license exactly.</p>
+      </div>
+
+      {/* Email */}
+      <div>
+        <label className="block text-[10px] font-black text-navy uppercase mb-1">Email Address *</label>
+        <input
+          {...register("email")}
+          type="email"
+          placeholder="your.email@example.com"
+          className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+        />
+        <p className="text-[10px] text-muted mt-1">* Your digital IDP and login credentials will be sent here.</p>
+        {errors.email && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.email.message}</p>}
+      </div>
+
+      {/* Phone with custom code selector */}
+      <div>
+        <label className="block text-[10px] font-black text-navy uppercase mb-1">Mobile / WhatsApp (Optional)</label>
+        <div className="flex gap-2">
+          <select
+            {...register("phoneCode")}
+            className="border border-border-custom rounded-xl px-3 py-2.5 text-xs font-bold text-navy outline-none bg-white focus:border-blue"
+          >
+            {PHONE_CODES.map((p) => (
+              <option key={p.code} value={p.code}>
+                {p.flag} {p.code}
+              </option>
+            ))}
+          </select>
+          <input
+            {...register("phone")}
+            type="tel"
+            placeholder=""
+            className="flex-1 border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+          />
+        </div>
+        <p className="text-[10px] text-muted mt-1">For delivery updates and WhatsApp support.</p>
+        {errors.phone && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.phone.message}</p>}
+      </div>
+
+      {/* Name Grid */}
+      <div className="grid md:grid-cols-2 gap-4">
         <div>
-          <h3 className="font-sora font-black text-navy text-lg mb-4">Select Validity Period</h3>
-          <div className="grid grid-cols-3 gap-3">
-            {([1, 2, 3] as const).map((yr) => (
+          <label className="block text-[10px] font-black text-navy uppercase mb-1">First Name *</label>
+          <input
+            {...register("firstName")}
+            placeholder=""
+            className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+          />
+          {errors.firstName && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.firstName.message}</p>}
+        </div>
+        <div>
+          <label className="block text-[10px] font-black text-navy uppercase mb-1">Last Name</label>
+          <input
+            {...register("lastName")}
+            placeholder=""
+            className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+          />
+        </div>
+      </div>
+
+      {/* Parent Name */}
+      <div>
+        <label className="block text-[10px] font-black text-navy uppercase mb-1">Parent / Guardian Name (Optional)</label>
+        <input
+          {...register("parentName")}
+          placeholder="As required for official IDP records"
+          className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+        />
+      </div>
+
+      {/* DOB & Sex */}
+      <div className="grid md:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-[10px] font-black text-navy uppercase mb-1">Date of Birth *</label>
+          <input
+            {...register("dob")}
+            type="date"
+            className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+          />
+          {errors.dob && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.dob.message}</p>}
+        </div>
+
+        <div>
+          <label className="block text-[10px] font-black text-navy uppercase mb-1">Sex *</label>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { value: "Male", label: "👨 Male" },
+              { value: "Female", label: "👩 Female" },
+              { value: "Other", label: "⚧ Other" },
+            ].map((opt) => (
               <button
-                key={yr}
-                onClick={() => { setValidity(yr); if (productType) setAmounts(BASE_PRICES[productType][yr], BASE_PRICES[productType][yr] - discount, "USD"); }}
-                className={`border-2 rounded-xl p-4 text-center font-sora font-black transition-all ${
-                  validity === yr ? "border-blue bg-blue text-white" : "border-border-custom hover:border-blue text-navy"
+                key={opt.value}
+                type="button"
+                onClick={() => setValue("sex", opt.value)}
+                className={`border rounded-xl py-2.5 text-center font-bold text-xs transition-all ${
+                  watchSex === opt.value
+                    ? "border-blue bg-blue/5 text-blue ring-2 ring-blue/10"
+                    : "border-border-custom hover:border-blue text-navy bg-white"
                 }`}
               >
-                <div className="text-2xl">${BASE_PRICES[productType][yr]}</div>
-                <div className="text-xs opacity-80">{yr} Year{yr > 1 ? "s" : ""}</div>
-                {yr === 3 && <div className="text-[9px] mt-1 font-bold bg-gold text-navy px-2 py-0.5 rounded-full">Best Value</div>}
+                {opt.label}
               </button>
             ))}
           </div>
         </div>
-      )}
+      </div>
 
-      {/* Coupon */}
-      {productType && validity && (
+      {/* Birth & Residence Country */}
+      <div className="grid md:grid-cols-2 gap-4">
         <div>
-          <h3 className="font-sora font-black text-navy text-lg mb-3">Coupon Code</h3>
-          <div className="flex gap-3">
-            <input
-              value={couponInput}
-              onChange={(e) => { setCouponInput(e.target.value.toUpperCase()); setCouponStatus("idle"); }}
-              placeholder="Enter coupon code..."
-              className="flex-1 border border-border-custom rounded-xl px-4 py-2.5 text-sm font-bold outline-none focus:border-blue"
-            />
-            <button onClick={applyCoupon} className="btn-secondary px-5 py-2.5 text-sm">Apply</button>
-          </div>
-          {couponStatus === "valid" && <p className="text-green-600 text-xs font-bold mt-2">✓ {couponMsg}</p>}
-          {couponStatus === "invalid" && <p className="text-red-500 text-xs font-bold mt-2">✗ {couponMsg}</p>}
+          <label className="block text-[10px] font-black text-navy uppercase mb-1">Country of Birth *</label>
+          <select
+            {...register("countryOfBirth")}
+            className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 text-xs font-bold text-navy outline-none focus:border-blue"
+          >
+            <option value="">Select country...</option>
+            {countries.map((c) => (
+              <option key={c.id || c.name} value={c.name}>
+                {c.flag} {c.name}
+              </option>
+            ))}
+          </select>
+          {errors.countryOfBirth && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.countryOfBirth.message}</p>}
         </div>
-      )}
 
-      {/* Order Summary */}
-      {productType && validity && (
-        <div className="bg-navy rounded-2xl p-5 text-white">
-          <h3 className="font-sora font-black mb-3">Order Summary</h3>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between"><span className="opacity-70">Product</span><span className="font-bold">{productType === "NFC_KIT" ? "NFC Smart Kit" : "Digital IDP"}</span></div>
-            <div className="flex justify-between"><span className="opacity-70">Validity</span><span className="font-bold">{validity} Year{validity > 1 ? "s" : ""}</span></div>
-            <div className="flex justify-between"><span className="opacity-70">Base Price</span><span className="font-bold">${basePrice}</span></div>
-            {discount > 0 && <div className="flex justify-between text-green-400"><span>Discount</span><span>-${discount}</span></div>}
-            <div className="border-t border-white/20 pt-2 flex justify-between text-lg font-black">
-              <span>Total</span><span className="text-gold">${finalPrice}</span>
+        <div>
+          <label className="block text-[10px] font-black text-navy uppercase mb-1">Country of Residence *</label>
+          <select
+            {...register("countryOfResidence")}
+            className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 text-xs font-bold text-navy outline-none focus:border-blue"
+          >
+            <option value="">Select country...</option>
+            {countries.map((c) => (
+              <option key={c.id || c.name} value={c.name}>
+                {c.flag} {c.name}
+              </option>
+            ))}
+          </select>
+          {errors.countryOfResidence && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.countryOfResidence.message}</p>}
+        </div>
+      </div>
+
+      {/* License Number */}
+      <div>
+        <label className="block text-[10px] font-black text-navy uppercase mb-1">Local License Number (Optional)</label>
+        <input
+          {...register("licenseNumber")}
+          placeholder="e.g. DL-0420110012345"
+          className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+        />
+      </div>
+
+      {/* License Class Category */}
+      <div>
+        <label className="block text-[10px] font-black text-navy uppercase mb-2">License Class / Vehicle Category *</label>
+        <div className="space-y-2">
+          {LICENSE_CLASSES.map((cls) => {
+            const isChecked = watchLicenseClass.includes(cls.code);
+            return (
+              <div
+                key={cls.code}
+                onClick={() => handleClassToggle(cls.code)}
+                className={`border rounded-xl p-3 flex items-center justify-between cursor-pointer transition-all bg-white ${
+                  isChecked ? "border-blue bg-blue/5 shadow-sm" : "border-border-custom hover:border-blue/50"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className={`w-4 h-4 border rounded flex items-center justify-center transition-all ${
+                    isChecked ? "bg-blue border-blue text-white" : "border-slate-350"
+                  }`}>
+                    {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-navy">{cls.label}</div>
+                    <div className="text-[10px] text-muted">{cls.desc}</div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {errors.licenseClass && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.licenseClass.message}</p>}
+      </div>
+
+      {/* Shipping Address Section (NFC KIT only) */}
+      {productType === "NFC_KIT" && (
+        <div className="border-t border-slate-100 pt-6 mt-6 space-y-4">
+          <div className="space-y-1">
+            <h3 className="font-sora font-black text-navy text-sm uppercase">📦 Shipping Address</h3>
+            <p className="text-muted text-[10px]">Where should we send your physical NFC Smart Kit?</p>
+          </div>
+
+          <div>
+            <label className="block text-[10px] font-black text-navy uppercase mb-1">Street Address *</label>
+            <input
+              {...register("streetAddress")}
+              placeholder="Enter street address"
+              className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+            />
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[10px] font-black text-navy uppercase mb-1">City *</label>
+              <input
+                {...register("city")}
+                placeholder="Enter city"
+                className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] font-black text-navy uppercase mb-1">State / Province *</label>
+              <input
+                {...register("state")}
+                placeholder="Enter state / province"
+                className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+              />
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[10px] font-black text-navy uppercase mb-1">Pin / Zip Code *</label>
+              <input
+                {...register("zipCode")}
+                placeholder="Enter PIN / ZIP Code"
+                className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] font-black text-navy uppercase mb-1">Country *</label>
+              <select
+                {...register("shippingCountry")}
+                className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 text-xs font-bold text-navy outline-none focus:border-blue"
+              >
+                <option value="">Select country...</option>
+                {countries.map((c) => (
+                  <option key={c.id || c.name} value={c.name}>
+                    {c.flag} {c.name}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
         </div>
       )}
 
-      <button
-        onClick={onNext}
-        disabled={!canProceed}
-        className="btn-primary w-full py-4 text-base disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-      >
-        Continue to Personal Details <ChevronRight className="w-5 h-5" />
-      </button>
-    </div>
-  );
-}
-
-// ── STEP 2: PERSONAL DETAILS ─────────────────────────────────────────────
-const personalSchema = z.object({
-  fullName: z.string().min(3, "Full name must be at least 3 characters"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().min(7, "Phone number too short"),
-  dob: z.string().refine((d) => {
-    const date = new Date(d);
-    const today = new Date();
-    const age = today.getFullYear() - date.getFullYear();
-    return age >= 18;
-  }, "You must be at least 18 years old"),
-  country: z.string().min(1, "Country is required"),
-  address: z.string().optional(),
-  destinationCountry: z.string().optional(),
-  licenseNumber: z.string().min(4, "License number too short"),
-  licenseIssueDate: z.string().min(1, "License issue date is required"),
-  licenseExpiryDate: z.string().refine((d) => new Date(d) > new Date(), "License must not be expired"),
-});
-type PersonalForm = z.infer<typeof personalSchema>;
-
-function Step2({ onNext, onBack, savedData }: { onNext: (data: PersonalForm) => void; onBack: () => void; savedData?: Partial<PersonalForm> }) {
-  const { productType } = useCartStore();
-  const { register, handleSubmit, formState: { errors } } = useForm<PersonalForm>({
-    resolver: zodResolver(personalSchema),
-    defaultValues: savedData,
-  });
-
-  return (
-    <form onSubmit={handleSubmit(onNext)} className="space-y-5">
-      <div className="grid md:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">Full Name *</label>
-          <input {...register("fullName")} className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue" placeholder="As on driving license" />
-          {errors.fullName && <p className="text-red-500 text-xs mt-1">{errors.fullName.message}</p>}
-        </div>
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">Email Address *</label>
-          <input {...register("email")} type="email" className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue" />
-          {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
-        </div>
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">Phone Number *</label>
-          <input {...register("phone")} className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue" placeholder="+1 234 567 8900" />
-          {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
-        </div>
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">Date of Birth *</label>
-          <input {...register("dob")} type="date" className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue" />
-          {errors.dob && <p className="text-red-500 text-xs mt-1">{errors.dob.message}</p>}
-        </div>
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">Home Country *</label>
-          <input {...register("country")} className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue" placeholder="e.g. India" />
-          {errors.country && <p className="text-red-500 text-xs mt-1">{errors.country.message}</p>}
-        </div>
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">Destination Country</label>
-          <input {...register("destinationCountry")} className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue" placeholder="e.g. Thailand" />
-        </div>
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">License Number *</label>
-          <input {...register("licenseNumber")} className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue" />
-          {errors.licenseNumber && <p className="text-red-500 text-xs mt-1">{errors.licenseNumber.message}</p>}
-        </div>
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">License Issue Date *</label>
-          <input {...register("licenseIssueDate")} type="date" className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue" />
-          {errors.licenseIssueDate && <p className="text-red-500 text-xs mt-1">{errors.licenseIssueDate.message}</p>}
-        </div>
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">License Expiry Date *</label>
-          <input {...register("licenseExpiryDate")} type="date" className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue" />
-          {errors.licenseExpiryDate && <p className="text-red-500 text-xs mt-1">{errors.licenseExpiryDate.message}</p>}
-        </div>
+      {/* Info notice */}
+      <div className="bg-[#f0f4ff] border border-blue/10 rounded-xl p-4 text-[11px] text-slate-700 leading-relaxed font-medium">
+        📷 <strong>Document Upload Notice:</strong> Upload your driving license photo and passport-size photo after payment via your success portal. No upload needed right now — credentials will be emailed after payment.
       </div>
 
-      {productType === "NFC_KIT" && (
-        <div>
-          <label className="block text-sm font-bold text-text-custom mb-1">Delivery Address * <span className="text-xs text-muted font-normal">(Required for NFC Kit shipping)</span></label>
-          <textarea {...register("address")} rows={3} className="w-full border border-border-custom rounded-xl px-4 py-3 text-sm outline-none focus:border-blue resize-none" placeholder="Full delivery address including city, state, postal code and country" />
-          {errors.address && <p className="text-red-500 text-xs mt-1">{errors.address.message}</p>}
-        </div>
-      )}
-
-      <div className="flex gap-3">
-        <button type="button" onClick={onBack} className="border border-border-custom rounded-xl px-6 py-3 font-bold text-muted hover:border-blue hover:text-blue transition-colors">
-          Back
+      {/* Actions */}
+      <div className="flex flex-col sm:flex-row gap-3 pt-4">
+        <button
+          type="button"
+          onClick={onBack}
+          className="order-2 sm:order-1 border border-border-custom rounded-xl py-3 px-6 font-bold text-xs text-muted hover:border-blue hover:text-blue transition-all"
+        >
+          ← Back
         </button>
-        <button type="submit" className="btn-primary flex-1 py-3 flex items-center justify-center gap-2">
-          Continue to Payment <ChevronRight className="w-5 h-5" />
+        <button
+          type="submit"
+          className="order-1 sm:order-2 flex-1 btn-primary py-3.5 text-xs font-black flex items-center justify-center gap-2 hover:scale-[1.01] transition-transform"
+        >
+          Continue to Payment <ChevronRight className="w-4 h-4" />
         </button>
       </div>
     </form>
   );
 }
 
-// ── STEP 3: PAYMENT ───────────────────────────────────────────────────────
+// ── STEP 3: PAYMENT ────────────────────────────────────────────────────────
 function Step3({
   onNext,
   onBack,
   personalData,
+  issuingCountry,
+  destinationCountry,
 }: {
   onNext: (applicationId: string) => void;
   onBack: () => void;
   personalData: PersonalForm;
+  issuingCountry: string;
+  destinationCountry: string;
 }) {
   const { productType, validity, finalAmount, baseAmount, discount, couponCode, currency } = useCartStore();
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const buildApplicationData = () => ({
-    productType: productType!,
-    validity: validity!,
-    fullName: personalData.fullName,
-    email: personalData.email,
-    phone: personalData.phone,
-    dob: personalData.dob || undefined,
-    country: personalData.country,
-    address: personalData.address || undefined,
-    destinationCountry: personalData.destinationCountry || undefined,
-    licenseNumber: personalData.licenseNumber || undefined,
-    licenseIssueDate: personalData.licenseIssueDate || undefined,
-    licenseExpiryDate: personalData.licenseExpiryDate || undefined,
-    currency,
-    baseAmount,
-    finalAmount,
-    couponCode: couponCode ?? undefined,
-    discountAmount: discount,
-  });
+  const buildApplicationData = () => {
+    // Format full address
+    let fullAddress = undefined;
+    if (productType === "NFC_KIT" && personalData.streetAddress) {
+      fullAddress = `${personalData.streetAddress}, ${personalData.city}, ${personalData.state} ${personalData.zipCode}, ${personalData.shippingCountry}`;
+    }
+
+    const name = `${personalData.firstName} ${personalData.lastName || ""}`.trim();
+    const phone = `${personalData.phoneCode}${personalData.phone}`;
+
+    return {
+      productType: productType!,
+      validity: validity!,
+      fullName: name,
+      email: personalData.email,
+      phone: phone,
+      dob: personalData.dob || undefined,
+      country: issuingCountry,
+      address: fullAddress,
+      destinationCountry: destinationCountry,
+      licenseNumber: personalData.licenseNumber || undefined,
+      currency,
+      baseAmount,
+      finalAmount,
+      couponCode: couponCode ?? undefined,
+      discountAmount: discount,
+      adminNotes: `Categories: ${personalData.licenseClass.join(", ")} | Parent/Guardian: ${personalData.parentName || "None"}`,
+    };
+  };
 
   const handleRazorpay = async () => {
     setPaymentLoading(true);
@@ -342,7 +854,7 @@ function Step3({
         theme: { color: "#0033CC" },
       };
 
-      const Razorpay = (window as unknown as { Razorpay: new (opts: typeof options) => { open(): void } }).Razorpay;
+      const Razorpay = (window as any).Razorpay;
       new Razorpay(options).open();
     } catch (err: any) {
       setError(err.message || "Payment initialization failed");
@@ -360,7 +872,7 @@ function Step3({
       if (!paypal) return;
 
       container.innerHTML = ""; // Clear placeholder
-      
+
       paypal.Buttons({
         createOrder: async () => {
           setError(null);
@@ -428,209 +940,243 @@ function Step3({
     document.body.appendChild(script);
 
     return () => {
-      // Clear buttons but keep script so we don't reload multiple times
       if (container) container.innerHTML = "";
     };
   }, [finalAmount]);
 
+  const applicantName = `${personalData.firstName} ${personalData.lastName || ""}`.trim();
+
   return (
     <div className="space-y-6">
-      {/* Order Summary */}
+      <div className="space-y-1">
+        <h2 className="font-sora font-black text-navy text-xl">Complete Payment</h2>
+        <p className="text-muted text-xs">Review your order and proceed to secure payment.</p>
+      </div>
+
+      {/* Review Details Card */}
       <div className="bg-bg-custom rounded-2xl border border-border-custom p-5">
-        <h3 className="font-sora font-black text-navy mb-4">Order Summary</h3>
-        <div className="space-y-3 text-sm">
-          <div className="flex justify-between"><span className="text-muted">Product</span><span className="font-bold">{productType === "NFC_KIT" ? "NFC Smart Kit" : "Digital IDP"}</span></div>
-          <div className="flex justify-between"><span className="text-muted">Validity</span><span className="font-bold">{validity} Year{validity! > 1 ? "s" : ""}</span></div>
-          <div className="flex justify-between"><span className="text-muted">Name</span><span className="font-bold">{personalData.fullName}</span></div>
-          {discount > 0 && <div className="flex justify-between text-green-600"><span>Discount</span><span>-${discount}</span></div>}
-          <div className="flex justify-between text-lg font-black pt-3 border-t border-border-custom">
-            <span className="text-navy">Total</span><span className="text-blue">${finalAmount} USD</span>
+        <h3 className="font-sora font-black text-navy mb-4 text-xs uppercase tracking-wider">Order Summary</h3>
+        <div className="space-y-3 text-xs">
+          <div className="flex justify-between pb-2 border-b border-dashed border-slate-200">
+            <span className="text-muted">Product</span>
+            <span className="font-bold text-navy">{productType === "NFC_KIT" ? "NFC Smart Kit — Print + Digital IDP" : "Digital IDP Only"}</span>
+          </div>
+          <div className="flex justify-between pb-2 border-b border-dashed border-slate-200">
+            <span className="text-muted">Validity</span>
+            <span className="font-bold text-navy">{validity} Year{validity! > 1 ? "s" : ""}</span>
+          </div>
+          <div className="flex justify-between pb-2 border-b border-dashed border-slate-200">
+            <span className="text-muted">Destination</span>
+            <span className="font-bold text-navy">{destinationCountry}</span>
+          </div>
+          <div className="flex justify-between pb-2 border-b border-dashed border-slate-200">
+            <span className="text-muted">Applicant</span>
+            <span className="font-bold text-navy">{applicantName}</span>
+          </div>
+          {discount > 0 && (
+            <div className="flex justify-between text-green-600 pb-2 border-b border-dashed border-slate-200">
+              <span>Discount</span>
+              <span>-{currency === "INR" ? "₹" : "$"}{discount}</span>
+            </div>
+          )}
+          <div className="flex justify-between text-base font-black pt-3 text-navy">
+            <span>Total</span>
+            <span className="text-blue">{currency === "INR" ? "₹" : "$"}{finalAmount} {currency}</span>
           </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-xl p-3 text-sm">
-        <ShieldCheck className="w-5 h-5 text-green-600 shrink-0" />
-        <span className="text-green-800 font-bold">100% Money-Back Guarantee — full refund if not accepted anywhere</span>
+      {/* Success banner */}
+      <div className="flex items-center gap-2.5 bg-green-50 border border-green-200 rounded-xl p-3 text-[11px] text-green-800 font-bold">
+        <Check className="w-4 h-4 text-green-600 shrink-0" />
+        <span>Login credentials will be sent to {personalData.email}</span>
       </div>
 
-      {error && <p className="text-red-500 text-sm font-bold bg-red-50 border border-red-200 rounded-xl p-3">{error}</p>}
+      {error && <p className="text-red-500 text-xs font-bold bg-red-50 border border-red-200 rounded-xl p-3">{error}</p>}
 
-      <div className="space-y-3">
-        <p className="text-xs font-bold text-muted text-center uppercase tracking-wider">Choose Payment Method</p>
-        
-        {/* Razorpay */}
+      {/* Pay buttons — always show both Razorpay & PayPal */}
+      <div className="space-y-3 pt-2">
+
+        {/* UPI / Cards label */}
+        <p className="text-[10px] font-black text-muted text-center uppercase tracking-widest">Choose Payment Method</p>
+
+        {/* ── Razorpay ── */}
+        <div className="border border-border-custom rounded-2xl p-4 space-y-3 bg-white">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-[10px] font-black text-navy uppercase tracking-wider">💳 Card / UPI / Net Banking</span>
+            <div className="flex gap-1 ml-auto text-[9px] font-bold text-slate-400">
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded">Visa</span>
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded">MC</span>
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded">UPI</span>
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded">NetBanking</span>
+            </div>
+          </div>
+          {currency === "INR" && (
+            <div className="flex items-center gap-3 text-[10px] font-bold text-slate-400 bg-slate-50 rounded-lg px-3 py-1.5">
+              <span>PhonePe</span><span>·</span><span>Paytm</span><span>·</span><span>Google Pay</span><span>·</span><span>BHIM</span>
+            </div>
+          )}
+          <button
+            onClick={handleRazorpay}
+            disabled={paymentLoading}
+            className="w-full py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60"
+            style={{ background: "linear-gradient(135deg, #0d55fb 0%, #1a75ff 100%)", color: "#fff" }}
+          >
+            {paymentLoading ? (
+              <>
+                <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                Processing...
+              </>
+            ) : (
+              <>
+                <span>🔒</span>
+                Pay {currency === "INR" ? "₹" : "$"}{finalAmount} via Razorpay
+              </>
+            )}
+          </button>
+          <p className="text-[9px] text-center text-muted">Secured by Razorpay · PCI DSS Certified</p>
+        </div>
+
+        {/* Divider */}
+        <div className="flex items-center gap-3">
+          <div className="flex-1 h-px bg-slate-200" />
+          <span className="text-[10px] font-black text-muted uppercase">or</span>
+          <div className="flex-1 h-px bg-slate-200" />
+        </div>
+
+        {/* ── PayPal ── */}
+        <div className="border border-border-custom rounded-2xl p-4 space-y-3 bg-white">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-[10px] font-black text-navy uppercase tracking-wider">🌐 PayPal / International Card</span>
+          </div>
+          <div id="paypal-button-container" className="w-full min-h-[50px] transition-all duration-300">
+            <div className="animate-pulse bg-slate-100 rounded-xl h-12 flex items-center justify-center text-[10px] font-bold text-muted">
+              Loading PayPal...
+            </div>
+          </div>
+          <p className="text-[9px] text-center text-muted">Secured by PayPal · Buyer Protection included</p>
+        </div>
+
+      </div>
+
+      {/* Back & Backing */}
+      <div className="space-y-4 pt-2 border-t border-slate-100">
         <button
-          onClick={handleRazorpay}
-          disabled={paymentLoading}
-          className="w-full btn-secondary py-4 flex items-center justify-center gap-3 text-base disabled:opacity-60 font-black"
+          onClick={onBack}
+          className="w-full border border-border-custom rounded-xl py-3 font-bold text-xs text-muted hover:border-blue hover:text-blue transition-colors bg-white"
         >
-          {paymentLoading ? "Processing..." : "💳 Pay with Card / UPI / Razorpay"}
+          ← Back
         </button>
 
-        <div className="text-center text-xs text-muted font-bold">or</div>
-
-        {/* PayPal container */}
-        <div id="paypal-button-container" className="w-full min-h-[50px] transition-all duration-300">
-          <div className="animate-pulse bg-gray-100 rounded-xl h-14 flex items-center justify-center text-xs font-bold text-muted border border-border-custom">
-            Loading PayPal Secure checkout...
-          </div>
+        <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600">
+          <ShieldCheck className="w-4 h-4 text-green-600 shrink-0" />
+          <span className="font-bold">100% Money-Back Guarantee — full refund if not accepted anywhere</span>
         </div>
       </div>
-
-      <button onClick={onBack} className="w-full border border-border-custom rounded-xl py-3 font-bold text-muted hover:border-blue hover:text-blue transition-colors">
-        ← Back
-      </button>
-    </div>
-  );
-}
-
-// ── STEP 4: UPLOAD DOCUMENTS ─────────────────────────────────────────────
-function Step4({ applicationId, email }: { applicationId: string; email: string }) {
-  const router = useRouter();
-  const { reset } = useCartStore();
-  const [uploads, setUploads] = useState<{
-    passportUrl?: string; passportKey?: string;
-    licenseUrl?: string; licenseKey?: string;
-    profileUrl?: string; profileKey?: string;
-  }>({});
-  const [submitting, setSubmitting] = useState(false);
-
-  const handleSubmit = async () => {
-    setSubmitting(true);
-    await fetch(`/api/applications/${applicationId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        passportUrl: uploads.passportKey,
-        licenseUrl: uploads.licenseKey,
-        profilePhotoUrl: uploads.profileKey,
-        status: "UNDER_REVIEW",
-      }),
-    });
-    
-    // Clear persisted application state upon successful submission
-    try {
-      localStorage.removeItem("idp_apply_step");
-      localStorage.removeItem("idp_apply_personal_data");
-      localStorage.removeItem("idp_apply_app_id");
-    } catch (e) {
-      console.error("Failed to clear application progress storage:", e);
-    }
-
-    reset();
-    router.push(`/apply/success?email=${encodeURIComponent(email)}`);
-  };
-
-  const allUploaded = uploads.passportKey && uploads.licenseKey && uploads.profileKey;
-
-  return (
-    <div className="space-y-6">
-      <div className="bg-green-50 border border-green-200 rounded-2xl p-5 flex items-start gap-4">
-        <div className="text-3xl">🎉</div>
-        <div>
-          <h3 className="font-sora font-black text-green-800 text-lg">Payment Confirmed!</h3>
-          <p className="text-green-700 text-sm mt-1">Now upload your documents so we can process your IDP. We&apos;ll have it ready within 24 hours.</p>
-        </div>
-      </div>
-
-      <div className="space-y-5">
-        <DocumentUploader
-          label="Passport Photo *"
-          fieldName="passport"
-          applicationId={applicationId}
-          folder="passports"
-          onUploadComplete={(url, key) => setUploads((u) => ({ ...u, passportUrl: url, passportKey: key }))}
-        />
-        <DocumentUploader
-          label="Driving License Photo *"
-          fieldName="license"
-          applicationId={applicationId}
-          folder="licenses"
-          onUploadComplete={(url, key) => setUploads((u) => ({ ...u, licenseUrl: url, licenseKey: key }))}
-        />
-        <DocumentUploader
-          label="Profile Photo *"
-          fieldName="profile"
-          applicationId={applicationId}
-          folder="profiles"
-          onUploadComplete={(url, key) => setUploads((u) => ({ ...u, profileUrl: url, profileKey: key }))}
-        />
-      </div>
-
-      <button
-        onClick={handleSubmit}
-        disabled={!allUploaded || submitting}
-        className="btn-primary w-full py-4 text-base disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {submitting ? "Submitting..." : allUploaded ? "Submit Application →" : "Upload All Documents to Continue"}
-      </button>
     </div>
   );
 }
 
 // ── MAIN APPLICATION FORM ─────────────────────────────────────────────────
 export function ApplicationForm() {
+  const router = useRouter();
   const [step, setStep] = useState(0);
+  
+  // Country & Form selections
+  const [countries, setCountries] = useState<any[]>([]);
+  const [issuingCountry, setIssuingCountry] = useState("India");
+  const [destinationCountry, setDestinationCountry] = useState("Belize");
   const [personalData, setPersonalData] = useState<PersonalForm | null>(null);
-  const [applicationId, setApplicationId] = useState<string | null>(null);
+  
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load saved application draft from localStorage on mount
+  // Load countries list
+  useEffect(() => {
+    fetch("/api/countries")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setCountries(data);
+          
+          // Set initial defaults from list if available
+          const defaultIssuing = data.find(c => c.name === "India") || data[0];
+          const defaultDest = data.find(c => c.name === "Belize") || data[1] || data[0];
+          if (defaultIssuing) setIssuingCountry(defaultIssuing.name);
+          if (defaultDest) setDestinationCountry(defaultDest.name);
+        } else {
+          setCountries(FALLBACK_COUNTRIES);
+        }
+      })
+      .catch(() => {
+        setCountries(FALLBACK_COUNTRIES);
+      });
+  }, []);
+
+  // Load draft from localStorage on mount
   useEffect(() => {
     try {
       const savedStep = localStorage.getItem("idp_apply_step");
       const savedData = localStorage.getItem("idp_apply_personal_data");
-      const savedAppId = localStorage.getItem("idp_apply_app_id");
+      const savedIssuing = localStorage.getItem("idp_apply_issuing_country");
+      const savedDest = localStorage.getItem("idp_apply_destination_country");
 
-      if (savedStep) {
-        setStep(parseInt(savedStep, 10));
-      }
-      if (savedData) {
-        setPersonalData(JSON.parse(savedData));
-      }
-      if (savedAppId) {
-        setApplicationId(savedAppId);
-      }
+      if (savedStep) setStep(parseInt(savedStep, 10));
+      if (savedData) setPersonalData(JSON.parse(savedData));
+      if (savedIssuing) setIssuingCountry(savedIssuing);
+      if (savedDest) setDestinationCountry(savedDest);
     } catch (e) {
       console.error("Failed to load saved application progress:", e);
     }
     setIsLoaded(true);
   }, []);
 
-  // Save current progress to localStorage as draft whenever state changes
+  // Save current progress to localStorage as draft on changes
   useEffect(() => {
     if (!isLoaded) return;
     try {
       localStorage.setItem("idp_apply_step", step.toString());
+      localStorage.setItem("idp_apply_issuing_country", issuingCountry);
+      localStorage.setItem("idp_apply_destination_country", destinationCountry);
+      
       if (personalData) {
         localStorage.setItem("idp_apply_personal_data", JSON.stringify(personalData));
       } else {
         localStorage.removeItem("idp_apply_personal_data");
       }
-      if (applicationId) {
-        localStorage.setItem("idp_apply_app_id", applicationId);
-      } else {
-        localStorage.removeItem("idp_apply_app_id");
-      }
     } catch (e) {
       console.error("Failed to persist application progress:", e);
     }
-  }, [step, personalData, applicationId, isLoaded]);
+  }, [step, personalData, issuingCountry, destinationCountry, isLoaded]);
 
   const clearProgress = () => {
     if (window.confirm("Are you sure you want to clear your current progress and start a new application?")) {
       try {
         localStorage.removeItem("idp_apply_step");
         localStorage.removeItem("idp_apply_personal_data");
-        localStorage.removeItem("idp_apply_app_id");
+        localStorage.removeItem("idp_apply_issuing_country");
+        localStorage.removeItem("idp_apply_destination_country");
       } catch (e) {
         console.error(e);
       }
       setStep(0);
       setPersonalData(null);
-      setApplicationId(null);
+      setIssuingCountry("India");
+      setDestinationCountry("Belize");
     }
+  };
+
+  const handlePaymentSuccess = (appId: string) => {
+    // Clear draft localStorage upon success
+    try {
+      localStorage.removeItem("idp_apply_step");
+      localStorage.removeItem("idp_apply_personal_data");
+      localStorage.removeItem("idp_apply_issuing_country");
+      localStorage.removeItem("idp_apply_destination_country");
+    } catch (e) {
+      console.error(e);
+    }
+    // Redirect directly to success page with query details
+    router.push(`/apply/success?email=${encodeURIComponent(personalData?.email || "")}&applicationId=${appId}`);
   };
 
   if (!isLoaded) {
@@ -638,7 +1184,7 @@ export function ApplicationForm() {
       <div className="max-w-2xl mx-auto px-4 py-12">
         <div className="text-center mb-10">
           <span className="eyebrow-pill mb-4">Apply Online</span>
-          <h1 className="section-heading mt-3">Get Your IDP in 4 Steps</h1>
+          <h1 className="section-heading mt-3">Get Your IDP in 3 Steps</h1>
           <p className="text-muted mt-2">Fast · Secure · 100% Money-Back Guarantee</p>
         </div>
         <div className="bg-white border border-border-custom rounded-3xl shadow-xl shadow-navy/5 p-6 md:p-8 flex flex-col items-center justify-center min-h-[350px]">
@@ -651,21 +1197,26 @@ export function ApplicationForm() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
-      {/* Preload Razorpay checkout script early in the checkout flow */}
+      {/* Preload Razorpay checkout script */}
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
-      <div className="text-center mb-10">
-        <span className="eyebrow-pill mb-4">Apply Online</span>
-        <h1 className="section-heading mt-3">Get Your IDP in 4 Steps</h1>
-        <p className="text-muted mt-2">Fast · Secure · 100% Money-Back Guarantee</p>
-      </div>
-
       <div className="bg-white border border-border-custom rounded-3xl shadow-xl shadow-navy/5 p-6 md:p-8">
+        <MiniHeader />
         <StepIndicator current={step} />
 
-        {step === 0 && <Step1 onNext={() => setStep(1)} />}
+        {step === 0 && (
+          <Step1
+            countries={countries}
+            issuingCountry={issuingCountry}
+            setIssuingCountry={setIssuingCountry}
+            destinationCountry={destinationCountry}
+            setDestinationCountry={setDestinationCountry}
+            onNext={() => setStep(1)}
+          />
+        )}
         {step === 1 && (
           <Step2
+            countries={countries}
             onNext={(data) => { setPersonalData(data); setStep(2); }}
             onBack={() => setStep(0)}
             savedData={personalData ?? undefined}
@@ -674,11 +1225,12 @@ export function ApplicationForm() {
         {step === 2 && personalData && (
           <Step3
             personalData={personalData}
-            onNext={(id) => { setApplicationId(id); setStep(3); }}
+            issuingCountry={issuingCountry}
+            destinationCountry={destinationCountry}
+            onNext={handlePaymentSuccess}
             onBack={() => setStep(1)}
           />
         )}
-        {step === 3 && applicationId && <Step4 applicationId={applicationId} email={personalData?.email || ""} />}
       </div>
 
       {step > 0 && (

@@ -88,6 +88,7 @@ type ApplicationData = {
   pdfIdCardUrl?: string | null;
   rejectionReason?: string | null;
   phone?: string | null;
+  password?: string | null;
 };
 
 export function applicationConfirmationEmail(app: ApplicationData): string {
@@ -104,6 +105,20 @@ export function applicationConfirmationEmail(app: ApplicationData): string {
         </table>
       </td></tr>
     </table>
+
+    ${app.password ? `
+    <h3 style="color:${BRAND_NAVY};font-size:16px;font-weight:900;margin:24px 0 8px;">Your Account Credentials 🔑</h3>
+    <p style="color:#64748b;font-size:13px;margin:0 0 12px;">We've automatically created an account for you. Use these credentials to sign in, track your status, and download your permit once ready.</p>
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:24px;">
+      <tr><td style="padding:20px 24px;">
+        <table width="100%" cellpadding="6" cellspacing="0">
+          <tr><td style="color:#64748b;font-size:13px;">Login Email</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${app.email}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Temporary Password</td><td style="font-weight:900;color:${BRAND_BLUE};text-align:right;font-size:14px;letter-spacing:1px;"><code>${app.password}</code></td></tr>
+        </table>
+      </td></tr>
+    </table>
+    ` : ''}
+
     <p style="color:#374151;font-size:14px;">Your next step is to upload your documents so we can process your IDP.</p>
     <div style="text-align:center;">${ctaButton(`${APP_URL}/dashboard/upload`, 'Upload Your Documents Now →', BRAND_GREEN)}</div>
     <p style="color:#94a3b8;font-size:12px;margin-top:24px;">If you have questions, <a href="https://wa.me/66934531077" style="color:${BRAND_BLUE};">chat with us on WhatsApp</a>.</p>
