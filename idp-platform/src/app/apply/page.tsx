@@ -9,9 +9,6 @@ export const metadata = {
 };
 
 export default async function ApplyPage() {
-  const { userId } = await auth();
-  if (!userId) redirect("/sign-in?redirect_url=/apply");
-
   return (
     <main className="flex-1 flex flex-col bg-bg-custom">
       <Header />

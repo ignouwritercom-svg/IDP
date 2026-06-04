@@ -242,3 +242,23 @@ export function partnerWelcomeEmail(
   `;
   return baseTemplate(content, 'Welcome to the Partner Program');
 }
+
+// ── 7. User Credentials Email ───────────────────────────────────────────────
+export function userCredentialsEmail(email: string, password: string): string {
+  const content = `
+    <h2 style="color:${BRAND_NAVY};font-size:22px;font-weight:900;margin:0 0 8px;">Your Account Credentials 🔑</h2>
+    <p style="color:#64748b;margin:0 0 24px;">Thank you for applying for an International Driving Permit. We have automatically created an account for you. You can use these credentials to log in, track your application, and download your permit once it's ready.</p>
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:24px;">
+      <tr><td style="padding:20px 24px;">
+        <table width="100%" cellpadding="6" cellspacing="0">
+          <tr><td style="color:#64748b;font-size:13px;">Login Email</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${email}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Temporary Password</td><td style="font-weight:900;color:${BRAND_BLUE};text-align:right;font-size:14px;letter-spacing:1px;"><code>${password}</code></td></tr>
+        </table>
+      </td></tr>
+    </table>
+    <p style="color:#374151;font-size:14px;">Please sign in and change your password from your account settings.</p>
+    <div style="text-align:center;">${ctaButton(`${APP_URL}/sign-in`, 'Sign In to Your Dashboard →', BRAND_BLUE)}</div>
+    <p style="color:#94a3b8;font-size:12px;margin-top:24px;">If you have any questions, feel free to reply to this email or chat with us on WhatsApp.</p>
+  `;
+  return baseTemplate(content, 'Your Account Credentials');
+}

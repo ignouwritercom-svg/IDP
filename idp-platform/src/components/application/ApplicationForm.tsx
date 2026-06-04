@@ -486,7 +486,7 @@ function Step3({
 }
 
 // ── STEP 4: UPLOAD DOCUMENTS ─────────────────────────────────────────────
-function Step4({ applicationId }: { applicationId: string }) {
+function Step4({ applicationId, email }: { applicationId: string; email: string }) {
   const router = useRouter();
   const { reset } = useCartStore();
   const [uploads, setUploads] = useState<{
@@ -519,7 +519,7 @@ function Step4({ applicationId }: { applicationId: string }) {
     }
 
     reset();
-    router.push("/dashboard/applications");
+    router.push(`/apply/success?email=${encodeURIComponent(email)}`);
   };
 
   const allUploaded = uploads.passportKey && uploads.licenseKey && uploads.profileKey;
@@ -678,7 +678,7 @@ export function ApplicationForm() {
             onBack={() => setStep(1)}
           />
         )}
-        {step === 3 && applicationId && <Step4 applicationId={applicationId} />}
+        {step === 3 && applicationId && <Step4 applicationId={applicationId} email={personalData?.email || ""} />}
       </div>
 
       {step > 0 && (

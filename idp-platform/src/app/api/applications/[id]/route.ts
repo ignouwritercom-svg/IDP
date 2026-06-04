@@ -26,10 +26,6 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { userId } = await auth();
-  if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-  const user = await prisma.user.findUnique({ where: { clerkId: userId } });
-  if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 });
 
   const application = await prisma.application.findUnique({
     where: { id: id },
@@ -39,15 +35,31 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
   }
 
-  // Ensure user owns this application or is an admin
-  if (application.userId !== user.id && user.role !== 'ADMIN') {
+  let authorized = false;
+  let userRole = 'USER';
+
+  if (userId) {
+    const user = await prisma.user.findUnique({ where: { clerkId: userId } });
+    if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 });
+    userRole = user.role;
+    if (application.userId === user.id || user.role === 'ADMIN') {
+      authorized = true;
+    }
+  } else {
+    // Guest bypass: only allow updates if the application is PENDING
+    if (application.status === 'PENDING') {
+      authorized = true;
+    }
+  }
+
+  if (!authorized) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
   const body = await req.json();
 
-  // Only admins can change status (except allowing users to submit their documents by setting it to 'UNDER_REVIEW')
-  if (body.status && body.status !== 'UNDER_REVIEW' && user.role !== 'ADMIN') {
+  // Only admins can change status (except allowing users/guests to submit their documents by setting it to 'UNDER_REVIEW')
+  if (body.status && body.status !== 'UNDER_REVIEW' && (!userId || userRole !== 'ADMIN')) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 

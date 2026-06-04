@@ -30,9 +30,10 @@ const schema = z.object({
   }),
 });
 
+import { getOrCreateGuestUser } from '@/lib/userCreation';
+
 export async function POST(req: NextRequest) {
   const { userId } = await auth();
-  if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const body = await req.json();
   const parsed = schema.safeParse(body);
@@ -44,23 +45,35 @@ export async function POST(req: NextRequest) {
   if (!isValid) return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400 });
 
   // Get or create user record
-  let user = await prisma.user.findUnique({ where: { clerkId: userId } });
-  if (!user) {
-    user = await prisma.user.create({
-      data: {
-        clerkId: userId,
-        email: applicationData.email,
-        name: applicationData.fullName,
-        phone: applicationData.phone,
-        country: applicationData.country,
-      },
+  let userIdToLink = '';
+  if (userId) {
+    let user = await prisma.user.findUnique({ where: { clerkId: userId } });
+    if (!user) {
+      user = await prisma.user.create({
+        data: {
+          clerkId: userId,
+          email: applicationData.email,
+          name: applicationData.fullName,
+          phone: applicationData.phone,
+          country: applicationData.country,
+        },
+      });
+    }
+    userIdToLink = user.id;
+  } else {
+    const guestUser = await getOrCreateGuestUser({
+      email: applicationData.email,
+      fullName: applicationData.fullName,
+      phone: applicationData.phone,
+      country: applicationData.country,
     });
+    userIdToLink = guestUser.userId;
   }
 
   // Create application
   const application = await prisma.application.create({
     data: {
-      userId: user.id,
+      userId: userIdToLink,
       productType: applicationData.productType,
       validity: applicationData.validity,
       status: 'PENDING',

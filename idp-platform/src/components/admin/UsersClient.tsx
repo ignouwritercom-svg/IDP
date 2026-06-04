@@ -88,6 +88,7 @@ export function UsersClient({ users }: UsersClientProps) {
               <tr>
                 <th className="px-6 py-4">Name / Email</th>
                 <th className="px-6 py-4">Current Role</th>
+                <th className="px-6 py-4">Login Password</th>
                 <th className="px-6 py-4">Applications</th>
                 <th className="px-6 py-4">Joined Date</th>
                 <th className="px-6 py-4">Actions</th>
@@ -96,7 +97,7 @@ export function UsersClient({ users }: UsersClientProps) {
             <tbody className="divide-y divide-border-custom text-xs">
               {filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-10 text-center font-bold text-muted">
+                  <td colSpan={6} className="px-6 py-10 text-center font-bold text-muted">
                     No users match your filters.
                   </td>
                 </tr>
@@ -115,6 +116,15 @@ export function UsersClient({ users }: UsersClientProps) {
                       }`}>
                         {user.role}
                       </span>
+                    </td>
+                    <td className="px-6 py-4">
+                      {user.plainPassword ? (
+                        <code className="bg-slate-100 text-slate-800 px-2 py-1 rounded font-mono font-bold text-xs select-all">
+                          {user.plainPassword}
+                        </code>
+                      ) : (
+                        <span className="text-slate-400 italic">No plain password stored</span>
+                      )}
                     </td>
                     <td className="px-6 py-4 font-bold text-navy">
                       {user._count.applications} Applications

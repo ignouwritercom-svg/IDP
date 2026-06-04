@@ -54,7 +54,7 @@ export function DocumentUploader({
         const presignRes = await fetch("/api/upload/presign", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ key, mimeType: file.type }),
+          body: JSON.stringify({ key, mimeType: file.type, applicationId }),
         });
         if (!presignRes.ok) throw new Error("Failed to get upload URL");
         const { uploadUrl, cloudFrontUrl } = await presignRes.json();
