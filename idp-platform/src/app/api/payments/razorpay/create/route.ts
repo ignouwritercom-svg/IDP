@@ -37,7 +37,17 @@ export async function POST(req: NextRequest) {
     gatewayAmount = Math.round(finalAmount * USD_TO_INR);
   }
 
-  const order = await createOrder(gatewayAmount, gatewayCurrency, `IDP-${Date.now()}`);
+  let order;
+  try {
+    order = await createOrder(gatewayAmount, gatewayCurrency, `IDP-${Date.now()}`);
+  } catch (err: any) {
+    console.error('[Razorpay] order creation failed:', err);
+    const message =
+      err?.error?.description ||
+      err?.message ||
+      'Razorpay order creation failed';
+    return NextResponse.json({ error: message }, { status: 502 });
+  }
 
   return NextResponse.json({
     orderId: order.id,
