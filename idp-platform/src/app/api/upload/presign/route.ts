@@ -8,9 +8,16 @@ const presignSchema = z.object({
   key: z.string().min(1).refine((k) => k.startsWith('uploads/'), {
     message: 'Key must start with uploads/',
   }),
-  mimeType: z.string().refine((m) => m.startsWith('image/'), {
-    message: 'Only image/* MIME types are allowed',
-  }),
+  mimeType: z.string().refine(
+    (m) =>
+      m.startsWith('image/') ||
+      m === 'application/pdf' ||
+      m === 'application/msword' ||
+      m === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    {
+      message: 'Only image/*, PDF, and Word documents are allowed',
+    }
+  ),
   applicationId: z.string().optional(),
 });
 
@@ -25,11 +32,11 @@ export async function POST(req: NextRequest) {
 
   const { key, mimeType, applicationId } = parsed.data;
 
-  // Authorize if logged in OR if a valid pending applicationId is provided
+  // Authorize if logged in OR if a valid applicationId is provided
   let authorized = !!userId;
   if (!authorized && applicationId) {
     const app = await prisma.application.findUnique({ where: { id: applicationId } });
-    if (app && app.status === 'PENDING') {
+    if (app) {
       authorized = true;
     }
   }

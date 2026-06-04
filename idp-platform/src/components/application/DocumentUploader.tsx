@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import { Upload, CheckCircle, X, Loader2 } from "lucide-react";
+import { Upload, CheckCircle, X, Loader2, FileText } from "lucide-react";
 
 interface DocumentUploaderProps {
   label: string;
@@ -16,7 +16,7 @@ interface DocumentUploaderProps {
 export function DocumentUploader({
   label,
   fieldName,
-  accept = "image/jpeg,image/png",
+  accept = "image/jpeg,image/png,application/pdf",
   maxSizeMB = 5,
   applicationId,
   folder,
@@ -25,6 +25,7 @@ export function DocumentUploader({
   const [status, setStatus] = useState<"idle" | "uploading" | "done" | "error">("idle");
   const [progress, setProgress] = useState(0);
   const [preview, setPreview] = useState<string | null>(null);
+  const [fileType, setFileType] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -32,7 +33,7 @@ export function DocumentUploader({
   const handleFile = useCallback(
     async (file: File) => {
       setErrorMsg(null);
-      const allowedTypes = accept.split(",");
+      const allowedTypes = accept.split(",").map(t => t.trim());
       if (!allowedTypes.includes(file.type)) {
         setErrorMsg(`Invalid file type. Allowed: ${accept}`);
         return;
@@ -43,11 +44,15 @@ export function DocumentUploader({
       }
 
       const timestamp = Date.now();
-      const ext = file.type === "image/png" ? "png" : "jpg";
+      let ext = "jpg";
+      if (file.type === "image/png") ext = "png";
+      else if (file.type === "application/pdf") ext = "pdf";
+      else if (file.type === "image/webp") ext = "webp";
       const key = `uploads/${folder}/${applicationId}/${timestamp}.${ext}`;
 
       setStatus("uploading");
       setProgress(10);
+      setFileType(file.type);
 
       try {
         // Get presigned URL
@@ -99,6 +104,7 @@ export function DocumentUploader({
     setStatus("idle");
     setProgress(0);
     setPreview(null);
+    setFileType(null);
     setErrorMsg(null);
     if (inputRef.current) inputRef.current.value = "";
   };
@@ -109,7 +115,13 @@ export function DocumentUploader({
 
       {status === "done" && preview ? (
         <div className="relative rounded-xl border-2 border-green-400 bg-green-50 p-4 flex items-center gap-4">
-          <img src={preview} alt={label} className="h-16 w-16 rounded-lg object-cover" />
+          {fileType === "application/pdf" ? (
+            <div className="h-16 w-16 rounded-lg bg-green-100 border border-green-200 flex items-center justify-center text-green-700 shrink-0">
+              <FileText className="w-8 h-8" />
+            </div>
+          ) : (
+            <img src={preview} alt={label} className="h-16 w-16 rounded-lg object-cover shrink-0" />
+          )}
           <div className="flex-1">
             <div className="flex items-center gap-2 text-green-700 font-bold">
               <CheckCircle className="w-5 h-5" /> Uploaded successfully
