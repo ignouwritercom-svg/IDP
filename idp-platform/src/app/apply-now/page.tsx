@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Header } from "@/components/Header";
@@ -33,11 +33,27 @@ export default function ApplyNowPage() {
   const router = useRouter();
   const { setProduct, setValidity, setAmounts } = useCartStore();
 
+  const [prices, setPrices] = useState({
+    DIGITAL: { 1: 21, 2: 26, 3: 32 },
+    NFC_KIT: { 1: 32, 2: 37, 3: 42 },
+  });
+
+  useEffect(() => {
+    fetch("/api/config/pricing")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.prices) {
+          setPrices(data.prices);
+        }
+      })
+      .catch((err) => console.error("Error loading dynamic prices:", err));
+  }, []);
+
   // Interactive selection state
   const [selectedValidity, setSelectedValidity] = useState<1 | 2 | 3>(3); // 3 Years default (Best value)
 
   const handleSelectPlan = (productType: "DIGITAL" | "NFC_KIT") => {
-    const basePrice = BASE_PRICES[productType][selectedValidity];
+    const basePrice = prices[productType][selectedValidity];
     setProduct(productType);
     setValidity(selectedValidity);
     setAmounts(basePrice, basePrice, "USD");
@@ -200,7 +216,7 @@ export default function ApplyNowPage() {
               100% Money-Back Guarantee · Instant digital delivery · NFC Kit home delivery
             </p>
             <p className="text-white/80 text-xs">
-              Plans from <strong className="text-[#FFDE59] font-black"><PriceDisplay usd={21} />/year</strong>
+              Plans from <strong className="text-[#FFDE59] font-black"><PriceDisplay usd={prices.DIGITAL[1]} />/year</strong>
             </p>
           </div>
 
@@ -366,7 +382,7 @@ export default function ApplyNowPage() {
 
               <div className="py-2 border-y border-slate-100 flex items-baseline gap-2">
                 <span className="font-sora text-3xl font-black text-navy">
-                  <PriceDisplay usd={BASE_PRICES.DIGITAL[selectedValidity]} />
+                  <PriceDisplay usd={prices.DIGITAL[selectedValidity]} />
                 </span>
                 <span className="text-slate-400 text-xs font-bold">/ plan ({selectedValidity} year{selectedValidity > 1 ? "s" : ""})</span>
               </div>
@@ -420,14 +436,14 @@ export default function ApplyNowPage() {
 
               <div className="py-2 border-y border-slate-100 flex items-baseline gap-2 flex-wrap">
                 <span className="text-slate-400 text-xs line-through font-bold">
-                  <PriceDisplay usd={selectedValidity === 1 ? 45 : selectedValidity === 2 ? 50 : 55} />
+                  <PriceDisplay usd={prices.NFC_KIT[selectedValidity] + 13} />
                 </span>
                 <span className="font-sora text-3xl font-black text-navy">
-                  <PriceDisplay usd={BASE_PRICES.NFC_KIT[selectedValidity]} />
+                  <PriceDisplay usd={prices.NFC_KIT[selectedValidity]} />
                 </span>
                 <span className="text-slate-400 text-xs font-bold">/ plan ({selectedValidity} year{selectedValidity > 1 ? "s" : ""})</span>
                 <span className="text-green text-[10px] font-black bg-green/10 px-2 py-0.5 rounded-full">
-                  Save <PriceDisplay usd={selectedValidity === 1 ? 13 : selectedValidity === 2 ? 13 : 13} /> today
+                  Save <PriceDisplay usd={13} /> today
                 </span>
               </div>
 

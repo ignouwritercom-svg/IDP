@@ -13,8 +13,10 @@ import {
   PlusCircle,
   X,
   Menu,
+  Award,
 } from "lucide-react";
 import { useState } from "react";
+import { useUser } from "@/lib/clerk";
 
 const navLinks = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -31,6 +33,18 @@ interface SidebarProps {
 }
 
 function Sidebar({ pathname, setSidebarOpen }: SidebarProps) {
+  const { user } = useUser();
+  const isPartner =
+    user?.publicMetadata?.role === "partner" ||
+    user?.publicMetadata?.role === "PARTNER" ||
+    (process.env.NODE_ENV === "development" &&
+      user?.primaryEmailAddress?.emailAddress === "partner@example.com");
+
+  const links = [...navLinks];
+  if (isPartner) {
+    links.push({ href: "/partner", label: "Partner Program", icon: Award });
+  }
+
   return (
     <aside className="flex flex-col h-full bg-navy text-white">
       {/* Logo */}
@@ -55,7 +69,7 @@ function Sidebar({ pathname, setSidebarOpen }: SidebarProps) {
 
       {/* Nav */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        {navLinks.map(({ href, label, icon: Icon }) => {
+        {links.map(({ href, label, icon: Icon }) => {
           const active = pathname === href;
           return (
             <Link
@@ -89,6 +103,18 @@ function Sidebar({ pathname, setSidebarOpen }: SidebarProps) {
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { user } = useUser();
+
+  const isPartner =
+    user?.publicMetadata?.role === "partner" ||
+    user?.publicMetadata?.role === "PARTNER" ||
+    (process.env.NODE_ENV === "development" &&
+      user?.primaryEmailAddress?.emailAddress === "partner@example.com");
+
+  const links = [...navLinks];
+  if (isPartner) {
+    links.push({ href: "/partner", label: "Partner Program", icon: Award });
+  }
 
   return (
     <div className="flex h-screen overflow-hidden bg-bg-custom">
@@ -115,7 +141,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <Menu className="w-6 h-6" />
           </button>
           <span className="font-sora font-black text-navy text-sm hidden md:block">
-            {navLinks.find((l) => l.href === pathname)?.label ?? "Dashboard"}
+            {links.find((l) => l.href === pathname)?.label ?? "Dashboard"}
           </span>
           <div className="flex items-center gap-3">
             <Link href="/apply" className="text-xs font-bold text-blue hover:underline flex items-center gap-1">

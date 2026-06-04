@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createOrder } from '@/lib/razorpay';
-import { BASE_PRICES, INR_PRICES } from '@/config/pricing';
+import { getDbPrices } from '@/lib/pricing-server';
 
 const schema = z.object({
   productType: z.enum(['DIGITAL', 'NFC_KIT']),
@@ -17,9 +17,10 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
 
   const { productType, validity, currency, discountAmount } = parsed.data;
+  const { usdPrices, inrPrices } = await getDbPrices();
   const baseAmount = currency === 'INR'
-    ? INR_PRICES[productType][validity]
-    : BASE_PRICES[productType][validity];
+    ? inrPrices[productType][validity]
+    : usdPrices[productType][validity];
   const finalAmount = Math.max(0, baseAmount - discountAmount);
 
   // Razorpay test accounts created in India cannot process USD payments.

@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PriceDisplay } from "@/components/PriceDisplay";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const plans = [
   {
@@ -54,6 +55,27 @@ const faqs = [
 ];
 
 export default function PricingPage() {
+  const [activePlans, setActivePlans] = useState(plans);
+
+  useEffect(() => {
+    fetch("/api/config/pricing")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.prices) {
+          const updatedPlans = plans.map((plan) => {
+            const productKey = plan.name === "Digital IDP" ? "DIGITAL" : "NFC_KIT";
+            const newPrices = plan.prices.map((p) => ({
+              ...p,
+              price: data.prices[productKey][p.years as 1 | 2 | 3] || p.price,
+            }));
+            return { ...plan, prices: newPrices };
+          });
+          setActivePlans(updatedPlans);
+        }
+      })
+      .catch((err) => console.error("Error loading dynamic prices:", err));
+  }, []);
+
   return (
     <main className="flex-1 flex flex-col">
       <Header />
@@ -74,7 +96,7 @@ export default function PricingPage() {
       {/* Plans */}
       <div className="max-w-5xl mx-auto px-4 -mt-16 pb-20">
         <div className="grid md:grid-cols-2 gap-6">
-          {plans.map((plan) => (
+          {activePlans.map((plan) => (
             <div
               key={plan.name}
               className={`bg-white rounded-3xl border-2 overflow-hidden shadow-xl ${

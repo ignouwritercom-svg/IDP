@@ -209,7 +209,36 @@ function Step1({
     }
   }, [countries]);
 
-  const prices = currency === "INR" ? INR_PRICES : USD_PRICES;
+  const [usdPrices, setUsdPrices] = useState({
+    DIGITAL: { 1: 21, 2: 26, 3: 32 },
+    NFC_KIT: { 1: 32, 2: 37, 3: 42 },
+  });
+
+  const inrPrices = {
+    DIGITAL: {
+      1: Math.round(usdPrices.DIGITAL[1] * 95.19),
+      2: Math.round(usdPrices.DIGITAL[2] * 96.11),
+      3: Math.round(usdPrices.DIGITAL[3] * 93.71),
+    },
+    NFC_KIT: {
+      1: Math.round(usdPrices.NFC_KIT[1] * 93.71),
+      2: Math.round(usdPrices.NFC_KIT[2] * 94.56),
+      3: Math.round(usdPrices.NFC_KIT[3] * 95.21),
+    },
+  };
+
+  useEffect(() => {
+    fetch("/api/config/pricing")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.prices) {
+          setUsdPrices(data.prices);
+        }
+      })
+      .catch((err) => console.error("Error loading dynamic prices:", err));
+  }, []);
+
+  const prices = currency === "INR" ? inrPrices : usdPrices;
   const activeProduct = productType || "NFC_KIT";
   const activeValidity = validity || 1;
   const basePrice = prices[activeProduct][activeValidity];
@@ -217,14 +246,14 @@ function Step1({
 
   useEffect(() => {
     setAmounts(basePrice, finalPrice, currency);
-  }, [productType, validity, discount, currency]);
+  }, [productType, validity, discount, currency, basePrice, finalPrice]);
 
   const handleCurrencyChange = (newCurrency: string) => {
     setCoupon(null, 0); // Reset coupon to avoid conflicts
     setCouponStatus("idle");
     setCouponMsg("");
     setCouponInput("");
-    const newPrices = newCurrency === "INR" ? INR_PRICES : USD_PRICES;
+    const newPrices = newCurrency === "INR" ? inrPrices : usdPrices;
     const base = newPrices[activeProduct][activeValidity];
     setAmounts(base, base, newCurrency);
   };

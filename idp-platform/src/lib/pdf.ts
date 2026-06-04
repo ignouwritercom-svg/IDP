@@ -31,9 +31,9 @@ function wrapText(text: string, maxWidth: number, font: PDFFont, size: number): 
 }
 
 function drawBottomNo(page: PDFPage, font: PDFFont, idpNumber: string) {
-  // Template pre-prints "No...." at y=27 (~x=300). Draw only the number value after it.
-  const noW = font.widthOfTextAtSize('No.', 9);
-  page.drawText(idpNumber, { x: 300 + noW + 3, y: 27, size: 9, font, color: rgb(0, 0, 0) });
+  // Template "No...." footer: x=290-312, y_bottom=27-41. Use x=330, y=41 to land
+  // clearly after "No." and within the text height on all pages.
+  page.drawText(idpNumber, { x: 330, y: 41, size: 9, font, color: rgb(0, 0, 0) });
 }
 
 // ─── IDP CARD ─────────────────────────────────────────────────────────────────
@@ -188,18 +188,18 @@ export async function generateIDPBooklet(
   // ── PAGE 1 · COVER ──────────────────────────────────────────────────────────
   const p1 = pages[0];
 
-  // IDP number — template has "NO...." at y=636, x=146; draw value just after it
-  p1.drawText(application.idpNumber, { x: 175, y: 636, size: 13, font: bold, color: black });
+  // IDP number — "NO...." bounding box: y_bottom=636, y_top=662; draw at midpoint y=648
+  p1.drawText(application.idpNumber, { x: 175, y: 648, size: 13, font: bold, color: black });
 
-  // Dates at correct template baseline positions
-  val(p1, 'Valid until ',         formatDate(application.expiryDate),    466, 12);
-  val(p1, 'Date Issued ',         formatDate(application.issueDate),     432, 12);
-  val(p1, 'Domestic License No ', application.licenseNumber || '',       398, 12);
+  // Dates — placed in the dotted-line area, after each label ends:
+  //   "Valid until"      label ends ~x=109, dots from x=109; value at x=120, y=472
+  //   "Date Issued"      label ends ~x=117, dots from x=117; value at x=128, y=438
+  //   "Domestic License No"  dots from x=214; value at x=225, y=404
+  p1.drawText(formatDate(application.expiryDate), { x: 120, y: 472, size: 12, font: bold, color: black });
+  p1.drawText(formatDate(application.issueDate),  { x: 128, y: 438, size: 12, font: bold, color: black });
+  p1.drawText(application.licenseNumber || '',    { x: 225, y: 404, size: 12, font: bold, color: black });
 
-  // Signature — on the "......" dotted line at y=72, below the pre-printed DIA block
-  if (sigImg) {
-    p1.drawImage(sigImg, { x: 335, y: 72, width: 130, height: 45 });
-  }
+  // NOTE: Template already has DIA signature embedded — do NOT draw sigImg again.
 
   // ── PAGE 4 · PARTICULAR CONCERNING THE DRIVER (English) ─────────────────────
   const p4 = pages[3];
