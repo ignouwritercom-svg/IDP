@@ -299,6 +299,16 @@ export async function generateIDPCard(
   const cardBytes = fs.readFileSync(cardPath);
   const pdfDoc = await PDFDocument.load(cardBytes);
 
+  // sample-card-filled.pdf has only the front page.
+  // Copy the back page design from test-card.pdf which has the categories/QR layout.
+  if (pdfDoc.getPageCount() < 2) {
+    const backTemplatePath = path.join(process.cwd(), 'test-card.pdf');
+    const backTemplateBytes = fs.readFileSync(backTemplatePath);
+    const backTemplateDoc = await PDFDocument.load(backTemplateBytes);
+    const [backPage] = await pdfDoc.copyPages(backTemplateDoc, [1]);
+    pdfDoc.addPage(backPage);
+  }
+
   const stampBuffer = await loadAsset('dia-stamp.png').catch(() => null);
   const sigBuffer = await loadAsset('signature.png').catch(() => null);
 
