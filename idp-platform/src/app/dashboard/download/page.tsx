@@ -43,6 +43,11 @@ export default async function DownloadPage() {
                 <div>
                   <p className="font-sora font-black text-navy text-lg">{app.idpNumber}</p>
                   <p className="text-sm text-muted">{app.productType === "NFC_KIT" ? "NFC Smart Kit" : "Digital IDP"} · {app.validity}yr</p>
+                  {app.pdfRegeneratedAt && (
+                    <p className="text-xs text-muted font-bold mt-1 flex items-center gap-1">
+                      <span>🕒 PDFs generated: {new Date(app.pdfRegeneratedAt).toLocaleString()}</span>
+                    </p>
+                  )}
                 </div>
                 <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-green-100 text-green-700">Approved</span>
               </div>

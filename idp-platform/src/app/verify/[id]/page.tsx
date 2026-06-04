@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
-import { CheckCircle, AlertTriangle, XCircle } from "lucide-react";
+import { CheckCircle, AlertTriangle, XCircle, User } from "lucide-react";
 import { format } from "date-fns";
+import { getPresignedDownloadUrl } from "@/lib/s3";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -37,13 +38,27 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
         "dd MMM yyyy"
       )
     : null;
+  const dobStr = application?.dob ? format(new Date(application.dob), "dd MMM yyyy") : null;
+
+  let photoUrl: string | null = null;
+  if (application?.profilePhotoUrl) {
+    if (application.profilePhotoUrl.startsWith("http")) {
+      photoUrl = application.profilePhotoUrl;
+    } else {
+      try {
+        photoUrl = await getPresignedDownloadUrl(application.profilePhotoUrl, 3600);
+      } catch (err) {
+        console.error("Failed to generate presigned URL for profile photo:", err);
+      }
+    }
+  }
 
   return (
     <div className="min-h-screen bg-navy flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm bg-white rounded-3xl shadow-2xl overflow-hidden">
         {/* Status Banner */}
         <div
-          className={`py-8 px-6 text-center ${
+          className={`relative pt-8 pb-14 px-6 text-center ${
             state === "valid" ? "bg-green-50" : state === "expired" ? "bg-yellow-50" : "bg-red-50"
           }`}
         >
@@ -69,10 +84,32 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
 
         {/* Details */}
         {application && (
-          <div className="p-6 space-y-4">
+          <div className="relative p-6 pt-0 space-y-4">
+            {/* Overlapping Profile Photo */}
+            <div className="relative flex flex-col items-center -mt-12 mb-4">
+              <div className="w-24 h-24 rounded-full border-4 border-white bg-slate-100 flex items-center justify-center shadow-lg overflow-hidden text-slate-400 relative">
+                {photoUrl ? (
+                  <img
+                    src={photoUrl}
+                    alt={application.fullName}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <User className="w-12 h-12 text-slate-300" />
+                )}
+              </div>
+            </div>
+
             <div className="space-y-3">
               <Row label="Holder Name" value={application.fullName} />
+              {dobStr && <Row label="Date of Birth" value={dobStr} />}
               <Row label="IDP Number" value={application.idpNumber || "Pending"} highlight />
+              {application.licenseNumber && (
+                <Row label="Domestic License" value={application.licenseNumber} />
+              )}
+              {application.licenseClass && (
+                <Row label="Vehicle Classes" value={application.licenseClass} highlight />
+              )}
               <Row label="Issue Date" value={issueDate!} />
               <Row label="Expiry Date" value={expiryDate!} />
               <Row label="Product" value={application.productType === "NFC_KIT" ? "NFC Smart Kit" : "Digital IDP"} />
@@ -114,7 +151,7 @@ function Row({ label, value, highlight = false }: { label: string; value: string
   return (
     <div className="flex items-start justify-between gap-3">
       <span className="text-xs text-muted font-bold shrink-0">{label}</span>
-      <span className={`text-sm text-right font-bold ${highlight ? "text-blue tracking-wider" : "text-text-custom"}`}>
+      <span className={`text-sm text-right font-bold ${highlight ? "text-blue tracking-wider font-mono" : "text-text-custom"}`}>
         {value}
       </span>
     </div>

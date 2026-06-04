@@ -9,7 +9,23 @@ import { sendApplicationApprovedEmail } from '@/lib/ses';
 import { generateIDPNumber } from '@/lib/utils';
 import { ApplicationForPDF } from '@/types';
 
-const schema = z.object({ applicationId: z.string() });
+const schema = z.object({
+  applicationId: z.string(),
+  customBookletKey: z.string().optional(),
+  customIdCardKey: z.string().optional(),
+});
+
+function getS3KeyFromUrl(urlOrKey: string): string {
+  if (urlOrKey.startsWith("http://") || urlOrKey.startsWith("https://")) {
+    try {
+      const url = new URL(urlOrKey);
+      return decodeURIComponent(url.pathname.substring(1));
+    } catch (e) {
+      console.error("Failed to parse URL, using raw string", e);
+    }
+  }
+  return urlOrKey;
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -31,7 +47,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
     }
 
-    const { applicationId } = parsed.data;
+    const { applicationId, customBookletKey, customIdCardKey } = parsed.data;
 
     // 3. Retrieve application from DB
     const application = await prisma.application.findUnique({
@@ -91,40 +107,61 @@ export async function POST(req: NextRequest) {
       destinationCountry: application.destinationCountry || '',
     };
 
-    // 7. Generate Booklet and Card PDFs in parallel
-    const [bookletBuffer, idCardBuffer] = await Promise.all([
-      generateIDPBooklet(appForPDF, qrBytes, profilePhotoBytes),
-      generateIDPCard(appForPDF, qrBytes, profilePhotoBytes),
-    ]);
-
-    // Delete old files from S3 if they exist to prevent clutter
-    if (application.pdfBookletUrl) {
-      try {
-        const { deleteObject } = await import('@/lib/s3');
-        await deleteObject(application.pdfBookletUrl);
-      } catch (err) {
-        console.error('Failed to delete old booklet PDF:', err);
-      }
-    }
-    if (application.pdfIdCardUrl) {
-      try {
-        const { deleteObject } = await import('@/lib/s3');
-        await deleteObject(application.pdfIdCardUrl);
-      } catch (err) {
-        console.error('Failed to delete old idcard PDF:', err);
-      }
-    }
-
-    // Define unique S3 paths with a timestamp cache-buster
+    let bookletKey = "";
+    let idCardKey = "";
     const timestamp = Date.now();
-    const bookletKey = `idps/${application.id}/booklet_${timestamp}.pdf`;
-    const idCardKey = `idps/${application.id}/idcard_${timestamp}.pdf`;
 
-    // 8. Upload to S3
-    await Promise.all([
-      uploadFile(bookletKey, Buffer.from(bookletBuffer), 'application/pdf'),
-      uploadFile(idCardKey, Buffer.from(idCardBuffer), 'application/pdf'),
-    ]);
+    // 7. Booklet PDF handling: custom key or generate template
+    if (customBookletKey) {
+      bookletKey = getS3KeyFromUrl(customBookletKey);
+      // Delete old booklet S3 file if it exists and is different from the new one
+      if (application.pdfBookletUrl && application.pdfBookletUrl !== bookletKey) {
+        try {
+          const { deleteObject } = await import('@/lib/s3');
+          await deleteObject(application.pdfBookletUrl);
+        } catch (err) {
+          console.error('Failed to delete old booklet PDF:', err);
+        }
+      }
+    } else {
+      const bookletBuffer = await generateIDPBooklet(appForPDF, qrBytes, profilePhotoBytes);
+      if (application.pdfBookletUrl) {
+        try {
+          const { deleteObject } = await import('@/lib/s3');
+          await deleteObject(application.pdfBookletUrl);
+        } catch (err) {
+          console.error('Failed to delete old booklet PDF:', err);
+        }
+      }
+      bookletKey = `idps/${application.id}/booklet_${timestamp}.pdf`;
+      await uploadFile(bookletKey, Buffer.from(bookletBuffer), 'application/pdf');
+    }
+
+    // 8. ID Card PDF handling: custom key or generate template
+    if (customIdCardKey) {
+      idCardKey = getS3KeyFromUrl(customIdCardKey);
+      // Delete old ID Card S3 file if it exists and is different from the new one
+      if (application.pdfIdCardUrl && application.pdfIdCardUrl !== idCardKey) {
+        try {
+          const { deleteObject } = await import('@/lib/s3');
+          await deleteObject(application.pdfIdCardUrl);
+        } catch (err) {
+          console.error('Failed to delete old idcard PDF:', err);
+        }
+      }
+    } else {
+      const idCardBuffer = await generateIDPCard(appForPDF, qrBytes, profilePhotoBytes);
+      if (application.pdfIdCardUrl) {
+        try {
+          const { deleteObject } = await import('@/lib/s3');
+          await deleteObject(application.pdfIdCardUrl);
+        } catch (err) {
+          console.error('Failed to delete old idcard PDF:', err);
+        }
+      }
+      idCardKey = `idps/${application.id}/idcard_${timestamp}.pdf`;
+      await uploadFile(idCardKey, Buffer.from(idCardBuffer), 'application/pdf');
+    }
 
     // 9. Commit DB updates in a single atomic database operation
     const updatedApplication = await prisma.application.update({
@@ -135,7 +172,7 @@ export async function POST(req: NextRequest) {
         pdfBookletUrl: bookletKey,
         pdfIdCardUrl: idCardKey,
         status: 'APPROVED',
-        pdfRegeneratedAt: application.idpNumber ? new Date() : null,
+        pdfRegeneratedAt: new Date(),
       },
     });
 
@@ -161,10 +198,10 @@ export async function POST(req: NextRequest) {
       pdfBookletUrl: bookletDownloadUrl,
       pdfIdCardUrl: idCardDownloadUrl,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error during PDF generation workflow:', error);
     return NextResponse.json(
-      { error: error.message || 'Internal Server Error' },
+      { error: error instanceof Error ? error.message : 'Internal Server Error' },
       { status: 500 }
     );
   }

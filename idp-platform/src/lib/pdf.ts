@@ -82,50 +82,50 @@ export async function generateIDPCard(
 
   const black = rgb(0, 0, 0);
 
-  // FULL NAME — value starts after "FULL NAME   :" colon (colon ends at x≈441)
+  // All colons in the template are vertically aligned at x≈530-536.
+  // Every value must start at x=550 (after the colon).
+
+  // FULL NAME
   front.drawText(application.fullName.toUpperCase(), {
-    x: 456, y: 336, size: 16, font: bold, color: black,
+    x: 550, y: 336, size: 16, font: bold, color: black,
   });
 
-  // ADDRESS — wraps if long (max 2 lines); colon ends at x≈421
-  const addrLines = wrapText(application.address || '', 250, bold, 12);
-  front.drawText(addrLines[0] || '', { x: 436, y: 294, size: 12, font: bold, color: black });
+  // ADDRESS — colon at x≈534; value starts at x=550
+  const addrLines = wrapText(application.address || '', 380, bold, 14);
+  front.drawText(addrLines[0] || '', { x: 550, y: 294, size: 14, font: bold, color: black });
   if (addrLines[1]) {
-    front.drawText(addrLines[1], { x: 436, y: 278, size: 12, font: bold, color: black });
+    front.drawText(addrLines[1], { x: 550, y: 276, size: 14, font: bold, color: black });
   }
 
-  // COUNTRY OF BIRTH — colon ends at x≈499
+  // COUNTRY OF BIRTH
   front.drawText(application.country.toUpperCase(), {
-    x: 514, y: 216, size: 16, font: bold, color: black,
+    x: 550, y: 216, size: 16, font: bold, color: black,
   });
 
-  // DOB — colon ends at x≈365
+  // DOB — colon at x≈532; value starts at x=550
   front.drawText(formatDate(application.dob), {
-    x: 380, y: 176, size: 16, font: bold, color: black,
+    x: 550, y: 176, size: 16, font: bold, color: black,
   });
 
-  // SEX — colon ends at x≈357
+  // SEX — colon at x≈531; value starts at x=550
   front.drawText((application.gender || 'MALE').toUpperCase(), {
-    x: 372, y: 138, size: 16, font: bold, color: black,
+    x: 550, y: 138, size: 16, font: bold, color: black,
   });
 
-  // CATEGORY — colon ends at x≈441
+  // CATEGORY — colon at x≈529; value starts at x=550
   front.drawText(application.licenseClass || 'B', {
-    x: 456, y: 100, size: 16, font: bold, color: black,
+    x: 550, y: 100, size: 16, font: bold, color: black,
   });
 
-  // Signature image — over the "Signature" placeholder, bottom-right of content area
-  if (sigImg) {
-    front.drawImage(sigImg, { x: 762, y: 90, width: 128, height: 58 });
-  }
+  // NOTE: Signature is already embedded in card-front-template.jpeg — do NOT draw again.
 
-  // Footer dates — white text, template already has "ISSUED:" and "EXPIRES:" labels
+  // Footer dates — white text after "ISSUED:" (ends x≈141) and "EXPIRES:" (ends x≈799)
   const white = rgb(1, 1, 1);
   front.drawText(formatDate(application.issueDate), {
-    x: 120, y: 22, size: 14, font: bold, color: white,
+    x: 149, y: 22, size: 14, font: bold, color: white,
   });
   front.drawText(formatDate(application.expiryDate), {
-    x: 748, y: 22, size: 14, font: bold, color: white,
+    x: 807, y: 22, size: 14, font: bold, color: white,
   });
 
   // ── BACK PAGE ───────────────────────────────────────────────────────────────

@@ -126,7 +126,7 @@ export async function POST(
           pdfBookletUrl: bookletKey,
           pdfIdCardUrl: idCardKey,
           status: "APPROVED",
-          pdfRegeneratedAt: application.idpNumber ? new Date() : null,
+          pdfRegeneratedAt: new Date(),
         },
       });
 

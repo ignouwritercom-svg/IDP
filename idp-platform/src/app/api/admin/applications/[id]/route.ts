@@ -159,8 +159,8 @@ export async function PUT(
     }
 
     return NextResponse.json({ success: true, pdfRegenerated });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Failed to update application:", error);
-    return NextResponse.json({ error: error.message || "Failed to update application" }, { status: 500 });
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Failed to update application" }, { status: 500 });
   }
 }

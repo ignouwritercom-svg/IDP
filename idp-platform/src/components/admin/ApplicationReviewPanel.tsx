@@ -89,6 +89,12 @@ export function ApplicationReviewPanel({
   const [recipientPhone, setRecipientPhone] = useState(app.phone || "");
   const [isSubmittingShipment, setIsSubmittingShipment] = useState(false);
 
+  // Custom manual PDF upload states
+  const [customBookletKey, setCustomBookletKey] = useState<string>("");
+  const [customIdCardKey, setCustomIdCardKey] = useState<string>("");
+  const [isUploadingCustomBooklet, setIsUploadingCustomBooklet] = useState(false);
+  const [isUploadingCustomIdCard, setIsUploadingCustomIdCard] = useState(false);
+
   const getMediaUrl = (urlOrKey: string | null) => {
     if (!urlOrKey) return "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=256";
     if (urlOrKey.startsWith("http")) return urlOrKey;
@@ -133,6 +139,42 @@ export function ApplicationReviewPanel({
       alert("Failed to upload document: " + err.message);
     } finally {
       setIsUploading(prev => ({ ...prev, [fieldName]: false }));
+    }
+  };
+
+  const handleCustomPdfUpload = async (type: 'booklet' | 'idcard', file: File) => {
+    if (type === 'booklet') setIsUploadingCustomBooklet(true);
+    else setIsUploadingCustomIdCard(true);
+
+    try {
+      const timestamp = Date.now();
+      const key = `uploads/manual_pdfs/${app.id}/${type}_${timestamp}.pdf`;
+
+      const presignRes = await fetch("/api/upload/presign", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key, mimeType: "application/pdf" }),
+      });
+      if (!presignRes.ok) throw new Error("Failed to get upload URL");
+      const { uploadUrl, key: returnedKey } = await presignRes.json();
+
+      await fetch(uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": "application/pdf" },
+        body: file,
+      });
+
+      if (type === 'booklet') {
+        setCustomBookletKey(returnedKey);
+      } else {
+        setCustomIdCardKey(returnedKey);
+      }
+      alert(`Manual ${type} PDF uploaded successfully! Click 'Regenerate PDFs' to apply.`);
+    } catch (err: any) {
+      alert(`Failed to upload manual PDF: ${err.message}`);
+    } finally {
+      if (type === 'booklet') setIsUploadingCustomBooklet(false);
+      else setIsUploadingCustomIdCard(false);
     }
   };
 
@@ -270,13 +312,19 @@ export function ApplicationReviewPanel({
       const response = await fetch("/api/pdf/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ applicationId: app.id }),
+        body: JSON.stringify({
+          applicationId: app.id,
+          customBookletKey: customBookletKey || undefined,
+          customIdCardKey: customIdCardKey || undefined,
+        }),
       });
       if (!response.ok) {
         const errData = await response.json().catch(() => ({}));
         throw new Error(errData.error || `PDF generation failed (${response.status})`);
       }
       alert("PDF Booklet and ID Card regenerated successfully!");
+      setCustomBookletKey("");
+      setCustomIdCardKey("");
       onRefresh();
     } catch (err: any) {
       alert(err.message);
@@ -821,7 +869,89 @@ export function ApplicationReviewPanel({
                     </button>
                   </div>
                 ) : (
-                  <div className="space-y-2">
+                  <div className="space-y-3">
+                    {/* Custom PDF Upload Section */}
+                    <div className="border border-border-custom rounded-2xl p-3.5 space-y-3 bg-bg-custom/40">
+                      <span className="text-[10px] text-muted font-black uppercase tracking-wider block">
+                        Upload Custom PDFs (Optional)
+                      </span>
+                      <div className="grid grid-cols-2 gap-2 text-xs">
+                        {/* Booklet PDF */}
+                        <div className="relative">
+                          {customBookletKey ? (
+                            <div className="flex flex-col items-center justify-between border border-green-500 bg-green-50/50 rounded-xl p-2 h-[80px] text-center">
+                              <span className="text-[9px] font-black text-green-700 truncate w-full">📄 Booklet Loaded</span>
+                              <button
+                                type="button"
+                                onClick={() => setCustomBookletKey("")}
+                                className="text-[9px] font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-2 py-0.5 rounded-lg transition-all"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          ) : (
+                            <label className="flex flex-col items-center justify-center border border-dashed border-border-custom hover:border-blue hover:bg-blue/5 rounded-xl p-2 h-[80px] text-center cursor-pointer transition-all">
+                              <input
+                                type="file"
+                                accept="application/pdf"
+                                className="hidden"
+                                disabled={isUploadingCustomBooklet}
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) handleCustomPdfUpload('booklet', file);
+                                }}
+                              />
+                              {isUploadingCustomBooklet ? (
+                                <Loader2 className="w-4 h-4 text-blue animate-spin" />
+                              ) : (
+                                <>
+                                  <FileText className="w-4 h-4 text-muted mb-1" />
+                                  <span className="text-[9px] font-black text-blue">Add Booklet PDF</span>
+                                </>
+                              )}
+                            </label>
+                          )}
+                        </div>
+
+                        {/* ID Card PDF */}
+                        <div className="relative">
+                          {customIdCardKey ? (
+                            <div className="flex flex-col items-center justify-between border border-green-500 bg-green-50/50 rounded-xl p-2 h-[80px] text-center">
+                              <span className="text-[9px] font-black text-green-700 truncate w-full">📄 ID Card Loaded</span>
+                              <button
+                                type="button"
+                                onClick={() => setCustomIdCardKey("")}
+                                className="text-[9px] font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-2 py-0.5 rounded-lg transition-all"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          ) : (
+                            <label className="flex flex-col items-center justify-center border border-dashed border-border-custom hover:border-blue hover:bg-blue/5 rounded-xl p-2 h-[80px] text-center cursor-pointer transition-all">
+                              <input
+                                type="file"
+                                accept="application/pdf"
+                                className="hidden"
+                                disabled={isUploadingCustomIdCard}
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) handleCustomPdfUpload('idcard', file);
+                                }}
+                              />
+                              {isUploadingCustomIdCard ? (
+                                <Loader2 className="w-4 h-4 text-blue animate-spin" />
+                              ) : (
+                                <>
+                                  <FileText className="w-4 h-4 text-muted mb-1" />
+                                  <span className="text-[9px] font-black text-blue">Add ID Card PDF</span>
+                                </>
+                              )}
+                            </label>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
                     <button
                       onClick={handleManualPdfGenerate}
                       disabled={isSubmittingPdf}
