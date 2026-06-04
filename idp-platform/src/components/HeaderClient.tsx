@@ -81,7 +81,7 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
   const navLinks = [
     { name: t("nav.home") || "Home", href: "/" },
     { name: t("nav.about") || "About", href: "/about" },
-    { name: t("nav.apply") || "Apply now", href: "/apply" },
+    { name: t("nav.apply") || "Apply now", href: "/apply-now" },
     { name: t("nav.pricing") || "Plans & Pricing", href: "/pricing" },
     { name: t("nav.countries") || "IDP Countries", href: "/idp" },
     { name: t("nav.faq") || "FAQs", href: "/faq" },
@@ -483,7 +483,7 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
                     Log In
                   </Link>
                   <Link
-                    href="/apply"
+                    href="/apply-now"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex-1 text-center font-bold text-white bg-green hover:bg-green-600 rounded-xl py-3 text-sm shadow-md"
                   >

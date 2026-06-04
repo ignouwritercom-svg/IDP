@@ -1,0 +1,242 @@
+=== FORMS ===
+
+=== TEXT CONTENT ===
+SPAN: 24/7 Live Support
+DIV: ⚡ 127 people applied in the last 24 hours
+H1: Your License Isn't Enough.
+DIV: ⚠️ Must be used alongside your original domestic driving license · For International Travel Only
+SPAN: ✓
+SPAN: 📱
+SPAN: 🔍
+SPAN: ✓
+P: 100% Money-Back Guarantee · Instant digital delivery · NFC Kit home delivery
+P: Plans from
+DIV: 50,000+
+DIV: IDPs Issued
+DIV: 150+
+DIV: Countries Valid
+DIV: 5 Min
+DIV: Apply Time
+DIV: 4.9 ★
+DIV: Rating
+DIV: 100%
+DIV: Money-Back
+P: Accepted at all major car rental companies worldwide
+SPAN: Enterprise
+SPAN: HERTZ
+SPAN: Avis
+SPAN: Budget
+SPAN: SIXT
+SPAN: National
+SPAN: Thrifty
+SPAN: Dollar
+SPAN: Europcar
+SPAN: Enterprise
+SPAN: HERTZ
+SPAN: Avis
+SPAN: Budget
+SPAN: SIXT
+SPAN: National
+SPAN: Thrifty
+SPAN: Dollar
+SPAN: Europcar
+SPAN: Simple Process
+H2: How It Works
+P: Apply online in minutes — drive confidently anywhere in the world
+DIV: 1
+DIV: 📝
+H3: Fill Application
+P: Complete your form online from any device — takes under 5 minutes.
+DIV: 2
+DIV: 📷
+H3: Upload Documents
+P: Upload your domestic driving license (front & back) + a passport-size photo.
+DIV: 3
+DIV: ⚡
+H3: Get Digital IDP
+P: Digital IDP delivered to your email instantly — ready to use in minutes.
+DIV: ⭐ Smart
+DIV: 4
+DIV: 📦
+H3: NFC Kit Delivered
+P: Smart card + booklet home delivery in 5–7 working days.
+SPAN: DIA SMART IDP
+SPAN: 📲
+SPAN: 🔍
+SPAN: What You Get
+H2: Your Complete NFC Smart IDP Kit
+P: High-tech · Fraud-proof · Verified in multiple languages · Accepted in 150+ countries
+SPAN: 🪪
+SPAN: IDP Card Front
+H3: 📱 NFC Smart Card
+SPAN: 🔍
+SPAN: QR Code — Back
+H3: 🔍 Live QR Verify
+SPAN: 📖
+SPAN: Booklet
+H3: 📖 Multiple Languages
+SPAN: 🎁
+SPAN: Premium Kit
+H3: 🎁 Premium Travel Kit
+SPAN: ⚠️
+P: This is a translation-based document. Must be used
+P: . Not a replacement. For international travel use only.
+SPAN: Customer Reviews
+H2: Trusted by Travelers Worldwide
+P: Real trips. Real verifications. Zero driving issues across the globe.
+DIV: RS
+DIV: Rahul S.
+SPAN: 🇮🇳
+DIV: India · Dubai Trip
+DIV: ★★★★★
+P: "Got my IDP in minutes before my Dubai trip. NFC tap at Hertz — approved instantly. No paperwork delays!"
+DIV: March 2026
+DIV: JT
+DIV: James T.
+SPAN: 🇦🇺
+DIV: Australia · USA Road Trip
+DIV: ★★★★★
+P: "Applied from Sydney, got my IDP before landing in LA. Hertz accepted it instantly. Route 66 — done!"
+DIV: February 2026
+DIV: PS
+DIV: Priya S.
+SPAN: 🇮🇳
+DIV: India · Thailand
+DIV: ★★★★★
+P: "Phuket rental scanned the QR code — approved in seconds. The NFC Smart Kit is a game changer!"
+DIV: February 2026
+DIV: MK
+DIV: Maria K.
+SPAN: 🇩🇪
+DIV: Germany · Spain Trip
+DIV: ★★★★★
+P: "Ordered the physical kit before flying to Madrid. DIA IDP accepted perfectly. European road trips sorted!"
+DIV: January 2026
+DIV: AM
+DIV: Amit M.
+SPAN: 🇮🇳
+DIV: India · USA
+DIV: ★★★★★
+P: "Route 66 road trip with DIA IDP. Hertz — zero questions. The NFC card felt premium quality!"
+DIV: January 2026
+DIV: TL
+DIV: Thomas L.
+SPAN: 🇫🇷
+DIV: France · Australia
+DIV: ★★★★★
+P: "Applied online from Paris, IDP arrived before my Melbourne flight. Australian rentals accepted it perfectly."
+DIV: December 2025
+DIV: NK
+DIV: Neha K.
+SPAN: 🇮🇳
+DIV: India · Europe
+DIV: ★★★★★
+P: "One IDP covered Germany, France and Italy! WhatsApp support replied instantly. Smooth all the way!"
+DIV: November 2025
+DIV: RS
+DIV: Rahul S.
+SPAN: 🇮🇳
+DIV: India · Dubai Trip
+DIV: ★★★★★
+P: "Got my IDP in minutes before my Dubai trip. NFC tap at Hertz — approved instantly. No paperwork delays!"
+DIV: March 2026
+DIV: JT
+DIV: James T.
+SPAN: 🇦🇺
+DIV: Australia · USA Road Trip
+DIV: ★★★★★
+P: "Applied from Sydney, got my IDP before landing in LA. Hertz accepted it instantly. Route 66 — done!"
+DIV: February 2026
+DIV: PS
+DIV: Priya S.
+SPAN: 🇮🇳
+DIV: India · Thailand
+DIV: ★★★★★
+P: "Phuket rental scanned the QR code — approved in seconds. The NFC Smart Kit is a game changer!"
+DIV: February 2026
+DIV: MK
+DIV: Maria K.
+SPAN: 🇩🇪
+DIV: Germany · Spain Trip
+DIV: ★★★★★
+P: "Ordered the physical kit before flying to Madrid. DIA IDP accepted perfectly. European road trips sorted!"
+DIV: January 2026
+DIV: AM
+DIV: Amit M.
+SPAN: 🇮🇳
+DIV: India · USA
+DIV: ★★★★★
+P: "Route 66 road trip with DIA IDP. Hertz — zero questions. The NFC card felt premium quality!"
+DIV: January 2026
+DIV: TL
+DIV: Thomas L.
+SPAN: 🇫🇷
+DIV: France · Australia
+DIV: ★★★★★
+P: "Applied online from Paris, IDP arrived before my Melbourne flight. Australian rentals accepted it perfectly."
+DIV: December 2025
+DIV: NK
+DIV: Neha K.
+SPAN: 🇮🇳
+DIV: India · Europe
+DIV: ★★★★★
+P: "One IDP covered Germany, France and Italy! WhatsApp support replied instantly. Smooth all the way!"
+DIV: November 2025
+SPAN: Plans & Pricing
+H2: Choose Your Plan
+P: 100% Money-Back Guarantee — Not accepted anywhere? Full refund. No questions.
+LABEL: 🌍 View prices in:
+DIV: 📱
+H3: Digital IDP
+P: Instant access — perfect for last-minute travel
+DIV: $21
+SPAN: / year
+DIV: 2yr $26  |  3yr $32
+DIV: 💡 When unsure, always choose the NFC Smart physical Kit — accepted in all valid countries.
+P: ⚠️ Not valid alone in UAE, USA, Thailand, Spain
+DIV: ⭐ Most Popular — Works Everywhere
+DIV: 📦
+H3: NFC Smart Kit
+P: Physical NFC Card + QR Booklet · Valid in ALL countries
+DIV: $45 value
+DIV: $32
+SPAN: / year
+DIV: 🏷 Save $13 today
+DIV: 2yr $37  |  3yr $42
+DIV: 💡 When unsure, always choose the NFC Smart physical Kit — accepted in all valid countries.
+SPAN: 🛡️
+SPAN: 100% Money-Back Guarantee — Not accepted anywhere? Full refund. No questions asked.
+P: Secure Payment Methods Accepted
+DIV: 💳 Visa
+DIV: 💳 Mastercard
+DIV: 💳 Amex
+DIV: 🔒 Stripe
+DIV: 🛡 SSL Secure
+DIV: 📱 UPI
+DIV: 🍎 Apple Pay
+DIV: 🔵 Google Pay
+DIV: 💳 Debit Card
+DIV: 💰 Credit Card
+DIV: 🏦 Net Banking
+SPAN: Popular Destinations
+H2: An IDP is Required in 150+ Countries
+P: Click any country to view full IDP rules, requirements and driving tips
+SPAN: FAQ
+H2: Find Answers to Common Questions
+P: Everything you need to know before applying for your IDP
+H2: Get Your Smart IDP Today
+P: Apply now and travel stress-free internationally.
+P: Less than 5 minutes · Instant digital delivery · NFC Kit home delivery
+SPAN: 💯 Money-Back
+SPAN: 📱 NFC Verified
+SPAN: 🌍 150+ Countries
+SPAN: ⚡ Instant Delivery
+SPAN: 💬 24/7 Support
+H2: 💬 Need Help? We're Here 24/7
+P: Chat with our expert team on WhatsApp — real person, instant reply
+P: Fast, reliable NFC Smart IDP service. Apply in 5 minutes. Valid in 150+ countries. Instant digital + physical NFC Kit home delivery.
+H4: Quick Links
+H4: Contact
+P: © 2026 Driving International Association. All rights reserved.
+P: info@drivinginternationalassociation.com
+P: An IDP is a translation document and must be used alongside your original domestic driving license. For international travel use only. Car rental company names are trademarks of their respective owners. DIA is not affiliated with any government authority.

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Driving Permit — Apply Instantly | DIA</title>
+<meta name="description" content="Get your NFC Smart IDP in 5 minutes. Valid in 150+ countries. Accepted by Hertz, Avis, Sixt. 100% Money-Back Guarantee.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;color:#1a1a2e;background:#fff;overflow-x:hidden;}
+:root{--b:#0033CC;--dk:#001A66;--gold:#FFD700;--lt:#f0f4ff;--green:#16a34a;--red:#dc2626;--muted:#6b7280;}
+
+.nav{background:var(--dk);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:9999;box-shadow:0 2px 16px rgba(0,0,0,.3);}
+.nav-logo{color:#fff;font-size:15px;font-weight:800;text-decoration:none;display:flex;align-items:center;gap:7px;}
+.nav-logo em{color:var(--gold);font-style:normal;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-support{display:flex;align-items:center;gap:5px;color:rgba(255,255,255,.7);font-size:12px;font-weight:600;}
+.nav-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.nav-btn{background:var(--gold);color:var(--dk);font-weight:800;font-size:13px;padding:9px 18px;border-radius:8px;text-decoration:none;white-space:0px;}
+.nav-btn:hover{background:#FFC700;}
+
+/* HERO */
+.hero{background:linear-gradient(150deg,var(--dk) 0%,#002299 55%,#0044EE 100%);padding:52px 24px 44px;text-align:center;}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.4);color:var(--gold);font-size:12px;font-weight:800;padding:5px 14px;border-radius:20px;margin-bottom:16px;}
+.hero h1{color:#fff;font-size:32px;font-weight:900;line-height:1.15;margin-bottom:10px;max-width:640px;margin-left:auto;margin-right:auto;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero-note{display:inline-block;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-size:12px;padding:5px 14px;border-radius:20px;margin-bottom:22px;}
+.checks{display:inline-flex;flex-direction:column;gap:10px;margin-bottom:28px;text-align:left;}
+.checks li{color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;list-style:none;}
+.chk{width:21px;height:21px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;color:#fff;}
+.chk-g{background:var(--gold);color:var(--dk);}
+.hero-cta{display:inline-block;background:var(--green);color:#fff;font-size:18px;font-weight:900;padding:19px 44px;border-radius:12px;text-decoration:none;box-shadow:0 8px 28px rgba(22,163,74,.45);transition:all .2s;width:100%;max-width:400px;}
+.hero-cta:hover{transform:translateY(-2px);}
+.hero-cta-sub{color:rgba(255,255,255,.55);font-size:12px;margin-top:9px;}
+.hero-price-hint{color:rgba(255,255,255,.65);font-size:13px;margin-top:4px;}
+.hero-price-hint strong{color:var(--gold);}
+.hero-stats{display:flex;justify-content:center;gap:0;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);flex-wrap:wrap;}
+.hstat{text-align:center;padding:0 20px;border-right:1px solid rgba(255,255,255,.12);}
+.hstat:last-child{border:none;}
+.hstat .num{color:var(--gold);font-size:22px;font-weight:900;line-height:1;}
+.hstat .lbl{color:rgba(255,255,255,.65);font-size:11px;font-weight:600;margin-top:3px;}
+
+/* LOGO CAROUSEL */
+.logos-strip{background:#fff;border-bottom:1px solid #e5e7eb;padding:16px 0;overflow:hidden;}
+.logos-label{text-align:center;font-size:11px;color:#9ca3af;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.logos-track-wrap{overflow:hidden;position:relative;}
+.logos-track-wrap::before,.logos-track-wrap::after{content:'';position:absolute;top:0;width:60px;height:100%;z-index:2;}
+.logos-track-wrap::before{left:0;background:linear-gradient(to right,#fff,transparent);}
+.logos-track-wrap::after{right:0;background:linear-gradient(to left,#fff,transparent);}
+.logos-track{display:flex;align-items:center;animation:scroll 22s linear infinite;width:max-content;}
+.logos-track:hover{animation-play-state:paused;}
+@keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.logo-item{padding:0 28px;}
+.logo-pill{padding:7px 16px;border-radius:7px;font-size:13px;font-weight:900;white-space:nowrap;display:inline-block;}
+
+/* SECTIONS */
+.sec{padding:56px 24px;text-align:center;}
+.sec-bg{background:#f9fafb;}
+.si{max-width:860px;margin:0 auto;}
+.stag{display:inline-block;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:5px 13px;border-radius:20px;margin-bottom:13px;border:1px solid #dbeafe;}
+.sec h2{font-size:28px;font-weight:900;color:var(--dk);margin-bottom:8px;line-height:1.25;}
+.sec .sub{font-size:14px;color:var(--muted);max-width:480px;margin:0 auto 34px;line-height:1.75;}
+
+/* HOW IT WORKS — 4 STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin:0 auto;}
+.step-card{background:#fff;border:1.5px solid #e5e7eb;border-radius:16px;padding:26px 16px;text-align:center;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.05);position:relative;}
+.step-card:hover{border-color:var(--b);box-shadow:0 8px 24px rgba(0,51,204,.1);transform:translateY(-3px);}
+.step-num{width:40px;height:40px;background:linear-gradient(135deg,var(--b),var(--dk));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;margin:0 auto 12px;box-shadow:0 4px 12px rgba(0,51,204,.3);}
+.step-ico{font-size:32px;margin-bottom:10px;}
+.step-card h3{font-size:14px;font-weight:800;color:var(--dk);margin-bottom:6px;}
+.step-card p{font-size:12px;color:var(--muted);line-height:1.6;}
+.step-badge{position:absolute;top:-10px;right:-4px;background:var(--gold);color:var(--dk);font-size:9px;font-weight:900;padding:3px 8px;border-radius:20px;text-transform:uppercase;}
+
+/* NFC STEP CARD */
+.nfc-step{background:linear-gradient(135deg,var(--dk),var(--b));border-color:transparent;}
+.nfc-step h3{color:#fff;}
+.nfc-step p{color:rgba(255,255,255,.8);}
+.nfc-step .step-num{background:rgba(255,255,255,.2);box-shadow:none;}
+.nfc-step:hover{border-color:var(--gold);}
+.nfc-card-mini{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 12px;margin:12px auto 0;max-width:160px;text-align:left;}
+.nfc-chip-mini{width:28px;height:20px;background:linear-gradient(135deg,#c8a96e,#e8d48c);border-radius:3px;margin-bottom:6px;}
+.nfc-row{display:flex;justify-content:space-between;align-items:center;}
+.nfc-text-mini{color:rgba(255,255,255,.8);font-size:9px;font-weight:700;}
+.nfc-icons-mini{display:flex;gap:4px;font-size:12px;}
+.nfc-pulse{animation:pulse-nfc 2s ease-in-out infinite;}
+@keyframes pulse-nfc{0%,100%{opacity:1;}50%{opacity:.5;}}
+
+/* PRODUCT IMAGES */
+.kit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:820px;margin:0 auto 24px;}
+.kit-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 12px;text-align:center;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.kit-card:hover{border-color:#bfdbfe;box-shadow:0 4px 14px rgba(0,51,204,.08);}
+.kit-card img{width:100%;height:145px;object-fit:cover;border-radius:8px;margin-bottom:9px;display:none;}
+.img-ph{width:100%;height:145px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:8px;margin-bottom:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--b);font-size:11px;font-weight:600;gap:5px;border:1px dashed #bfdbfe;}
+.img-ph .pi{font-size:30px;}
+.kit-card h3{font-size:12px;font-weight:700;color:var(--dk);}
+.disc{background:#fffbea;border:1px solid #fde68a;border-radius:10px;padding:12px 18px;max-width:680px;margin:0 auto;display:flex;align-items:flex-start;gap:9px;text-align:left;}
+.disc p{font-size:12px;color:#78350f;line-height:1.7;}
+
+/* REVIEWS */
+.rev-slider{overflow:hidden;max-width:100%;}
+.rev-track{display:flex;gap:14px;animation:revscroll 38s linear infinite;width:max-content;}
+.rev-track:hover{animation-play-state:paused;}
+@keyframes revscroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.rev-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:20px;width:290px;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+.rev-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.rev-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;flex-shrink:0;}
+.rev-name{font-size:13px;font-weight:700;color:var(--dk);}
+.rev-meta{display:flex;align-items:center;gap:5px;font-size:11px;color:#9ca3af;margin-top:2px;}
+.stars{color:var(--gold);font-size:13px;margin-bottom:7px;}
+.rev-card p{font-size:13px;color:#555;line-height:1.7;font-style:italic;}
+.rev-date{font-size:11px;color:#9ca3af;margin-top:8px;}
+
+/* CURRENCY BAR */
+.geo-bar{background:var(--lt);border:1px solid #dbeafe;border-radius:10px;padding:12px 16px;max-width:400px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+.geo-bar label{font-size:13px;font-weight:700;color:var(--dk);display:flex;align-items:center;gap:6px;}
+.geo-bar select{background:#fff;border:1.5px solid var(--b);border-radius:7px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--dk);cursor:pointer;outline:none;}
+.geo-detect{font-size:11px;color:var(--muted);margin-top:4px;text-align:center;}
+
+/* PRICING */
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:720px;margin:0 auto 22px;}
+.plan{border:1.5px solid #e5e7eb;border-radius:16px;padding:26px 22px;text-align:left;background:#fff;position:relative;transition:all .2s;}
+.plan:hover{box-shadow:0 10px 28px rgba(0,51,204,.1);}
+.plan-best{border-color:var(--b);background:var(--lt);}
+.plan-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--b);color:#fff;font-size:10px;font-weight:800;padding:4px 14px;border-radius:20px;white-space:nowrap;}
+.plan-ico{font-size:40px;margin-bottom:10px;}
+.plan h3{font-size:20px;font-weight:900;color:var(--dk);margin-bottom:4px;}
+.ptag{font-size:12px;color:var(--muted);margin-bottom:14px;}
+.price-old{font-size:12px;color:#bbb;text-decoration:line-through;}
+.price-main{font-size:34px;font-weight:900;color:var(--b);line-height:1;}
+.price-main span{font-size:14px;font-weight:400;color:#9ca3af;}
+.price-save{font-size:11px;color:var(--green);font-weight:800;margin-top:3px;}
+.price-alts{font-size:11px;color:#9ca3af;margin-bottom:16px;margin-top:4px;}
+.plan ul{list-style:none;margin-bottom:16px;}
+.plan ul li{font-size:13px;color:#555;padding:6px 0;border-bottom:1px solid #f0f4ff;display:flex;align-items:center;gap:7px;}
+.plan ul li:last-child{border:none;}
+.plan ul li::before{content:"✓";color:var(--green);font-weight:900;font-size:14px;}
+.plan-unsure{background:rgba(0,51,204,.06);border:1px solid rgba(0,51,204,.15);border-radius:8px;padding:9px 12px;font-size:11px;color:var(--dk);font-weight:700;margin-bottom:14px;line-height:1.5;}
+.pbtn{display:block;width:100%;padding:15px;border-radius:9px;font-size:15px;font-weight:800;text-align:center;text-decoration:none;border:none;cursor:pointer;transition:all .2s;}
+.pbtn-g{background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(22,163,74,.35);}
+.pbtn-g:hover{background:#15803d;}
+.pbtn-b{background:var(--b);color:#fff;box-shadow:0 4px 14px rgba(0,51,204,.25);}
+.pbtn-b:hover{background:var(--dk);}
+.gbox{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px 20px;max-width:560px;margin:0 auto 24px;display:flex;align-items:center;gap:10px;font-size:13px;color:#14532d;font-weight:700;}
+
+/* PAYMENT METHODS */
+.pay-section{max-width:680px;margin:0 auto;}
+.pay-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.pay-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.pay-badge{display:flex;align-items:center;gap:5px;background:#fff;border:1.5px solid #e5e7eb;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;color:#374151;}
+.pay-badge.verified{border-color:#bfdbfe;background:#eff6ff;color:var(--dk);}
+
+/* DESTINATIONS MODAL */
+.dest-grid{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:860px;margin:0 auto 20px;}
+.dest-tag{background:#fff;border:1.5px solid #e5e7eb;color:var(--dk);font-size:13px;font-weight:700;padding:8px 16px;border-radius:20px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px;}
+.dest-tag:hover{background:var(--b);color:#fff;border-color:var(--b);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99998;overflow-y:auto;padding:20px;}
+.modal-overlay.open{display:flex;align-items:flex-start;justify-content:center;}
+.modal-box{background:#fff;border-radius:20px;width:100%;max-width:560px;overflow:hidden;animation:slideup .25s ease;}
+@keyframes slideup{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-hero{background:linear-gradient(135deg,var(--dk),var(--b));padding:22px 22px 18px;position:relative;}
+.modal-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.modal-flag{font-size:36px;margin-bottom:6px;}
+.modal-title{color:#fff;font-size:20px;font-weight:900;margin-bottom:4px;}
+.modal-sub{color:rgba(255,255,255,.75);font-size:12px;}
+.modal-body{padding:20px 22px;}
+.modal-qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.mqa-item{background:#f9fafb;border-radius:10px;padding:11px 13px;}
+.mqa-label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.mqa-val{font-size:14px;font-weight:800;color:var(--dk);}
+.mqa-val.ok{color:var(--green);}
+.mqa-val.warn{color:#ea580c;}
+.mqa-val.no{color:var(--red);}
+.modal-alert{background:#fffbea;border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:12px;color:#78350f;line-height:1.65;margin-bottom:16px;display:flex;gap:7px;align-items:flex-start;}
+.modal-cta{display:block;width:100%;background:var(--green);color:#fff;font-size:15px;font-weight:800;text-align:center;padding:14px;border-radius:10px;text-decoration:none;margin-bottom:10px;}
+.modal-cta:hover{background:#15803d;}
+.modal-link{text-align:center;font-size:12px;color:var(--b);cursor:pointer;text-decoration:underline;}
+
+/* FINAL CTA */
+.final{background:linear-gradient(155deg,var(--dk),var(--b));padding:64px 24px;text-align:center;}
+.final h2{color:#fff;font-size:30px;font-weight:900;margin-bottom:10px;line-height:1.25;}
+.final p{color:rgba(255,255,255,.8);font-size:15px;margin-bottom:28px;line-height:1.7;}
+.final-btn{display:inline-block;background:var(--red);color:#fff;font-size:19px;font-weight:900;padding:19px 44px;border-radius:11px;text-decoration:none;box-shadow:0 8px 28px rgba(220,38,38,.45);transition:all .2s;width:100%;max-width:400px;}
+.final-btn:hover{transform:translateY(-2px);}
+.final-sub{color:rgba(255,255,255,.5);font-size:11px;margin-top:10px;}
+.final-trust{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:22px;}
+.ft-item{color:rgba(255,255,255,.8);font-size:12px;font-weight:700;}
+
+/* WHATSAPP */
+.wa-section{background:#f0fdf4;border-top:2px solid #bbf7d0;padding:36px 24px;text-align:center;}
+.wa-section h2{font-size:20px;font-weight:900;color:#155724;margin-bottom:7px;}
+.wa-section p{font-size:14px;color:#374151;margin-bottom:16px;}
+.wa-btn{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;font-size:16px;font-weight:800;padding:14px 30px;border-radius:11px;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,.35);}
+.wa-btn:hover{background:#16a34a;}
+
+/* FOOTER — SIMPLIFIED */
+.footer{background:var(--dk);padding:36px 24px 20px;}
+.footer-inner{max-width:900px;margin:0 auto;}
+.f-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:24px;}
+.f-logo{color:#fff;font-size:15px;font-weight:800;text-decoration:none;display:flex;align-items:center;gap:7px;}
+.f-logo em{color:var(--gold);font-style:normal;}
+.f-desc{color:rgba(255,255,255,.5);font-size:12px;margin-top:10px;line-height:1.75;max-width:260px;}
+.f-addr{color:rgba(255,255,255,.4);font-size:11px;margin-top:8px;line-height:1.6;}
+.f-col h4{color:var(--gold);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.f-col a{display:block;color:rgba(255,255,255,.65);font-size:13px;text-decoration:none;margin-bottom:8px;transition:color .15s;}
+.f-col a:hover{color:#fff;}
+.f-bot{border-top:1px solid rgba(255,255,255,.1);padding-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;}
+.f-bot p{color:rgba(255,255,255,.35);font-size:11px;}
+.f-disc{color:rgba(255,255,255,.25);font-size:10px;margin-top:12px;line-height:1.7;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:20px;right:20px;z-index:99999;background:#25D366;color:#fff;font-size:13px;font-weight:800;padding:12px 16px;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:7px;box-shadow:0 6px 20px rgba(37,211,102,.5);animation:bob 2.5s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+@media(max-width:700px){
+  .hero h1{font-size:22px;}
+  .hero-cta{font-size:16px;padding:17px 20px;}
+  .steps-grid{grid-template-columns:1fr 1fr;}
+  .kit-grid{grid-template-columns:1fr 1fr;}
+  .plan-grid{grid-template-columns:1fr;}
+  .f-top{grid-template-columns:1fr;}
+  .final h2{font-size:22px;}
+  .final-btn{font-size:16px;padding:17px 20px;width:100%;}
+  .modal-qa{grid-template-columns:1fr 1fr;}
+  .hstat{padding:0 12px;}
+  .hstat .num{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="https://drivinginternationalassociation.com" class="nav-logo">🚗 Driving International <em>Association</em></a>
+  <div class="nav-right">
+    <span class="nav-support"><span class="nav-dot"></span> 24/7 Live Support</span>
+    <a href="https://drivinginternationalassociation.com/driver-license-app/" class="nav-btn">⚡ Apply Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pill">⚡ 127 people applied in the last 24 hours</div>
+  <h1>Your License Isn't Enough.<br><em>Drive Legally in 150+ Countries.</em></h1>
+  <div class="hero-note">⚠️ Must be used alongside your original domestic driving license · For International Travel Only</div>
+  <ul class="checks">
+    <li><span class="chk">✓</span> Instant Digital IDP — delivered to email in minutes</li>
+    <li><span class="chk chk-g">📱</span> NFC Smart Card — Tap to Verify Instantly</li>
+    <li><span class="chk chk-g">🔍</span> Live QR Code — Real-Time Database Check</li>
+    <li><span class="chk">✓</span> Multiple Language Translation · No Office Visit Required</li>
+  </ul>
+  <a href="https://drivinginternationalassociation.com/driver-license-app/" class="hero-cta">⚡ GET SMART IDP IN 5 MINUTES</a>
+  <p class="hero-cta-sub">100% Money-Back Guarantee · Instant digital delivery · NFC Kit home delivery</p>
+  <p class="hero-price-hint">Plans from <strong id="hero-price-display">₹1,999/year</strong></p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="num">50,000+</div><div class="lbl">IDPs Issued</div></div>
+    <div class="hstat"><div class="num">150+</div><div class="lbl">Countries Valid</div></div>
+    <div class="hstat"><div class="num">5 Min</div><div class="lbl">Apply Time</div></div>
+    <div class="hstat"><div class="num">4.9 ★</div><div class="lbl">Rating</div></div>
+    <div class="hstat"><div class="num">100%</div><div class="lbl">Money-Back</div></div>
+  </div>
+</section>
+
+<!-- LOGO CAROUSEL -->
+<div class="logos-strip">
+  <p class="logos-label">Accepted at all major car rental companies worldwide</p>
+  <div class="logos-track-wrap">
+    <div class="logos-track">
+      <div class="logo-item"><span class="logo-pill" style="background:#00693E;color:#fff;">Enterprise</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#FFD100;color:#000;">HERTZ</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#DA0000;color:#fff;">Avis</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#F4811F;color:#fff;">Budget</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#FF6400;color:#fff;">SIXT</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#005A2B;color:#fff;">National</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#003087;color:#fff;">Thrifty</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#0057B8;color:#fff;">Dollar</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#333;color:#fff;">Europcar</span></div>
+      <!-- duplicate for infinite loop -->
+      <div class="logo-item"><span class="logo-pill" style="background:#00693E;color:#fff;">Enterprise</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#FFD100;color:#000;">HERTZ</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#DA0000;color:#fff;">Avis</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#F4811F;color:#fff;">Budget</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#FF6400;color:#fff;">SIXT</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#005A2B;color:#fff;">National</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#003087;color:#fff;">Thrifty</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#0057B8;color:#fff;">Dollar</span></div>
+      <div class="logo-item"><span class="logo-pill" style="background:#333;color:#fff;">Europcar</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS — 4 STEPS -->
+<div class="sec" id="how">
+  <div class="si">
+    <span class="stag">Simple Process</span>
+    <h2>How It Works</h2>
+    <p class="sub">Apply online in minutes — drive confidently anywhere in the world</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-ico">📝</div>
+        <h3>Fill Application</h3>
+        <p>Complete your form online from any device — takes under 5 minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-ico">📷</div>
+        <h3>Upload Documents</h3>
+        <p>Upload your domestic driving license (front & back) + a passport-size photo.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-ico">⚡</div>
+        <h3>Get Digital IDP</h3>
+        <p>Digital IDP delivered to your email instantly — ready to use in minutes.</p>
+      </div>
+      <div class="step-card nfc-step">
+        <div class="step-badge">⭐ Smart</div>
+        <div class="step-num">4</div>
+        <div class="step-ico">📦</div>
+        <h3>NFC Kit Delivered</h3>
+        <p>Smart card + booklet home delivery in 5–7 working days.</p>
+        <div class="nfc-card-mini">
+          <div class="nfc-chip-mini"></div>
+          <div class="nfc-row">
+            <span class="nfc-text-mini">DIA SMART IDP</span>
+            <div class="nfc-icons-mini"><span class="nfc-pulse">📲</span><span>🔍</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT IMAGES -->
+<div class="sec sec-bg">
+  <div class="si">
+    <span class="stag">What You Get</span>
+    <h2>Your Complete NFC Smart IDP Kit</h2>
+    <p class="sub">High-tech · Fraud-proof · Verified in multiple languages · Accepted in 150+ countries</p>
+    <div class="kit-grid">
+      <div class="kit-card">
+        <img src="" alt="IDP Card Front" class="kit-img">
+        <div class="img-ph"><span class="pi">🪪</span><span>IDP Card Front<br><small>Add image URL</small></span></div>
+        <h3>📱 NFC Smart Card</h3>
+      </div>
+      <div class="kit-card">
+        <img src="" alt="IDP Card Back" class="kit-img">
+        <div class="img-ph"><span class="pi">🔍</span><span>QR Code — Back<br><small>Add image URL</small></span></div>
+        <h3>🔍 Live QR Verify</h3>
+      </div>
+      <div class="kit-card">
+        <img src="" alt="IDP Booklet" class="kit-img">
+        <div class="img-ph"><span class="pi">📖</span><span>Booklet<br><small>Add image URL</small></span></div>
+        <h3>📖 Multiple Languages</h3>
+      </div>
+      <div class="kit-card">
+        <img src="" alt="Premium Kit" class="kit-img">
+        <div class="img-ph"><span class="pi">🎁</span><span>Premium Kit<br><small>Add image URL</small></span></div>
+        <h3>🎁 Premium Travel Kit</h3>
+      </div>
+    </div>
+    <div class="disc">
+      <span style="font-size:16px;flex-shrink:0;margin-top:2px;">⚠️</span>
+      <p>This is a translation-based document. Must be used <strong>alongside your valid original domestic driving license</strong>. Not a replacement. For international travel use only.</p>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS — GLOBAL -->
+<div class="sec">
+  <div class="si" style="margin-bottom:28px;">
+    <span class="stag">Customer Reviews</span>
+    <h2>Trusted by Travelers Worldwide</h2>
+    <p class="sub">Real trips. Real verifications. Zero driving issues across the globe.</p>
+  </div>
+  <div class="rev-slider">
+    <div class="rev-track">
+      <!-- SET 1 -->
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#0033CC;">RS</div><div><div class="rev-name">Rahul S.</div><div class="rev-meta"><span>🇮🇳</span> India · Dubai Trip</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Got my IDP in minutes before my Dubai trip. NFC tap at Hertz — approved instantly. No paperwork delays!"</p>
+        <div class="rev-date">March 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#7c3aed;">JT</div><div><div class="rev-name">James T.</div><div class="rev-meta"><span>🇦🇺</span> Australia · USA Road Trip</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Applied from Sydney, got my IDP before landing in LA. Hertz accepted it instantly. Route 66 — done!"</p>
+        <div class="rev-date">February 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#dc2626;">PS</div><div><div class="rev-name">Priya S.</div><div class="rev-meta"><span>🇮🇳</span> India · Thailand</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Phuket rental scanned the QR code — approved in seconds. The NFC Smart Kit is a game changer!"</p>
+        <div class="rev-date">February 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#0369a1;">MK</div><div><div class="rev-name">Maria K.</div><div class="rev-meta"><span>🇩🇪</span> Germany · Spain Trip</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Ordered the physical kit before flying to Madrid. DIA IDP accepted perfectly. European road trips sorted!"</p>
+        <div class="rev-date">January 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#16a34a;">AM</div><div><div class="rev-name">Amit M.</div><div class="rev-meta"><span>🇮🇳</span> India · USA</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Route 66 road trip with DIA IDP. Hertz — zero questions. The NFC card felt premium quality!"</p>
+        <div class="rev-date">January 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#b45309;">TL</div><div><div class="rev-name">Thomas L.</div><div class="rev-meta"><span>🇫🇷</span> France · Australia</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Applied online from Paris, IDP arrived before my Melbourne flight. Australian rentals accepted it perfectly."</p>
+        <div class="rev-date">December 2025</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#9333ea;">NK</div><div><div class="rev-name">Neha K.</div><div class="rev-meta"><span>🇮🇳</span> India · Europe</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"One IDP covered Germany, France and Italy! WhatsApp support replied instantly. Smooth all the way!"</p>
+        <div class="rev-date">November 2025</div>
+      </div>
+      <!-- SET 2 DUPLICATE -->
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#0033CC;">RS</div><div><div class="rev-name">Rahul S.</div><div class="rev-meta"><span>🇮🇳</span> India · Dubai Trip</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Got my IDP in minutes before my Dubai trip. NFC tap at Hertz — approved instantly. No paperwork delays!"</p>
+        <div class="rev-date">March 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#7c3aed;">JT</div><div><div class="rev-name">James T.</div><div class="rev-meta"><span>🇦🇺</span> Australia · USA Road Trip</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Applied from Sydney, got my IDP before landing in LA. Hertz accepted it instantly. Route 66 — done!"</p>
+        <div class="rev-date">February 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#dc2626;">PS</div><div><div class="rev-name">Priya S.</div><div class="rev-meta"><span>🇮🇳</span> India · Thailand</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Phuket rental scanned the QR code — approved in seconds. The NFC Smart Kit is a game changer!"</p>
+        <div class="rev-date">February 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#0369a1;">MK</div><div><div class="rev-name">Maria K.</div><div class="rev-meta"><span>🇩🇪</span> Germany · Spain Trip</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Ordered the physical kit before flying to Madrid. DIA IDP accepted perfectly. European road trips sorted!"</p>
+        <div class="rev-date">January 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#16a34a;">AM</div><div><div class="rev-name">Amit M.</div><div class="rev-meta"><span>🇮🇳</span> India · USA</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Route 66 road trip with DIA IDP. Hertz — zero questions. The NFC card felt premium quality!"</p>
+        <div class="rev-date">January 2026</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#b45309;">TL</div><div><div class="rev-name">Thomas L.</div><div class="rev-meta"><span>🇫🇷</span> France · Australia</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"Applied online from Paris, IDP arrived before my Melbourne flight. Australian rentals accepted it perfectly."</p>
+        <div class="rev-date">December 2025</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-head"><div class="rev-av" style="background:#9333ea;">NK</div><div><div class="rev-name">Neha K.</div><div class="rev-meta"><span>🇮🇳</span> India · Europe</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p>"One IDP covered Germany, France and Italy! WhatsApp support replied instantly. Smooth all the way!"</p>
+        <div class="rev-date">November 2025</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="sec sec-bg" id="pricing">
+  <div class="si">
+    <span class="stag">Plans & Pricing</span>
+    <h2>Choose Your Plan</h2>
+    <p class="sub">100% Money-Back Guarantee — Not accepted anywhere? Full refund. No questions.</p>
+
+    <div class="geo-bar">
+      <label>🌍 View prices in:</label>
+      <select id="dia-cur" onchange="diaConv()">
+        <option value="INR">🇮🇳 INR (₹)</option>
+        <option value="USD">🇺🇸 USD ($)</option>
+        <option value="EUR">🇪🇺 EUR (€)</option>
+        <option value="GBP">🇬🇧 GBP (£)</option>
+        <option value="AED">🇦🇪 AED (د.إ)</option>
+        <option value="THB">🇹🇭 THB (฿)</option>
+        <option value="AUD">🇦🇺 AUD (A$)</option>
+        <option value="SGD">🇸🇬 SGD (S$)</option>
+        <option value="CAD">🇨🇦 CAD (C$)</option>
+        <option value="MYR">🇲🇾 MYR (RM)</option>
+      </select>
+    </div>
+    <p class="geo-detect" id="geo-detect-msg"></p>
+
+    <div class="plan-grid">
+      <!-- PLAN 1 -->
+      <div class="plan">
+        <div class="plan-ico">📱</div>
+        <h3>Digital IDP</h3>
+        <p class="ptag">Instant access — perfect for last-minute travel</p>
+        <div class="price-main" id="p1">$21 <span>/ year</span></div>
+        <div class="price-alts" id="p1-alt">2yr $26 &nbsp;|&nbsp; 3yr $32</div>
+        <div class="plan-unsure">💡 When unsure, always choose the NFC Smart physical Kit — accepted in all valid countries.</div>
+        <ul>
+          <li>Instant Email Delivery</li>
+          <li>Valid in 150+ Countries</li>
+          <li>Multiple Language Translation</li>
+          <li>Free Unlimited Digital Reprints</li>
+          <li>24/7 Customer Support</li>
+        </ul>
+      <a href="https://drivinginternationalassociation.com/driver-license-app/" class="pbtn pbtn-b">Apply Now →</a>
+        <p style="font-size:11px;color:#ea580c;margin-top:9px;text-align:center;">⚠️ Not valid alone in UAE, USA, Thailand, Spain</p>
+      </div>
+
+      <!-- PLAN 2 -->
+      <div class="plan plan-best">
+        <div class="plan-tag">⭐ Most Popular — Works Everywhere</div>
+        <div class="plan-ico">📦</div>
+        <h3>NFC Smart Kit</h3>
+        <p class="ptag">Physical NFC Card + QR Booklet · Valid in ALL countries</p>
+        <div class="price-old" id="p2-old">$45 value</div>
+        <div class="price-main" id="p2">$32 <span>/ year</span></div>
+        <div class="price-save">🏷 Save $13 today</div>
+        <div class="price-alts" id="p2-alt">2yr $37 &nbsp;|&nbsp; 3yr $42</div>
+        <div class="plan-unsure">💡 When unsure, always choose the NFC Smart physical Kit — accepted in all valid countries.</div>
+        <ul>
+          <li>Instant Digital IDP</li>
+          <li>NFC Smart Card (Tap to Verify)</li>
+          <li>Live QR Code Booklet</li>
+          <li>✅ UAE, USA, Thailand, Spain</li>
+          <li>Multiple Language Translation</li>
+          <li>Free Unlimited Reprints</li>
+          <li>24/7 Priority Support</li>
+        </ul>
+        <a href="https://drivinginternationalassociation.com/driver-license-app/" class="pbtn pbtn-g">GET SMART IDP IN 5 MINUTES →</a>
+      </div>
+    </div>
+
+    <div class="gbox">
+      <span style="font-size:24px;">🛡️</span>
+      <span>100% Money-Back Guarantee — Not accepted anywhere? Full refund. No questions asked.</span>
+    </div>
+
+    <!-- PAYMENT METHODS -->
+    <div class="pay-section" style="margin-top:22px;">
+      <p class="pay-title">Secure Payment Methods Accepted</p>
+      <div class="pay-grid">
+        <div class="pay-badge verified">💳 Visa</div>
+        <div class="pay-badge verified">💳 Mastercard</div>
+        <div class="pay-badge verified">💳 Amex</div>
+        <div class="pay-badge verified">🔒 Stripe</div>
+        <div class="pay-badge verified">🛡 SSL Secure</div>
+        <div class="pay-badge">📱 UPI</div>
+        <div class="pay-badge">🍎 Apple Pay</div>
+        <div class="pay-badge">🔵 Google Pay</div>
+        <div class="pay-badge">💳 Debit Card</div>
+        <div class="pay-badge">💰 Credit Card</div>
+        <div class="pay-badge">🏦 Net Banking</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POPULAR DESTINATIONS — direct links to country detail pages -->
+<div class="sec" id="destinations">
+  <div class="si">
+    <span class="stag">Popular Destinations</span>
+    <h2>An IDP is Required in 150+ Countries</h2>
+    <p class="sub">Click any country to view full IDP rules, requirements and driving tips</p>
+    <div class="dest-grid">
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#uae">🇦🇪 UAE / Dubai</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#usa">🇺🇸 USA</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#thailand">🇹🇭 Thailand</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#australia">🇦🇺 Australia</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#canada">🇨🇦 Canada</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#uk">🇬🇧 United Kingdom</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#germany">🇩🇪 Germany</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#france">🇫🇷 France</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#italy">🇮🇹 Italy</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#spain">🇪🇸 Spain</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#singapore">🇸🇬 Singapore</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#malaysia">🇲🇾 Malaysia</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#newzealand">🇳🇿 New Zealand</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#indonesia">🇮🇩 Bali / Indonesia</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#greece">🇬🇷 Greece</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#portugal">🇵🇹 Portugal</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#switzerland">🇨🇭 Switzerland</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#southafrica">🇿🇦 South Africa</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/#india">🇮🇳 India</a>
+      <a class="dest-tag" href="https://drivinginternationalassociation.com/idp-countries/" style="background:var(--dk);color:#fff;border-color:var(--dk);">+ 130 More Countries</a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ SECTION -->
+<div class="sec sec-bg" id="faq">
+  <div class="si">
+    <span class="stag">FAQ</span>
+    <h2>Find Answers to Common Questions</h2>
+    <p class="sub">Everything you need to know before applying for your IDP</p>
+    <div id="faq-wrap" style="max-width:680px;margin:0 auto;text-align:left;"></div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <h2>Get Your Smart IDP Today</h2>
+  <p>Apply now and travel stress-free internationally.<br>No office visit · 100% online · Instant delivery · NFC verified</p>
+  <a href="https://drivinginternationalassociation.com/driver-license-app/" class="final-btn">APPLY NOW — GET IDP INSTANTLY</a>
+  <p class="final-sub">Less than 5 minutes · Instant digital delivery · NFC Kit home delivery</p>
+  <div class="final-trust">
+    <span class="ft-item">💯 Money-Back</span>
+    <span class="ft-item">📱 NFC Verified</span>
+    <span class="ft-item">🌍 150+ Countries</span>
+    <span class="ft-item">⚡ Instant Delivery</span>
+    <span class="ft-item">💬 24/7 Support</span>
+  </div>
+</section>
+
+<!-- WHATSAPP -->
+<div class="wa-section">
+  <h2>💬 Need Help? We're Here 24/7</h2>
+  <p>Chat with our expert team on WhatsApp — real person, instant reply</p>
+  <a href="https://wa.me/66934531077" class="wa-btn">💬 Chat on WhatsApp</a>
+</div>
+
+<!-- FOOTER — SIMPLIFIED -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="f-top">
+      <div>
+        <a href="https://drivinginternationalassociation.com" class="f-logo">🚗 Driving International <em>Association</em></a>
+        <p class="f-desc">Fast, reliable NFC Smart IDP service. Apply in 5 minutes. Valid in 150+ countries. Instant digital + physical NFC Kit home delivery.</p>
+        <!--<p class="f-addr">A-25 Guru Nanak Pura, Laxmi Nagar<br>East Delhi 110092, India</p>-->
+      </div>
+      <div class="f-col">
+        <h4>Quick Links</h4>
+        <a href="https://drivinginternationalassociation.com/driver-license-app/">Apply for IDP</a>
+        <a href="https://drivinginternationalassociation.com/plans-pricing/">Plans & Pricing</a>
+        <a href="https://drivinginternationalassociation.com/blog">Blog</a>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <a href="https://wa.me/66934531077">+66 93-453-1077</a>
+        <a href="mailto:info@drivinginternationalassociation.com">Email Us</a>
+        <a href="https://wa.me/66934531077">WhatsApp 24/7</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <p>© 2026 Driving International Association. All rights reserved.</p>
+      <p>info@drivinginternationalassociation.com</p>
+    </div>
+    <p class="f-disc">An IDP is a translation document and must be used alongside your original domestic driving license. For international travel use only. Car rental company names are trademarks of their respective owners. DIA is not affiliated with any government authority.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/66934531077" class="wa-float">💬 WhatsApp</a>
+
+<script>
+// ── CURRENCY CONVERTER ──
+var RATES={
+  INR:{s:'₹',r:1},USD:{s:'$',r:0.012},EUR:{s:'€',r:0.011},
+  GBP:{s:'£',r:0.0095},AED:{s:'د.إ',r:0.044},THB:{s:'฿',r:0.42},
+  AUD:{s:'A$',r:0.019},SGD:{s:'S$',r:0.016},CAD:{s:'C$',r:0.017},
+  MYR:{s:'RM',r:0.056}
+};
+var CURR_MAP={
+  US:'USD',GB:'GBP',AU:'AUD',CA:'CAD',AE:'AED',TH:'THB',
+  SG:'SGD',DE:'EUR',FR:'EUR',IT:'EUR',ES:'EUR',NL:'EUR',
+  PT:'EUR',GR:'EUR',AT:'EUR',BE:'EUR',IE:'EUR',FI:'EUR',
+  MY:'MYR',IN:'INR'
+};
+
+function fmt(s,v){return s+Math.round(v).toLocaleString();}
+
+function diaConv(){
+  var cur=document.getElementById('dia-cur').value;
+  var s=RATES[cur].s, r=RATES[cur].r;
+  document.getElementById('p1').innerHTML=fmt(s,1999*r)+' <span>/ year</span>';
+  document.getElementById('p1-alt').textContent='2yr '+fmt(s,2499*r)+' | 3yr '+fmt(s,2999*r);
+  document.getElementById('p2-old').textContent=fmt(s,3999*r)+' value';
+  document.getElementById('p2').innerHTML=fmt(s,2999*r)+' <span>/ year</span>';
+  document.getElementById('p2-alt').textContent='2yr '+fmt(s,3499*r)+' | 3yr '+fmt(s,3999*r);
+  // Update hero hint
+  var heroEl=document.getElementById('hero-price-display');
+  if(heroEl) heroEl.textContent=fmt(s,1999*r)+'/year';
+}
+
+// ── IP GEOLOCATION AUTO-DETECT ──
+async function autoDetectCurrency(){
+  try{
+    var res=await fetch('https://ipapi.co/json/');
+    var d=await res.json();
+    var cur=CURR_MAP[d.country_code]||'INR';
+    var sel=document.getElementById('dia-cur');
+    if(sel) sel.value=cur;
+    diaConv();
+    var msg=document.getElementById('geo-detect-msg');
+    if(msg) msg.textContent='📍 Prices auto-detected for your location ('+d.country_name+')';
+  } catch(e){
+    diaConv(); // default to current selection
+  }
+}
+
+// ── FAQ ──
+(function(){
+  var faqs=[
+    ['What is an International Driving Permit (IDP)?','An IDP is a translation document of your domestic driving license into multiple languages. It allows foreign drivers to legally drive abroad and is required by car rental companies and traffic authorities in 150+ countries. It must always be carried alongside your original driving license — it does not replace it.'],
+    ['Do I need an IDP for Dubai, USA, or Thailand?','Yes — all three require an IDP. UAE, USA, and Thailand specifically require the PHYSICAL printed booklet — digital alone is not accepted in these countries. Always choose the NFC Smart Kit if traveling to UAE, USA, Thailand, or Spain.'],
+    ['How quickly will I receive my IDP?','Your Digital IDP is delivered to your email instantly within 5 minutes of applying. The NFC Smart Kit (physical booklet + card) is shipped to your home address and typically arrives within 5–7 working days. Apply at least 10 days before your trip if you need the physical kit.'],
+    ['What documents do I need to apply?','You need: (1) A valid domestic driving license — front and back photo, (2) A passport-size photograph — plain background. Mobile phone photos are accepted. No notarization or office visit required. The entire process is 100% online.'],
+    ['What if my IDP is not accepted? Is there a refund?','Yes — 100% Money-Back Guarantee. If your IDP is not accepted anywhere for any reason, we refund your full payment immediately. No questions asked. We also offer free unlimited replacements if your physical booklet is lost or damaged.'],
+    ['What is the NFC feature on the Smart Card?','The NFC Smart Card lets rental agents tap the card with any smartphone to instantly verify your IDP details from our live database. The QR code on the booklet works the same way — scan and get real-time verification in seconds. This makes DIA the only fraud-proof IDP available.']
+  ];
+  var wrap=document.getElementById('faq-wrap');
+  if(!wrap) return;
+  wrap.innerHTML=faqs.map(function(f){
+    return '<div style="border:1px solid #e5e7eb;border-radius:10px;margin-bottom:9px;overflow:hidden;background:#fff;">'
+      +'<div style="padding:14px 16px;font-size:14px;font-weight:700;color:#001A66;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;" onclick="(function(el){var a=el.nextSibling;var open=a.style.maxHeight!==\'0px\'&&a.style.maxHeight!==\'\';document.querySelectorAll(\'.faq-ans\').forEach(function(x){x.style.maxHeight=\'0\';x.style.padding=\'0 16px\';});document.querySelectorAll(\'.faq-arr\').forEach(function(x){x.style.transform=\'rotate(0)\';});if(!open){a.style.maxHeight=\'300px\';a.style.padding=\'0 16px 14px\';el.querySelector(\'.faq-arr\').style.transform=\'rotate(180deg)\';};})(this)">'
+      +f[0]+'<span class="faq-arr" style="font-size:13px;color:#0033CC;transition:transform .25s;flex-shrink:0;">▼</span></div>'
+      +'<div class="faq-ans" style="max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;padding:0 16px;font-size:13px;color:#4b5563;line-height:1.8;">'+f[1]+'</div>'
+      +'</div>';
+  }).join('');
+})();
+(function(){
+  document.querySelectorAll('.kit-card').forEach(function(c){
+    var img=c.querySelector('.kit-img'), ph=c.querySelector('.img-ph');
+    if(!img||!img.getAttribute('src')||img.getAttribute('src')===''){
+      if(ph) ph.style.display='flex'; if(img) img.style.display='none';
+    } else {
+      img.onload=function(){ph.style.display='none';img.style.display='block';};
+      img.onerror=function(){ph.style.display='flex';img.style.display='none';};
+    }
+  });
+})();
+
+// INIT
+autoDetectCurrency();
+</script>
+</body>
+</html>

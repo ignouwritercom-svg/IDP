@@ -1,0 +1,268 @@
+--- HERO REGION ---
+px){
+
+  .hero h1{font-size:22px;}
+
+  .hero-cta{font-size:16px;padding:17px 20px;}
+
+  .steps-grid{grid-template-columns:1fr 1fr;}
+
+  .kit-grid{grid-template-columns:1fr 1fr;}
+
+  .plan-grid{grid-template-columns:1fr;}
+
+  .f-top{grid-template-columns:1fr;}
+
+  .final h2{font-size:22px;}
+
+  .final-btn{font-size:16px;padding:17px 20px;width:100%;}
+
+  .modal-qa{grid-template-columns:1fr 1fr;}
+
+  .hstat{padding:0 12px;}
+
+  .hstat .num{font-size:18px;}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<!-- NAV -->
+
+<nav class="nav">
+
+  <a href="https://drivinginternationalassociation.com" class="nav-logo">🚗 Driving International <em>Association</em></a>
+
+  <div class="nav-right">
+
+    <span class="nav-support"><span class="nav-dot"></span> 24/7 Live Support</span>
+
+    <a href="https://drivinginternationalassociation.com/driver-license-app/" class="nav-btn">⚡ Apply Now</a>
+
+  </div>
+
+</nav>
+
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-pill">⚡ 127 people applied in the last 24 hours</div>
+
+  <h1>Your License Isn't Enough.<br><em>Drive Legally in 150+ Countries.</em></h1>
+
+  <div class="hero-note">⚠️ Must be used alongside your original domestic driving license · For International Travel Only</div>
+
+  <ul class="checks">
+
+    <li><span class="chk">✓</span> Instant Digital IDP — delivered to email in minutes</li>
+
+    <li><span class="chk chk-g">📱</span> NFC Smart Card — Tap to Verify Instantly</li>
+
+    <li><span class="chk chk-g">🔍</span> Live QR Code — Real-Time Database Check</li>
+
+    <li><span class="chk">✓</span> Multiple Language Translation · No Office Visit Required</li>
+
+  </ul>
+
+  <a href="https://drivinginternationalassociation.com/driver-license-app/" class="hero-cta">⚡ GET SMART IDP IN 5 MINUTES</a>
+
+  <p class="hero-cta-sub">100% Money-Back Guarantee · Instant digital delivery · NFC Kit home delivery</p>
+
+  <p class="hero-price-hint">Plans from <strong id="hero-price-display">₹1,999/year</strong></p>
+
+  <div class="hero-stats">
+
+    <div class="hstat"><div class="num">50,000+</div><div class="lbl">IDPs Issued</div></div>
+
+    <div class="hstat"><div class="num">150+</div><div class="lbl">Countries Valid</div></div>
+
+    <div class="hstat"><div class="num">5 Min</div><div class="lbl">Apply Time</div></div>
+
+    <div class="hstat"><div class="num">4.9 ★</div><div class="lbl">Rating</div></div>
+
+    <div class="hstat"><div class="num">100%</div><div class="lbl">Money-Back</div></div>
+
+  </div>
+
+</section>
+
+
+
+<!-- LOGO CAROUSEL -->
+
+<div class="logos-strip">
+
+  <p class="logos-label">Accepted at all major car rental companies worldwide</p>
+
+  <div class="logos-track-wrap">
+
+    <div class="logos-track">
+
+      <div class="logo-item"><span class="logo-pill" style="background:#00693E;color:#fff;">Enterprise</span></div>
+
+      <div class="logo-item"><span class="logo-pill" style="background:#FFD100;color:#000;">HERTZ</span></div>
+
+      <div class="logo-item"><span class="logo-pill" style="background:#DA0000;color:#fff;">Avis</span></div>
+
+      <div class="logo-item"><span class="logo-pill" style="background:#F4811F;color:#fff;">Budget</span></div>
+
+      <div class="logo-item"><span class="logo-pill" style="background:#FF6400;color:#fff;">SIXT</span></div>
+
+      <div class="logo-item"><span class="logo-pill" style="background:#005A2B;color:#fff;">National</span></div>
+
+      <div class="logo-item"><span class="logo-pill" style="background:#003087;color:#fff;">Thrifty</span></div>
+
+      <div class="logo-item"><span class="logo-pill" sty
+
+--- DIV p1 ---
+p class="ptag">Instant access — perfect for last-minute travel</p>
+
+        <div class="price-main" id="p1">$21 <span>/ year</span></div>
+
+        <div class="price-alts" id="p1-alt">2yr $26 &nbsp;|&nbsp; 3yr $32</div>
+
+        <div class="plan-unsure">💡 When unsure, always choose the NFC Smart physical Kit — accepted in all valid countries.</div>
+
+        <ul>
+
+          <li>Instant Email Delivery</li>
+
+          <li>Valid in 150+ Countries</li>
+
+          <li>Multiple Language Translation</li>
+
+          <li>Free Unlimited Digital Reprints</li>
+
+          <li>24/7 Customer Support</li>
+
+        </ul>
+
+      <a href="https://drivinginternationalassociation.com/driver-license-app/" class="pbtn pbtn-b">Apply Now →</a>
+
+        <p style="font-size:11px;color:#ea580c;margin-top:9px;text-align:center;">⚠️ Not valid alone in UAE, USA, Thailand, Spain</p>
+
+      </div>
+
+
+
+      <!-- PLAN 2 -->
+
+--- DIV p1-alt ---
+     <div class="price-main" id="p1">$21 <span>/ year</span></div>
+
+        <div class="price-alts" id="p1-alt">2yr $26 &nbsp;|&nbsp; 3yr $32</div>
+
+        <div class="plan-unsure">💡 When unsure, always choose the NFC Smart physical Kit — accepted in all valid countries.</div>
+
+        <ul>
+
+          <li>Instant Email Delivery</li>
+
+          <li>Valid in 150+ Countries</li>
+
+          <li>Multiple Language Translation</li>
+
+          <li>Free Unlimited Digital Reprints</li>
+
+          <li>24/7 Customer Support</li>
+
+        </ul>
+
+      <a href="https://drivinginternationalassociation.com/driver-license-app/" class="pbtn pbtn-b">Apply Now →</a>
+
+        <p style="font-size:11px;color:#ea580c;margin-top:9px;text-align:center;">⚠️ Not valid alone in UAE, USA, Thailand, Spain</p>
+
+      </div>
+
+
+
+      <!-- PLAN 2 -->
+
+      <div class="plan plan-best">
+
+        <div class="plan-tag">⭐ M
+
+--- DIV p2 ---
+es</p>
+
+        <div class="price-old" id="p2-old">$45 value</div>
+
+        <div class="price-main" id="p2">$32 <span>/ year</span></div>
+
+        <div class="price-save">🏷 Save $13 today</div>
+
+        <div class="price-alts" id="p2-alt">2yr $37 &nbsp;|&nbsp; 3yr $42</div>
+
+        <div class="plan-unsure">💡 When unsure, always choose the NFC Smart physical Kit — accepted in all valid countries.</div>
+
+        <ul>
+
+          <li>Instant Digital IDP</li>
+
+          <li>NFC Smart Card (Tap to Verify)</li>
+
+          <li>Live QR Code Booklet</li>
+
+          <li>✅ UAE, USA, Thailand, Spain</li>
+
+          <li>Multiple Language Translation</li>
+
+          <li>Free Unlimited Reprints</li>
+
+          <li>24/7 Priority Support</li>
+
+        </ul>
+
+        <a href="https://drivinginternationalassociation.com/driver-license-app/" class="pbtn pbtn-g">GET SMART IDP IN 5 MINUTES →</a>
+
+      </div>
+
+--- DIV p2-alt ---
+pan></div>
+
+        <div class="price-save">🏷 Save $13 today</div>
+
+        <div class="price-alts" id="p2-alt">2yr $37 &nbsp;|&nbsp; 3yr $42</div>
+
+        <div class="plan-unsure">💡 When unsure, always choose the NFC Smart physical Kit — accepted in all valid countries.</div>
+
+        <ul>
+
+          <li>Instant Digital IDP</li>
+
+          <li>NFC Smart Card (Tap to Verify)</li>
+
+          <li>Live QR Code Booklet</li>
+
+          <li>✅ UAE, USA, Thailand, Spain</li>
+
+          <li>Multiple Language Translation</li>
+
+          <li>Free Unlimited Reprints</li>
+
+          <li>24/7 Priority Support</li>
+
+        </ul>
+
+        <a href="https://drivinginternationalassociation.com/driver-license-app/" class="pbtn pbtn-g">GET SMART IDP IN 5 MINUTES →</a>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="gbox">
+
+      <span style="font-size:24px;">🛡️</span>
+
+      <span>100% Money-Back Guarantee — 
