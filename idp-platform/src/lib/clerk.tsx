@@ -34,6 +34,9 @@ export function useUser() {
       primaryEmailAddress: {
         emailAddress: process.env.ADMIN_EMAIL || "diaofficial101@gmail.com",
       },
+      publicMetadata: {
+        role: "admin",
+      },
     };
     return {
       user: mockUser,
