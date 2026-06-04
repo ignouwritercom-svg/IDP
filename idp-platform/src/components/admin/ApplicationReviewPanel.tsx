@@ -191,7 +191,10 @@ export function ApplicationReviewPanel({
       const response = await fetch(`/api/admin/applications/${app.id}/approve`, {
         method: "POST",
       });
-      if (!response.ok) throw new Error("Approval and PDF generation failed");
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error || `Approval and PDF generation failed (${response.status})`);
+      }
       const result = await response.json();
       alert(`Application Approved!\nGenerated IDP Number: ${result.idpNumber}`);
       onRefresh();
@@ -269,7 +272,10 @@ export function ApplicationReviewPanel({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ applicationId: app.id }),
       });
-      if (!response.ok) throw new Error("PDF generation failed");
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error || `PDF generation failed (${response.status})`);
+      }
       alert("PDF Booklet and ID Card regenerated successfully!");
       onRefresh();
     } catch (err: any) {
