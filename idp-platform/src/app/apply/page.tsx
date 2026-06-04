@@ -1,7 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
-import { redirect } from "next/navigation";
 import { Header } from "@/components/Header";
 import { ApplicationForm } from "@/components/application/ApplicationForm";
+import { prisma } from "@/lib/prisma";
 
 export const metadata = {
   title: "Apply for IDP — Driving International Association",
@@ -9,10 +9,36 @@ export const metadata = {
 };
 
 export default async function ApplyPage() {
+  const { userId } = await auth();
+
+  let applicationsCount = 0;
+  let multipleIdpStatus = "NONE";
+  let userRole = "USER";
+
+  if (userId) {
+    const user = await prisma.user.findUnique({
+      where: { clerkId: userId },
+      include: {
+        _count: {
+          select: { applications: true },
+        },
+      },
+    });
+    if (user) {
+      applicationsCount = user._count.applications;
+      multipleIdpStatus = user.multipleIdpStatus;
+      userRole = user.role;
+    }
+  }
+
   return (
     <main className="flex-1 flex flex-col bg-bg-custom">
       <Header />
-      <ApplicationForm />
+      <ApplicationForm
+        initialApplicationsCount={applicationsCount}
+        initialMultipleIdpStatus={multipleIdpStatus}
+        initialUserRole={userRole}
+      />
       {/* WhatsApp float */}
       <a
         href="https://wa.me/66934531077"

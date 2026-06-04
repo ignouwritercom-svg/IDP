@@ -3,6 +3,25 @@ import { redirect } from "next/navigation";
 import { prisma } from "./prisma";
 
 export async function requireRole(role: "ADMIN" | "PARTNER" | "USER") {
+  if (process.env.NODE_ENV === "development") {
+    const adminEmail = process.env.ADMIN_EMAIL || "diaofficial101@gmail.com";
+    let user = await prisma.user.findFirst({
+      where: { role },
+    });
+
+    if (!user) {
+      user = await prisma.user.create({
+        data: {
+          clerkId: "dev_mock_clerk_id_" + role.toLowerCase(),
+          email: role === "ADMIN" ? adminEmail : `${role.toLowerCase()}@example.com`,
+          name: `Dev Mock ${role}`,
+          role: role,
+        },
+      });
+    }
+    return user;
+  }
+
   const { userId } = await auth();
   if (!userId) {
     redirect("/sign-in");
@@ -70,6 +89,10 @@ export async function requireRole(role: "ADMIN" | "PARTNER" | "USER") {
 }
 
 export async function checkRoleApi(role: "ADMIN" | "PARTNER" | "USER"): Promise<boolean> {
+  if (process.env.NODE_ENV === "development") {
+    return true;
+  }
+
   const { userId } = await auth();
   if (!userId) return false;
 

@@ -50,6 +50,19 @@ export async function POST(req: NextRequest) {
     });
   }
 
+  // Check if standard user can apply for a second IDP
+  if (user.role === "USER") {
+    const existingCount = await prisma.application.count({
+      where: { userId: user.id },
+    });
+    if (existingCount >= 1 && user.multipleIdpStatus !== "APPROVED") {
+      return NextResponse.json(
+        { error: "Permission required to apply for a second IDP." },
+        { status: 403 }
+      );
+    }
+  }
+
   const application = await prisma.application.create({
     data: {
       userId: user.id,

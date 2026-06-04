@@ -76,43 +76,43 @@ export async function generateIDPCard(
   // Full-page template background
   front.drawImage(frontBg, { x: 0, y: 0, width: CW, height: CH });
 
-  // Profile photo — left rectangle in the template
+  // Profile photo — fits inside the white rectangle placeholder (pixel x=35-292, y=211-517)
   if (profileImg) {
-    front.drawImage(profileImg, { x: 12, y: 109, width: 202, height: 293 });
+    front.drawImage(profileImg, { x: 35, y: 119, width: 257, height: 308 });
   }
 
   const black = rgb(0, 0, 0);
 
-  // FULL NAME — after "FULL NAME  :" label
+  // FULL NAME — value starts after "FULL NAME   :" colon (colon ends at x≈441)
   front.drawText(application.fullName.toUpperCase(), {
-    x: 380, y: 364, size: 14, font: bold, color: black,
+    x: 456, y: 336, size: 16, font: bold, color: black,
   });
 
-  // ADDRESS — wraps if long (max 2 lines)
-  const addrLines = wrapText(application.address || '', 370, bold, 11);
-  front.drawText(addrLines[0] || '', { x: 380, y: 316, size: 11, font: bold, color: black });
+  // ADDRESS — wraps if long (max 2 lines); colon ends at x≈421
+  const addrLines = wrapText(application.address || '', 250, bold, 12);
+  front.drawText(addrLines[0] || '', { x: 436, y: 294, size: 12, font: bold, color: black });
   if (addrLines[1]) {
-    front.drawText(addrLines[1], { x: 380, y: 299, size: 11, font: bold, color: black });
+    front.drawText(addrLines[1], { x: 436, y: 278, size: 12, font: bold, color: black });
   }
 
-  // COUNTRY OF BIRTH — after "COUNTRY OF BIRTH  :" (longer label so x shifts right)
+  // COUNTRY OF BIRTH — colon ends at x≈499
   front.drawText(application.country.toUpperCase(), {
-    x: 435, y: 258, size: 14, font: bold, color: black,
+    x: 514, y: 216, size: 16, font: bold, color: black,
   });
 
-  // DOB
+  // DOB — colon ends at x≈365
   front.drawText(formatDate(application.dob), {
-    x: 310, y: 218, size: 14, font: bold, color: black,
+    x: 380, y: 176, size: 16, font: bold, color: black,
   });
 
-  // SEX
+  // SEX — colon ends at x≈357
   front.drawText((application.gender || 'MALE').toUpperCase(), {
-    x: 310, y: 179, size: 14, font: bold, color: black,
+    x: 372, y: 138, size: 16, font: bold, color: black,
   });
 
-  // CATEGORY
+  // CATEGORY — colon ends at x≈441
   front.drawText(application.licenseClass || 'B', {
-    x: 380, y: 140, size: 14, font: bold, color: black,
+    x: 456, y: 100, size: 16, font: bold, color: black,
   });
 
   // Signature image — over the "Signature" placeholder, bottom-right of content area
@@ -123,10 +123,10 @@ export async function generateIDPCard(
   // Footer dates — white text, template already has "ISSUED:" and "EXPIRES:" labels
   const white = rgb(1, 1, 1);
   front.drawText(formatDate(application.issueDate), {
-    x: 118, y: 20, size: 14, font: bold, color: white,
+    x: 120, y: 22, size: 14, font: bold, color: white,
   });
   front.drawText(formatDate(application.expiryDate), {
-    x: 748, y: 20, size: 14, font: bold, color: white,
+    x: 748, y: 22, size: 14, font: bold, color: white,
   });
 
   // ── BACK PAGE ───────────────────────────────────────────────────────────────
@@ -135,14 +135,14 @@ export async function generateIDPCard(
   // Full-page template background
   back.drawImage(backBg, { x: 0, y: 0, width: CW, height: CH });
 
-  // IDP Number — after "NO:" label, in red to match the filled sample style
+  // IDP Number — after "NO:" label (pixel_y≈210, "NO:" colon ends at x≈628)
   back.drawText(application.idpNumber, {
-    x: 567, y: 466, size: 14, font: bold, color: rgb(0.75, 0.05, 0.05),
+    x: 640, y: 419, size: 14, font: bold, color: rgb(0.75, 0.05, 0.05),
   });
 
-  // QR code — in the blank rectangle area on the right side
+  // QR code — inside the white rectangle placeholder (template x=568-771, pixel_y=374-565)
   if (qrImg) {
-    back.drawImage(qrImg, { x: 540, y: 207, width: 175, height: 162 });
+    back.drawImage(qrImg, { x: 572, y: 76, width: 195, height: 183 });
   }
 
   return await pdfDoc.save();

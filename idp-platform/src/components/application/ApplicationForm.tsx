@@ -1082,10 +1082,23 @@ function Step3({
   );
 }
 
+interface ApplicationFormProps {
+  initialApplicationsCount?: number;
+  initialMultipleIdpStatus?: string;
+  initialUserRole?: string;
+}
+
 // ── MAIN APPLICATION FORM ─────────────────────────────────────────────────
-export function ApplicationForm() {
+export function ApplicationForm({
+  initialApplicationsCount = 0,
+  initialMultipleIdpStatus = "NONE",
+  initialUserRole = "USER",
+}: ApplicationFormProps) {
   const router = useRouter();
   const [step, setStep] = useState(0);
+  const [multipleIdpStatus, setMultipleIdpStatus] = useState(initialMultipleIdpStatus);
+  const [requestLoading, setRequestLoading] = useState(false);
+  const [requestError, setRequestError] = useState<string | null>(null);
   
   // Country & Form selections
   const [countries, setCountries] = useState<any[]>([]);
@@ -1094,6 +1107,33 @@ export function ApplicationForm() {
   const [personalData, setPersonalData] = useState<PersonalForm | null>(null);
   
   const [isLoaded, setIsLoaded] = useState(false);
+
+  // Check if standard user needs permission for multiple IDPs
+  const needsPermission =
+    initialUserRole === "USER" &&
+    initialApplicationsCount >= 1 &&
+    multipleIdpStatus !== "APPROVED";
+
+  const handleRequestPermission = async () => {
+    setRequestLoading(true);
+    setRequestError(null);
+    try {
+      const res = await fetch("/api/user/request-permission", {
+        method: "POST",
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setMultipleIdpStatus("REQUESTED");
+      } else {
+        throw new Error(data.error || "Failed to submit request");
+      }
+    } catch (err: any) {
+      setRequestError(err.message || "An error occurred while submitting your request.");
+    } finally {
+      setRequestLoading(false);
+    }
+  };
+
 
   // Load countries list
   useEffect(() => {
@@ -1195,6 +1235,77 @@ export function ApplicationForm() {
         <div className="bg-white border border-border-custom rounded-3xl shadow-xl shadow-navy/5 p-6 md:p-8 flex flex-col items-center justify-center min-h-[350px]">
           <div className="w-10 h-10 border-4 border-blue border-t-transparent rounded-full animate-spin" />
           <p className="text-sm font-bold text-muted mt-4">Loading your application...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (needsPermission) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-12">
+        <div className="bg-white border border-border-custom rounded-3xl shadow-xl shadow-navy/5 p-6 md:p-8">
+          <MiniHeader />
+          
+          <div className="text-center py-8 space-y-6">
+            <div className="w-16 h-16 bg-blue/10 rounded-full flex items-center justify-center mx-auto text-blue text-2xl">
+              {multipleIdpStatus === "REQUESTED" ? "⏳" : "🔒"}
+            </div>
+            
+            <div className="space-y-2">
+              <h2 className="font-sora font-black text-navy text-xl">
+                {multipleIdpStatus === "REQUESTED"
+                  ? "Permission Request Under Review"
+                  : "Permission Required for Second IDP"}
+              </h2>
+              <p className="text-muted text-xs max-w-md mx-auto leading-relaxed font-bold">
+                {multipleIdpStatus === "REQUESTED"
+                  ? "You have already applied for an IDP. Your request for a second IDP is currently under review by our admin team. We will update you here once approved."
+                  : multipleIdpStatus === "REJECTED"
+                  ? "Your previous request to apply for a second IDP was declined. If you believe this was in error, you can submit a new request below."
+                  : "Our system restricts standard accounts to one active International Driving Permit. If you need to apply for a second one, please submit a permission request."}
+              </p>
+            </div>
+
+            {multipleIdpStatus === "REQUESTED" ? (
+              <div className="bg-blue/5 border border-blue/10 rounded-2xl p-4 text-xs font-bold text-navy max-w-md mx-auto">
+                🕒 Request submitted. Most reviews are completed within 1 hour.
+              </div>
+            ) : (
+              <div className="max-w-md mx-auto space-y-3">
+                {requestError && (
+                  <p className="text-red-500 text-xs font-bold bg-red-50 border border-red-200 rounded-xl p-3">
+                    {requestError}
+                  </p>
+                )}
+                <button
+                  onClick={handleRequestPermission}
+                  disabled={requestLoading}
+                  className="btn-primary w-full py-4 text-sm font-black flex items-center justify-center gap-2 hover:scale-[1.01] transition-transform disabled:opacity-60"
+                >
+                  {requestLoading ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      Submitting Request...
+                    </>
+                  ) : (
+                    <>Submit Permission Request</>
+                  )}
+                </button>
+              </div>
+            )}
+
+            <div className="border-t border-slate-100 pt-6 max-w-md mx-auto flex items-center justify-center gap-4 text-xs text-muted">
+              <span>Need help?</span>
+              <a
+                href="https://wa.me/66934531077"
+                target="_blank"
+                rel="noreferrer"
+                className="text-blue font-bold hover:underline"
+              >
+                Chat on WhatsApp →
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     );

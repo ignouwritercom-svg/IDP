@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { FileText, DollarSign, Clock, Truck, ChevronRight, Check } from "lucide-react";
-import { format } from "date-fns";
+import { FileText, DollarSign, Clock, Truck } from "lucide-react";
+import { AdminDashboardTabs } from "@/components/admin/AdminDashboardTabs";
 
 export default async function AdminDashboardOverview() {
   const todayStart = new Date();
@@ -13,6 +13,7 @@ export default async function AdminDashboardOverview() {
     revenueTodayAggr,
     shippedToday,
     recentApps,
+    pendingRequestsRaw,
   ] = await Promise.all([
     prisma.application.count(),
     prisma.application.count({ where: { status: { in: ["UNDER_REVIEW", "PENDING"] } } }),
@@ -33,9 +34,28 @@ export default async function AdminDashboardOverview() {
       take: 10,
       include: { payment: true },
     }),
+    prisma.user.findMany({
+      where: { multipleIdpStatus: "REQUESTED" },
+      orderBy: { updatedAt: "desc" },
+      include: {
+        _count: {
+          select: { applications: true },
+        },
+      },
+    }),
   ]);
 
   const revenueToday = revenueTodayAggr._sum.amount || 0;
+
+  const pendingRequests = pendingRequestsRaw.map((u) => ({
+    id: u.id,
+    name: u.name,
+    email: u.email,
+    updatedAt: u.updatedAt.toISOString(),
+    _count: {
+      applications: u._count.applications,
+    },
+  }));
 
   return (
     <div className="space-y-6 max-w-6xl">
@@ -56,12 +76,40 @@ export default async function AdminDashboardOverview() {
       {/* Grid Metrics */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Total Applications", value: totalApps, icon: FileText, color: "bg-blue/10 text-blue" },
-          { label: "Revenue Today", value: `$${revenueToday.toFixed(2)}`, icon: DollarSign, color: "bg-green-100 text-green-700" },
-          { label: "Pending Review", value: pendingReview, icon: Clock, color: "bg-yellow-100 text-yellow-700" },
-          { label: "Shipped Today", value: shippedToday, icon: Truck, color: "bg-purple-100 text-purple-700" },
+          {
+            label: "Total Applications",
+            value: totalApps,
+            icon: FileText,
+            color: "bg-blue/10 text-blue",
+            href: "/admin/applications",
+          },
+          {
+            label: "Revenue Today",
+            value: `$${revenueToday.toFixed(2)}`,
+            icon: DollarSign,
+            color: "bg-green-100 text-green-700",
+            href: "/admin/payments",
+          },
+          {
+            label: "Pending Review",
+            value: pendingReview,
+            icon: Clock,
+            color: "bg-yellow-100 text-yellow-700",
+            href: "/admin/applications?status=UNDER_REVIEW",
+          },
+          {
+            label: "Shipped Today",
+            value: shippedToday,
+            icon: Truck,
+            color: "bg-purple-100 text-purple-700",
+            href: "/admin/shipments",
+          },
         ].map((item) => (
-          <div key={item.label} className="bg-white border border-border-custom rounded-2xl p-5 flex flex-col gap-4 shadow-sm">
+          <Link
+            key={item.label}
+            href={item.href}
+            className="bg-white border border-border-custom rounded-2xl p-5 flex flex-col gap-4 shadow-sm hover:border-blue hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer block"
+          >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted">{item.label}</span>
               <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${item.color}`}>
@@ -69,70 +117,25 @@ export default async function AdminDashboardOverview() {
               </div>
             </div>
             <div className="font-sora font-black text-2xl text-navy">{item.value}</div>
-          </div>
+          </Link>
         ))}
       </div>
 
       {/* Action Hub & Recent Table */}
       <div className="grid md:grid-cols-3 gap-6">
-        {/* Table - Left 2 Columns */}
-        <div className="bg-white border border-border-custom rounded-2xl shadow-sm overflow-hidden md:col-span-2">
-          <div className="px-5 py-4 border-b border-border-custom flex items-center justify-between">
-            <h2 className="font-sora font-black text-navy text-sm">Recent Applications</h2>
-            <Link
-              href="/admin/applications"
-              className="text-blue text-xs font-bold hover:underline flex items-center gap-1"
-            >
-              View all <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left">
-              <thead className="bg-bg-custom text-muted uppercase font-bold text-[9px] border-b border-border-custom">
-                <tr>
-                  <th className="px-5 py-3">Applicant</th>
-                  <th className="px-5 py-3">Product</th>
-                  <th className="px-5 py-3">Status</th>
-                  <th className="px-5 py-3 text-right">Amount</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border-custom">
-                {recentApps.map((app) => (
-                  <tr key={app.id} className="hover:bg-bg-custom/50 transition-colors">
-                    <td className="px-5 py-3">
-                      <div className="font-bold text-navy">{app.fullName}</div>
-                      <div className="text-[10px] text-muted">{app.email}</div>
-                    </td>
-                    <td className="px-5 py-3 font-bold text-navy/80">
-                      {app.productType === "NFC_KIT" ? "NFC Kit" : "Digital"} · {app.validity}yr
-                    </td>
-                    <td className="px-5 py-3">
-                      <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${
-                        app.status === 'PENDING' ? 'bg-yellow-100 text-yellow-800' :
-                        app.status === 'UNDER_REVIEW' ? 'bg-blue/10 text-blue' :
-                        app.status === 'APPROVED' ? 'bg-green-100 text-green-700' :
-                        app.status === 'REJECTED' ? 'bg-red-100 text-red-700' :
-                        'bg-gray-100 text-gray-700'
-                      }`}>
-                        {app.status}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3 text-right font-bold text-navy">
-                      ${app.finalAmount.toFixed(2)}
-                    </td>
-                  </tr>
-                ))}
-                {recentApps.length === 0 && (
-                  <tr>
-                    <td colSpan={4} className="text-center py-10 text-muted">
-                      No applications found.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        {/* Table / Tabs - Left 2 Columns */}
+        <AdminDashboardTabs
+          recentApps={recentApps.map((app) => ({
+            id: app.id,
+            fullName: app.fullName,
+            email: app.email,
+            productType: app.productType,
+            validity: app.validity,
+            status: app.status,
+            finalAmount: app.finalAmount,
+          }))}
+          initialPendingRequests={pendingRequests}
+        />
 
         {/* Action Panel - Right 1 Column */}
         <div className="space-y-4">

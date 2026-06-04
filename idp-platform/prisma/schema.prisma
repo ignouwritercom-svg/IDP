@@ -20,6 +20,7 @@ model User {
   updatedAt     DateTime      @updatedAt
   applications  Application[]
   partner       Partner?
+  multipleIdpStatus String    @default("NONE")
 }
 
 model Application {

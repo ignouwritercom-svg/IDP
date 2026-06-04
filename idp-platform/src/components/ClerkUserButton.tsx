@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { UserButton } from "@clerk/nextjs";
+import { UserButton } from "@/lib/clerk";
 
 export function ClerkUserButton() {
   const [mounted, setMounted] = useState(false);

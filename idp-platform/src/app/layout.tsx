@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, DM_Sans, Sora, Geist_Mono } from "next/font/google";
-import { ClerkProvider } from "@clerk/nextjs";
+import { ClerkProvider } from "@/lib/clerk";
 import { GeoProvider } from "@/components/GeoProvider";
 import { OrganizationJsonLd } from "@/components/JsonLd";
 import "./globals.css";
