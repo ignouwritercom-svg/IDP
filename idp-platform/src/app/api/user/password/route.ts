@@ -26,7 +26,8 @@ export async function PATCH(req: NextRequest) {
     await client.users.updateUser(userId, { password });
   } catch (clerkErr: any) {
     console.error("Clerk password update failed:", clerkErr);
-    return NextResponse.json({ error: clerkErr.message || 'Failed to update password in identity service' }, { status: 400 });
+    const errorMessage = clerkErr.errors?.[0]?.longMessage || clerkErr.errors?.[0]?.message || clerkErr.message || 'Failed to update password in identity service';
+    return NextResponse.json({ error: errorMessage }, { status: 400 });
   }
 
   await prisma.user.update({

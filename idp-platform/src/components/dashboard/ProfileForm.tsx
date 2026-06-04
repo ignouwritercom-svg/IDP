@@ -1,19 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 export function ProfileForm({
   userId,
   initialData,
+  initialPassword,
 }: {
   userId: string;
   initialData: { name: string; phone: string; country: string };
+  initialPassword?: string | null;
 }) {
   const [data, setData] = useState(initialData);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
+  const [currentPassword, setCurrentPassword] = useState(initialPassword || "");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+
   const [newPassword, setNewPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+
   const [passwordSaving, setPasswordSaving] = useState(false);
   const [passwordError, setPasswordError] = useState("");
   const [passwordSuccess, setPasswordSuccess] = useState(false);
@@ -50,6 +58,7 @@ export function ProfileForm({
         throw new Error(resData.error || "Failed to update password");
       }
       setPasswordSuccess(true);
+      setCurrentPassword(newPassword);
       setNewPassword("");
     } catch (err: any) {
       setPasswordError(err.message || "An error occurred");
@@ -100,15 +109,54 @@ export function ProfileForm({
       <div className="border-t border-border-custom pt-6 mt-6">
         <h3 className="font-sora font-black text-navy text-base mb-4">Change Password</h3>
         <div className="max-w-md space-y-4">
+          {currentPassword && (
+            <div>
+              <label className="block text-sm font-bold mb-1 text-slate-600">Current Password</label>
+              <div className="relative font-mono">
+                <input
+                  type={showCurrentPassword ? "text" : "password"}
+                  readOnly
+                  value={currentPassword}
+                  className="w-full border border-border-custom bg-slate-50 rounded-xl px-4 py-2.5 pr-10 text-sm outline-none text-slate-700 font-mono"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                >
+                  {showCurrentPassword ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+              <p className="text-[10px] text-muted mt-1">This is your current password saved in the system.</p>
+            </div>
+          )}
+
           <div>
             <label className="block text-sm font-bold mb-1">New Password</label>
-            <input
-              type="password"
-              placeholder="Enter new 8+ character password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-sm outline-none focus:border-blue"
-            />
+            <div className="relative font-mono">
+              <input
+                type={showNewPassword ? "text" : "password"}
+                placeholder="Enter new 8+ character password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="w-full border border-border-custom rounded-xl px-4 py-2.5 pr-10 text-sm outline-none focus:border-blue"
+              />
+              <button
+                type="button"
+                onClick={() => setShowNewPassword(!showNewPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+              >
+                {showNewPassword ? (
+                  <EyeOff className="w-4 h-4" />
+                ) : (
+                  <Eye className="w-4 h-4" />
+                )}
+              </button>
+            </div>
           </div>
 
           {passwordError && (

@@ -24,6 +24,7 @@ export default async function ProfilePage() {
 
         <ProfileForm
           userId={userId!}
+          initialPassword={user?.plainPassword || null}
           initialData={{
             name: user?.name || clerkUser?.fullName || "",
             phone: user?.phone || "",

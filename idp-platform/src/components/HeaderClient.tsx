@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import { ClerkUserButton } from "@/components/ClerkUserButton";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth, useUser } from "@clerk/nextjs";
 import {
   X,
   ArrowRight,
@@ -30,7 +30,11 @@ interface HeaderClientProps {
 
 export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
   const { userId: authUserId } = useAuth();
+  const { user } = useUser();
   const userId = propUserId || authUserId;
+  const userEmail = user?.primaryEmailAddress?.emailAddress;
+  const isAdmin = userEmail === "diaofficial101@gmail.com";
+  const dashboardHref = isAdmin ? "/admin" : "/dashboard";
   const pathname = usePathname();
   const router = useRouter();
   const { language, setGeo } = useGeoStore();
@@ -360,18 +364,25 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
 
           {/* Right Action buttons */}
           <div className="flex items-center gap-4">
-            {/* Authenticated Admin Dashboard/User buttons */}
-            {userId && (
+            {/* Authenticated Dashboard/User buttons or Sign In */}
+            {userId ? (
               <div className="hidden md:flex items-center gap-3">
                 <Link
-                  href="/admin"
+                  href={dashboardHref}
                   className="flex items-center gap-1.5 text-xs font-bold text-white/90 hover:text-white bg-white/10 hover:bg-white/20 transition-all rounded-lg px-3.5 py-2 border border-white/10"
                 >
                   <LayoutDashboard className="w-3.5 h-3.5" />
-                  Dashboard
+                  {isAdmin ? "Admin Panel" : "Dashboard"}
                 </Link>
                 <ClerkUserButton />
               </div>
+            ) : (
+              <Link
+                href="/sign-in"
+                className="hidden md:flex items-center gap-1.5 text-xs font-bold text-white/90 hover:text-white bg-white/10 hover:bg-white/20 transition-all rounded-lg px-3.5 py-2 border border-white/10"
+              >
+                Sign In
+              </Link>
             )}
 
             {/* Manual Language Selector */}
@@ -466,11 +477,11 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
                     <span className="text-white font-bold text-sm">My Account</span>
                   </div>
                   <Link
-                    href="/admin"
+                    href={dashboardHref}
                     onClick={() => setMobileMenuOpen(false)}
                     className="text-xs font-bold text-white bg-blue rounded-lg px-3 py-2"
                   >
-                    Admin Dashboard
+                    {isAdmin ? "Admin Dashboard" : "Dashboard"}
                   </Link>
                 </div>
               ) : (
