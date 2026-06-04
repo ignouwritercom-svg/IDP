@@ -242,21 +242,56 @@ type UserData = {
 
 export function partnerWelcomeEmail(
   partner: PartnerData,
-  user: UserData
+  user: UserData & { password?: string }
 ): string {
   const content = `
     <h2 style="color:${BRAND_NAVY};font-size:22px;font-weight:900;margin:0 0 8px;">Welcome to the Partner Program! 🤝</h2>
     <p style="color:#64748b;margin:0 0 24px;">Hi ${user.name || 'Partner'}, congratulations! You've been approved as an official Driving International Association partner.</p>
+    
     <div style="background:${BRAND_NAVY};border-radius:16px;padding:32px;text-align:center;margin-bottom:24px;">
       <p style="color:rgba(255,255,255,.6);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase;margin:0 0 8px;">Your Referral Code</p>
       <p style="color:${BRAND_GOLD};font-size:40px;font-weight:900;letter-spacing:8px;margin:0 0 12px;">${partner.referralCode}</p>
       <p style="color:rgba(255,255,255,.7);font-size:13px;margin:0;">Commission Rate: <strong style="color:#fff;">${partner.commissionRate}%</strong> per successful referral</p>
     </div>
+
+    ${user.password ? `
+    <h3 style="color:${BRAND_NAVY};font-size:16px;font-weight:900;margin:24px 0 8px;">Your Partner Account Credentials 🔑</h3>
+    <p style="color:#64748b;font-size:13px;margin:0 0 12px;">We've created an account for you. Use these credentials to sign in to your Partner Dashboard.</p>
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:24px;">
+      <tr><td style="padding:20px 24px;">
+        <table width="100%" cellpadding="6" cellspacing="0">
+          <tr><td style="color:#64748b;font-size:13px;">Login Email</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${user.email}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Temporary Password</td><td style="font-weight:900;color:${BRAND_BLUE};text-align:right;font-size:14px;letter-spacing:1px;"><code>${user.password}</code></td></tr>
+        </table>
+      </td></tr>
+    </table>
+    ` : ''}
+
     <div style="text-align:center;">${ctaButton(`${APP_URL}/partner`, 'Visit Partner Dashboard →', BRAND_BLUE)}</div>
     <p style="color:#94a3b8;font-size:12px;margin-top:24px;">Share your referral code with customers. You'll earn commissions automatically on every approved IDP application.</p>
   `;
   return baseTemplate(content, 'Welcome to the Partner Program');
 }
+
+export async function sendPartnerWelcomeEmail(
+  partner: any,
+  user: any,
+  password?: string
+): Promise<void> {
+  const html = partnerWelcomeEmail(
+    {
+      referralCode: partner.referralCode,
+      commissionRate: partner.commissionRate,
+    },
+    {
+      name: user.name,
+      email: user.email,
+      password: password,
+    }
+  );
+  await sendEmail(user.email, 'Welcome to the Partner Program — Account Approved! 🤝', html);
+}
+
 
 // ── 7. User Credentials Email ───────────────────────────────────────────────
 export function userCredentialsEmail(email: string, password: string): string {

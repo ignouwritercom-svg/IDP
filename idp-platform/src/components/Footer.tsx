@@ -1,9 +1,11 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
 import { useGeoStore } from "@/store/geoStore";
 import { getCurrencySymbol } from "@/lib/currency";
 import { Coins } from "lucide-react";
+import { PartnerModal } from "@/components/PartnerModal";
 
 const CURRENCIES = [
   { code: "USD", label: "$ USD" },
@@ -32,6 +34,7 @@ const CURRENCIES = [
 
 export function Footer() {
   const { currency, setGeo } = useGeoStore();
+  const [isPartnerOpen, setIsPartnerOpen] = useState(false);
 
   return (
     <footer className="bg-navy py-12 text-white">
@@ -53,12 +56,20 @@ export function Footer() {
           </div>
           <div>
             <h4 className="font-sora font-bold mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm text-white/60">
+            <ul className="space-y-2 text-sm text-white/60 text-left">
               <li><Link href="/" className="hover:text-white transition-colors">All Countries</Link></li>
               <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
               <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
+              <li>
+                <button 
+                  onClick={() => setIsPartnerOpen(true)} 
+                  className="hover:text-white transition-colors text-left focus:outline-none"
+                >
+                  Apply as Partner
+                </button>
+              </li>
             </ul>
           </div>
           <div>
@@ -101,6 +112,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+      <PartnerModal isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />
     </footer>
   );
 }

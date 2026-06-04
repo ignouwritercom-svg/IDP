@@ -14,6 +14,7 @@ export default async function AdminDashboardOverview() {
     shippedToday,
     recentApps,
     pendingRequestsRaw,
+    pendingPartnerRequestsRaw,
   ] = await Promise.all([
     prisma.application.count(),
     prisma.application.count({ where: { status: { in: ["UNDER_REVIEW", "PENDING"] } } }),
@@ -43,6 +44,10 @@ export default async function AdminDashboardOverview() {
         },
       },
     }),
+    prisma.partnerRequest.findMany({
+      where: { status: "PENDING" },
+      orderBy: { createdAt: "desc" },
+    }),
   ]);
 
   const revenueToday = revenueTodayAggr._sum.amount || 0;
@@ -55,6 +60,15 @@ export default async function AdminDashboardOverview() {
     _count: {
       applications: u._count.applications,
     },
+  }));
+
+  const pendingPartnerRequests = pendingPartnerRequestsRaw.map((r) => ({
+    id: r.id,
+    name: r.name,
+    email: r.email,
+    phone: r.phone,
+    address: r.address,
+    createdAt: r.createdAt.toISOString(),
   }));
 
   return (
@@ -135,6 +149,7 @@ export default async function AdminDashboardOverview() {
             finalAmount: app.finalAmount,
           }))}
           initialPendingRequests={pendingRequests}
+          initialPendingPartnerRequests={pendingPartnerRequests}
         />
 
         {/* Action Panel - Right 1 Column */}

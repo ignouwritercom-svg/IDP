@@ -266,3 +266,15 @@ model DestinationPage {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }
+
+model PartnerRequest {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  phone     String
+  address   String
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+

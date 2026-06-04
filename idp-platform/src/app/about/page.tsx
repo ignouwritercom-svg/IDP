@@ -360,7 +360,8 @@ export default function AboutPage() {
               </p>
               <a
                 href="mailto:info@drivinginternationalassociation.com"
-                className="inline-block bg-navy hover:bg-slate-950 text-white font-extrabold text-xs py-3 px-6 rounded-xl transition-all"
+                className="block w-full bg-navy hover:bg-slate-950 text-white font-extrabold text-[11px] sm:text-xs py-3 px-2 rounded-xl transition-all truncate"
+                title="info@drivinginternationalassociation.com"
               >
                 info@drivinginternationalassociation.com
               </a>

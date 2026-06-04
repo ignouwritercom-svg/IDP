@@ -31,10 +31,9 @@ function wrapText(text: string, maxWidth: number, font: PDFFont, size: number): 
 }
 
 function drawBottomNo(page: PDFPage, font: PDFFont, idpNumber: string) {
-  const { width } = page.getSize();
-  const text = `No. ${idpNumber}`;
-  const textWidth = font.widthOfTextAtSize(text, 9);
-  page.drawText(text, { x: (width - textWidth) / 2, y: 35, size: 9, font, color: rgb(0.2, 0.2, 0.2) });
+  // Template pre-prints "No...." at y=27 (~x=300). Draw only the number value after it.
+  const noW = font.widthOfTextAtSize('No.', 9);
+  page.drawText(idpNumber, { x: 300 + noW + 3, y: 27, size: 9, font, color: rgb(0, 0, 0) });
 }
 
 // ─── IDP CARD ─────────────────────────────────────────────────────────────────
@@ -189,73 +188,70 @@ export async function generateIDPBooklet(
   // ── PAGE 1 · COVER ──────────────────────────────────────────────────────────
   const p1 = pages[0];
 
-  // IDP number — centered in the permit number band
-  const noLabel = 'NO. ';
-  const noLW    = reg.widthOfTextAtSize(noLabel, 13);
-  const noVW    = bold.widthOfTextAtSize(application.idpNumber, 13);
-  const noX     = (W - noLW - noVW) / 2;
-  p1.drawText(noLabel,              { x: noX,       y: 655, size: 13, font: reg,  color: black });
-  p1.drawText(application.idpNumber, { x: noX + noLW, y: 655, size: 13, font: bold, color: black });
+  // IDP number — template has "NO...." at y=636, x=146; draw value just after it
+  p1.drawText(application.idpNumber, { x: 175, y: 636, size: 13, font: bold, color: black });
 
-  val(p1, 'Valid until ',         formatDate(application.expiryDate),    500, 12);
-  val(p1, 'Date Issued ',         formatDate(application.issueDate),     472, 12);
-  val(p1, 'Domestic License No ', application.licenseNumber || '',       444, 12);
+  // Dates at correct template baseline positions
+  val(p1, 'Valid until ',         formatDate(application.expiryDate),    466, 12);
+  val(p1, 'Date Issued ',         formatDate(application.issueDate),     432, 12);
+  val(p1, 'Domestic License No ', application.licenseNumber || '',       398, 12);
 
+  // Signature — on the "......" dotted line at y=72, below the pre-printed DIA block
   if (sigImg) {
-    p1.drawImage(sigImg, { x: 310, y: 105, width: 130, height: 55 });
+    p1.drawImage(sigImg, { x: 335, y: 72, width: 130, height: 45 });
   }
 
   // ── PAGE 4 · PARTICULAR CONCERNING THE DRIVER (English) ─────────────────────
   const p4 = pages[3];
 
-  val(p4, 'Name: ',                      application.fullName,      775);
-  val(p4, 'Relation Name: ',             application.parentName || '', 750);
-  val(p4, 'Place of Birth: ',            application.country,       725);
-  val(p4, 'Date of Birth: ',             formatDate(application.dob), 700);
+  val(p4, 'Name: ',              application.fullName,         746);
+  val(p4, 'Relation Name: ',     application.parentName || '', 722);
+  val(p4, 'Place of Birth: ',    application.country,          697);
+  val(p4, 'Date of Birth: ',     formatDate(application.dob),  673);
 
   // Address may wrap — split across two lines
   const addrLabelEn  = 'Permanent place of residence: ';
   const addrLabelEnW = reg.widthOfTextAtSize(addrLabelEn, 10);
   const addrMaxW     = W - MARGIN - addrLabelEnW - 40;
   const addrEn       = wrapText(application.address || '', addrMaxW, bold, 10);
-  p4.drawText(addrEn[0] || '', { x: MARGIN + addrLabelEnW + 4, y: 672, size: 10, font: bold, color: black });
+  p4.drawText(addrEn[0] || '', { x: MARGIN + addrLabelEnW + 4, y: 648, size: 10, font: bold, color: black });
   if (addrEn[1]) {
-    p4.drawText(addrEn[1],     { x: MARGIN + addrLabelEnW + 4, y: 657, size: 10, font: bold, color: black });
+    p4.drawText(addrEn[1],     { x: MARGIN + addrLabelEnW + 4, y: 632, size: 10, font: bold, color: black });
   }
 
   // ── PAGE 5 · VEHICLE CATEGORIES + PHOTO (English) ───────────────────────────
+  // Photo box in template: x=310-484, y_bottom=477, height=230 (pixel top=136, bottom=366)
   const p5 = pages[4];
   if (profileImg) {
-    p5.drawImage(profileImg, { x: 310, y: 385, width: 220, height: 270 });
+    p5.drawImage(profileImg, { x: 310, y: 477, width: 174, height: 230 });
   }
   if (stampImg) {
-    // DIA stamp watermark over the photo
-    p5.drawImage(stampImg, { x: 310, y: 385, width: 90, height: 90, opacity: 0.65 });
+    p5.drawImage(stampImg, { x: 310, y: 477, width: 85, height: 85, opacity: 0.65 });
   }
 
   // ── PAGE 6 · INDICATIONS RELATIVES AU CONDUCTEUR (French) ───────────────────
   const p6 = pages[5];
 
-  val(p6, 'Nom: ',              application.fullName,        775);
-  val(p6, 'Prenoms: ',          '',                          750);
-  val(p6, 'Lieu de naissance: ', application.country,        725);
-  val(p6, 'Date de naissance: ', formatDate(application.dob), 700);
+  val(p6, 'Nom: ',               application.fullName,         737);
+  val(p6, 'Prenoms: ',           '',                           713);
+  val(p6, 'Lieu de naissance: ', application.country,          688);
+  val(p6, 'Date de naissance: ', formatDate(application.dob),  664);
 
   const addrLabelFr  = 'Domicile: ';
   const addrLabelFrW = reg.widthOfTextAtSize(addrLabelFr, 10);
   const addrFr       = wrapText(application.address || '', W - MARGIN - addrLabelFrW - 40, bold, 10);
-  p6.drawText(addrFr[0] || '', { x: MARGIN + addrLabelFrW + 4, y: 672, size: 10, font: bold, color: black });
+  p6.drawText(addrFr[0] || '', { x: MARGIN + addrLabelFrW + 4, y: 639, size: 10, font: bold, color: black });
   if (addrFr[1]) {
-    p6.drawText(addrFr[1],     { x: MARGIN + addrLabelFrW + 4, y: 657, size: 10, font: bold, color: black });
+    p6.drawText(addrFr[1],     { x: MARGIN + addrLabelFrW + 4, y: 623, size: 10, font: bold, color: black });
   }
 
   // ── PAGE 7 · VEHICLE CATEGORIES + PHOTO (French) ────────────────────────────
   const p7 = pages[6];
   if (profileImg) {
-    p7.drawImage(profileImg, { x: 310, y: 385, width: 220, height: 270 });
+    p7.drawImage(profileImg, { x: 310, y: 477, width: 174, height: 230 });
   }
   if (stampImg) {
-    p7.drawImage(stampImg, { x: 310, y: 385, width: 90, height: 90, opacity: 0.65 });
+    p7.drawImage(stampImg, { x: 310, y: 477, width: 85, height: 85, opacity: 0.65 });
   }
 
   // ── PAGE 11 · BACK COVER ─────────────────────────────────────────────────────
@@ -264,8 +260,8 @@ export async function generateIDPBooklet(
     p11.drawImage(qrImg, { x: (W - 110) / 2, y: 150, width: 110, height: 110 });
   }
 
-  // IDP number footer on every page
-  pages.forEach(p => drawBottomNo(p, reg, application.idpNumber));
+  // IDP number footer on pages 2-11 (cover has its own prominent field, skip it)
+  pages.slice(1).forEach(p => drawBottomNo(p, reg, application.idpNumber));
 
   return await pdfDoc.save();
 }

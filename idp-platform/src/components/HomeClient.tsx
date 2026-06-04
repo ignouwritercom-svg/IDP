@@ -1,9 +1,11 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/useTranslation";
 import { PriceDisplay } from "@/components/PriceDisplay";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { PartnerModal } from "@/components/PartnerModal";
 import {
   ShieldCheck,
   Zap,
@@ -25,6 +27,7 @@ import {
 
 export function HomeClient() {
   const { t } = useTranslation();
+  const [isPartnerOpen, setIsPartnerOpen] = useState(false);
 
   const stats = [
     { num: "189+", label: t("stats.countries") || "Countries Recognised" },
@@ -144,6 +147,12 @@ export function HomeClient() {
             >
               {t("hero.cta_secondary") || "What is an IDP?"}
             </a>
+            <button
+              onClick={() => setIsPartnerOpen(true)}
+              className="border border-white/40 hover:border-white hover:bg-white/10 text-white font-bold text-sm md:text-base py-4 px-8 rounded-full transition-all duration-200 cursor-pointer w-full sm:w-auto"
+            >
+              Apply as Partner 🤝
+            </button>
           </div>
 
           {/* Quick-Trust Badges */}
@@ -627,6 +636,7 @@ export function HomeClient() {
           </div>
         </div>
       </section>
+      <PartnerModal isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />
     </>
   );
 }

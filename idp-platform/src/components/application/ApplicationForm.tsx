@@ -184,6 +184,31 @@ function Step1({
     if (!validity) setValidity(1);
   }, []);
 
+  const [isOtherIssuing, setIsOtherIssuing] = useState(false);
+  const [customIssuing, setCustomIssuing] = useState("");
+  const [isOtherDest, setIsOtherDest] = useState(false);
+  const [customDest, setCustomDest] = useState("");
+
+  // Sync with prop updates / localStorage initial values
+  useEffect(() => {
+    if (countries.length > 0) {
+      if (issuingCountry) {
+        const inList = countries.some(c => c.name === issuingCountry);
+        if (!inList && issuingCountry !== "Other") {
+          setIsOtherIssuing(true);
+          setCustomIssuing(issuingCountry);
+        }
+      }
+      if (destinationCountry) {
+        const inList = countries.some(c => c.name === destinationCountry);
+        if (!inList && destinationCountry !== "Other") {
+          setIsOtherDest(true);
+          setCustomDest(destinationCountry);
+        }
+      }
+    }
+  }, [countries]);
+
   const prices = currency === "INR" ? INR_PRICES : USD_PRICES;
   const activeProduct = productType || "NFC_KIT";
   const activeValidity = validity || 1;
@@ -267,8 +292,17 @@ function Step1({
       <div>
         <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Which country issued your license?</label>
         <select
-          value={issuingCountry}
-          onChange={(e) => setIssuingCountry(e.target.value)}
+          value={isOtherIssuing ? "Other" : issuingCountry}
+          onChange={(e) => {
+            const val = e.target.value;
+            if (val === "Other") {
+              setIsOtherIssuing(true);
+              setIssuingCountry(customIssuing || "");
+            } else {
+              setIsOtherIssuing(false);
+              setIssuingCountry(val);
+            }
+          }}
           className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
         >
           {countries.map((c) => (
@@ -276,15 +310,39 @@ function Step1({
               {c.flag} {c.name}
             </option>
           ))}
+          <option value="Other">➕ Other (Not in list)...</option>
         </select>
+
+        {isOtherIssuing && (
+          <input
+            type="text"
+            placeholder="Type issuing country name..."
+            value={customIssuing}
+            onChange={(e) => {
+              const val = e.target.value;
+              setCustomIssuing(val);
+              setIssuingCountry(val);
+            }}
+            className="mt-2 w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
+          />
+        )}
       </div>
 
       {/* Destination Country Dropdown */}
       <div>
         <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Select Destination Country</label>
         <select
-          value={destinationCountry}
-          onChange={(e) => setDestinationCountry(e.target.value)}
+          value={isOtherDest ? "Other" : destinationCountry}
+          onChange={(e) => {
+            const val = e.target.value;
+            if (val === "Other") {
+              setIsOtherDest(true);
+              setDestinationCountry(customDest || "");
+            } else {
+              setIsOtherDest(false);
+              setDestinationCountry(val);
+            }
+          }}
           className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
         >
           {countries.map((c) => (
@@ -292,7 +350,22 @@ function Step1({
               {c.flag} {c.name}
             </option>
           ))}
+          <option value="Other">➕ Other (Not in list)...</option>
         </select>
+
+        {isOtherDest && (
+          <input
+            type="text"
+            placeholder="Type destination country name..."
+            value={customDest}
+            onChange={(e) => {
+              const val = e.target.value;
+              setCustomDest(val);
+              setDestinationCountry(val);
+            }}
+            className="mt-2 w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
+          />
+        )}
       </div>
 
       {/* Country Specific Validity Warning / Description */}
