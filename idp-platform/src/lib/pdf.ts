@@ -295,7 +295,7 @@ export async function generateIDPCard(
   qrBytes: Buffer,
   profilePhotoBytes: Buffer | null
 ): Promise<Uint8Array> {
-  const cardPath = path.join(process.cwd(), 'test-card.pdf');
+  const cardPath = path.join(process.cwd(), 'sample-card-filled.pdf');
   const cardBytes = fs.readFileSync(cardPath);
   const pdfDoc = await PDFDocument.load(cardBytes);
 
@@ -442,7 +442,7 @@ export async function generateIDPBooklet(
   qrBytes: Buffer,
   profilePhotoBytes: Buffer | null
 ): Promise<Uint8Array> {
-  const bookletPath = path.join(process.cwd(), 'test-booklet.pdf');
+  const bookletPath = path.join(process.cwd(), 'sample-booklet-filled.pdf');
   const bookletBytes = fs.readFileSync(bookletPath);
   const pdfDoc = await PDFDocument.load(bookletBytes);
 

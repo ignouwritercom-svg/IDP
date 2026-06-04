@@ -82,6 +82,8 @@ export async function POST(req: NextRequest) {
       dob: application.dob || new Date(),
       gender: application.gender || 'MALE',
       licenseNumber: application.licenseNumber || '',
+      licenseClass: application.licenseClass || 'B',
+      parentName: application.parentName || '',
       profilePhotoUrl: application.profilePhotoUrl || '',
       issueDate,
       expiryDate,
