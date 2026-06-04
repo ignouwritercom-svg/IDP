@@ -277,3 +277,49 @@ export function userCredentialsEmail(email: string, password: string): string {
   `;
   return baseTemplate(content, 'Your Account Credentials');
 }
+
+// ── 8. Documents Re-upload Request Email ─────────────────────────────────────
+export function reuploadRequestEmail(app: ApplicationData, docs: string[], notes?: string): string {
+  const docListHtml = docs.map(doc => `<li><strong>${doc}</strong></li>`).join('');
+  const content = `
+    <h2 style="color:${BRAND_NAVY};font-size:22px;font-weight:900;margin:0 0 8px;">Documents Re-upload Required 📸</h2>
+    <p style="color:#64748b;margin:0 0 24px;">Hi ${app.fullName}, we reviewed your application #${app.id.slice(-8).toUpperCase()} but need you to re-upload the following document(s) before we can complete verification:</p>
+    <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:20px 24px;margin-bottom:24px;">
+      <p style="color:#b45309;font-weight:700;font-size:14px;margin:0 0 8px;">Required Document(s):</p>
+      <ul style="color:#78350f;font-size:13px;margin:0 0 16px;padding-left:20px;">
+        ${docListHtml}
+      </ul>
+      ${notes ? `
+        <p style="color:#b45309;font-weight:700;font-size:13px;margin:12px 0 4px;">Notes from Verification Team:</p>
+        <p style="color:#78350f;font-size:13px;margin:0;font-style:italic;">"${notes}"</p>
+      ` : ''}
+    </div>
+    <p style="color:#374151;font-size:14px;">Please click the link below to access your secure upload portal and submit the correct document(s):</p>
+    <div style="text-align:center;">${ctaButton(`${APP_URL}/dashboard/upload`, 'Re-upload Documents Now →', BRAND_BLUE)}</div>
+    <p style="color:#94a3b8;font-size:12px;margin-top:24px;">If you have questions, reply to this email or contact support on WhatsApp.</p>
+  `;
+  return baseTemplate(content, 'Action Required: Re-upload documents');
+}
+
+export async function sendReuploadRequestEmail(
+  app: any,
+  docs: string[],
+  notes?: string
+): Promise<void> {
+  const html = reuploadRequestEmail(
+    {
+      id: app.id,
+      fullName: app.fullName,
+      email: app.email,
+      phone: app.phone,
+      productType: app.productType,
+      validity: app.validity,
+      finalAmount: app.finalAmount,
+      currency: app.currency,
+    },
+    docs,
+    notes
+  );
+  await sendEmail(app.email, 'Action Required: Re-upload documents for your IDP application 📸', html);
+}
+

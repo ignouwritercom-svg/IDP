@@ -25,6 +25,14 @@ export function ApplicationReviewPanel({
   const [isSubmittingPdf, setIsSubmittingPdf] = useState(false);
   const [isResendingEmail, setIsResendingEmail] = useState(false);
 
+  // Re-upload state
+  const [isReuploading, setIsReuploading] = useState(false);
+  const [reuploadPassport, setReuploadPassport] = useState(false);
+  const [reuploadLicense, setReuploadLicense] = useState(false);
+  const [reuploadProfile, setReuploadProfile] = useState(false);
+  const [reuploadNotes, setReuploadNotes] = useState("");
+  const [isSubmittingReupload, setIsSubmittingReupload] = useState(false);
+
   // Shipment Creator state
   const [isCreatingShipment, setIsCreatingShipment] = useState(false);
   const [shippingAddress, setShippingAddress] = useState(app.address || "");
@@ -98,6 +106,40 @@ export function ApplicationReviewPanel({
       alert(err.message);
     } finally {
       setIsSubmittingRejection(false);
+    }
+  };
+
+  const handleRequestReupload = async () => {
+    if (!reuploadPassport && !reuploadLicense && !reuploadProfile) {
+      alert("Please select at least one document to re-upload.");
+      return;
+    }
+    setIsSubmittingReupload(true);
+    try {
+      const response = await fetch(`/api/admin/applications/${app.id}/request-reupload`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          passport: reuploadPassport,
+          license: reuploadLicense,
+          profile: reuploadProfile,
+          notes: reuploadNotes,
+        }),
+      });
+      if (!response.ok) throw new Error("Request failed");
+      alert("Re-upload request sent successfully and email sent to the user.");
+      setIsReuploading(false);
+      // Reset form states
+      setReuploadPassport(false);
+      setReuploadLicense(false);
+      setReuploadProfile(false);
+      setReuploadNotes("");
+      onRefresh();
+      onClose();
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setIsSubmittingReupload(false);
     }
   };
 
@@ -311,13 +353,18 @@ export function ApplicationReviewPanel({
                     { label: "Passport Page", url: app.passportUrl },
                   ].map((doc) => (
                     <div key={doc.label} className="space-y-2 text-center">
-                      <div className="relative aspect-square rounded-2xl overflow-hidden bg-bg-custom border border-border-custom">
+                      <a
+                        href={getMediaUrl(doc.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="relative aspect-square rounded-2xl overflow-hidden bg-bg-custom border border-border-custom block hover:scale-[1.03] transition-all cursor-zoom-in"
+                      >
                         <img
                           src={getMediaUrl(doc.url)}
                           alt={doc.label}
                           className="w-full h-full object-cover"
                         />
-                      </div>
+                      </a>
                       <span className="text-[10px] font-black text-navy uppercase tracking-wider block">
                         {doc.label}
                       </span>
@@ -365,6 +412,12 @@ export function ApplicationReviewPanel({
                       className="w-full border-2 border-red-200 hover:border-red-500 text-red-600 hover:bg-red-50 font-black text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
                     >
                       <AlertCircle className="w-4 h-4" /> Reject Application
+                    </button>
+                    <button
+                      onClick={() => setIsReuploading(true)}
+                      className="w-full border-2 border-orange-200 hover:border-orange-500 text-orange-600 hover:bg-orange-50 font-black text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
+                    >
+                      <Mail className="w-4 h-4" /> Request Re-upload
                     </button>
                   </div>
                 ) : (
@@ -526,6 +579,97 @@ export function ApplicationReviewPanel({
                   </button>
                 </div>
               </form>
+            </div>
+          </div>
+        )}
+
+        {/* Re-upload Modal Overlay */}
+        {isReuploading && (
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4 animate-scale-in">
+              <div className="flex items-center justify-between border-b border-border-custom pb-3">
+                <h4 className="font-sora font-black text-navy text-sm">Request Document Re-upload</h4>
+                <button onClick={() => setIsReuploading(false)} className="text-muted hover:text-navy">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="space-y-3">
+                <p className="text-[11px] text-muted font-bold">Select the document(s) you want the user to upload again:</p>
+                
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2.5 text-xs font-bold text-navy cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={reuploadPassport && reuploadLicense && reuploadProfile}
+                      onChange={(e) => {
+                        const val = e.target.checked;
+                        setReuploadPassport(val);
+                        setReuploadLicense(val);
+                        setReuploadProfile(val);
+                      }}
+                      className="rounded border-border-custom text-blue focus:ring-blue h-4 w-4"
+                    />
+                    <span>All 3 Documents</span>
+                  </label>
+
+                  <div className="pl-6 space-y-2 border-l-2 border-border-custom">
+                    <label className="flex items-center gap-2.5 text-xs font-bold text-navy cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={reuploadPassport}
+                        onChange={(e) => setReuploadPassport(e.target.checked)}
+                        className="rounded border-border-custom text-blue focus:ring-blue h-4 w-4"
+                      />
+                      <span>Passport Photo</span>
+                    </label>
+
+                    <label className="flex items-center gap-2.5 text-xs font-bold text-navy cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={reuploadLicense}
+                        onChange={(e) => setReuploadLicense(e.target.checked)}
+                        className="rounded border-border-custom text-blue focus:ring-blue h-4 w-4"
+                      />
+                      <span>Driving License Photo</span>
+                    </label>
+
+                    <label className="flex items-center gap-2.5 text-xs font-bold text-navy cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={reuploadProfile}
+                        onChange={(e) => setReuploadProfile(e.target.checked)}
+                        className="rounded border-border-custom text-blue focus:ring-blue h-4 w-4"
+                      />
+                      <span>Profile Photo</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="block text-[11px] text-muted font-bold">Message / Instructions for User</label>
+                  <textarea
+                    value={reuploadNotes}
+                    onChange={(e) => setReuploadNotes(e.target.value)}
+                    placeholder="Describe what was wrong (e.g., Passport photo is cropped, please upload a clear full-page photo)..."
+                    className="w-full border border-border-custom rounded-xl p-3 text-xs outline-none focus:border-blue h-24"
+                  />
+                </div>
+              </div>
+              <div className="flex gap-2 justify-end">
+                <button
+                  onClick={() => setIsReuploading(false)}
+                  className="bg-bg-custom text-navy border border-border-custom font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-border-custom"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleRequestReupload}
+                  disabled={isSubmittingReupload}
+                  className="bg-blue hover:bg-navy text-white font-black text-xs px-4 py-2.5 rounded-xl transition-all shadow-md shadow-blue/10 flex items-center gap-1.5"
+                >
+                  {isSubmittingReupload ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-3.5 h-3.5" />} Send Request
+                </button>
+              </div>
             </div>
           </div>
         )}

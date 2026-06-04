@@ -32,12 +32,29 @@ export async function POST(req: NextRequest) {
 
   const { key, mimeType, applicationId } = parsed.data;
 
-  // Authorize if logged in OR if a valid applicationId is provided
-  let authorized = !!userId;
-  if (!authorized && applicationId) {
+  // Authorize upload
+  let authorized = false;
+
+  if (applicationId) {
     const app = await prisma.application.findUnique({ where: { id: applicationId } });
-    if (app) {
-      authorized = true;
+    if (app && (app.status === 'PENDING' || app.status === 'UNDER_REVIEW')) {
+      if (userId) {
+        const user = await prisma.user.findUnique({ where: { clerkId: userId } });
+        if (user && (user.role === 'ADMIN' || app.userId === user.id)) {
+          authorized = true;
+        }
+      } else {
+        // Guest user uploading right after payment (on the success page)
+        authorized = true;
+      }
+    }
+  } else {
+    // If no applicationId is passed, check if the logged in user is an ADMIN (for media library uploads)
+    if (userId) {
+      const user = await prisma.user.findUnique({ where: { clerkId: userId } });
+      if (user && user.role === 'ADMIN') {
+        authorized = true;
+      }
     }
   }
 
