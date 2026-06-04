@@ -393,7 +393,7 @@ export async function generateIDPCard(
   });
 
   // CATEGORY
-  front.drawText('B', {
+  front.drawText(application.licenseClass || 'B', {
     x: 220,
     y: 139,
     size: 10,
@@ -510,7 +510,7 @@ export async function generateIDPBooklet(
   // ----------------------------------------------------
   const p4 = pages[3];
   drawOverlayField(p4, 'Name: ', application.fullName, 775);
-  drawOverlayField(p4, 'Relation Name: ', '', 750);
+  drawOverlayField(p4, 'Relation Name: ', application.parentName || '', 750);
   drawOverlayField(p4, 'Place of Birth: ', application.country, 725);
   drawOverlayField(p4, 'Date of Birth: ', formatDate(application.dob), 700);
 

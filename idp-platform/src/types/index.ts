@@ -12,4 +12,8 @@ export type ApplicationForPDF = {
   expiryDate: Date
   validity: number            // 1, 2, or 3
   destinationCountry: string
+  countryOfBirth?: string
+  countryOfResidence?: string
+  licenseClass?: string
+  parentName?: string
 }

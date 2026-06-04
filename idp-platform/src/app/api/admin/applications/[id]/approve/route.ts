@@ -70,7 +70,7 @@ export async function POST(
         address: application.address || '',
         country: application.country,
         dob: application.dob || new Date(),
-        gender: (application as any).gender || 'MALE',
+        gender: application.gender || 'MALE',
         licenseNumber: application.licenseNumber || '',
         profilePhotoUrl: application.profilePhotoUrl || '',
         issueDate,

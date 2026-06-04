@@ -3,6 +3,11 @@ export const BASE_PRICES = {
   NFC_KIT: { 1: 32, 2: 37, 3: 42 },
 } as const;
 
+export const INR_PRICES = {
+  DIGITAL: { 1: 1999, 2: 2499, 3: 2999 },
+  NFC_KIT: { 1: 2999, 2: 3499, 3: 3999 },
+} as const;
+
 export type ProductType = 'DIGITAL' | 'NFC_KIT';
 export type ValidityYears = 1 | 2 | 3;
 

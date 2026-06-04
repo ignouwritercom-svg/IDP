@@ -25,9 +25,53 @@ export function ApplicationReviewPanel({
   const [isSubmittingPdf, setIsSubmittingPdf] = useState(false);
   const [isResendingEmail, setIsResendingEmail] = useState(false);
 
+  const [isEditing, setIsEditing] = useState(false);
+  const [isSavingChanges, setIsSavingChanges] = useState(false);
+  const [isUploading, setIsUploading] = useState<{ [key: string]: boolean }>({});
+  const [editFields, setEditFields] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    country: "",
+    dob: "",
+    licenseNumber: "",
+    licenseIssueDate: "",
+    licenseExpiryDate: "",
+    gender: "",
+    countryOfBirth: "",
+    countryOfResidence: "",
+    licenseClass: "",
+    parentName: "",
+    destinationCountry: "",
+    address: "",
+    profilePhotoUrl: "",
+    licenseUrl: "",
+    passportUrl: "",
+  });
+
   useEffect(() => {
     setApp(initialApp);
     setNotes(initialApp.adminNotes || "");
+    setEditFields({
+      fullName: initialApp.fullName || "",
+      email: initialApp.email || "",
+      phone: initialApp.phone || "",
+      country: initialApp.country || "",
+      dob: initialApp.dob ? new Date(initialApp.dob).toISOString().split("T")[0] : "",
+      licenseNumber: initialApp.licenseNumber || "",
+      licenseIssueDate: initialApp.licenseIssueDate ? new Date(initialApp.licenseIssueDate).toISOString().split("T")[0] : "",
+      licenseExpiryDate: initialApp.licenseExpiryDate ? new Date(initialApp.licenseExpiryDate).toISOString().split("T")[0] : "",
+      gender: (initialApp as any).gender || "",
+      countryOfBirth: (initialApp as any).countryOfBirth || "",
+      countryOfResidence: (initialApp as any).countryOfResidence || "",
+      licenseClass: (initialApp as any).licenseClass || "",
+      parentName: (initialApp as any).parentName || "",
+      destinationCountry: initialApp.destinationCountry || "",
+      address: initialApp.address || "",
+      profilePhotoUrl: initialApp.profilePhotoUrl || "",
+      licenseUrl: initialApp.licenseUrl || "",
+      passportUrl: initialApp.passportUrl || "",
+    });
   }, [initialApp]);
 
   // Re-upload state
@@ -51,6 +95,75 @@ export function ApplicationReviewPanel({
     // Map to CloudFront domain if it is just a key
     const cfDomain = process.env.NEXT_PUBLIC_CLOUDFRONT_DOMAIN || "d1234abcd5678.cloudfront.net";
     return `https://${cfDomain}/${urlOrKey}`;
+  };
+
+  const handleDocumentChange = async (fieldName: 'profilePhotoUrl' | 'licenseUrl' | 'passportUrl', file: File) => {
+    setIsUploading(prev => ({ ...prev, [fieldName]: true }));
+    try {
+      const folderMap = {
+        profilePhotoUrl: "profiles",
+        licenseUrl: "licenses",
+        passportUrl: "passports"
+      };
+      const folder = folderMap[fieldName];
+      const timestamp = Date.now();
+      let ext = "jpg";
+      if (file.type === "image/png") ext = "png";
+      else if (file.type === "application/pdf") ext = "pdf";
+      else if (file.type === "image/webp") ext = "webp";
+      const key = `uploads/${folder}/${app.id}/${timestamp}.${ext}`;
+
+      const presignRes = await fetch("/api/upload/presign", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key, mimeType: file.type, applicationId: app.id }),
+      });
+      if (!presignRes.ok) throw new Error("Failed to get upload URL");
+      const { uploadUrl, cloudFrontUrl } = await presignRes.json();
+
+      await fetch(uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": file.type },
+        body: file,
+      });
+
+      setEditFields(prev => ({ ...prev, [fieldName]: cloudFrontUrl }));
+      alert(`${fieldName.replace("Url", "")} uploaded successfully!`);
+    } catch (err: any) {
+      alert("Failed to upload document: " + err.message);
+    } finally {
+      setIsUploading(prev => ({ ...prev, [fieldName]: false }));
+    }
+  };
+
+  const handleSaveChanges = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSavingChanges(true);
+    try {
+      const response = await fetch(`/api/admin/applications/${app.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(editFields),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.error || "Failed to save changes");
+      }
+
+      const resData = await response.json();
+      alert(
+        resData.pdfRegenerated
+          ? "Application updated and PDFs successfully regenerated!"
+          : "Application updated successfully!"
+      );
+      setIsEditing(false);
+      onRefresh();
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setIsSavingChanges(false);
+    }
   };
 
   const handleSaveNotes = async () => {
@@ -286,37 +399,313 @@ export function ApplicationReviewPanel({
             <div className="md:col-span-2 space-y-6">
               {/* Applicant Details */}
               <div className="bg-white border border-border-custom rounded-3xl p-6 shadow-sm space-y-4">
-                <h3 className="font-sora font-black text-navy text-sm border-b border-border-custom pb-2">
-                  Applicant Information
-                </h3>
-                <div className="grid grid-cols-2 gap-4 text-xs">
-                  <div>
-                    <label className="text-muted block font-bold">Full Name</label>
-                    <span className="font-black text-navy">{app.fullName}</span>
-                  </div>
-                  <div>
-                    <label className="text-muted block font-bold">Nationality</label>
-                    <span className="font-black text-navy">{app.country}</span>
-                  </div>
-                  <div>
-                    <label className="text-muted block font-bold">Email Address</label>
-                    <span className="font-black text-navy">{app.email}</span>
-                  </div>
-                  <div>
-                    <label className="text-muted block font-bold">Phone Number</label>
-                    <span className="font-black text-navy">{app.phone}</span>
-                  </div>
-                  <div>
-                    <label className="text-muted block font-bold">Date of Birth</label>
-                    <span className="font-black text-navy">
-                      {app.dob ? new Date(app.dob).toLocaleDateString() : "N/A"}
-                    </span>
-                  </div>
-                  <div>
-                    <label className="text-muted block font-bold">License Number</label>
-                    <span className="font-black text-navy">{app.licenseNumber || "N/A"}</span>
-                  </div>
+                <div className="flex items-center justify-between border-b border-border-custom pb-2">
+                  <h3 className="font-sora font-black text-navy text-sm">
+                    Applicant Information
+                  </h3>
+                  {!isEditing && (
+                    <button
+                      onClick={() => setIsEditing(true)}
+                      className="text-blue hover:text-navy text-xs font-black flex items-center gap-1 bg-blue/5 hover:bg-blue/10 px-3 py-1 rounded-lg transition-all"
+                    >
+                      Edit Info
+                    </button>
+                  )}
                 </div>
+
+                {isEditing ? (
+                  <form onSubmit={handleSaveChanges} className="space-y-4 text-xs">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Full Name</label>
+                        <input
+                          type="text"
+                          required
+                          value={editFields.fullName}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, fullName: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Nationality / Issuing Country</label>
+                        <input
+                          type="text"
+                          required
+                          value={editFields.country}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, country: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Email Address</label>
+                        <input
+                          type="email"
+                          required
+                          value={editFields.email}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, email: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Phone Number</label>
+                        <input
+                          type="text"
+                          required
+                          value={editFields.phone}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, phone: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Date of Birth</label>
+                        <input
+                          type="date"
+                          required
+                          value={editFields.dob}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, dob: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">License Number</label>
+                        <input
+                          type="text"
+                          required
+                          value={editFields.licenseNumber}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, licenseNumber: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">License Issue Date</label>
+                        <input
+                          type="date"
+                          required
+                          value={editFields.licenseIssueDate}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, licenseIssueDate: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">License Expiry Date</label>
+                        <input
+                          type="date"
+                          required
+                          value={editFields.licenseExpiryDate}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, licenseExpiryDate: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Gender</label>
+                        <select
+                          value={editFields.gender}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, gender: e.target.value }))}
+                          className="w-full border border-border-custom bg-white rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        >
+                          <option value="Male">Male</option>
+                          <option value="Female">Female</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Parent/Guardian Name</label>
+                        <input
+                          type="text"
+                          value={editFields.parentName}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, parentName: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Country of Birth</label>
+                        <input
+                          type="text"
+                          value={editFields.countryOfBirth}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, countryOfBirth: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Country of Residence</label>
+                        <input
+                          type="text"
+                          value={editFields.countryOfResidence}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, countryOfResidence: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <label className="text-muted block font-bold mb-1">License Class / Categories</label>
+                        <input
+                          type="text"
+                          value={editFields.licenseClass}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, licenseClass: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <label className="text-muted block font-bold mb-1">Destination Country</label>
+                        <input
+                          type="text"
+                          required
+                          value={editFields.destinationCountry}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, destinationCountry: e.target.value }))}
+                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold mb-1">Shipping Address (Pincode & City details)</label>
+                      <textarea
+                        value={editFields.address}
+                        onChange={(e) => setEditFields(prev => ({ ...prev, address: e.target.value }))}
+                        rows={2}
+                        className="w-full border border-border-custom rounded-xl p-3 outline-none focus:border-blue font-black text-navy resize-none"
+                      />
+                    </div>
+
+                    {/* Replace document uploads inside admin review */}
+                    <div className="border-t border-border-custom pt-4 mt-2">
+                      <h4 className="font-sora font-black text-navy text-xs mb-3">Replace Uploaded Documents</h4>
+                      <div className="grid grid-cols-3 gap-4">
+                        {[
+                          { field: "profilePhotoUrl", label: "Profile Photo" },
+                          { field: "licenseUrl", label: "License Front" },
+                          { field: "passportUrl", label: "Passport Page" }
+                        ].map((doc) => (
+                          <div key={doc.field} className="space-y-2 text-center">
+                            <label className="text-muted block font-bold text-[10px] uppercase tracking-wide">{doc.label}</label>
+                            {editFields[doc.field as keyof typeof editFields] ? (
+                              <div className="relative aspect-square rounded-xl overflow-hidden bg-bg-custom border border-border-custom">
+                                <img
+                                  src={getMediaUrl(editFields[doc.field as keyof typeof editFields] as string)}
+                                  alt={doc.label}
+                                  className="w-full h-full object-cover"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => setEditFields(prev => ({ ...prev, [doc.field]: "" }))}
+                                  className="absolute top-1.5 right-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full p-1 shadow-md transition-all"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="border-2 border-dashed border-border-custom rounded-xl aspect-square flex flex-col items-center justify-center p-2 text-center hover:border-blue hover:bg-blue/5 transition-all cursor-pointer relative">
+                                <input
+                                  type="file"
+                                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                                  className="absolute inset-0 opacity-0 cursor-pointer"
+                                  disabled={isUploading[doc.field]}
+                                  onChange={(e) => {
+                                    const file = e.target.files?.[0];
+                                    if (file) handleDocumentChange(doc.field as any, file);
+                                  }}
+                                />
+                                {isUploading[doc.field] ? (
+                                  <Loader2 className="w-5 h-5 text-blue animate-spin" />
+                                ) : (
+                                  <>
+                                    <Mail className="w-5 h-5 text-muted" />
+                                    <span className="text-[9px] font-bold text-blue mt-1">Upload New</span>
+                                  </>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2 justify-end border-t border-border-custom pt-4">
+                      <button
+                        type="button"
+                        onClick={() => setIsEditing(false)}
+                        className="bg-bg-custom text-navy border border-border-custom font-bold text-xs px-4 py-2 rounded-xl hover:bg-border-custom transition-all"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={isSavingChanges}
+                        className="bg-blue hover:bg-navy text-white font-black text-xs px-6 py-2 rounded-xl transition-all shadow-md shadow-blue/10 flex items-center gap-1.5"
+                      >
+                        {isSavingChanges && <Loader2 className="w-4 h-4 animate-spin" />}
+                        Save Changes
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="grid grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <label className="text-muted block font-bold">Full Name</label>
+                      <span className="font-black text-navy">{app.fullName}</span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">Nationality</label>
+                      <span className="font-black text-navy">{app.country}</span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">Email Address</label>
+                      <span className="font-black text-navy">{app.email}</span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">Phone Number</label>
+                      <span className="font-black text-navy">{app.phone}</span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">Date of Birth</label>
+                      <span className="font-black text-navy">
+                        {app.dob ? new Date(app.dob).toLocaleDateString() : "N/A"}
+                      </span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">License Number</label>
+                      <span className="font-black text-navy">{app.licenseNumber || "N/A"}</span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">License Issue Date</label>
+                      <span className="font-black text-navy">
+                        {app.licenseIssueDate ? new Date(app.licenseIssueDate).toLocaleDateString() : "N/A"}
+                      </span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">License Expiry Date</label>
+                      <span className="font-black text-navy">
+                        {app.licenseExpiryDate ? new Date(app.licenseExpiryDate).toLocaleDateString() : "N/A"}
+                      </span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">Gender</label>
+                      <span className="font-black text-navy">{(app as any).gender || "N/A"}</span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">Parent/Guardian Name</label>
+                      <span className="font-black text-navy">{(app as any).parentName || "N/A"}</span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">Country of Birth</label>
+                      <span className="font-black text-navy">{(app as any).countryOfBirth || "N/A"}</span>
+                    </div>
+                    <div>
+                      <label className="text-muted block font-bold">Country of Residence</label>
+                      <span className="font-black text-navy">{(app as any).countryOfResidence || "N/A"}</span>
+                    </div>
+                    <div className="col-span-2">
+                      <label className="text-muted block font-bold">License Class / Categories</label>
+                      <span className="font-black text-navy">{(app as any).licenseClass || "N/A"}</span>
+                    </div>
+                    <div className="col-span-2">
+                      <label className="text-muted block font-bold">Destination Country</label>
+                      <span className="font-black text-navy">{app.destinationCountry || "N/A"}</span>
+                    </div>
+                    <div className="col-span-2">
+                      <label className="text-muted block font-bold">Shipping Address</label>
+                      <span className="font-black text-navy whitespace-pre-wrap">{app.address || "N/A"}</span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Order Info */}

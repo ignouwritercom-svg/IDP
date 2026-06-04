@@ -37,6 +37,11 @@ model Application {
   licenseNumber      String?
   licenseIssueDate   DateTime?
   licenseExpiryDate  DateTime?
+  gender             String?
+  countryOfBirth     String?
+  countryOfResidence String?
+  licenseClass       String?
+  parentName         String?
   destinationCountry String?
   passportUrl        String?
   licenseUrl         String?
