@@ -52,37 +52,49 @@ export async function getOrCreateGuestUser(applicationData: {
   let clerkId = "";
   let generatedPassword = "";
 
-  if (process.env.NODE_ENV === "development") {
+  const hasClerkKeys = !!process.env.CLERK_SECRET_KEY;
+
+  if (hasClerkKeys) {
+    try {
+      // 2. Check if user already exists in Clerk
+      const client = await clerkClient();
+      const list = await client.users.getUserList({ emailAddress: [email] });
+
+      if (list.data && list.data.length > 0) {
+        clerkId = list.data[0].id;
+        console.log(`[userCreation] Found existing Clerk user: ${clerkId}`);
+      } else {
+        // 3. Create user programmatically in Clerk
+        generatedPassword = generateRandomPassword();
+        console.log(`[userCreation] Creating new Clerk user with generated password`);
+
+        const nameParts = fullName.trim().split(/\s+/);
+        const firstName = nameParts[0] || "User";
+        const lastName = nameParts.slice(1).join(" ") || undefined;
+
+        const newClerkUser = await client.users.createUser({
+          emailAddress: [email],
+          password: generatedPassword,
+          firstName,
+          lastName,
+          publicMetadata: { role: "user" },
+        });
+        clerkId = newClerkUser.id;
+        console.log(`[userCreation] Created Clerk user: ${clerkId}`);
+      }
+    } catch (clerkErr) {
+      console.error("[userCreation] Clerk user creation error:", clerkErr);
+      if (process.env.NODE_ENV === "development") {
+        clerkId = "dev_mock_clerk_id_" + Math.random().toString(36).substr(2, 9);
+        generatedPassword = generateRandomPassword();
+      } else {
+        throw clerkErr;
+      }
+    }
+  } else {
     clerkId = "dev_mock_clerk_id_" + Math.random().toString(36).substr(2, 9);
     generatedPassword = generateRandomPassword();
     console.log(`[userCreation] Dev Mode: Mocked Clerk user creation with ID ${clerkId}`);
-  } else {
-    // 2. Check if user already exists in Clerk
-    const client = await clerkClient();
-    const list = await client.users.getUserList({ emailAddress: [email] });
-
-    if (list.data && list.data.length > 0) {
-      clerkId = list.data[0].id;
-      console.log(`[userCreation] Found existing Clerk user: ${clerkId}`);
-    } else {
-      // 3. Create user programmatically in Clerk
-      generatedPassword = generateRandomPassword();
-      console.log(`[userCreation] Creating new Clerk user with generated password`);
-
-      const nameParts = fullName.trim().split(/\s+/);
-      const firstName = nameParts[0] || "User";
-      const lastName = nameParts.slice(1).join(" ") || " ";
-
-      const newClerkUser = await client.users.createUser({
-        emailAddress: [email],
-        password: generatedPassword,
-        firstName,
-        lastName,
-        publicMetadata: { role: "user" },
-      });
-      clerkId = newClerkUser.id;
-      console.log(`[userCreation] Created Clerk user: ${clerkId}`);
-    }
   }
 
   // 4. Create User record in Prisma

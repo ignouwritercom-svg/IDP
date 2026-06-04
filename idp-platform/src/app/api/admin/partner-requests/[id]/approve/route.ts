@@ -60,9 +60,9 @@ export async function POST(
       // Create user
       generatedPassword = generateRandomPassword();
 
-      if (process.env.NODE_ENV === "development") {
-        clerkId = "dev_mock_clerk_id_" + Math.random().toString(36).substr(2, 9);
-      } else {
+      const hasClerkKeys = !!process.env.CLERK_SECRET_KEY;
+
+      if (hasClerkKeys) {
         try {
           const { clerkClient } = await import("@clerk/nextjs/server");
           const client = await clerkClient();
@@ -73,7 +73,7 @@ export async function POST(
           } else {
             const nameParts = name.trim().split(/\s+/);
             const firstName = nameParts[0] || "Partner";
-            const lastName = nameParts.slice(1).join(" ") || " ";
+            const lastName = nameParts.slice(1).join(" ") || undefined;
 
             const newClerkUser = await client.users.createUser({
               emailAddress: [emailLower],
@@ -86,9 +86,14 @@ export async function POST(
           }
         } catch (clerkErr) {
           console.error("Clerk user creation error:", clerkErr);
-          // If Clerk is down/unavailable but we are in dev or local, fallback
-          clerkId = "clerk_id_" + Math.random().toString(36).substr(2, 9);
+          if (process.env.NODE_ENV === "development") {
+            clerkId = "dev_mock_clerk_id_" + Math.random().toString(36).substr(2, 9);
+          } else {
+            clerkId = "clerk_id_" + Math.random().toString(36).substr(2, 9);
+          }
         }
+      } else {
+        clerkId = "dev_mock_clerk_id_" + Math.random().toString(36).substr(2, 9);
       }
 
       user = await prisma.user.create({
@@ -105,11 +110,14 @@ export async function POST(
 
     // Update role in Clerk publicMetadata
     try {
-      const { clerkClient } = await import("@clerk/nextjs/server");
-      const client = await clerkClient();
-      await client.users.updateUser(user.clerkId, {
-        publicMetadata: { role: "partner" },
-      });
+      const hasClerkKeys = !!process.env.CLERK_SECRET_KEY;
+      if (hasClerkKeys && !user.clerkId.startsWith("dev_mock_clerk_id_") && !user.clerkId.startsWith("clerk_id_")) {
+        const { clerkClient } = await import("@clerk/nextjs/server");
+        const client = await clerkClient();
+        await client.users.updateUser(user.clerkId, {
+          publicMetadata: { role: "partner" },
+        });
+      }
     } catch (clerkErr) {
       console.warn("Clerk role metadata update skipped/failed:", clerkErr);
     }
