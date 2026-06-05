@@ -31,9 +31,9 @@ function wrapText(text: string, maxWidth: number, font: PDFFont, size: number): 
 }
 
 function drawBottomNo(page: PDFPage, font: PDFFont, idpNumber: string) {
-  // Template "No...." footer: x=290-312, y_bottom=27-41. Use x=330, y=41 to land
-  // clearly after "No." and within the text height on all pages.
-  page.drawText(idpNumber, { x: 330, y: 41, size: 9, font, color: rgb(0, 0, 0) });
+  // Template "No." footer: label baseline at x=311.7, y=45.06, size=12pt.
+  // Place number after "No." with a gap; match baseline y=45.
+  page.drawText(idpNumber, { x: 348, y: 45, size: 9, font, color: rgb(0, 0, 0) });
 }
 
 // ─── IDP CARD ─────────────────────────────────────────────────────────────────
