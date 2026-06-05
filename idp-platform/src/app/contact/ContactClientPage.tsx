@@ -3,8 +3,10 @@
 import React, { useState, useRef, FormEvent } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { useCMS } from "@/components/CMSProvider";
 
 export function ContactClientPage() {
+  const { getCmsText } = useCMS();
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -776,15 +778,13 @@ export function ContactClientPage() {
         <section className="hero">
           <div className="hero-inner">
             <div className="hero-eyebrow">
-              <span /> 24/7 Global Support — We're Always Here
+              <span /> {getCmsText("site_edit:contact:hero_eyebrow", "24/7 Global Support — We're Always Here")}
             </div>
             <h1>
-              Contact <em>Driving International</em>
-              <br />
-              Association
+              {getCmsText("site_edit:contact:hero_title", "Contact Driving International Association")}
             </h1>
             <p>
-              Questions about your IDP, application status, or documentation? Our team responds within 2 hours, every day of the week.
+              {getCmsText("site_edit:contact:hero_subtitle", "Questions about your IDP, application status, or documentation? Our team responds within 2 hours, every day of the week.")}
             </p>
             <div className="hero-badges">
               <div className="badge">
@@ -806,21 +806,23 @@ export function ContactClientPage() {
           <div className="quick-cards">
             <div className="qcard">
               <div className="qcard-icon">📞</div>
-              <h3>Call Us</h3>
+              <h3>{getCmsText("site_edit:contact:call_title", "Call Us")}</h3>
               <p>
-                <a href="tel:+66934531077">+66 93 453 1077</a>
+                <a href={"tel:" + getCmsText("site_edit:contact:call_phone", "+66 93 453 1077").replace(/\s+/g, "")}>
+                  {getCmsText("site_edit:contact:call_phone", "+66 93 453 1077")}
+                </a>
               </p>
-              <small>Mon–Sun · 9 AM – 9 PM ICT (Thailand Time)</small>
+              <small>{getCmsText("site_edit:contact:call_hours", "Mon–Sun · 9 AM – 9 PM ICT (Thailand Time)")}</small>
             </div>
             <div className="qcard">
               <div className="qcard-icon">✉️</div>
-              <h3>Email Us</h3>
+              <h3>{getCmsText("site_edit:contact:email_title", "Email Us")}</h3>
               <p>
-                <a href="mailto:info@drivinginternationalassociation.com">
-                  info@drivinginternationalassociation.com
+                <a href={"mailto:" + getCmsText("site_edit:contact:email_address", "info@drivinginternationalassociation.com")}>
+                  {getCmsText("site_edit:contact:email_address", "info@drivinginternationalassociation.com")}
                 </a>
               </p>
-              <small>Response within 2 business hours</small>
+              <small>{getCmsText("site_edit:contact:email_desc", "Response within 2 business hours")}</small>
             </div>
           </div>
 
@@ -828,9 +830,9 @@ export function ContactClientPage() {
           <div className="grid-main">
             {/* CONTACT FORM */}
             <div className="form-card">
-              <h2>Send Us a Message</h2>
+              <h2>{getCmsText("site_edit:contact:form_title", "Send Us a Message")}</h2>
               <p className="form-subtitle">
-                Fill in the details below and our team will get back to you promptly. All enquiries are fully confidential.
+                {getCmsText("site_edit:contact:form_subtitle", "Fill in the details below and our team will get back to you promptly. All enquiries are fully confidential.")}
               </p>
 
               <form onSubmit={handleSubmit}>
@@ -871,7 +873,7 @@ export function ContactClientPage() {
                       required
                     />
                   </div>
-                   <div className="field">
+                  <div className="field">
                     <label>Phone Number</label>
                     <input
                       type="tel"
@@ -935,8 +937,8 @@ export function ContactClientPage() {
                     status === "success"
                       ? { background: "linear-gradient(135deg,#16a34a,#22c55e)", opacity: 1 }
                       : status === "sending"
-                      ? { opacity: 0.75 }
-                      : {}
+                        ? { opacity: 0.75 }
+                        : {}
                   }
                   disabled={status === "sending" || status === "success"}
                 >

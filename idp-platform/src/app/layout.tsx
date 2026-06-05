@@ -51,6 +51,7 @@ export const metadata: Metadata = {
 };
 
 import { LanguageTranslator } from "@/components/LanguageTranslator";
+import { CMSProvider } from "@/components/CMSProvider";
 
 export default function RootLayout({
   children,
@@ -63,10 +64,12 @@ export default function RootLayout({
       >
         <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
           <OrganizationJsonLd />
-          <GeoProvider>
-            {children}
-            <LanguageTranslator />
-          </GeoProvider>
+          <CMSProvider>
+            <GeoProvider>
+              {children}
+              <LanguageTranslator />
+            </GeoProvider>
+          </CMSProvider>
         </body>
       </html>
     </ClerkProvider>

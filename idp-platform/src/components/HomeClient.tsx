@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useCMS } from "@/components/CMSProvider";
 import { PriceDisplay } from "@/components/PriceDisplay";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PartnerModal } from "@/components/PartnerModal";
@@ -27,6 +28,7 @@ import {
 
 export function HomeClient() {
   const { t } = useTranslation();
+  const { getCmsText } = useCMS();
   const [isPartnerOpen, setIsPartnerOpen] = useState(false);
 
   const stats = [
@@ -56,16 +58,16 @@ export function HomeClient() {
 
   const whyChooseUs = [
     {
-      title: "Fast IDP Delivery",
-      desc: "Our streamlined digital system ensures your application is processed and approved in under 2 hours, with digital delivery straight to your inbox."
+      title: getCmsText("site_edit:home:benefit_1_title", "Fast IDP Delivery"),
+      desc: getCmsText("site_edit:home:benefit_1_desc", "Our streamlined digital system ensures your application is processed and approved in under 2 hours, with digital delivery straight to your inbox.")
     },
     {
-      title: "189+ Countries Recognised",
-      desc: "Fully compliant with the 1949 and 1968 international road traffic conventions, ensuring wide acceptance across all major destinations."
+      title: getCmsText("site_edit:home:benefit_2_title", "189+ Countries Recognised"),
+      desc: getCmsText("site_edit:home:benefit_2_desc", "Fully compliant with the 1949 and 1968 international road traffic conventions, ensuring wide acceptance across all major destinations.")
     },
     {
-      title: "NFC & QR Verification",
-      desc: "Every physical smart card includes a live NFC chip and secure QR code, enabling instant translation and verification by road authorities."
+      title: getCmsText("site_edit:home:benefit_3_title", "NFC & QR Verification"),
+      desc: getCmsText("site_edit:home:benefit_3_desc", "Every physical smart card includes a live NFC chip and secure QR code, enabling instant translation and verification by road authorities.")
     },
     {
       title: "100% Money-Back Guarantee",
@@ -116,22 +118,22 @@ export function HomeClient() {
       {/* SECTION 2: Premium Hero Banner */}
       <section className="dark-bg-pattern text-white pt-24 pb-36 px-4 text-center relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-        
+
         <div className="max-w-4xl mx-auto relative z-10 space-y-6">
           <div className="glass-pill inline-flex items-center gap-2.5 px-4.5 py-1.5 rounded-full mb-2 uppercase tracking-wider text-[11px] font-black text-white/90">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
             </span>
-            {t("hero.badge") || "Recognised in 189+ Countries · All Major Car Rental Agencies Accepted"}
+            {getCmsText("site_edit:home:hero_eyebrow", t("hero.badge") || "Recognised in 189+ Countries · All Major Car Rental Agencies Accepted")}
           </div>
-          
+
           <h1 className="font-sora text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight max-w-3xl mx-auto">
-            {t("hero.headline") || "Get Your International Driving Permit in Minutes"}
+            {getCmsText("site_edit:home:hero_title", t("hero.headline") || "Get Your International Driving Permit in Minutes")}
           </h1>
-          
+
           <p className="text-white/80 text-sm md:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed">
-            {t("hero.subtext") || "Driving International Association provides a globally recognised International Driving Permit (IDP) — the essential multilingual travel document you need to drive abroad and rent vehicles at international car rental counters worldwide."}
+            {getCmsText("site_edit:home:hero_subtitle", t("hero.subtext") || "Driving International Association provides a globally recognised International Driving Permit (IDP) — the essential multilingual travel document you need to drive abroad and rent vehicles at international car rental counters worldwide.")}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -139,13 +141,13 @@ export function HomeClient() {
               href="/apply"
               className="bg-green hover:bg-green-600 text-slate-950 font-black text-sm md:text-base py-4 px-8 rounded-full transition-all duration-200 custom-shadow-glow hover:scale-[1.02] cursor-pointer w-full sm:w-auto"
             >
-              {t("hero.cta_primary") || "Apply for IDP Online →"}
+              {getCmsText("site_edit:home:hero_btn_primary", t("hero.cta_primary") || "Apply for IDP Online →")}
             </Link>
             <a
               href="#what-is-idp"
               className="border border-white/60 hover:border-white hover:bg-white/10 text-white font-bold text-sm md:text-base py-4 px-8 rounded-full transition-all duration-200 cursor-pointer w-full sm:w-auto"
             >
-              {t("hero.cta_secondary") || "What is an IDP?"}
+              {getCmsText("site_edit:home:hero_btn_secondary", t("hero.cta_secondary") || "What is an IDP?")}
             </a>
             <button
               onClick={() => setIsPartnerOpen(true)}
@@ -224,14 +226,14 @@ export function HomeClient() {
         <div className="max-w-6xl mx-auto">
           <div className="bg-[#0033cc] text-white rounded-[32px] p-8 md:p-14 shadow-2xl relative overflow-hidden flex flex-col gap-8">
             <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-            
+
             {/* Title & Paragraphs */}
             <div className="space-y-6">
               <h2 className="font-sora text-2xl md:text-4xl font-black leading-tight text-white">
                 <span className="text-slate-900/60">What is an </span>
                 <span className="text-[#FFDE59]">International Driving Permit (IDP)?</span>
               </h2>
-              
+
               <div className="space-y-4 text-white/90 text-sm md:text-base max-w-4xl leading-relaxed">
                 <p>
                   An <span className="font-bold">International Driving Permit (IDP)</span> is a standardised multilingual translation document that presents the information from your existing domestic driving authorisation in multiple languages. When you travel abroad, car rental companies and road authorities can understand your entitlement to drive without needing to read your home country&apos;s script or language.
@@ -283,7 +285,7 @@ export function HomeClient() {
       {/* SECTION 6: Simple 3-Step Process */}
       <section className="py-20 px-4 bg-slate-50 border-y border-slate-200/50">
         <div className="max-w-6xl mx-auto">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <span className="eyebrow-pill">SIMPLE 3-STEP PROCESS</span>
             <h2 className="font-sora text-3xl md:text-4xl font-black text-navy leading-tight">
@@ -324,7 +326,7 @@ export function HomeClient() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
-          
+
           {/* Card 1: NFC Smart Kit */}
           <div className="bg-white border-2 border-green/30 rounded-3xl p-8 md:p-10 shadow-lg relative overflow-hidden flex flex-col justify-between hover:border-green transition-all group">
             {/* Top popular Ribbon tag */}
@@ -376,7 +378,7 @@ export function HomeClient() {
 
           {/* Card 2: Digital IDP */}
           <div className="bg-white border border-slate-200 rounded-3xl p-8 md:p-10 shadow-sm relative overflow-hidden flex flex-col justify-between hover:border-blue/30 transition-all group">
-            
+
             <div className="space-y-6">
               <div className="flex items-center gap-3">
                 <div className="text-4xl">📱</div>
@@ -425,14 +427,14 @@ export function HomeClient() {
       {/* SECTION 8: "Why Choose Us" Trust Grid */}
       <section className="py-20 px-4 bg-slate-50 border-y border-slate-200/50">
         <div className="max-w-6xl mx-auto">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <span className="eyebrow-pill">WHY CHOOSE US</span>
             <h2 className="font-sora text-3xl md:text-4xl font-black text-navy leading-tight">
-              Why Travellers Trust <span className="text-blue">Driving International Association</span>
+              {getCmsText("site_edit:home:why_heading", "Why Travellers Trust Driving International Association")}
             </h2>
             <p className="text-slate-500 text-sm leading-relaxed">
-              We specialise exclusively in International Driving Permits — delivering the fastest, most reliable IDP assistance services for travelers globally.
+              {getCmsText("site_edit:home:why_subtitle", "We specialise exclusively in International Driving Permits — delivering the fastest, most reliable IDP assistance services for travelers globally.")}
             </p>
           </div>
 
@@ -595,7 +597,7 @@ export function HomeClient() {
       {/* SECTION 12: Accordion FAQs */}
       <section className="py-20 px-4 bg-slate-50 border-t border-slate-200/50 w-full">
         <div className="max-w-4xl mx-auto">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-4">
             <span className="eyebrow-pill">GOT QUESTIONS?</span>
             <h2 className="font-sora text-3xl font-black text-navy">International Driving Permit FAQs</h2>

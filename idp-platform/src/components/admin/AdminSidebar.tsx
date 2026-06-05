@@ -19,6 +19,7 @@ import {
   Image,
   Settings,
   MapPin,
+  LayoutTemplate,
 } from "lucide-react";
 
 const sidebarSections = [
@@ -49,6 +50,7 @@ const sidebarSections = [
       { href: "/admin/pages", label: "Pages", icon: Layout },
       { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
       { href: "/admin/destinations", label: "Destinations", icon: MapPin },
+      { href: "/admin/site-edit", label: "Site Edit", icon: LayoutTemplate },
     ],
   },
   {
@@ -105,11 +107,10 @@ export function AdminSidebar({ setSidebarOpen }: { setSidebarOpen?: (open: boole
                     key={link.href}
                     href={link.href}
                     onClick={() => setSidebarOpen?.(false)}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs transition-all ${
-                      active
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs transition-all ${active
                         ? "bg-white/15 text-white shadow-sm shadow-white/5"
                         : "text-white/60 hover:bg-white/5 hover:text-white"
-                    }`}
+                      }`}
                   >
                     <link.icon className="w-4 h-4 shrink-0" />
                     {link.label}

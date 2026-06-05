@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { useCMS } from "@/components/CMSProvider";
 import { 
   ShieldCheck, 
   Lock, 
@@ -70,6 +71,7 @@ function retranslateIfNeeded() {
 }
 
 export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
+  const { getCmsText, cmsData } = useCMS();
   const [activeTab, setActiveTab] = useState<PolicyTab>(initialTab);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -96,7 +98,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
       refunds: {
         title: "Guarantees & Refund Policy",
         lastUpdated: "April 2026",
-        intro: "Everything in one place — Driving International Association's complete policy framework for International Driving Permit services.",
+        intro: getCmsText("site_edit:legal:refunds_intro", "Everything in one place — Driving International Association's complete policy framework for International Driving Permit services."),
         clauses: [
           {
             id: "ref-1",
@@ -253,7 +255,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
       privacy: {
         title: "Privacy & Security Policy",
         lastUpdated: "April 2026",
-        intro: "We value your privacy and security. This policy outlines how we handle and protect your personal information.",
+        intro: getCmsText("site_edit:legal:privacy_intro", "We value your privacy and security. This policy outlines how we handle and protect your personal information."),
         clauses: [
           {
             id: "priv-1",
@@ -368,7 +370,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
       disclaimer: {
         title: "Legal Disclaimer",
         lastUpdated: "April 2026",
-        intro: "Important notice about the legal standing, scope, and use cases of the documentation provided by DIA.",
+        intro: getCmsText("site_edit:legal:disclaimer_intro", "Important notice about the legal standing, scope, and use cases of the documentation provided by DIA."),
         clauses: [
           {
             id: "disc-1",
@@ -448,7 +450,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
       terms: {
         title: "Terms & Conditions",
         lastUpdated: "April 2026",
-        intro: "Please read these Terms & Conditions carefully before using our platform or ordering an IDP.",
+        intro: getCmsText("site_edit:legal:terms_intro", "Please read these Terms & Conditions carefully before using our platform or ordering an IDP."),
         clauses: [
           {
             id: "term-1",
@@ -562,7 +564,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
         ]
       }
     };
-  }, []);
+  }, [cmsData, getCmsText]);
 
   // Perform search filter
   const searchResults = useMemo(() => {
@@ -584,7 +586,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
         const matchesTitle = c.title.toLowerCase().includes(query);
         const matchesBody = c.body.toLowerCase().includes(query);
         const matchesPoints = c.points?.some(p => p.toLowerCase().includes(query)) || false;
-        
+
         if (matchesTitle || matchesBody || matchesPoints) {
           results.push({
             tabId,
@@ -609,7 +611,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
       <section className="hero-gradient text-white py-20 relative overflow-hidden">
         {/* Background glow effects */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.08)_0%,transparent_50%)] pointer-events-none" />
-        
+
         <div className="container mx-auto max-w-6xl px-4 text-center relative z-10">
           <div className="eyebrow-pill bg-white/10 text-white border border-white/20 mb-6">
             DIA LEGAL CENTRE
@@ -642,11 +644,10 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
                     setActiveTab(tab.id);
                     setSearchQuery(""); // Clear search when switching tabs
                   }}
-                  className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl text-xs font-bold font-sora transition-all duration-200 cursor-pointer ${
-                    isActive
+                  className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl text-xs font-bold font-sora transition-all duration-200 cursor-pointer ${isActive
                       ? "bg-blue text-white shadow-md shadow-blue/20"
                       : "text-slate-600 hover:text-navy hover:bg-slate-50"
-                  }`}
+                    }`}
                 >
                   <Icon className={`w-4 h-4 ${isActive ? "text-white" : "text-slate-400"}`} />
                   {tab.label}
@@ -666,7 +667,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
               className="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue focus:ring-1 focus:ring-blue rounded-2xl pl-10 pr-4 py-3 text-xs font-semibold placeholder-slate-400 outline-none transition-all"
             />
             {searchQuery && (
-              <button 
+              <button
                 onClick={() => setSearchQuery("")}
                 className="absolute right-3.5 top-3.5 text-xs text-slate-400 hover:text-slate-600 font-bold"
               >
@@ -680,10 +681,10 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
       {/* SECTION 3: Main Contents */}
       <div className="container mx-auto max-w-6xl px-4 mt-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Side Info Cards & Navigation (4 columns) */}
           <aside className="lg:col-span-4 space-y-6">
-            
+
             {/* Quick Overview Card */}
             <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
               <h3 className="font-sora font-black text-navy text-base mb-4 flex items-center gap-2">
@@ -693,23 +694,22 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
               <p className="text-slate-500 text-xs leading-relaxed mb-6">
                 Select a policy domain to read or search across all active policies. All documentation complies with standard global transport translation frameworks.
               </p>
-              
+
               <div className="space-y-3">
                 {tabs.map((tab) => {
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id && !searchQuery;
                   return (
-                    <div 
+                    <div
                       key={tab.id}
                       onClick={() => {
                         setActiveTab(tab.id);
                         setSearchQuery("");
                       }}
-                      className={`group p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-start gap-3 ${
-                        isActive
+                      className={`group p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-start gap-3 ${isActive
                           ? "bg-slate-50/50 border-blue border-l-[4px]"
                           : "border-slate-100 bg-white hover:border-slate-200"
-                      }`}
+                        }`}
                     >
                       <div className={`p-2 rounded-xl shrink-0 ${isActive ? "bg-blue/10 text-blue" : "bg-slate-100 text-slate-400"}`}>
                         <Icon className="w-4 h-4" />
@@ -729,7 +729,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
             {/* Need Help / Contact Card */}
             <div className="bg-gradient-to-br from-navy to-[#051c5e] text-white border border-white/10 rounded-3xl p-6 shadow-lg shadow-navy/10 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-              
+
               <h3 className="font-sora font-black text-white text-base mb-2 flex items-center gap-2">
                 <MessageSquare className="w-5 h-5 text-green-400" />
                 Need Legal Support?
@@ -737,10 +737,10 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
               <p className="text-white/70 text-xs leading-relaxed mb-6">
                 Our operations & legal compliance desk is open 24/7 to resolve acceptance claims, support verification, and coordinate re-prints.
               </p>
-              
+
               <div className="space-y-4">
-                <a 
-                  href="https://wa.me/66934531077" 
+                <a
+                  href="https://wa.me/66934531077"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-3 bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl transition-all text-white font-semibold text-xs"
@@ -754,8 +754,8 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
                   </div>
                 </a>
 
-                <a 
-                  href="mailto:info@drivinginternationalassociation.com" 
+                <a
+                  href="mailto:info@drivinginternationalassociation.com"
                   className="flex items-center gap-3 p-3 bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl transition-all text-white font-semibold text-xs"
                 >
                   <div className="w-8 h-8 rounded-xl bg-blue/20 text-blue-300 flex items-center justify-center shrink-0">
@@ -785,7 +785,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
                   <h2 className="font-sora font-black text-navy text-xl">
                     Search Results ({searchResults.length})
                   </h2>
-                  <button 
+                  <button
                     onClick={() => setSearchQuery("")}
                     className="text-xs text-blue hover:underline font-bold"
                   >
@@ -804,7 +804,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
                 ) : (
                   <div className="space-y-6">
                     {searchResults.map((result) => (
-                      <div 
+                      <div
                         key={result.clauseId}
                         onClick={() => {
                           setActiveTab(result.tabId);
@@ -865,7 +865,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
                 {/* List of Clauses */}
                 <div className="space-y-6">
                   {currentPolicy.clauses.map((clause) => (
-                    <article 
+                    <article
                       id={clause.id}
                       key={clause.id}
                       className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm transition-all duration-300 hover:border-slate-300 scroll-mt-28"
@@ -995,7 +995,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
                             const CalloutIcon = styles.icon;
 
                             return (
-                              <div 
+                              <div
                                 key={index}
                                 className={`flex items-start gap-3 p-4 rounded-2xl border ${styles.border} ${styles.bg}`}
                               >
