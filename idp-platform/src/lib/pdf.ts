@@ -178,11 +178,11 @@ export async function generateIDPBooklet(
   const black  = rgb(0, 0, 0);
 
   // Place a value directly after its pre-printed label on the blank template.
-  // labelSize controls the width used to skip past the pre-printed label (template uses ~13pt);
-  // size controls the drawn value font size.
-  const val = (page: PDFPage, label: string, value: string, y: number, size = 10, labelSize = 13) => {
+  // Template labels are in a custom 15pt font wider than Helvetica, so we
+  // use labelSize=15 + a 25pt gap to reliably clear the pre-printed label.
+  const val = (page: PDFPage, label: string, value: string, y: number, size = 10, labelSize = 15) => {
     const lw = reg.widthOfTextAtSize(label, labelSize);
-    page.drawText(value, { x: MARGIN + lw + 4, y, size, font: bold, color: black });
+    page.drawText(value, { x: MARGIN + lw + 25, y, size, font: bold, color: black });
   };
 
   // ── PAGE 1 · COVER ──────────────────────────────────────────────────────────
@@ -211,12 +211,12 @@ export async function generateIDPBooklet(
 
   // Address may wrap — split across two lines
   const addrLabelEn  = 'Permanent place of residence: ';
-  const addrLabelEnW = reg.widthOfTextAtSize(addrLabelEn, 13);
-  const addrMaxW     = W - MARGIN - addrLabelEnW - 40;
+  const addrLabelEnW = reg.widthOfTextAtSize(addrLabelEn, 15);
+  const addrMaxW     = W - MARGIN - addrLabelEnW - 25;
   const addrEn       = wrapText(application.address || '', addrMaxW, bold, 10);
-  p4.drawText(addrEn[0] || '', { x: MARGIN + addrLabelEnW + 4, y: 653, size: 10, font: bold, color: black });
+  p4.drawText(addrEn[0] || '', { x: MARGIN + addrLabelEnW + 25, y: 653, size: 10, font: bold, color: black });
   if (addrEn[1]) {
-    p4.drawText(addrEn[1],     { x: MARGIN + addrLabelEnW + 4, y: 637, size: 10, font: bold, color: black });
+    p4.drawText(addrEn[1],     { x: MARGIN + addrLabelEnW + 25, y: 637, size: 10, font: bold, color: black });
   }
 
   // ── PAGE 5 · VEHICLE CATEGORIES + PHOTO (English) ───────────────────────────
@@ -238,11 +238,11 @@ export async function generateIDPBooklet(
   val(p6, 'Date de naissance: ', formatDate(application.dob),  669);
 
   const addrLabelFr  = 'Domicile: ';
-  const addrLabelFrW = reg.widthOfTextAtSize(addrLabelFr, 13);
-  const addrFr       = wrapText(application.address || '', W - MARGIN - addrLabelFrW - 40, bold, 10);
-  p6.drawText(addrFr[0] || '', { x: MARGIN + addrLabelFrW + 4, y: 644, size: 10, font: bold, color: black });
+  const addrLabelFrW = reg.widthOfTextAtSize(addrLabelFr, 15);
+  const addrFr       = wrapText(application.address || '', W - MARGIN - addrLabelFrW - 25, bold, 10);
+  p6.drawText(addrFr[0] || '', { x: MARGIN + addrLabelFrW + 25, y: 644, size: 10, font: bold, color: black });
   if (addrFr[1]) {
-    p6.drawText(addrFr[1],     { x: MARGIN + addrLabelFrW + 4, y: 628, size: 10, font: bold, color: black });
+    p6.drawText(addrFr[1],     { x: MARGIN + addrLabelFrW + 25, y: 628, size: 10, font: bold, color: black });
   }
 
   // ── PAGE 7 · VEHICLE CATEGORIES + PHOTO (French) ────────────────────────────
