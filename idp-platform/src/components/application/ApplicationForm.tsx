@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { useCartStore } from "@/store/cartStore";
 import { useGeoStore } from "@/store/geoStore";
-import { Check, ChevronRight, ShieldCheck, HelpCircle, ArrowRight, ArrowLeft } from "lucide-react";
+import { Check, ChevronRight, ShieldCheck, HelpCircle, ArrowRight, ArrowLeft, MapPin } from "lucide-react";
 
 // Pricing Configs
 const USD_PRICES = {
@@ -74,8 +74,8 @@ const personalSchema = z.object({
   phoneCode: z.string().min(1, "Phone code is required"),
   phone: z.string().min(7, "Phone number is too short"),
   firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().optional(),
-  parentName: z.string().optional(),
+  lastName: z.string().min(1, "Last name is required"),
+  parentName: z.string().min(1, "Parent / Guardian name is required"),
   dob: z.string().refine((d) => {
     const date = new Date(d);
     const today = new Date();
@@ -85,8 +85,16 @@ const personalSchema = z.object({
   sex: z.string().min(1, "Sex is required"),
   countryOfBirth: z.string().min(1, "Country of birth is required"),
   countryOfResidence: z.string().min(1, "Country of residence is required"),
-  licenseNumber: z.string().optional(),
+  licenseNumber: z.string().min(1, "License number is required"),
   licenseClass: z.array(z.string()).min(1, "Select at least one vehicle category"),
+  
+  // License Address
+  licenseStreetAddress: z.string().min(1, "License street address is required"),
+  licenseCity: z.string().min(1, "License city is required"),
+  licenseState: z.string().min(1, "License state is required"),
+  licenseZipCode: z.string().min(1, "License zip code is required"),
+  licenseCountry: z.string().min(1, "License country is required"),
+
   // Shipping details
   streetAddress: z.string().optional(),
   city: z.string().optional(),
@@ -230,6 +238,7 @@ function Step1({
 
   const localCurrency = (nativeCurrency && nativeCurrency !== "USD") ? nativeCurrency : "INR";
   const localSymbol = localCurrency === "INR" ? "₹" : (nativeSymbol || localCurrency);
+  const localCountryCode = localCurrency === "INR" ? "IN" : (country && country !== "US" ? country : "");
 
   const getDynamicPrice = (product: "DIGITAL" | "NFC_KIT", years: 1 | 2 | 3, curr: string) => {
     const usdPrice = usdPrices[product][years];
@@ -292,12 +301,12 @@ function Step1({
   return (
     <div className="space-y-6">
       {/* Order Summary Box */}
-      <div className="bg-[#fef8e6] border border-[#f5dca0] rounded-2xl px-5 py-3 flex items-center justify-between text-xs font-bold text-navy">
+      <div className="bg-[#fef8e6] border border-[#f5dca0] rounded-2xl px-5 py-3 flex items-center justify-between text-sm font-bold text-navy">
         <div className="space-y-0.5">
-          <div className="text-[10px] text-muted uppercase">Order Summary</div>
+          <div className="text-xs font-black text-muted uppercase">Order Summary</div>
           <div>{activeValidity} Year — {activeProduct === "NFC_KIT" ? "Print + Digital IDP" : "Digital IDP Only"}</div>
         </div>
-        <div className="text-base font-black text-blue">
+        <div className="text-lg font-black text-blue">
           {currency === "INR" ? "₹" : (currency === "USD" ? "$" : (currency === localCurrency ? localSymbol : currency))}{finalPrice}
         </div>
       </div>
@@ -306,32 +315,32 @@ function Step1({
       <div className="flex gap-2 justify-center bg-slate-100 p-1 rounded-xl max-w-[240px] mx-auto">
         <button
           type="button"
-          onClick={() => handleCurrencyChange(localCurrency)}
-          className={`flex-1 py-1.5 rounded-lg text-xs font-black transition-colors uppercase ${
-            currency === localCurrency ? "bg-white text-navy shadow-sm" : "text-muted hover:text-navy"
-          }`}
-        >
-          {localCurrency === "INR" ? "IN" : (country && country !== "US" ? country : "")} {localCurrency} ({localSymbol})
-        </button>
-        <button
-          type="button"
           onClick={() => handleCurrencyChange("USD")}
-          className={`flex-1 py-1.5 rounded-lg text-xs font-black transition-colors uppercase ${
+          className={`flex-1 py-1.5 rounded-lg text-sm font-black transition-colors uppercase ${
             currency === "USD" ? "bg-white text-navy shadow-sm" : "text-muted hover:text-navy"
           }`}
         >
           US USD ($)
         </button>
+        <button
+          type="button"
+          onClick={() => handleCurrencyChange(localCurrency)}
+          className={`flex-1 py-1.5 rounded-lg text-sm font-black transition-colors uppercase ${
+            currency === localCurrency ? "bg-white text-navy shadow-sm" : "text-muted hover:text-navy"
+          }`}
+        >
+          <span className="flex items-center justify-center gap-1"><MapPin className="w-3.5 h-3.5" /> {localCountryCode} {localCurrency} ({localSymbol})</span>
+        </button>
       </div>
 
       <div className="space-y-4">
         <h2 className="font-sora font-black text-navy text-xl text-center">Start Your Application</h2>
-        <p className="text-muted text-xs text-center max-w-sm mx-auto">Apply online, get verified in minutes, and receive your permit wherever you are.</p>
+        <p className="text-muted text-sm text-center max-w-sm mx-auto">Apply online, get verified in minutes, and receive your permit wherever you are.</p>
       </div>
 
       {/* Issuing Country Dropdown */}
       <div>
-        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Which country issued your license?</label>
+        <label className="block text-xs font-black text-navy uppercase tracking-wider mb-1.5">Which country issued your license?</label>
         <select
           value={isOtherIssuing ? "Other" : issuingCountry}
           onChange={(e) => {
@@ -344,7 +353,7 @@ function Step1({
               setIssuingCountry(val);
             }
           }}
-          className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
+          className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-base font-bold text-navy outline-none focus:border-blue"
         >
           {countries.map((c) => (
             <option key={c.id || c.name} value={c.name}>
@@ -364,14 +373,14 @@ function Step1({
               setCustomIssuing(val);
               setIssuingCountry(val);
             }}
-            className="mt-2 w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
+            className="mt-2 w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-base font-bold text-navy outline-none focus:border-blue"
           />
         )}
       </div>
 
       {/* Destination Country Dropdown */}
       <div>
-        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Select Destination Country</label>
+        <label className="block text-xs font-black text-navy uppercase tracking-wider mb-1.5">Select Destination Country</label>
         <select
           value={isOtherDest ? "Other" : destinationCountry}
           onChange={(e) => {
@@ -384,7 +393,7 @@ function Step1({
               setDestinationCountry(val);
             }
           }}
-          className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
+          className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-base font-bold text-navy outline-none focus:border-blue"
         >
           {countries.map((c) => (
             <option key={c.id || c.name} value={c.name}>
@@ -404,13 +413,13 @@ function Step1({
               setCustomDest(val);
               setDestinationCountry(val);
             }}
-            className="mt-2 w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-sm font-bold text-navy outline-none focus:border-blue"
+            className="mt-2 w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-base font-bold text-navy outline-none focus:border-blue"
           />
         )}
       </div>
 
       {/* Country Specific Validity Warning / Description */}
-      <div className={`p-4 rounded-xl text-xs font-bold ${requiresPhysical ? "bg-orange-50 border border-orange-200 text-orange-800" : "bg-blue/5 border border-blue/10 text-navy"}`}>
+      <div className={`p-4 rounded-xl text-sm font-bold ${requiresPhysical ? "bg-orange-50 border border-orange-200 text-orange-800" : "bg-blue/5 border border-blue/10 text-navy"}`}>
         {requiresPhysical ? (
           <div>
             ⚠️ <strong>{destinationCountry}</strong> requires a PHYSICAL printed IDP booklet. A digital-only permit will NOT be accepted.
@@ -424,7 +433,7 @@ function Step1({
 
       {/* Permit Validity Selector */}
       <div>
-        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Permit Validity</label>
+        <label className="block text-xs font-black text-navy uppercase tracking-wider mb-1.5">Permit Validity</label>
         <div className="grid grid-cols-3 gap-3">
           {([1, 2, 3] as const).map((yr) => (
             <button
@@ -435,8 +444,8 @@ function Step1({
                 activeValidity === yr ? "border-blue bg-blue/5 text-blue ring-2 ring-blue/10" : "border-border-custom hover:border-blue text-navy bg-white"
               }`}
             >
-              <div className="text-lg">{yr} Year{yr > 1 ? "s" : ""}</div>
-              <div className="text-[10px] text-muted mt-0.5">expires {currentYear + yr}</div>
+              <div className="text-xl">{yr} Year{yr > 1 ? "s" : ""}</div>
+              <div className="text-xs text-muted mt-0.5">expires {currentYear + yr}</div>
             </button>
           ))}
         </div>
@@ -444,7 +453,7 @@ function Step1({
 
       {/* Permit Type Selector */}
       <div>
-        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-3">Choose Your Permit Type</label>
+        <label className="block text-xs font-black text-navy uppercase tracking-wider mb-3">Choose Your Permit Type</label>
         <div className="grid md:grid-cols-2 gap-4">
           {/* NFC Kit */}
           <div
@@ -453,16 +462,16 @@ function Step1({
               activeProduct === "NFC_KIT" ? "border-blue bg-blue/5 shadow-lg" : "border-border-custom hover:border-blue/50"
             }`}
           >
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-navy text-[9px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-navy text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
               ⭐ Best Value
             </div>
             <div className="flex items-center justify-between mb-3 mt-2">
-              <span className="font-sora font-black text-navy text-sm">NFC Smart Kit — Print + Digital</span>
-              <span className="font-sora font-black text-blue text-base">
+              <span className="font-sora font-black text-navy text-base">NFC Smart Kit — Print + Digital</span>
+              <span className="font-sora font-black text-blue text-lg">
                 {currency === "INR" ? "₹" : (currency === "USD" ? "$" : (currency === localCurrency ? localSymbol : currency))}{getDynamicPrice("NFC_KIT", activeValidity as 1 | 2 | 3, currency)}
               </span>
             </div>
-            <ul className="space-y-1.5 text-[11px] text-slate-600">
+            <ul className="space-y-1.5 text-xs text-slate-600">
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Physical NFC card + IDP Booklet</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Required for UAE, USA, Thailand, Spain</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> NFC Tap to Verify - Live QR Code</li>
@@ -483,12 +492,12 @@ function Step1({
             }`}
           >
             <div className="flex items-center justify-between mb-3 mt-2">
-              <span className="font-sora font-black text-navy text-sm">Digital IDP Only</span>
-              <span className="font-sora font-black text-blue text-base">
+              <span className="font-sora font-black text-navy text-base">Digital IDP Only</span>
+              <span className="font-sora font-black text-blue text-lg">
                 {currency === "INR" ? "₹" : (currency === "USD" ? "$" : (currency === localCurrency ? localSymbol : currency))}{getDynamicPrice("DIGITAL", activeValidity as 1 | 2 | 3, currency)}
               </span>
             </div>
-            <ul className="space-y-1.5 text-[11px] text-slate-600">
+            <ul className="space-y-1.5 text-xs text-slate-600">
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Instant email delivery</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Digital IDP booklet (multiple languages)</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Digital English ID card included</li>
@@ -500,24 +509,24 @@ function Step1({
 
       {/* Coupon Field */}
       <div>
-        <label className="block text-[10px] font-black text-navy uppercase tracking-wider mb-1.5">Coupon Code</label>
+        <label className="block text-xs font-black text-navy uppercase tracking-wider mb-1.5">Coupon Code</label>
         <div className="flex gap-2">
           <input
             value={couponInput}
             onChange={(e) => { setCouponInput(e.target.value.toUpperCase()); setCouponStatus("idle"); }}
             placeholder="Enter coupon code..."
-            className="flex-1 border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+            className="flex-1 border border-border-custom rounded-xl px-4 py-2.5 text-sm font-bold outline-none focus:border-blue"
           />
-          <button onClick={applyCoupon} className="btn-secondary px-5 py-2 text-xs">Apply</button>
+          <button onClick={applyCoupon} className="btn-secondary px-5 py-2 text-sm">Apply</button>
         </div>
-        {couponStatus === "valid" && <p className="text-green-600 text-[11px] font-bold mt-1.5">✓ {couponMsg}</p>}
-        {couponStatus === "invalid" && <p className="text-red-500 text-[11px] font-bold mt-1.5">✗ {couponMsg}</p>}
+        {couponStatus === "valid" && <p className="text-green-600 text-xs font-bold mt-1.5">✓ {couponMsg}</p>}
+        {couponStatus === "invalid" && <p className="text-red-500 text-xs font-bold mt-1.5">✗ {couponMsg}</p>}
       </div>
 
       {/* Submit Button */}
       <button
         onClick={onNext}
-        className="btn-primary w-full py-4 text-sm font-black flex items-center justify-center gap-2 hover:scale-[1.01] transition-transform"
+        className="btn-primary w-full py-4 text-base font-black flex items-center justify-center gap-2 hover:scale-[1.01] transition-transform"
       >
         Continue <ChevronRight className="w-4 h-4" />
       </button>
@@ -629,7 +638,7 @@ function Step2({
 
       {/* Phone with custom code selector */}
       <div>
-        <label className="block text-[10px] font-black text-navy uppercase mb-1">Mobile / WhatsApp (Optional)</label>
+        <label className="block text-[10px] font-black text-navy uppercase mb-1">Mobile / WhatsApp *</label>
         <div className="flex gap-2">
           <select
             {...register("phoneCode")}
@@ -664,23 +673,25 @@ function Step2({
           {errors.firstName && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.firstName.message}</p>}
         </div>
         <div>
-          <label className="block text-[10px] font-black text-navy uppercase mb-1">Last Name</label>
+          <label className="block text-[10px] font-black text-navy uppercase mb-1">Last Name *</label>
           <input
             {...register("lastName")}
             placeholder=""
             className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
           />
+          {errors.lastName && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.lastName.message}</p>}
         </div>
       </div>
 
       {/* Parent Name */}
       <div>
-        <label className="block text-[10px] font-black text-navy uppercase mb-1">Parent / Guardian Name (Optional)</label>
+        <label className="block text-[10px] font-black text-navy uppercase mb-1">Parent / Guardian Name *</label>
         <input
           {...register("parentName")}
           placeholder="As required for official IDP records"
           className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
         />
+        {errors.parentName && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.parentName.message}</p>}
       </div>
 
       {/* DOB & Sex */}
@@ -757,12 +768,13 @@ function Step2({
 
       {/* License Number */}
       <div>
-        <label className="block text-[10px] font-black text-navy uppercase mb-1">Local License Number (Optional)</label>
+        <label className="block text-[10px] font-black text-navy uppercase mb-1">Local License Number *</label>
         <input
           {...register("licenseNumber")}
           placeholder="e.g. DL-0420110012345"
           className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
         />
+        {errors.licenseNumber && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.licenseNumber.message}</p>}
       </div>
 
       {/* License Class Category */}
@@ -797,7 +809,73 @@ function Step2({
         {errors.licenseClass && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.licenseClass.message}</p>}
       </div>
 
-      {/* Shipping Address Section (NFC KIT only) */}
+      {/* License Address Section */}
+      <div className="border-t border-slate-100 pt-6 mt-6 space-y-4">
+        <div className="space-y-1">
+          <h3 className="font-sora font-black text-navy text-sm uppercase">🏠 License Address</h3>
+          <p className="text-muted text-[10px]">Address printed on your local driver&apos;s license.</p>
+        </div>
+
+        <div>
+          <label className="block text-[10px] font-black text-navy uppercase mb-1">Street Address *</label>
+          <input
+            {...register("licenseStreetAddress")}
+            placeholder="Enter license street address"
+            className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+          />
+          {errors.licenseStreetAddress && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.licenseStreetAddress.message}</p>}
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-[10px] font-black text-navy uppercase mb-1">City *</label>
+            <input
+              {...register("licenseCity")}
+              placeholder="Enter city"
+              className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+            />
+            {errors.licenseCity && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.licenseCity.message}</p>}
+          </div>
+          <div>
+            <label className="block text-[10px] font-black text-navy uppercase mb-1">State / Province *</label>
+            <input
+              {...register("licenseState")}
+              placeholder="Enter state / province"
+              className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+            />
+            {errors.licenseState && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.licenseState.message}</p>}
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-[10px] font-black text-navy uppercase mb-1">Pin / Zip Code *</label>
+            <input
+              {...register("licenseZipCode")}
+              placeholder="Enter PIN / ZIP Code"
+              className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+            />
+            {errors.licenseZipCode && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.licenseZipCode.message}</p>}
+          </div>
+          <div>
+            <label className="block text-[10px] font-black text-navy uppercase mb-1">Country *</label>
+            <select
+              {...register("licenseCountry")}
+              className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 text-xs font-bold text-navy outline-none focus:border-blue"
+            >
+              <option value="">Select country...</option>
+              {countries.map((c) => (
+                <option key={c.id || c.name} value={c.name}>
+                  {c.flag} {c.name}
+                </option>
+              ))}
+            </select>
+            {errors.licenseCountry && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.licenseCountry.message}</p>}
+          </div>
+        </div>
+      </div>
+
+      {/* Shipping Address Section */}
       {productType === "NFC_KIT" && (
         <div className="border-t border-slate-100 pt-6 mt-6 space-y-4">
           <div className="space-y-1">

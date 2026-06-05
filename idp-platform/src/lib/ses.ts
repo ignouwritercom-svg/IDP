@@ -360,7 +360,43 @@ export async function sendReuploadRequestEmail(
   await sendEmail(app.email, 'Action Required: Re-upload documents for your IDP application 📸', html);
 }
 
-// ── 9. Admin Notification: New Application Submitted ───────────────────────
+// ── 9. Form Edit Request Email ─────────────────────────────────────
+export function formEditRequestEmail(app: ApplicationData, notes: string): string {
+  const content = `
+    <h2 style="color:${BRAND_NAVY};font-size:22px;font-weight:900;margin:0 0 8px;">Application Edit Required ✏️</h2>
+    <p style="color:#64748b;margin:0 0 24px;">Hi ${app.fullName}, we reviewed your application #${app.id.slice(-8).toUpperCase()} but need you to correct some of the details you submitted before we can complete verification:</p>
+    <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:20px 24px;margin-bottom:24px;">
+      <p style="color:#b45309;font-weight:700;font-size:14px;margin:0 0 8px;">Notes from Verification Team:</p>
+      <p style="color:#78350f;font-size:13px;margin:0;font-style:italic;">"${notes}"</p>
+    </div>
+    <p style="color:#374151;font-size:14px;">Please click the link below to access your application and update the incorrect details:</p>
+    <div style="text-align:center;">${ctaButton(`${APP_URL}/dashboard/applications/${app.id}/edit`, 'Edit Application Now →', BRAND_BLUE)}</div>
+    <p style="color:#94a3b8;font-size:12px;margin-top:24px;">If you have questions, reply to this email or contact support on WhatsApp.</p>
+  `;
+  return baseTemplate(content, 'Action Required: Edit Application Details');
+}
+
+export async function sendFormEditRequestEmail(
+  app: any,
+  notes: string
+): Promise<void> {
+  const html = formEditRequestEmail(
+    {
+      id: app.id,
+      fullName: app.fullName,
+      email: app.email,
+      phone: app.phone,
+      productType: app.productType,
+      validity: app.validity,
+      finalAmount: app.finalAmount,
+      currency: app.currency,
+    },
+    notes
+  );
+  await sendEmail(app.email, 'Action Required: Update your IDP application details ✏️', html);
+}
+
+// ── 10. Admin Notification: New Application Submitted ───────────────────────
 export function adminNewApplicationNotificationEmail(app: ApplicationData & { paymentProvider: string }): string {
   const content = `
     <h2 style="color:${BRAND_NAVY};font-size:22px;font-weight:900;margin:0 0 8px;">New IDP Application Received 📦</h2>

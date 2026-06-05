@@ -88,6 +88,11 @@ export function ApplicationReviewPanel({
   const [reuploadNotes, setReuploadNotes] = useState("");
   const [isSubmittingReupload, setIsSubmittingReupload] = useState(false);
 
+  // Form Edit Request state
+  const [isRequestingEdit, setIsRequestingEdit] = useState(false);
+  const [editRequestNotes, setEditRequestNotes] = useState("");
+  const [isSubmittingEditRequest, setIsSubmittingEditRequest] = useState(false);
+
   // Shipment Creator state
   const [isCreatingShipment, setIsCreatingShipment] = useState(false);
   const [shippingAddress, setShippingAddress] = useState(app.address || "");
@@ -309,6 +314,36 @@ export function ApplicationReviewPanel({
       alert(err.message);
     } finally {
       setIsSubmittingReupload(false);
+    }
+  };
+
+  const handleRequestEdit = async () => {
+    if (!editRequestNotes.trim()) {
+      alert("Please specify what needs to be edited.");
+      return;
+    }
+    setIsSubmittingEditRequest(true);
+    try {
+      const response = await fetch(`/api/admin/applications/${app.id}/request-edit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          notes: editRequestNotes,
+        }),
+      });
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "Edit request failed");
+      }
+      alert("Edit request sent successfully and email sent to the user.");
+      setIsRequestingEdit(false);
+      setEditRequestNotes("");
+      onRefresh();
+      onClose();
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setIsSubmittingEditRequest(false);
     }
   };
 
@@ -542,26 +577,6 @@ export function ApplicationReviewPanel({
                         />
                       </div>
                       <div>
-                        <label className="text-muted block font-bold mb-1">License Issue Date</label>
-                        <input
-                          type="date"
-                          required
-                          value={editFields.licenseIssueDate}
-                          onChange={(e) => setEditFields(prev => ({ ...prev, licenseIssueDate: e.target.value }))}
-                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-muted block font-bold mb-1">License Expiry Date</label>
-                        <input
-                          type="date"
-                          required
-                          value={editFields.licenseExpiryDate}
-                          onChange={(e) => setEditFields(prev => ({ ...prev, licenseExpiryDate: e.target.value }))}
-                          className="w-full border border-border-custom rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy"
-                        />
-                      </div>
-                      <div>
                         <label className="text-muted block font-bold mb-1">Gender</label>
                         <select
                           value={editFields.gender}
@@ -729,18 +744,7 @@ export function ApplicationReviewPanel({
                       <label className="text-muted block font-bold">License Number</label>
                       <span className="font-black text-navy">{app.licenseNumber || "N/A"}</span>
                     </div>
-                    <div>
-                      <label className="text-muted block font-bold">License Issue Date</label>
-                      <span className="font-black text-navy">
-                        {app.licenseIssueDate ? new Date(app.licenseIssueDate).toLocaleDateString() : "N/A"}
-                      </span>
-                    </div>
-                    <div>
-                      <label className="text-muted block font-bold">License Expiry Date</label>
-                      <span className="font-black text-navy">
-                        {app.licenseExpiryDate ? new Date(app.licenseExpiryDate).toLocaleDateString() : "N/A"}
-                      </span>
-                    </div>
+
                     <div>
                       <label className="text-muted block font-bold">Gender</label>
                       <span className="font-black text-navy">{(app as any).gender || "N/A"}</span>
@@ -877,6 +881,12 @@ export function ApplicationReviewPanel({
                       className="w-full border-2 border-orange-200 hover:border-orange-500 text-orange-600 hover:bg-orange-50 font-black text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
                     >
                       <Mail className="w-4 h-4" /> Request Re-upload
+                    </button>
+                    <button
+                      onClick={() => setIsRequestingEdit(true)}
+                      className="w-full border-2 border-blue/20 hover:border-blue text-blue hover:bg-blue/5 font-black text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
+                    >
+                      <FileText className="w-4 h-4" /> Request Form Edit
                     </button>
                   </div>
                 ) : (
@@ -1217,6 +1227,47 @@ export function ApplicationReviewPanel({
                   className="bg-blue hover:bg-navy text-white font-black text-xs px-4 py-2.5 rounded-xl transition-all shadow-md shadow-blue/10 flex items-center gap-1.5"
                 >
                   {isSubmittingReupload ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-3.5 h-3.5" />} Send Request
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Request Form Edit Modal Overlay */}
+        {isRequestingEdit && (
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4 animate-scale-in">
+              <div className="flex items-center justify-between border-b border-border-custom pb-3">
+                <h4 className="font-sora font-black text-navy text-sm">Request Form Update</h4>
+                <button onClick={() => setIsRequestingEdit(false)} className="text-muted hover:text-navy">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="space-y-3">
+                <p className="text-[11px] text-muted font-bold">Ask the user to edit their application details.</p>
+                <div className="space-y-1">
+                  <label className="block text-[11px] text-muted font-bold">Message / Instructions for User</label>
+                  <textarea
+                    value={editRequestNotes}
+                    onChange={(e) => setEditRequestNotes(e.target.value)}
+                    placeholder="Describe what needs to be updated (e.g., Please correct your date of birth, name mismatch)..."
+                    className="w-full border border-border-custom rounded-xl p-3 text-xs outline-none focus:border-blue h-24"
+                  />
+                </div>
+              </div>
+              <div className="flex gap-2 justify-end">
+                <button
+                  onClick={() => setIsRequestingEdit(false)}
+                  className="bg-bg-custom text-navy border border-border-custom font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-border-custom"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleRequestEdit}
+                  disabled={isSubmittingEditRequest}
+                  className="bg-blue hover:bg-navy text-white font-black text-xs px-4 py-2.5 rounded-xl transition-all shadow-md shadow-blue/10 flex items-center gap-1.5"
+                >
+                  {isSubmittingEditRequest ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-3.5 h-3.5" />} Send Request
                 </button>
               </div>
             </div>

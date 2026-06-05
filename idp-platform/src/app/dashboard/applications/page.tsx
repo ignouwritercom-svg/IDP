@@ -53,6 +53,9 @@ export default async function ApplicationsPage() {
                         {(app.status === "PENDING") && !app.passportUrl && (
                           <Link href="/dashboard/upload" className="text-[11px] font-bold text-blue hover:underline">Upload Docs</Link>
                         )}
+                        {app.status !== "APPROVED" && app.status !== "COMPLETED" && (
+                          <Link href={`/dashboard/applications/${app.id}/edit`} className="text-[11px] font-bold text-orange-600 hover:underline">Edit Form</Link>
+                        )}
                         {app.status === "APPROVED" && app.pdfBookletUrl && (
                           <Link href="/dashboard/download" className="text-[11px] font-bold text-green-600 hover:underline">Download</Link>
                         )}

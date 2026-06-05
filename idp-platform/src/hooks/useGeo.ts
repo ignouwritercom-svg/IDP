@@ -4,8 +4,8 @@ import { useEffect } from 'react';
 import { useGeoStore } from '@/store/geoStore';
 import { FALLBACK_RATES } from '@/lib/currency';
 
-const GEO_CACHE_KEY = 'idp_geo';
-const GEO_CACHE_TTL = 24 * 60 * 60 * 1000; // 24 hours
+const GEO_CACHE_KEY = 'idp_geo_v2';
+const GEO_CACHE_TTL = 1 * 60 * 60 * 1000; // 1 hour
 
 export function useGeo() {
   const { setGeo, setRates } = useGeoStore();
