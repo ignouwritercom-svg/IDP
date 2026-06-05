@@ -7,6 +7,7 @@ import { z } from "zod";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { useCartStore } from "@/store/cartStore";
+import { useGeoStore } from "@/store/geoStore";
 import { Check, ChevronRight, ShieldCheck, HelpCircle, ArrowRight, ArrowLeft } from "lucide-react";
 
 // Pricing Configs
@@ -209,23 +210,12 @@ function Step1({
     }
   }, [countries]);
 
+  const { nativeCurrency, nativeSymbol, exchangeRates, country } = useGeoStore();
+
   const [usdPrices, setUsdPrices] = useState({
     DIGITAL: { 1: 21, 2: 26, 3: 32 },
     NFC_KIT: { 1: 32, 2: 37, 3: 42 },
   });
-
-  const inrPrices = {
-    DIGITAL: {
-      1: Math.round(usdPrices.DIGITAL[1] * 95.19),
-      2: Math.round(usdPrices.DIGITAL[2] * 96.11),
-      3: Math.round(usdPrices.DIGITAL[3] * 93.71),
-    },
-    NFC_KIT: {
-      1: Math.round(usdPrices.NFC_KIT[1] * 93.71),
-      2: Math.round(usdPrices.NFC_KIT[2] * 94.56),
-      3: Math.round(usdPrices.NFC_KIT[3] * 95.21),
-    },
-  };
 
   useEffect(() => {
     fetch("/api/config/pricing")
@@ -238,10 +228,32 @@ function Step1({
       .catch((err) => console.error("Error loading dynamic prices:", err));
   }, []);
 
-  const prices = currency === "INR" ? inrPrices : usdPrices;
+  const localCurrency = (nativeCurrency && nativeCurrency !== "USD") ? nativeCurrency : "INR";
+  const localSymbol = localCurrency === "INR" ? "₹" : (nativeSymbol || localCurrency);
+
+  const getDynamicPrice = (product: "DIGITAL" | "NFC_KIT", years: 1 | 2 | 3, curr: string) => {
+    const usdPrice = usdPrices[product][years];
+    if (curr === "USD") return usdPrice;
+    if (curr === "INR") {
+      if (product === "DIGITAL") {
+        if (years === 1) return Math.round(usdPrice * 95.19);
+        if (years === 2) return Math.round(usdPrice * 96.11);
+        if (years === 3) return Math.round(usdPrice * 93.71);
+      } else {
+        if (years === 1) return Math.round(usdPrice * 93.71);
+        if (years === 2) return Math.round(usdPrice * 94.56);
+        if (years === 3) return Math.round(usdPrice * 95.21);
+      }
+    }
+    if (exchangeRates && exchangeRates[curr]) {
+      return Math.ceil(usdPrice * exchangeRates[curr]);
+    }
+    return usdPrice;
+  };
+
   const activeProduct = productType || "NFC_KIT";
   const activeValidity = validity || 1;
-  const basePrice = prices[activeProduct][activeValidity];
+  const basePrice = getDynamicPrice(activeProduct, activeValidity, currency);
   const finalPrice = Math.max(0, basePrice - discount);
 
   useEffect(() => {
@@ -253,9 +265,8 @@ function Step1({
     setCouponStatus("idle");
     setCouponMsg("");
     setCouponInput("");
-    const newPrices = newCurrency === "INR" ? inrPrices : usdPrices;
-    const base = newPrices[activeProduct][activeValidity];
-    setAmounts(base, base, newCurrency);
+    const newBase = getDynamicPrice(activeProduct, activeValidity, newCurrency);
+    setAmounts(newBase, newBase, newCurrency);
   };
 
   const applyCoupon = async () => {
@@ -266,7 +277,8 @@ function Step1({
       const disc = data.discountType === "PERCENT" ? (basePrice * data.discountValue) / 100 : data.discountValue;
       setCoupon(couponInput.toUpperCase(), disc);
       setCouponStatus("valid");
-      setCouponMsg(`Coupon applied! ${data.discountType === "PERCENT" ? data.discountValue + "% off" : (currency === "INR" ? "₹" : "$") + data.discountValue + " off"}`);
+      const sym = currency === "INR" ? "₹" : (currency === "USD" ? "$" : (currency === localCurrency ? localSymbol : currency));
+      setCouponMsg(`Coupon applied! ${data.discountType === "PERCENT" ? data.discountValue + "% off" : sym + data.discountValue + " off"}`);
     } else {
       setCoupon(null, 0);
       setCouponStatus("invalid");
@@ -286,7 +298,7 @@ function Step1({
           <div>{activeValidity} Year — {activeProduct === "NFC_KIT" ? "Print + Digital IDP" : "Digital IDP Only"}</div>
         </div>
         <div className="text-base font-black text-blue">
-          {currency === "INR" ? "₹" : "$"}{finalPrice}
+          {currency === "INR" ? "₹" : (currency === "USD" ? "$" : (currency === localCurrency ? localSymbol : currency))}{finalPrice}
         </div>
       </div>
 
@@ -294,21 +306,21 @@ function Step1({
       <div className="flex gap-2 justify-center bg-slate-100 p-1 rounded-xl max-w-[240px] mx-auto">
         <button
           type="button"
-          onClick={() => handleCurrencyChange("INR")}
-          className={`flex-1 py-1.5 rounded-lg text-xs font-black transition-colors ${
-            currency === "INR" ? "bg-white text-navy shadow-sm" : "text-muted hover:text-navy"
+          onClick={() => handleCurrencyChange(localCurrency)}
+          className={`flex-1 py-1.5 rounded-lg text-xs font-black transition-colors uppercase ${
+            currency === localCurrency ? "bg-white text-navy shadow-sm" : "text-muted hover:text-navy"
           }`}
         >
-          🇮🇳 INR (₹)
+          {localCurrency === "INR" ? "IN" : (country && country !== "US" ? country : "")} {localCurrency} ({localSymbol})
         </button>
         <button
           type="button"
           onClick={() => handleCurrencyChange("USD")}
-          className={`flex-1 py-1.5 rounded-lg text-xs font-black transition-colors ${
+          className={`flex-1 py-1.5 rounded-lg text-xs font-black transition-colors uppercase ${
             currency === "USD" ? "bg-white text-navy shadow-sm" : "text-muted hover:text-navy"
           }`}
         >
-          🇺🇸 USD ($)
+          US USD ($)
         </button>
       </div>
 
@@ -447,7 +459,7 @@ function Step1({
             <div className="flex items-center justify-between mb-3 mt-2">
               <span className="font-sora font-black text-navy text-sm">NFC Smart Kit — Print + Digital</span>
               <span className="font-sora font-black text-blue text-base">
-                {currency === "INR" ? "₹" : "$"}{prices.NFC_KIT[activeValidity]}
+                {currency === "INR" ? "₹" : (currency === "USD" ? "$" : (currency === localCurrency ? localSymbol : currency))}{getDynamicPrice("NFC_KIT", activeValidity as 1 | 2 | 3, currency)}
               </span>
             </div>
             <ul className="space-y-1.5 text-[11px] text-slate-600">
@@ -473,7 +485,7 @@ function Step1({
             <div className="flex items-center justify-between mb-3 mt-2">
               <span className="font-sora font-black text-navy text-sm">Digital IDP Only</span>
               <span className="font-sora font-black text-blue text-base">
-                {currency === "INR" ? "₹" : "$"}{prices.DIGITAL[activeValidity]}
+                {currency === "INR" ? "₹" : (currency === "USD" ? "$" : (currency === localCurrency ? localSymbol : currency))}{getDynamicPrice("DIGITAL", activeValidity as 1 | 2 | 3, currency)}
               </span>
             </div>
             <ul className="space-y-1.5 text-[11px] text-slate-600">

@@ -230,17 +230,13 @@ export function HomeClient() {
             {/* Title & Paragraphs */}
             <div className="space-y-6">
               <h2 className="font-sora text-2xl md:text-4xl font-black leading-tight text-white">
-                <span className="text-slate-900/60">What is an </span>
-                <span className="text-[#FFDE59]">International Driving Permit (IDP)?</span>
+                <span className="text-slate-900/60">{getCmsText("site_edit:home:whatis_title1", "What is an ")}</span>
+                <span className="text-[#FFDE59]">{getCmsText("site_edit:home:whatis_title2", "International Driving Permit (IDP)?")}</span>
               </h2>
 
               <div className="space-y-4 text-white/90 text-sm md:text-base max-w-4xl leading-relaxed">
-                <p>
-                  An <span className="font-bold">International Driving Permit (IDP)</span> is a standardised multilingual translation document that presents the information from your existing domestic driving authorisation in multiple languages. When you travel abroad, car rental companies and road authorities can understand your entitlement to drive without needing to read your home country&apos;s script or language.
-                </p>
-                <p>
-                  The IDP <span className="font-bold">does not replace</span> your domestic driving authorisation. Both documents must be carried together at all times when driving abroad. Together, they allow you to legally drive and rent vehicles in 189+ countries worldwide.
-                </p>
+                <p>{getCmsText("site_edit:home:whatis_p1", "An International Driving Permit (IDP) is a standardised multilingual translation document that presents the information from your existing domestic driving authorisation in multiple languages. When you travel abroad, car rental companies and road authorities can understand your entitlement to drive without needing to read your home country's script or language.")}</p>
+                <p>{getCmsText("site_edit:home:whatis_p2", "The IDP does not replace your domestic driving authorisation. Both documents must be carried together at all times when driving abroad. Together, they allow you to legally drive and rent vehicles in 189+ countries worldwide.")}</p>
               </div>
             </div>
 
@@ -249,23 +245,23 @@ export function HomeClient() {
               {[
                 {
                   emoji: "🚗",
-                  title: "Why Rental Agencies Need It:",
-                  desc: "All major international car rental companies — including Hertz, Avis, Enterprise, SIXT and Budget — require an IDP for foreign drivers. Without one, your rental may be refused at the counter even with a confirmed booking."
+                  title: getCmsText("site_edit:home:whatis_card1_title", "Why Rental Agencies Need It:"),
+                  desc: getCmsText("site_edit:home:whatis_card1_desc", "All major international car rental companies — including Hertz, Avis, Enterprise, SIXT and Budget — require an IDP for foreign drivers. Without one, your rental may be refused at the counter even with a confirmed booking.")
                 },
                 {
                   emoji: "🌏",
-                  title: "Where It's Recognised:",
-                  desc: "Our IDP is recognised by rental agencies and road authorities in 189+ countries including UAE, Thailand, USA, UK, Germany, Australia, Malaysia, Indonesia, and across Europe and Southeast Asia."
+                  title: getCmsText("site_edit:home:whatis_card2_title", "Where It's Recognised:"),
+                  desc: getCmsText("site_edit:home:whatis_card2_desc", "Our IDP is recognised by rental agencies and road authorities in 189+ countries including UAE, Thailand, USA, UK, Germany, Australia, Malaysia, Indonesia, and across Europe and Southeast Asia.")
                 },
                 {
                   emoji: "⚡",
-                  title: "How Fast You Receive It:",
-                  desc: "Your Digital IDP arrives by email within 2–4 hours. The physical NFC Smart Kit digital copy is sent instantly, with the physical booklet and card dispatched within 5–7 working days by courier."
+                  title: getCmsText("site_edit:home:whatis_card3_title", "How Fast You Receive It:"),
+                  desc: getCmsText("site_edit:home:whatis_card3_desc", "Your Digital IDP arrives by email within 2–4 hours. The physical NFC Smart Kit digital copy is sent instantly, with the physical booklet and card dispatched within 5–7 working days by courier.")
                 },
                 {
                   emoji: "🛡️",
-                  title: "Guaranteed or Refunded:",
-                  desc: "We offer a 100% money-back guarantee. If your International Driving Permit is not accepted at any car rental agency or road authority anywhere in the world, you may be eligible for a refund. Please review our Terms & Conditions and Refund Policy carefully, or contact our support team for assistance regarding your refund request.."
+                  title: getCmsText("site_edit:home:whatis_card4_title", "Guaranteed or Refunded:"),
+                  desc: getCmsText("site_edit:home:whatis_card4_desc", "We offer a 100% money-back guarantee. If your International Driving Permit is not accepted at any car rental agency or road authority anywhere in the world, you may be eligible for a refund. Please review our Terms & Conditions and Refund Policy carefully, or contact our support team for assistance regarding your refund request..")
                 }
               ].map((item, idx) => (
                 <div key={idx} className="space-y-2 bg-[#001f80]/30 border border-white/10 rounded-2xl p-6.5 hover:border-white/20 transition-all">

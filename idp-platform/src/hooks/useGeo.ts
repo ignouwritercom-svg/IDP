@@ -24,6 +24,8 @@ export function useGeo() {
               currency: parsed.currency,
               symbol: parsed.symbol,
               language: parsed.language,
+              nativeCurrency: parsed.nativeCurrency || parsed.currency,
+              nativeSymbol: parsed.nativeSymbol || parsed.symbol,
             });
             // Fetch rates in background even if geo is cached
             fetchAndSetRates(parsed.currency, setRates);
@@ -45,11 +47,13 @@ export function useGeo() {
             currency: data.currency,
             symbol: data.symbol,
             language: data.language,
+            nativeCurrency: data.currency,
+            nativeSymbol: data.symbol,
           });
           // Cache to localStorage
           localStorage.setItem(
             GEO_CACHE_KEY,
-            JSON.stringify({ ...data, fetchedAt: Date.now() })
+            JSON.stringify({ ...data, nativeCurrency: data.currency, nativeSymbol: data.symbol, fetchedAt: Date.now() })
           );
           fetchAndSetRates(data.currency, setRates);
         }

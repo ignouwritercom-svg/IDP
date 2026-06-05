@@ -24,16 +24,17 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
   const [formData, setFormData] = useState<Record<string, string>>({
     // Home Defaults
     "site_edit:home:hero_eyebrow": initialSettings["site_edit:home:hero_eyebrow"] || "Recognised in 189+ Countries · All Major Car Rental Agencies Accepted",
-    "site_edit:home:hero_title": initialSettings["site_edit:home:hero_title"] || "Get Your International Driving Permit In 2 Hours",
-    "site_edit:home:hero_subtitle": initialSettings["site_edit:home:hero_subtitle"] || "Translate your domestic driver's license into a globally recognized document. Fast, fully compliant, and valid for up to 3 years.",
-    "site_edit:home:hero_btn": initialSettings["site_edit:home:hero_btn"] || "Apply For IDP Now",
+    "site_edit:home:hero_title": initialSettings["site_edit:home:hero_title"] || "Get Your International Driving Permit in Minutes",
+    "site_edit:home:hero_subtitle": initialSettings["site_edit:home:hero_subtitle"] || "Driving International Association provides a globally recognised International Driving Permit (IDP) — the essential multilingual travel document you need to drive abroad and rent vehicles at international car rental counters worldwide.",
+    "site_edit:home:hero_btn_primary": initialSettings["site_edit:home:hero_btn_primary"] || "Apply for IDP Online →",
     "site_edit:home:why_heading": initialSettings["site_edit:home:why_heading"] || "Why Travellers Trust Driving International Association",
+    "site_edit:home:why_subtitle": initialSettings["site_edit:home:why_subtitle"] || "We specialise exclusively in International Driving Permits — delivering the fastest, most reliable IDP assistance services for travelers globally.",
     "site_edit:home:benefit_1_title": initialSettings["site_edit:home:benefit_1_title"] || "Fast IDP Delivery",
     "site_edit:home:benefit_1_desc": initialSettings["site_edit:home:benefit_1_desc"] || "Our streamlined digital system ensures your application is processed and approved in under 2 hours, with digital delivery straight to your inbox.",
-    "site_edit:home:benefit_2_title": initialSettings["site_edit:home:benefit_2_title"] || "Secure & Trusted",
-    "site_edit:home:benefit_2_desc": initialSettings["site_edit:home:benefit_2_desc"] || "We utilize industry-standard 256-bit encryption for all payments and personal details. Your identity is fully protected.",
-    "site_edit:home:benefit_3_title": initialSettings["site_edit:home:benefit_3_title"] || "24/7 Global Support",
-    "site_edit:home:benefit_3_desc": initialSettings["site_edit:home:benefit_3_desc"] || "Our multilingual customer support team is available 24/7 via chat, email, and WhatsApp to resolve any questions or acceptance concerns.",
+    "site_edit:home:benefit_2_title": initialSettings["site_edit:home:benefit_2_title"] || "189+ Countries Recognised",
+    "site_edit:home:benefit_2_desc": initialSettings["site_edit:home:benefit_2_desc"] || "Fully compliant with the 1949 and 1968 international road traffic conventions, ensuring wide acceptance across all major destinations.",
+    "site_edit:home:benefit_3_title": initialSettings["site_edit:home:benefit_3_title"] || "NFC & QR Verification",
+    "site_edit:home:benefit_3_desc": initialSettings["site_edit:home:benefit_3_desc"] || "Every physical smart card includes a live NFC chip and secure QR code, enabling instant translation and verification by road authorities.",
 
     // Contact Defaults
     "site_edit:contact:hero_eyebrow": initialSettings["site_edit:contact:hero_eyebrow"] || "24/7 Global Support — We're Always Here",
@@ -201,8 +202,8 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
                 <label className="text-xs font-bold text-slate-500">Hero Button Label</label>
                 <input
                   type="text"
-                  value={formData["site_edit:home:hero_btn"]}
-                  onChange={(e) => handleChange("site_edit:home:hero_btn", e.target.value)}
+                  value={formData["site_edit:home:hero_btn_primary"] || ""}
+                  onChange={(e) => handleChange("site_edit:home:hero_btn_primary", e.target.value)}
                   className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue"
                 />
               </div>
@@ -234,9 +235,16 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
                 <label className="text-xs font-bold text-slate-500">Section Heading</label>
                 <input
                   type="text"
-                  value={formData["site_edit:home:why_heading"]}
+                  value={formData["site_edit:home:why_heading"] || ""}
                   onChange={(e) => handleChange("site_edit:home:why_heading", e.target.value)}
                   className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue"
+                />
+                <label className="text-xs font-bold text-slate-500 mt-2">Section Subtitle</label>
+                <textarea
+                  rows={2}
+                  value={formData["site_edit:home:why_subtitle"] || ""}
+                  onChange={(e) => handleChange("site_edit:home:why_subtitle", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue resize-none"
                 />
               </div>
               {/* Benefit 1 */}

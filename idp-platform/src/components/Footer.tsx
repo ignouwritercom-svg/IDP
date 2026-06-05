@@ -33,7 +33,7 @@ const CURRENCIES = [
 ];
 
 export function Footer() {
-  const { currency, setGeo } = useGeoStore();
+  const { setGeo } = useGeoStore();
   const [isPartnerOpen, setIsPartnerOpen] = useState(false);
 
   return (
@@ -170,28 +170,6 @@ export function Footer() {
               <p className="text-xs md:text-sm text-white/40 text-center md:text-left leading-relaxed">
                 {"© "}{new Date().getFullYear()}{" "}Driving International Association. All Rights Reserved. &quot;Driving International Association&quot; and its logo are subject to trademark.
               </p>
-              
-              {/* Currency Selector */}
-              <div className="shrink-0 notranslate">
-                <div className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3.5 py-2 transition-all text-white/80">
-                  <Coins className="w-3.5 h-3.5 text-white/60" />
-                  <select
-                    value={currency}
-                    onChange={(e) => {
-                      const newCurrency = e.target.value;
-                      const newSymbol = getCurrencySymbol(newCurrency);
-                      setGeo({ currency: newCurrency, symbol: newSymbol });
-                    }}
-                    className="bg-transparent text-white font-black text-xs outline-none border-none cursor-pointer pr-1"
-                  >
-                    {CURRENCIES.map((c) => (
-                      <option key={c.code} value={c.code} className="text-navy bg-white">
-                        {c.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
             </div>
 
             <p className="text-[11px] md:text-xs text-white/30 leading-relaxed text-justify">

@@ -10,6 +10,8 @@ interface GeoState {
   currency: string;
   symbol: string;
   language: string;
+  nativeCurrency: string | null;
+  nativeSymbol: string | null;
   exchangeRates: ExchangeRates | null;
   setGeo: (geo: {
     country?: string;
@@ -17,6 +19,8 @@ interface GeoState {
     currency?: string;
     symbol?: string;
     language?: string;
+    nativeCurrency?: string;
+    nativeSymbol?: string;
   }) => void;
   setRates: (rates: ExchangeRates) => void;
 }
@@ -29,6 +33,8 @@ export const useGeoStore = create<GeoState>()(
       currency: 'USD',
       symbol: '$',
       language: 'en',
+      nativeCurrency: null,
+      nativeSymbol: null,
       exchangeRates: null,
       setGeo: (geo) => set((state) => {
         const nextState = { ...state, ...geo };
@@ -45,6 +51,8 @@ export const useGeoStore = create<GeoState>()(
                 currency: nextState.currency,
                 symbol: nextState.symbol,
                 language: nextState.language,
+                nativeCurrency: nextState.nativeCurrency,
+                nativeSymbol: nextState.nativeSymbol,
                 fetchedAt: Date.now(),
               })
             );

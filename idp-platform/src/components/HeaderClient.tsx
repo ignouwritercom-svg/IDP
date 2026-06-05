@@ -23,6 +23,43 @@ import {
 import { Html5Qrcode } from "html5-qrcode";
 import { useGeoStore } from "@/store/geoStore";
 import { useTranslation } from "@/hooks/useTranslation";
+import { getCurrencySymbol } from "@/lib/currency";
+
+const LANGUAGES = [
+  { code: "en", label: "English" },
+  { code: "es", label: "Español" },
+  { code: "fr", label: "Français" },
+  { code: "ar", label: "العربية" },
+  { code: "de", label: "Deutsch" },
+  { code: "it", label: "Italiano" },
+  { code: "ja", label: "日本語" },
+  { code: "hi", label: "हिन्दी" },
+];
+
+const CURRENCIES = [
+  { code: "USD", name: "United States Dollar", symbol: "$" },
+  { code: "INR", name: "Indian Rupee", symbol: "₹" },
+  { code: "GBP", name: "British Pound", symbol: "£" },
+  { code: "EUR", name: "Euro", symbol: "€" },
+  { code: "AUD", name: "Australian Dollar", symbol: "A$" },
+  { code: "CAD", name: "Canadian Dollar", symbol: "CA$" },
+  { code: "SGD", name: "Singapore Dollar", symbol: "S$" },
+  { code: "AED", name: "United Arab Emirates Dirham", symbol: "AED" },
+  { code: "SAR", name: "Saudi Riyal", symbol: "﷼" },
+  { code: "THB", name: "Thai Baht", symbol: "฿" },
+  { code: "MYR", name: "Malaysian Ringgit", symbol: "RM" },
+  { code: "JPY", name: "Japanese Yen", symbol: "¥" },
+  { code: "ZAR", name: "South African Rand", symbol: "R" },
+  { code: "NZD", name: "New Zealand Dollar", symbol: "NZ$" },
+  { code: "KWD", name: "Kuwaiti Dinar", symbol: "KD" },
+  { code: "QAR", name: "Qatari Riyal", symbol: "QR" },
+  { code: "BHD", name: "Bahraini Dinar", symbol: "BD" },
+  { code: "OMR", name: "Omani Rial", symbol: "OMR" },
+  { code: "NGN", name: "Nigerian Naira", symbol: "₦" },
+  { code: "KES", name: "Kenyan Shilling", symbol: "KSh" },
+  { code: "GHS", name: "Ghanaian Cedi", symbol: "₵" },
+  { code: "CNY", name: "Chinese Yuan", symbol: "¥" },
+];
 
 interface HeaderClientProps {
   userId?: string | null;
@@ -37,10 +74,29 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
   const dashboardHref = isAdmin ? "/admin" : "/dashboard";
   const pathname = usePathname();
   const router = useRouter();
-  const { language, setGeo } = useGeoStore();
+  const { language, currency, setGeo } = useGeoStore();
   const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scannerOpen, setScannerOpen] = useState(false);
+  
+  // Preference state
+  const [preferenceOpen, setPreferenceOpen] = useState(false);
+  const [tempLanguage, setTempLanguage] = useState(language);
+  const [tempCurrency, setTempCurrency] = useState(currency || "USD");
+
+  useEffect(() => {
+    if (preferenceOpen) {
+      setTempLanguage(language);
+      setTempCurrency(currency || "USD");
+    }
+  }, [preferenceOpen, language, currency]);
+
+  const handleApplyPreferences = () => {
+    const selectedCurrencyObj = CURRENCIES.find(c => c.code === tempCurrency);
+    const symbol = selectedCurrencyObj ? selectedCurrencyObj.symbol : "$";
+    setGeo({ language: tempLanguage, currency: tempCurrency, symbol });
+    setPreferenceOpen(false);
+  };
   
   // Scanner state
   const [activeTab, setActiveTab] = useState<"camera" | "upload" | "manual">("manual");
@@ -329,8 +385,8 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
         <div className="container mx-auto flex h-[80px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           
           {/* Logo */}
-          <Link href="/" className="flex items-center shrink-0">
-            <div className="relative h-14 w-14 transition-transform hover:scale-105 duration-200 bg-white rounded-full overflow-hidden shadow-md">
+          <Link href="/" className="flex items-center shrink-0 relative group">
+            <div className="relative h-14 w-14 transition-transform group-hover:scale-105 duration-200 bg-white rounded-full overflow-hidden shadow-md">
               <Image
                 src="/images/dia-logo.png"
                 alt="Driving International Association Logo"
@@ -339,6 +395,7 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
                 className="object-cover"
               />
             </div>
+            <span className="absolute -right-3.5 top-1 text-white text-sm font-bold tracking-tighter opacity-80 group-hover:opacity-100 transition-opacity">™</span>
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -385,25 +442,14 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
               </Link>
             )}
 
-            {/* Manual Language Selector */}
-            <div className="relative flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-[12px] px-3 py-2 text-white transition-all cursor-pointer notranslate">
+            {/* Preference Setting Trigger Button */}
+            <button
+              onClick={() => setPreferenceOpen(true)}
+              className="relative flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-[12px] px-3.5 py-2 text-white transition-all cursor-pointer notranslate group"
+            >
               <Globe className="w-3.5 h-3.5 text-white/85 shrink-0" />
-              <select
-                value={language}
-                onChange={(e) => setGeo({ language: e.target.value })}
-                className="bg-transparent text-white font-black text-xs outline-none border-none cursor-pointer pr-1"
-                style={{ WebkitAppearance: "none", MozAppearance: "none" }}
-              >
-                <option value="en" className="text-navy bg-white">EN</option>
-                <option value="es" className="text-navy bg-white">ES</option>
-                <option value="fr" className="text-navy bg-white">FR</option>
-                <option value="ar" className="text-navy bg-white">AR</option>
-                <option value="de" className="text-navy bg-white">DE</option>
-                <option value="it" className="text-navy bg-white">IT</option>
-                <option value="ja" className="text-navy bg-white">JA</option>
-                <option value="hi" className="text-navy bg-white">HI</option>
-              </select>
-            </div>
+              <span className="font-black text-xs uppercase">{language} / {currency || "USD"}</span>
+            </button>
 
             {/* Outlined Verify IDP CTA Button */}
             <button
@@ -447,27 +493,22 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
               })}
             </nav>
 
-            {/* Mobile Language Selector */}
-            <div className="mt-6 flex items-center justify-between border border-white/10 rounded-xl p-4 bg-white/5 notranslate">
-              <span className="text-white/80 font-bold text-sm flex items-center gap-2">
+            {/* Mobile Preference Settings Trigger */}
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setPreferenceOpen(true);
+              }}
+              className="mt-6 flex items-center justify-between border border-white/10 rounded-xl p-4 bg-white/5 text-white/80 font-bold text-sm hover:bg-white/10 transition-all cursor-pointer notranslate"
+            >
+              <span className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-white/60" />
-                Language
+                Preferences
               </span>
-              <select
-                value={language}
-                onChange={(e) => setGeo({ language: e.target.value })}
-                className="bg-transparent text-white font-bold text-sm outline-none border-none cursor-pointer pr-1"
-              >
-                <option value="en" className="text-navy bg-white">English (EN)</option>
-                <option value="es" className="text-navy bg-white">Español (ES)</option>
-                <option value="fr" className="text-navy bg-white">Français (FR)</option>
-                <option value="ar" className="text-navy bg-white">العربية (AR)</option>
-                <option value="de" className="text-navy bg-white">Deutsch (DE)</option>
-                <option value="it" className="text-navy bg-white">Italiano (IT)</option>
-                <option value="ja" className="text-navy bg-white">日本語 (JA)</option>
-                <option value="hi" className="text-navy bg-white">हिन्दी (HI)</option>
-              </select>
-            </div>
+              <span className="text-white font-black uppercase text-xs bg-white/10 rounded-lg px-2 py-1">
+                {language} / {currency || "USD"}
+              </span>
+            </button>
 
             <div className="mt-auto border-t border-white/10 pt-8 flex flex-col gap-4">
               {userId ? (
@@ -758,6 +799,74 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
               )}
 
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Preference Settings Modal */}
+      {preferenceOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4 py-6 notranslate">
+          <div className="relative w-full max-w-[360px] overflow-hidden bg-white rounded-2xl shadow-2xl animate-fade-in text-navy p-6 space-y-6">
+            
+            {/* Header */}
+            <div className="flex items-center justify-between pb-1">
+              <h2 className="font-sora text-base font-black tracking-wide text-navy">Preference setting</h2>
+              <button
+                onClick={() => setPreferenceOpen(false)}
+                className="p-1 text-slate-400 hover:text-navy rounded-full hover:bg-slate-100 transition-all cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Form */}
+            <div className="space-y-4">
+              {/* Select Language */}
+              <div className="flex flex-col gap-2 relative">
+                <label className="text-xs font-semibold text-slate-500 tracking-wide">Select language</label>
+                <select
+                  value={tempLanguage}
+                  onChange={(e) => setTempLanguage(e.target.value)}
+                  className="w-full bg-white border border-blue/30 text-navy font-semibold text-sm rounded-xl p-3 pr-10 outline-none focus:border-blue transition-all appearance-none cursor-pointer hover:border-blue/50"
+                >
+                  {LANGUAGES.map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.label}
+                    </option>
+                  ))}
+                </select>
+                <div className="absolute right-4 bottom-[14px] pointer-events-none">
+                  <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                </div>
+              </div>
+
+              {/* Select Currency */}
+              <div className="flex flex-col gap-2 relative">
+                <label className="text-xs font-semibold text-slate-500 tracking-wide">Select currency</label>
+                <select
+                  value={tempCurrency}
+                  onChange={(e) => setTempCurrency(e.target.value)}
+                  className="w-full bg-white border border-blue/30 text-navy font-semibold text-sm rounded-xl p-3 pr-10 outline-none focus:border-blue transition-all appearance-none cursor-pointer hover:border-blue/50"
+                >
+                  {CURRENCIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.code} - {c.name} ({c.symbol})
+                    </option>
+                  ))}
+                </select>
+                <div className="absolute right-4 bottom-[14px] pointer-events-none">
+                  <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                </div>
+              </div>
+            </div>
+
+            {/* Apply Button */}
+            <button
+              onClick={handleApplyPreferences}
+              className="w-full bg-[#10b981] hover:bg-[#059669] text-white font-sora font-black text-sm py-3.5 mt-2 rounded-xl transition-all duration-200 shadow-md shadow-emerald-500/20 hover:scale-[1.02] cursor-pointer"
+            >
+              Apply
+            </button>
           </div>
         </div>
       )}
