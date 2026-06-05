@@ -257,7 +257,7 @@ export async function generateIDPBooklet(
   // ── PAGE 11 · BACK COVER ─────────────────────────────────────────────────────
   const p11 = pages[10];
   if (qrImg) {
-    p11.drawImage(qrImg, { x: (W - 110) / 2, y: 150, width: 110, height: 110 });
+    p11.drawImage(qrImg, { x: (W - 110) / 2, y: 65, width: 110, height: 110 });
   }
 
   // IDP number footer on pages 2-11 (cover has its own prominent field, skip it)
