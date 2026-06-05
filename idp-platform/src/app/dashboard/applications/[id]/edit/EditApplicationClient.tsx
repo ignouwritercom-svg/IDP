@@ -33,15 +33,23 @@ export function EditApplicationClient({ application }: { application: any }) {
     setIsSubmitting(true);
     
     try {
+      const payload: any = { ...fields, status: "UNDER_REVIEW" };
+      
+      // Handle date fields
+      if (payload.dob) {
+        payload.dob = new Date(payload.dob).toISOString();
+      } else {
+        payload.dob = null;
+      }
+
       const response = await fetch(`/api/applications/${application.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        // Also update status to UNDER_REVIEW so it triggers a re-review if it was PENDING
-        body: JSON.stringify({ ...fields, status: "UNDER_REVIEW" }),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
-        const errData = await response.json();
+        const errData = await response.json().catch(() => ({ error: "Server Error" }));
         throw new Error(errData.error || "Failed to update application");
       }
 
