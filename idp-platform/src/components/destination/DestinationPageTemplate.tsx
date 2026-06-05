@@ -48,6 +48,7 @@ interface DestinationPageTemplateProps {
 export function DestinationPageTemplate({ page, relatedPages, hubPage, countryData }: DestinationPageTemplateProps) {
   // Split body into paragraphs
   const paragraphs = page.bodyContent.split(/\n\n+/).filter(Boolean);
+  const cleanCityName = page.cityName.replace(/\s*[Hh]ub\s*$/, "");
 
   const cd = countryData ?? {
     drivingSide: 'RIGHT',
@@ -73,7 +74,7 @@ export function DestinationPageTemplate({ page, relatedPages, hubPage, countryDa
               </>
             )}
             <span>›</span>
-            <span>{page.cityName}</span>
+            <span>{cleanCityName}</span>
           </nav>
 
           {/* Region badge */}
@@ -90,7 +91,7 @@ export function DestinationPageTemplate({ page, relatedPages, hubPage, countryDa
 
           {/* CTA */}
           <Link href="/apply" className="dest-hero__cta" id="hero-apply-btn">
-            Apply for IDP — {page.cityName} →
+            Apply for IDP — {cleanCityName} →
           </Link>
         </div>
       </section>
@@ -136,7 +137,7 @@ export function DestinationPageTemplate({ page, relatedPages, hubPage, countryDa
           <aside className="dest-sidebar">
             <div className="dest-sidebar__sticky">
               <ApplyCTACard
-                cityName={page.cityName}
+                cityName={cleanCityName}
                 country={page.country}
                 requiresPhysical={cd.requiresPhysical}
               />
@@ -167,7 +168,7 @@ export function DestinationPageTemplate({ page, relatedPages, hubPage, countryDa
       {/* ─── APPLY CTA STRIP ──────────────────────────────────── */}
       <section className="dest-cta-strip">
         <div className="dest-cta-strip__inner">
-          <h2 className="dest-cta-strip__title">Ready to Drive in {page.cityName}?</h2>
+          <h2 className="dest-cta-strip__title">Ready to Drive in {cleanCityName}?</h2>
           <p className="dest-cta-strip__sub">Apply online in minutes. Digital IDP in 2–4 hours.</p>
           <Link href="/apply" className="dest-cta-strip__btn" id="footer-apply-btn">
             Apply for Your IDP →

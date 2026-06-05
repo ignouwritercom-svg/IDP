@@ -113,9 +113,6 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
               <Row label="Issue Date" value={issueDate!} />
               <Row label="Expiry Date" value={expiryDate!} />
               <Row label="Product" value={application.productType === "NFC_KIT" ? "NFC Smart Kit" : "Digital IDP"} />
-              {application.destinationCountry && (
-                <Row label="Destination" value={application.destinationCountry} />
-              )}
               <Row label="Nationality" value={application.country} />
             </div>
 

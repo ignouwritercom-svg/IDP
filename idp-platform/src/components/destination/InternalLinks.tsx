@@ -24,7 +24,7 @@ export function InternalLinks({ pageType, country, cityName, relatedPages, hubPa
         <div className="il-city-grid">
           {relatedPages.map((p) => (
             <Link key={p.slug} href={`/idp/${p.slug}`} className="il-city-card">
-              <span className="il-city-name">{p.cityName}</span>
+              <span className="il-city-name">{p.cityName.replace(/\s*[Hh]ub\s*$/, "")}</span>
               <span className="il-arrow">→</span>
             </Link>
           ))}
@@ -77,7 +77,7 @@ export function InternalLinks({ pageType, country, cityName, relatedPages, hubPa
     <nav aria-label={`Other IDP pages for ${country}`} style={{ marginTop: '32px' }}>
       {hubPage && (
         <Link href={`/idp/${hubPage.slug}`} className="il-hub-back">
-          ← {country} IDP Hub
+          ← {country} IDP Guide
         </Link>
       )}
       {relatedPages.length > 0 && (
@@ -88,7 +88,7 @@ export function InternalLinks({ pageType, country, cityName, relatedPages, hubPa
           <div className="il-city-grid">
             {relatedPages.map((p) => (
               <Link key={p.slug} href={`/idp/${p.slug}`} className="il-city-card">
-                <span className="il-city-name">{p.cityName}</span>
+                <span className="il-city-name">{p.cityName.replace(/\s*[Hh]ub\s*$/, "")}</span>
                 <span className="il-arrow">→</span>
               </Link>
             ))}

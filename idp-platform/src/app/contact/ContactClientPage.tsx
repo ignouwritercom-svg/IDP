@@ -203,7 +203,7 @@ export function ContactClientPage() {
 
             .contact-page-wrapper .quick-cards {
               display: grid;
-              grid-template-columns: repeat(3, 1fr);
+              grid-template-columns: repeat(2, 1fr);
               gap: 18px;
               margin-bottom: 56px;
             }
@@ -795,8 +795,6 @@ export function ContactClientPage() {
               <div className="qcard-icon">📞</div>
               <h3>Call Us</h3>
               <p>
-                <a href="tel:+918810206718">+91 88102 06718</a>
-                <br />
                 <a href="tel:+66934531077">+66 93 453 1077</a>
               </p>
               <small>Mon–Sun · 9 AM – 9 PM IST</small>
@@ -810,16 +808,6 @@ export function ContactClientPage() {
                 </a>
               </p>
               <small>Response within 2 business hours</small>
-            </div>
-            <div className="qcard">
-              <div className="qcard-icon">📍</div>
-              <h3>Our Office</h3>
-              <p>
-                A-25 Guru Nanak Pura, Laxmi Nagar
-                <br />
-                East Delhi — 110092
-              </p>
-              <small>India · GMT +5:30</small>
             </div>
           </div>
 
@@ -1061,32 +1049,6 @@ export function ContactClientPage() {
                 </div>
               </div>
 
-              {/* Office Box */}
-              <div className="info-box">
-                <h3>Visit Our Office</h3>
-                <p style={{ color: "var(--text-muted)", fontSize: "13.5px", lineHeight: "1.65", marginBottom: "12px" }}>
-                  A-25 Guru Nanak Pura, Laxmi Nagar
-                  <br />
-                  East Delhi, PIN — 110092, India
-                </p>
-                <div className="map-wrap">
-                  <div className="map-placeholder">
-                    <div style={{ fontSize: "30px" }}>📍</div>
-                    <p>
-                      Laxmi Nagar, East Delhi
-                      <br />
-                      PIN — 110092
-                    </p>
-                    <a
-                      href="https://maps.google.com/?q=A-25+Guru+Nanak+Pura+Laxmi+Nagar+East+Delhi+110092"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open in Google Maps →
-                    </a>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
 

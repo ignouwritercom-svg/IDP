@@ -239,12 +239,11 @@ export async function generateIDPBooklet(
   drawVal(p4, application.country.toUpperCase(),         706);
   drawVal(p4, formatDate(application.dob),               682);
 
-  // Address wraps at the remaining width (W - MARGIN - 270 - 25 = 250 pt)
-  const addrEn = wrapText(application.address || '', W - MARGIN - 270 - 25, bold, 11);
-  p4.drawText(addrEn[0] || '', { x: 270, y: 657, size: 11, font: bold, color: black });
-  if (addrEn[1]) {
-    p4.drawText(addrEn[1],     { x: 270, y: 641, size: 11, font: bold, color: black });
-  }
+  // Address wraps at a narrower width (200 pt) to avoid overlapping the pre-printed index numbers at the end of the line
+  const addrEn = wrapText(application.address || '', 200, bold, 11);
+  addrEn.slice(0, 3).forEach((line, index) => {
+    p4.drawText(line, { x: 270, y: 657 - index * 14, size: 11, font: bold, color: black });
+  });
 
   // ── PAGE 5 · VEHICLE CATEGORIES + PHOTO (English) ───────────────────────────
   const p5 = pages[4];
@@ -304,11 +303,10 @@ export async function generateIDPBooklet(
   drawVal(p6, application.country.toUpperCase(),         697);
   drawVal(p6, formatDate(application.dob),               673);
 
-  const addrFr = wrapText(application.address || '', W - MARGIN - 270 - 25, bold, 11);
-  p6.drawText(addrFr[0] || '', { x: 270, y: 648, size: 11, font: bold, color: black });
-  if (addrFr[1]) {
-    p6.drawText(addrFr[1],     { x: 270, y: 632, size: 11, font: bold, color: black });
-  }
+  const addrFr = wrapText(application.address || '', 200, bold, 11);
+  addrFr.slice(0, 3).forEach((line, index) => {
+    p6.drawText(line, { x: 270, y: 648 - index * 14, size: 11, font: bold, color: black });
+  });
 
   // ── PAGE 7 · VEHICLE CATEGORIES + PHOTO (French) ────────────────────────────
   const p7 = pages[6];

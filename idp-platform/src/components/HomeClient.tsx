@@ -532,21 +532,25 @@ export function HomeClient() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
             {[
-              { code: "TH", name: "Thailand" },
-              { code: "AE", name: "UAE / Dubai" },
-              { code: "US", name: "United States" },
-              { code: "GB", name: "United Kingdom" },
-              { code: "ES", name: "Spain" },
-              { code: "ID", name: "Bali (Indonesia)" },
-              { code: "JP", name: "Japan" },
-              { code: "MY", name: "Malaysia" }
+              { code: "TH", name: "Thailand", slug: "idp-thailand" },
+              { code: "ID", name: "Indonesia", slug: "idp-indonesia" },
+              { code: "MY", name: "Malaysia", slug: "idp-malaysia" },
+              { code: "SG", name: "Singapore", slug: "idp-singapore" },
+              { code: "VN", name: "Vietnam", slug: "idp-vietnam" },
+              { code: "PH", name: "Philippines", slug: "idp-philippines" },
+              { code: "KH", name: "Cambodia", slug: "idp-cambodia" },
+              { code: "BN", name: "Brunei", slug: "idp-brunei" }
             ].map((c, idx) => (
-              <div key={idx} className="bg-white border border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-blue/30 transition-all">
-                <div className="w-10 h-10 bg-blue/10 text-blue font-bold rounded-full flex items-center justify-center text-sm font-sora">
+              <Link
+                key={idx}
+                href={`/idp/${c.slug}`}
+                className="bg-white border border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-blue/50 hover:shadow-md transition-all cursor-pointer group"
+              >
+                <div className="w-10 h-10 bg-blue/10 text-blue font-bold rounded-full flex items-center justify-center text-sm font-sora group-hover:bg-blue group-hover:text-white transition-all">
                   {c.code}
                 </div>
-                <h4 className="font-sora text-sm font-black text-navy leading-tight">{c.name}</h4>
-              </div>
+                <h4 className="font-sora text-sm font-black text-navy leading-tight group-hover:text-blue transition-all">{c.name}</h4>
+              </Link>
             ))}
           </div>
 

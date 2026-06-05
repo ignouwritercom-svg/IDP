@@ -43,7 +43,7 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
   const [scannerOpen, setScannerOpen] = useState(false);
   
   // Scanner state
-  const [activeTab, setActiveTab] = useState<"camera" | "upload" | "manual">("camera");
+  const [activeTab, setActiveTab] = useState<"camera" | "upload" | "manual">("manual");
   const [scanResult, setScanResult] = useState<{
     success: boolean;
     id?: string;
@@ -529,6 +529,17 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
             {/* Navigation Tabs */}
             <div className="flex border-b border-white/10 bg-[#0a0440]">
               <button
+                onClick={() => { setActiveTab("manual"); setScanResult(null); }}
+                className={`flex-1 py-3.5 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-all cursor-pointer ${
+                  activeTab === "manual"
+                    ? "border-[#e20074] text-[#e20074] bg-white/5"
+                    : "border-transparent text-white/60 hover:text-white"
+                }`}
+              >
+                <Search className="w-4 h-4" />
+                Manual Lookup
+              </button>
+              <button
                 onClick={() => { setActiveTab("camera"); setScanResult(null); }}
                 className={`flex-1 py-3.5 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-all cursor-pointer ${
                   activeTab === "camera"
@@ -549,17 +560,6 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
               >
                 <Upload className="w-4 h-4" />
                 Upload Image
-              </button>
-              <button
-                onClick={() => { setActiveTab("manual"); setScanResult(null); }}
-                className={`flex-1 py-3.5 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-all cursor-pointer ${
-                  activeTab === "manual"
-                    ? "border-[#e20074] text-[#e20074] bg-white/5"
-                    : "border-transparent text-white/60 hover:text-white"
-                }`}
-              >
-                <Search className="w-4 h-4" />
-                Manual Lookup
               </button>
             </div>
 

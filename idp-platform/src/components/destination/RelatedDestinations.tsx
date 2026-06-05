@@ -24,7 +24,7 @@ export function RelatedDestinations({ pageType, country, region, relatedPages, h
 
   const rawLinks: RelatedPage[] = [];
   if (pageType === 'CITY' && hubPage) {
-    rawLinks.push({ slug: hubPage.slug, urlPath: hubPage.urlPath, cityName: hubPage.cityName, country, metaTitle: `${country} IDP Hub`, pageType: 'HUB' });
+    rawLinks.push({ slug: hubPage.slug, urlPath: hubPage.urlPath, cityName: hubPage.cityName.replace(/\s*[Hh]ub\s*$/, ""), country, metaTitle: `${country} IDP Guide`, pageType: 'HUB' });
   }
   rawLinks.push(...relatedPages);
 
@@ -47,9 +47,9 @@ export function RelatedDestinations({ pageType, country, region, relatedPages, h
           {allLinks.map((page) => (
             <Link key={page.slug} href={`/idp/${page.slug}`} className={`rd-card ${page.pageType === 'HUB' ? 'rd-card--hub' : ''}`}>
               <div className="rd-card__badge">
-                {page.pageType === 'HUB' ? '🏛️ Hub Guide' : '🏙️ City Guide'}
+                {page.pageType === 'HUB' ? '🏛️ Country Guide' : '🏙️ City Guide'}
               </div>
-              <h3 className="rd-card__name">{page.cityName}</h3>
+              <h3 className="rd-card__name">{page.cityName.replace(/\s*[Hh]ub\s*$/, "")}</h3>
               <p className="rd-card__meta">{page.pageType === 'HUB' ? page.country : `${page.country} · City Guide`}</p>
               <span className="rd-card__link">View IDP Guide →</span>
             </Link>

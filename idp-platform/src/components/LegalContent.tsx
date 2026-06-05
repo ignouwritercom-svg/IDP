@@ -441,8 +441,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
             id: "disc-6",
             number: "06",
             title: "Governing Law",
-            body: "These Terms and all services provided by Driving International Association are governed by applicable international standards, including the 1949 Geneva Convention on Road Traffic and the 1968 Vienna Convention on Road Traffic. Any disputes shall be resolved through good-faith negotiation. Where formal resolution is required, disputes shall be subject to arbitration or the jurisdiction mutually agreed upon by both parties.",
-            extraText: "Registered Address: 380 Birch Bark Dr Brick, New Jersey (NJ), 08723."
+            body: "These Terms and all services provided by Driving International Association are governed by applicable international standards, including the 1949 Geneva Convention on Road Traffic and the 1968 Vienna Convention on Road Traffic. Any disputes shall be resolved through good-faith negotiation. Where formal resolution is required, disputes shall be subject to arbitration or the jurisdiction mutually agreed upon by both parties."
           }
         ]
       },

@@ -119,8 +119,8 @@ export default async function IDPListingPage() {
                   {hubPage && (
                     <Link href={idpHref(hubPage.slug)} className="idp-hub-card" id={`hub-${hubPage.slug}`}>
                       <div className="idp-hub-card__left">
-                        <span className="idp-hub-card__badge">🏛️ Country Hub Guide</span>
-                        <h3 className="idp-hub-card__name">{hubPage.cityName}</h3>
+                        <span className="idp-hub-card__badge">🏛️ Country Guide</span>
+                        <h3 className="idp-hub-card__name">{hubPage.cityName.replace(/\s*[Hh]ub\s*$/, "")}</h3>
                         <p className="idp-hub-card__desc">{hubPage.metaDescription}</p>
                       </div>
                       <span className="idp-hub-card__link">View Full Guide →</span>
