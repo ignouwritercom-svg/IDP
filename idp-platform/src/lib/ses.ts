@@ -89,6 +89,8 @@ type ApplicationData = {
   rejectionReason?: string | null;
   phone?: string | null;
   password?: string | null;
+  country?: string | null;
+  couponCode?: string | null;
 };
 
 export function applicationConfirmationEmail(app: ApplicationData): string {
@@ -357,4 +359,64 @@ export async function sendReuploadRequestEmail(
   );
   await sendEmail(app.email, 'Action Required: Re-upload documents for your IDP application 📸', html);
 }
+
+// ── 9. Admin Notification: New Application Submitted ───────────────────────
+export function adminNewApplicationNotificationEmail(app: ApplicationData & { paymentProvider: string }): string {
+  const content = `
+    <h2 style="color:${BRAND_NAVY};font-size:22px;font-weight:900;margin:0 0 8px;">New IDP Application Received 📦</h2>
+    <p style="color:#64748b;margin:0 0 24px;">A new International Driving Permit application has been submitted and payment is confirmed.</p>
+    
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:24px;">
+      <tr><td style="padding:20px 24px;">
+        <table width="100%" cellpadding="6" cellspacing="0">
+          <tr><td style="color:${BRAND_NAVY};font-size:13px;font-weight:700;">Customer Details</td><td></td></tr>
+          <tr><td style="color:#64748b;font-size:13px;">Full Name</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${app.fullName}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Email Address</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;"><a href="mailto:${app.email}" style="color:${BRAND_BLUE};">${app.email}</a></td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Phone</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${app.phone || 'N/A'}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Country of License</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${app.country || 'N/A'}</td></tr>
+          
+          <tr><td style="padding-top:15px;color:${BRAND_NAVY};font-size:13px;font-weight:700;">Application Details</td><td></td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Application ID</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">#${app.id.slice(-8).toUpperCase()}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Product Type</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${app.productType === 'NFC_KIT' ? 'NFC Smart Kit' : 'Digital IDP'}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Validity</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${app.validity} Year${app.validity > 1 ? 's' : ''}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Coupon / Partner Code</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${app.couponCode || 'None'}</td></tr>
+          
+          <tr><td style="padding-top:15px;color:${BRAND_NAVY};font-size:13px;font-weight:700;">Payment Details</td><td></td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Provider</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${app.paymentProvider}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Amount Paid</td><td style="font-weight:900;color:${BRAND_BLUE};text-align:right;font-size:16px;">${app.currency} ${app.finalAmount}</td></tr>
+        </table>
+      </td></tr>
+    </table>
+    
+    <div style="text-align:center;">${ctaButton(`${APP_URL}/admin/applications/${app.id}`, 'View in Admin Panel →', BRAND_NAVY)}</div>
+  `;
+  return baseTemplate(content, 'New IDP Application Received');
+}
+
+export async function sendAdminNewApplicationNotificationEmail(
+  app: any,
+  paymentProvider: string
+): Promise<void> {
+  const adminEmail = process.env.ADMIN_EMAIL || 'info@drivinginternationalassociation.com';
+  const html = adminNewApplicationNotificationEmail({
+    id: app.id,
+    fullName: app.fullName,
+    email: app.email,
+    phone: app.phone,
+    country: app.country,
+    productType: app.productType,
+    validity: app.validity,
+    finalAmount: app.finalAmount,
+    currency: app.currency,
+    couponCode: app.couponCode,
+    paymentProvider,
+  });
+  
+  await sendEmail(
+    adminEmail,
+    `[ADMIN Alert] New IDP Application #${app.id.slice(-8).toUpperCase()} - ${app.fullName} ✅`,
+    html
+  );
+}
+
 

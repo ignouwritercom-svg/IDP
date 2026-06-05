@@ -3,7 +3,7 @@ import { auth } from '@clerk/nextjs/server';
 import { z } from 'zod';
 import { verifySignature } from '@/lib/razorpay';
 import { prisma } from '@/lib/prisma';
-import { sendEmail, applicationConfirmationEmail } from '@/lib/ses';
+import { sendEmail, applicationConfirmationEmail, sendAdminNewApplicationNotificationEmail } from '@/lib/ses';
 
 const schema = z.object({
   razorpay_payment_id: z.string(),
@@ -145,6 +145,16 @@ export async function POST(req: NextRequest) {
     );
   } catch (err) {
     console.error('Email send failed:', err);
+  }
+
+  // Send admin notification
+  try {
+    await sendAdminNewApplicationNotificationEmail(
+      { ...applicationData, id: application.id },
+      'RAZORPAY'
+    );
+  } catch (err) {
+    console.error('Admin email send failed:', err);
   }
 
   return NextResponse.json({ applicationId: application.id, success: true });

@@ -18,12 +18,21 @@ export function ContactClientPage() {
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
   const successMsgRef = useRef<HTMLDivElement>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus("sending");
 
-    // Simulate standard 1.3 seconds network delay matching the artifact
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to submit contact enquiry.");
+      }
+
       setStatus("success");
       setFormData({
         firstName: "",
@@ -44,7 +53,11 @@ export function ContactClientPage() {
           });
         }
       }, 100);
-    }, 1300);
+    } catch (err) {
+      console.error(err);
+      alert("Something went wrong while sending your inquiry. Please try again or reach out on WhatsApp.");
+      setStatus("idle");
+    }
   };
 
   const handleInputChange = (
@@ -797,7 +810,7 @@ export function ContactClientPage() {
               <p>
                 <a href="tel:+66934531077">+66 93 453 1077</a>
               </p>
-              <small>Mon–Sun · 9 AM – 9 PM IST</small>
+              <small>Mon–Sun · 9 AM – 9 PM ICT (Thailand Time)</small>
             </div>
             <div className="qcard">
               <div className="qcard-icon">✉️</div>
@@ -858,14 +871,14 @@ export function ContactClientPage() {
                       required
                     />
                   </div>
-                  <div className="field">
+                   <div className="field">
                     <label>Phone Number</label>
                     <input
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      placeholder="+91 98765 43210"
+                      placeholder="+66 93 453 1077"
                       required
                     />
                   </div>
@@ -1007,7 +1020,7 @@ export function ContactClientPage() {
                   </span>
                 </div>
                 <p style={{ fontSize: "11.5px", color: "var(--text-muted)", marginTop: "12px" }}>
-                  All times in IST — India Standard Time
+                  All times in ICT — Thailand Time
                 </p>
               </div>
 
