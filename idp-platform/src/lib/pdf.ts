@@ -5,7 +5,16 @@ import path from 'path';
 import { ApplicationForPDF } from '../types';
 
 const formatDate = (date?: Date | null) =>
-  date ? format(new Date(date), 'MM/dd/yyyy') : '';
+  date ? format(new Date(date), 'dd-MM-yyyy') : '';
+
+function toTitleCase(str: string): string {
+  if (!str) return '';
+  return str
+    .toLowerCase()
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
 
 async function loadAsset(filename: string): Promise<Buffer> {
   return fs.readFileSync(path.join(process.cwd(), 'public', 'images', filename));
@@ -91,7 +100,7 @@ export async function generateIDPCard(
   });
 
   // ADDRESS — colon at x≈534; value starts at x=550
-  const addrLines = wrapText(application.address || '', 380, bold, 14);
+  const addrLines = wrapText((application.address || '').toUpperCase(), 380, bold, 14);
   front.drawText(addrLines[0] || '', { x: 550, y: 294, size: 14, font: bold, color: black });
   if (addrLines[1]) {
     front.drawText(addrLines[1], { x: 550, y: 276, size: 14, font: bold, color: black });
@@ -113,7 +122,7 @@ export async function generateIDPCard(
   });
 
   // CATEGORY — colon at x≈529; value starts at x=550
-  front.drawText(application.licenseClass || 'B', {
+  front.drawText((application.licenseClass || 'B').toUpperCase(), {
     x: 550, y: 100, size: 16, font: bold, color: black,
   });
 
@@ -136,7 +145,16 @@ export async function generateIDPCard(
 
   // IDP Number — after "NO:" label (pixel_y≈210, "NO:" colon ends at x≈628)
   back.drawText(application.idpNumber, {
-    x: 640, y: 419, size: 14, font: bold, color: rgb(0.75, 0.05, 0.05),
+    x: 640, y: 419, size: 14, font: bold, color: black,
+  });
+
+  // Country of birth centered below the IDP number/label block
+  // Center point of the right-side text block is approximately x=670.
+  const countryText = application.country.toUpperCase();
+  const countryWidth = bold.widthOfTextAtSize(countryText, 14);
+  const countryX = 670 - countryWidth / 2;
+  back.drawText(countryText, {
+    x: countryX, y: 385, size: 14, font: bold, color: black,
   });
 
   // QR code — inside the white rectangle placeholder (template x=568-771, pixel_y=374-565)
@@ -177,82 +195,153 @@ export async function generateIDPBooklet(
   const MARGIN = 50;
   const black  = rgb(0, 0, 0);
 
-  // Place a value directly after its pre-printed label on the blank template.
-  // Template labels are in a custom 15pt font wider than Helvetica, so we
-  // use labelSize=15 + a 25pt gap to reliably clear the pre-printed label.
-  const val = (page: PDFPage, label: string, value: string, y: number, size = 10, labelSize = 15) => {
-    const lw = reg.widthOfTextAtSize(label, labelSize);
-    page.drawText(value, { x: MARGIN + lw + 25, y, size, font: bold, color: black });
+  // Helper to draw left-aligned values in the booklet (at x=270, size=11)
+  const drawVal = (page: PDFPage, value: string, y: number) => {
+    page.drawText(value, { x: 270, y, size: 11, font: bold, color: black });
   };
 
   // ── PAGE 1 · COVER ──────────────────────────────────────────────────────────
   const p1 = pages[0];
 
-  // IDP number — "NO...." bounding box: y_bottom=636, y_top=662; draw at midpoint y=648
-  p1.drawText(application.idpNumber, { x: 175, y: 648, size: 13, font: bold, color: black });
+  // IDP number — centered on the page width (W = 595.28) and raised slightly above dots
+  const idpWidth = bold.widthOfTextAtSize(application.idpNumber, 13);
+  const idpX = 297.64 - idpWidth / 2;
+  p1.drawText(application.idpNumber, { x: idpX, y: 651, size: 13, font: bold, color: black });
 
-  // Dates — placed in the dotted-line area, after each label ends:
-  //   "Valid until"      label ends ~x=109, dots from x=109; value at x=120, y=472
-  //   "Date Issued"      label ends ~x=117, dots from x=117; value at x=128, y=438
-  //   "Domestic License No"  dots from x=214; value at x=225, y=404
-  p1.drawText(formatDate(application.expiryDate), { x: 175, y: 472, size: 12, font: bold, color: black });
-  p1.drawText(formatDate(application.issueDate),  { x: 182, y: 438, size: 12, font: bold, color: black });
-  p1.drawText(application.licenseNumber || '',    { x: 265, y: 404, size: 12, font: bold, color: black });
+  // Dates & License — placed in the dotted-line area, raised by 4 points to sit neatly above the dots
+  p1.drawText(formatDate(application.expiryDate), { x: 200, y: 476, size: 12, font: bold, color: black });
+  p1.drawText(formatDate(application.issueDate),  { x: 200, y: 442, size: 12, font: bold, color: black });
+  p1.drawText(application.licenseNumber || '',    { x: 265, y: 408, size: 12, font: bold, color: black });
+
+  // Draw stamp on the left side of the Authorized Signatory section
+  if (stampImg) {
+    // Cover the pre-printed black circle and "Seal or Stamp" text completely
+    p1.drawRectangle({
+      x: 35,
+      y: 65,
+      width: 150,
+      height: 150,
+      color: rgb(1, 1, 1),
+    });
+
+    // Draw the big stamp centered over that area (x-center=110, y-center=140, size=380x380 to offset transparent padding)
+    p1.drawImage(stampImg, { x: -80, y: -50, width: 380, height: 380, opacity: 0.85 });
+  }
 
   // NOTE: Template already has DIA signature embedded — do NOT draw sigImg again.
 
   // ── PAGE 4 · PARTICULAR CONCERNING THE DRIVER (English) ─────────────────────
   const p4 = pages[3];
 
-  val(p4, 'Name: ',              application.fullName,         751);
-  val(p4, 'Relation Name: ',     application.parentName || '', 727);
-  val(p4, 'Place of Birth: ',    application.country,          702);
-  val(p4, 'Date of Birth: ',     formatDate(application.dob),  678);
+  drawVal(p4, toTitleCase(application.fullName),         755);
+  drawVal(p4, toTitleCase(application.parentName || ''), 731);
+  drawVal(p4, application.country.toUpperCase(),         706);
+  drawVal(p4, formatDate(application.dob),               682);
 
-  // Address may wrap — split across two lines
-  const addrLabelEn  = 'Permanent place of residence: ';
-  const addrLabelEnW = reg.widthOfTextAtSize(addrLabelEn, 15);
-  const addrMaxW     = W - MARGIN - addrLabelEnW - 25;
-  const addrEn       = wrapText(application.address || '', addrMaxW, bold, 10);
-  p4.drawText(addrEn[0] || '', { x: MARGIN + addrLabelEnW + 25, y: 653, size: 10, font: bold, color: black });
+  // Address wraps at the remaining width (W - MARGIN - 270 - 25 = 250 pt)
+  const addrEn = wrapText(application.address || '', W - MARGIN - 270 - 25, bold, 11);
+  p4.drawText(addrEn[0] || '', { x: 270, y: 657, size: 11, font: bold, color: black });
   if (addrEn[1]) {
-    p4.drawText(addrEn[1],     { x: MARGIN + addrLabelEnW + 25, y: 637, size: 10, font: bold, color: black });
+    p4.drawText(addrEn[1],     { x: 270, y: 641, size: 11, font: bold, color: black });
   }
 
   // ── PAGE 5 · VEHICLE CATEGORIES + PHOTO (English) ───────────────────────────
-  // Photo box in template (from form XObject analysis): x=308, y=505, size=179×179 (square)
   const p5 = pages[4];
+
+  // Cover the pre-printed "Seal or Stamp" oval completely (border + text) under the photo
+  p5.drawRectangle({
+    x: 346,
+    y: 470,
+    width: 110,
+    height: 70,
+    color: rgb(1, 1, 1),
+  });
+
   if (profileImg) {
-    p5.drawImage(profileImg, { x: 308, y: 505, width: 179, height: 179 });
+    // Fits the black frame perfectly (x=308, y=498, width=186, height=186)
+    p5.drawImage(profileImg, { x: 308, y: 498, width: 186, height: 186 });
   }
+
   if (stampImg) {
-    p5.drawImage(stampImg, { x: 308, y: 505, width: 85, height: 85, opacity: 0.65 });
+    // Centered at the bottom edge of the photo frame (x-center=401, y-center=498, size=360x360 to offset padding)
+    p5.drawImage(stampImg, { x: 221, y: 318, width: 360, height: 360, opacity: 0.75 });
   }
+
+  // Draw category stamp next to selected categories
+  const selectedCategories = (application.licenseClass || '')
+    .split(',')
+    .map(s => s.trim().toUpperCase())
+    .filter(Boolean);
+
+  const categoryYMap: Record<string, number> = {
+    A: 660.6,
+    B: 613.8,
+    C: 567.0,
+    D: 520.2,
+    E: 473.4,
+  };
+
+  selectedCategories.forEach(cat => {
+    const yCenter = categoryYMap[cat];
+    if (yCenter && stampImg) {
+      // Draw the stamp centered in Column 2 (x-center=127.5, size=220x220, shifted 18pt down to center the logo perfectly)
+      p5.drawImage(stampImg, {
+        x: 17.5,
+        y: yCenter - 128,
+        width: 220,
+        height: 220,
+        opacity: 0.75,
+      });
+    }
+  });
 
   // ── PAGE 6 · INDICATIONS RELATIVES AU CONDUCTEUR (French) ───────────────────
   const p6 = pages[5];
 
-  val(p6, 'Nom: ',               application.fullName,         742);
-  val(p6, 'Prenoms: ',           '',                           718);
-  val(p6, 'Lieu de naissance: ', application.country,          693);
-  val(p6, 'Date de naissance: ', formatDate(application.dob),  669);
+  drawVal(p6, toTitleCase(application.fullName),         746);
+  drawVal(p6, '',                                        722);
+  drawVal(p6, application.country.toUpperCase(),         697);
+  drawVal(p6, formatDate(application.dob),               673);
 
-  const addrLabelFr  = 'Domicile: ';
-  const addrLabelFrW = reg.widthOfTextAtSize(addrLabelFr, 15);
-  const addrFr       = wrapText(application.address || '', W - MARGIN - addrLabelFrW - 25, bold, 10);
-  p6.drawText(addrFr[0] || '', { x: MARGIN + addrLabelFrW + 25, y: 644, size: 10, font: bold, color: black });
+  const addrFr = wrapText(application.address || '', W - MARGIN - 270 - 25, bold, 11);
+  p6.drawText(addrFr[0] || '', { x: 270, y: 648, size: 11, font: bold, color: black });
   if (addrFr[1]) {
-    p6.drawText(addrFr[1],     { x: MARGIN + addrLabelFrW + 25, y: 628, size: 10, font: bold, color: black });
+    p6.drawText(addrFr[1],     { x: 270, y: 632, size: 11, font: bold, color: black });
   }
 
   // ── PAGE 7 · VEHICLE CATEGORIES + PHOTO (French) ────────────────────────────
   const p7 = pages[6];
+
+  // Cover the pre-printed "Seal or Stamp" oval completely (border + text) under the photo
+  p7.drawRectangle({
+    x: 346,
+    y: 470,
+    width: 110,
+    height: 70,
+    color: rgb(1, 1, 1),
+  });
+
   if (profileImg) {
-    p7.drawImage(profileImg, { x: 308, y: 505, width: 179, height: 179 });
+    p7.drawImage(profileImg, { x: 308, y: 498, width: 186, height: 186 });
   }
+
   if (stampImg) {
-    p7.drawImage(stampImg, { x: 308, y: 505, width: 85, height: 85, opacity: 0.65 });
+    p7.drawImage(stampImg, { x: 221, y: 318, width: 360, height: 360, opacity: 0.75 });
   }
+
+  selectedCategories.forEach(cat => {
+    const yCenter = categoryYMap[cat];
+    if (yCenter && stampImg) {
+      // Draw the stamp centered in Column 2 (x-center=127.5, size=220x220, shifted 18pt down to center the logo perfectly)
+      p7.drawImage(stampImg, {
+        x: 17.5,
+        y: yCenter - 128,
+        width: 220,
+        height: 220,
+        opacity: 0.75,
+      });
+    }
+  });
 
   // ── PAGE 11 · BACK COVER ─────────────────────────────────────────────────────
   const p11 = pages[10];
