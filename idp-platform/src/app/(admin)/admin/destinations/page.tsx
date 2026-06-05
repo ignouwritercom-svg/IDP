@@ -273,7 +273,7 @@ export default function AdminDestinationsPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: 'Total Pages', value: pages.length, icon: Globe },
           { label: 'Hub Pages', value: hubCount, icon: MapPin },
@@ -475,7 +475,7 @@ export default function AdminDestinationsPage() {
             </div>
             <div className="p-6 space-y-4 text-left">
               {/* Type and Region */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Page Type</label>
                   <select
@@ -501,7 +501,7 @@ export default function AdminDestinationsPage() {
               </div>
 
               {/* Country and City Name */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Country *</label>
                   <input
@@ -532,7 +532,7 @@ export default function AdminDestinationsPage() {
               </div>
 
               {/* Slug and URL Path */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Slug *</label>
                   <input

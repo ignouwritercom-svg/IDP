@@ -77,7 +77,7 @@ export async function generateIDPCard(
 
   // Profile photo — fits inside the white rectangle placeholder (pixel x=35-292, y=211-517)
   if (profileImg) {
-    front.drawImage(profileImg, { x: 35, y: 119, width: 257, height: 308 });
+    front.drawImage(profileImg, { x: 35, y: 121, width: 257, height: 306 });
   }
 
   const black = rgb(0, 0, 0);
@@ -195,9 +195,9 @@ export async function generateIDPBooklet(
   //   "Valid until"      label ends ~x=109, dots from x=109; value at x=120, y=472
   //   "Date Issued"      label ends ~x=117, dots from x=117; value at x=128, y=438
   //   "Domestic License No"  dots from x=214; value at x=225, y=404
-  p1.drawText(formatDate(application.expiryDate), { x: 120, y: 472, size: 12, font: bold, color: black });
-  p1.drawText(formatDate(application.issueDate),  { x: 128, y: 438, size: 12, font: bold, color: black });
-  p1.drawText(application.licenseNumber || '',    { x: 225, y: 404, size: 12, font: bold, color: black });
+  p1.drawText(formatDate(application.expiryDate), { x: 175, y: 472, size: 12, font: bold, color: black });
+  p1.drawText(formatDate(application.issueDate),  { x: 182, y: 438, size: 12, font: bold, color: black });
+  p1.drawText(application.licenseNumber || '',    { x: 265, y: 404, size: 12, font: bold, color: black });
 
   // NOTE: Template already has DIA signature embedded — do NOT draw sigImg again.
 
@@ -220,13 +220,13 @@ export async function generateIDPBooklet(
   }
 
   // ── PAGE 5 · VEHICLE CATEGORIES + PHOTO (English) ───────────────────────────
-  // Photo box in template: x=310-484, y_bottom=477, height=230 (pixel top=136, bottom=366)
+  // Photo box in template (from form XObject analysis): x=308, y=505, size=179×179 (square)
   const p5 = pages[4];
   if (profileImg) {
-    p5.drawImage(profileImg, { x: 310, y: 477, width: 174, height: 230 });
+    p5.drawImage(profileImg, { x: 308, y: 505, width: 179, height: 179 });
   }
   if (stampImg) {
-    p5.drawImage(stampImg, { x: 310, y: 477, width: 85, height: 85, opacity: 0.65 });
+    p5.drawImage(stampImg, { x: 308, y: 505, width: 85, height: 85, opacity: 0.65 });
   }
 
   // ── PAGE 6 · INDICATIONS RELATIVES AU CONDUCTEUR (French) ───────────────────
@@ -248,10 +248,10 @@ export async function generateIDPBooklet(
   // ── PAGE 7 · VEHICLE CATEGORIES + PHOTO (French) ────────────────────────────
   const p7 = pages[6];
   if (profileImg) {
-    p7.drawImage(profileImg, { x: 310, y: 477, width: 174, height: 230 });
+    p7.drawImage(profileImg, { x: 308, y: 505, width: 179, height: 179 });
   }
   if (stampImg) {
-    p7.drawImage(stampImg, { x: 310, y: 477, width: 85, height: 85, opacity: 0.65 });
+    p7.drawImage(stampImg, { x: 308, y: 505, width: 85, height: 85, opacity: 0.65 });
   }
 
   // ── PAGE 11 · BACK COVER ─────────────────────────────────────────────────────

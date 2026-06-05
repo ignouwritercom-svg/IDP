@@ -100,11 +100,11 @@ export function AdminDashboardTabs({
   return (
     <div className="bg-white border border-border-custom rounded-2xl shadow-sm overflow-hidden md:col-span-2">
       {/* Tabs Header */}
-      <div className="px-5 border-b border-border-custom flex items-center justify-between bg-white">
-        <div className="flex gap-6">
+      <div className="px-5 border-b border-border-custom flex flex-col sm:flex-row sm:items-center justify-between bg-white gap-2 py-2 sm:py-0">
+        <div className="flex gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap scrollbar-none pr-4">
           <button
             onClick={() => setActiveTab("applications")}
-            className={`py-4 font-sora font-black text-sm relative transition-all duration-200 ${
+            className={`py-3 sm:py-4 font-sora font-black text-sm relative transition-all duration-200 shrink-0 ${
               activeTab === "applications" ? "text-blue" : "text-muted hover:text-navy"
             }`}
           >
@@ -115,7 +115,7 @@ export function AdminDashboardTabs({
           </button>
           <button
             onClick={() => setActiveTab("requests")}
-            className={`py-4 font-sora font-black text-sm relative transition-all duration-200 flex items-center gap-2 ${
+            className={`py-3 sm:py-4 font-sora font-black text-sm relative transition-all duration-200 flex items-center gap-2 shrink-0 ${
               activeTab === "requests" ? "text-blue" : "text-muted hover:text-navy"
             }`}
           >
@@ -131,7 +131,7 @@ export function AdminDashboardTabs({
           </button>
           <button
             onClick={() => setActiveTab("partnerRequests")}
-            className={`py-4 font-sora font-black text-sm relative transition-all duration-200 flex items-center gap-2 ${
+            className={`py-3 sm:py-4 font-sora font-black text-sm relative transition-all duration-200 flex items-center gap-2 shrink-0 ${
               activeTab === "partnerRequests" ? "text-blue" : "text-muted hover:text-navy"
             }`}
           >
@@ -150,21 +150,21 @@ export function AdminDashboardTabs({
         {activeTab === "applications" ? (
           <Link
             href="/admin/applications"
-            className="text-blue text-xs font-bold hover:underline flex items-center gap-1"
+            className="text-blue text-xs font-bold hover:underline flex items-center gap-1 shrink-0 self-end sm:self-auto pb-1 sm:pb-0"
           >
             View all <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         ) : activeTab === "requests" ? (
           <Link
             href="/admin/users"
-            className="text-blue text-xs font-bold hover:underline flex items-center gap-1"
+            className="text-blue text-xs font-bold hover:underline flex items-center gap-1 shrink-0 self-end sm:self-auto pb-1 sm:pb-0"
           >
             Manage Users <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         ) : (
           <Link
             href="/admin/partners"
-            className="text-blue text-xs font-bold hover:underline flex items-center gap-1"
+            className="text-blue text-xs font-bold hover:underline flex items-center gap-1 shrink-0 self-end sm:self-auto pb-1 sm:pb-0"
           >
             Manage Partners <ChevronRight className="w-3.5 h-3.5" />
           </Link>

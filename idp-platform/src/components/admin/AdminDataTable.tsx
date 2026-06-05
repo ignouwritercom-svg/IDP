@@ -69,14 +69,14 @@ export function AdminDataTable<T>({
     <div className="space-y-4">
       {/* Bulk Actions Banner */}
       {selectedIds.length > 0 && bulkActions && (
-        <div className="bg-navy text-white px-6 py-3.5 rounded-2xl flex items-center justify-between shadow-lg shadow-navy/10 animate-fade-in">
+        <div className="bg-navy text-white px-4 md:px-6 py-3.5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg shadow-navy/10 animate-fade-in">
           <div className="flex items-center gap-2">
             <span className="text-xs font-black bg-gold text-navy px-2.5 py-0.5 rounded-full">
               {selectedIds.length} Selected
             </span>
             <span className="text-xs font-bold text-white/80">Batch actions available</span>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {bulkActions.map((ba) => (
               <button
                 key={ba.label}
@@ -84,7 +84,7 @@ export function AdminDataTable<T>({
                   ba.action(selectedIds);
                   setSelectedIds([]);
                 }}
-                className="bg-white/10 hover:bg-white/20 text-white font-black text-xs px-4 py-2 rounded-xl transition-all"
+                className="bg-white/10 hover:bg-white/20 text-white font-black text-xs px-4 py-2 rounded-xl transition-all cursor-pointer"
               >
                 {ba.label}
               </button>

@@ -10,6 +10,12 @@ interface ApplicationReviewPanelProps {
   onRefresh: () => void;
 }
 
+function formatToIST(dateInput: Date | string) {
+  return new Date(dateInput).toLocaleString("en-US", {
+    timeZone: "Asia/Kolkata",
+  }) + " (IST)";
+}
+
 export function ApplicationReviewPanel({
   application: initialApp,
   onClose,
@@ -407,7 +413,12 @@ export function ApplicationReviewPanel({
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Status pipeline */}
           <div className="bg-white border border-border-custom rounded-3xl p-5 shadow-sm">
-            <h3 className="text-xs font-black text-navy uppercase tracking-wider mb-4">Pipeline Status</h3>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xs font-black text-navy uppercase tracking-wider">Pipeline Status</h3>
+              <span className="sm:hidden text-[10px] font-black uppercase bg-blue/10 text-blue px-2 py-0.5 rounded-full">
+                {app.status.replace(/_/g, " ")}
+              </span>
+            </div>
             <div className="flex items-center justify-between text-center max-w-2xl mx-auto">
               {["PENDING", "UNDER_REVIEW", "APPROVED", "COMPLETED"].map((step, idx) => {
                 const isPast =
@@ -431,7 +442,7 @@ export function ApplicationReviewPanel({
                       >
                         {isPast && !isCurrent ? <Check className="w-4 h-4" /> : idx + 1}
                       </div>
-                      <span className="text-[9px] font-black text-navy mt-1.5 uppercase tracking-wide">
+                      <span className="text-[9px] font-black text-navy mt-1.5 uppercase tracking-wide hidden sm:block">
                         {step.replace(/_/g, " ")}
                       </span>
                     </div>
@@ -469,7 +480,7 @@ export function ApplicationReviewPanel({
 
                 {isEditing ? (
                   <form onSubmit={handleSaveChanges} className="space-y-4 text-xs">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="text-muted block font-bold mb-1">Full Name</label>
                         <input
@@ -622,7 +633,7 @@ export function ApplicationReviewPanel({
                     {/* Replace document uploads inside admin review */}
                     <div className="border-t border-border-custom pt-4 mt-2">
                       <h4 className="font-sora font-black text-navy text-xs mb-3">Replace Uploaded Documents</h4>
-                      <div className="grid grid-cols-3 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         {[
                           { field: "profilePhotoUrl", label: "Profile Photo" },
                           { field: "licenseUrl", label: "License Front" },
@@ -691,7 +702,7 @@ export function ApplicationReviewPanel({
                     </div>
                   </form>
                 ) : (
-                  <div className="grid grid-cols-2 gap-4 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
                       <label className="text-muted block font-bold">Full Name</label>
                       <span className="font-black text-navy">{app.fullName}</span>
@@ -746,15 +757,15 @@ export function ApplicationReviewPanel({
                       <label className="text-muted block font-bold">Country of Residence</label>
                       <span className="font-black text-navy">{(app as any).countryOfResidence || "N/A"}</span>
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-1 sm:col-span-2">
                       <label className="text-muted block font-bold">License Class / Categories</label>
                       <span className="font-black text-navy">{(app as any).licenseClass || "N/A"}</span>
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-1 sm:col-span-2">
                       <label className="text-muted block font-bold">Destination Country</label>
                       <span className="font-black text-navy">{app.destinationCountry || "N/A"}</span>
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-1 sm:col-span-2">
                       <label className="text-muted block font-bold">Shipping Address</label>
                       <span className="font-black text-navy whitespace-pre-wrap">{app.address || "N/A"}</span>
                     </div>
@@ -767,7 +778,7 @@ export function ApplicationReviewPanel({
                 <h3 className="font-sora font-black text-navy text-sm border-b border-border-custom pb-2">
                   Product & Payment
                 </h3>
-                <div className="grid grid-cols-2 gap-4 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
                     <label className="text-muted block font-bold">Product Ordered</label>
                     <span className="font-black text-navy">
@@ -794,7 +805,7 @@ export function ApplicationReviewPanel({
                 <h3 className="font-sora font-black text-navy text-sm border-b border-border-custom pb-2">
                   Uploaded Documents
                 </h3>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {[
                     { label: "Profile Photo", url: app.profilePhotoUrl },
                     { label: "License Front", url: app.licenseUrl },
@@ -983,7 +994,7 @@ export function ApplicationReviewPanel({
                         {app.pdfRegeneratedAt && (
                           <div className="text-[9px] text-orange-600 font-black text-center mt-2 bg-orange-50 border border-orange-200 rounded-xl py-2 px-2.5">
                             🔄 PDFs last regenerated on:<br />
-                            {new Date(app.pdfRegeneratedAt).toLocaleString()}
+                            {formatToIST(app.pdfRegeneratedAt)}
                           </div>
                         )}
                       </>

@@ -3,14 +3,15 @@
 import { usePathname } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import { ClerkUserButton } from "@/components/ClerkUserButton";
-import { Bell, ChevronRight, Home } from "lucide-react";
+import { Bell, ChevronRight, Home, Menu } from "lucide-react";
 import Link from "next/link";
 
 interface AdminHeaderProps {
   pendingCount: number;
+  onMenuClick?: () => void;
 }
 
-export function AdminHeader({ pendingCount }: AdminHeaderProps) {
+export function AdminHeader({ pendingCount, onMenuClick }: AdminHeaderProps) {
   const pathname = usePathname();
   const { user } = useUser();
 
@@ -23,27 +24,41 @@ export function AdminHeader({ pendingCount }: AdminHeaderProps) {
   });
 
   return (
-    <header className="h-16 border-b border-border-custom bg-white px-6 flex items-center justify-between shrink-0">
+    <header className="h-16 border-b border-border-custom bg-white px-4 md:px-6 flex items-center justify-between shrink-0">
       {/* Breadcrumbs / Title */}
       <div className="flex items-center gap-2">
-        <Link href="/admin" className="text-muted hover:text-navy transition-colors">
-          <Home className="w-4 h-4" />
-        </Link>
-        {breadcrumbs.map((bc, i) => (
-          <div key={bc.href} className="flex items-center gap-1.5">
-            <ChevronRight className="w-3.5 h-3.5 text-muted/60" />
-            <Link
-              href={bc.href}
-              className={`text-xs font-bold transition-colors ${
-                i === breadcrumbs.length - 1
-                  ? "text-navy pointer-events-none"
-                  : "text-muted hover:text-navy"
-              }`}
-            >
-              {bc.label}
-            </Link>
-          </div>
-        ))}
+        {onMenuClick && (
+          <button
+            onClick={onMenuClick}
+            className="md:hidden p-1.5 -ml-1 text-muted hover:text-navy hover:bg-bg-custom rounded-xl transition-all mr-1 cursor-pointer"
+            aria-label="Open sidebar"
+          >
+            <Menu className="w-5.5 h-5.5" />
+          </button>
+        )}
+        <div className="hidden sm:flex items-center gap-2">
+          <Link href="/admin" className="text-muted hover:text-navy transition-colors">
+            <Home className="w-4 h-4" />
+          </Link>
+          {breadcrumbs.map((bc, i) => (
+            <div key={bc.href} className="flex items-center gap-1.5">
+              <ChevronRight className="w-3.5 h-3.5 text-muted/60" />
+              <Link
+                href={bc.href}
+                className={`text-xs font-bold transition-colors ${
+                  i === breadcrumbs.length - 1
+                    ? "text-navy pointer-events-none"
+                    : "text-muted hover:text-navy"
+                }`}
+              >
+                {bc.label}
+              </Link>
+            </div>
+          ))}
+        </div>
+        <span className="sm:hidden font-sora font-black text-navy text-sm">
+          {breadcrumbs[breadcrumbs.length - 1]?.label || "Admin"}
+        </span>
       </div>
 
       {/* Action / Profile */}
