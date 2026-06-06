@@ -71,5 +71,12 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  if (user.role === "USER") {
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { multipleIdpStatus: "NONE" },
+    });
+  }
+
   return NextResponse.json({ application }, { status: 201 });
 }

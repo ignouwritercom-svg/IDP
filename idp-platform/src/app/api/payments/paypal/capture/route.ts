@@ -118,6 +118,15 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  // Reset multipleIdpStatus to "NONE" if role is USER so they must request permission for the next one
+  const userObj = await prisma.user.findUnique({ where: { id: userIdToLink } });
+  if (userObj && userObj.role === "USER") {
+    await prisma.user.update({
+      where: { id: userIdToLink },
+      data: { multipleIdpStatus: "NONE" },
+    });
+  }
+
   const payment = await prisma.payment.findUnique({
     where: { applicationId: application.id },
   });

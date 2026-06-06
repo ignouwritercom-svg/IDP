@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRoleApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { sendUserPermissionDecisionEmail } from "@/lib/ses";
 
 export async function POST(
   req: NextRequest,
@@ -24,6 +25,22 @@ export async function POST(
         multipleIdpStatus: status,
       },
     });
+
+    if (status === "APPROVED" || status === "REJECTED") {
+      try {
+        if (updatedUser.email) {
+          await sendUserPermissionDecisionEmail(
+            {
+              name: updatedUser.name,
+              email: updatedUser.email,
+            },
+            status === "APPROVED"
+          );
+        }
+      } catch (emailError) {
+        console.error("Failed to send permission decision email to user:", emailError);
+      }
+    }
 
     return NextResponse.json({ success: true, status: updatedUser.multipleIdpStatus });
   } catch (error: any) {

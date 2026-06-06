@@ -230,7 +230,7 @@ export function HomeClient() {
             {/* Title & Paragraphs */}
             <div className="space-y-6">
               <h2 className="font-sora text-2xl md:text-4xl font-black leading-tight text-white">
-                <span className="text-slate-900/60">{getCmsText("site_edit:home:whatis_title1", "What is an ")}</span>
+                <span className="text-[#FFDE59]">{getCmsText("site_edit:home:whatis_title1", "What is an ")}</span>
                 <span className="text-[#FFDE59]">{getCmsText("site_edit:home:whatis_title2", "International Driving Permit (IDP)?")}</span>
               </h2>
 

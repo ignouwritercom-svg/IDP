@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
-import { sendAdminPermissionRequestNotificationEmail } from "@/lib/ses";
+import { sendAdminPermissionRequestNotificationEmail, sendUserPermissionRequestedEmail } from "@/lib/ses";
 
 export async function POST(req: NextRequest) {
   const { userId } = await auth();
@@ -67,7 +67,18 @@ export async function POST(req: NextRequest) {
       });
     } catch (emailError) {
       console.error("Failed to send permission request email to admin:", emailError);
-      // Do not block the API response if email notification fails
+    }
+
+    // Notify user via email
+    try {
+      if (updatedUser.email) {
+        await sendUserPermissionRequestedEmail({
+          name: updatedUser.name || "User",
+          email: updatedUser.email,
+        });
+      }
+    } catch (emailError) {
+      console.error("Failed to send permission request confirmation to user:", emailError);
     }
 
     return NextResponse.json({ success: true, status: updatedUser.multipleIdpStatus });

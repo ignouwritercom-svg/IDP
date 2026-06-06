@@ -489,3 +489,64 @@ export async function sendAdminPermissionRequestNotificationEmail(
     html
   );
 }
+
+// ── 12. User Notification: Permission Request Submitted ───────────────────────
+export function userPermissionRequestedEmail(user: { name?: string | null }): string {
+  const content = `
+    <h2 style="color:${BRAND_NAVY};font-size:22px;font-weight:900;margin:0 0 8px;">Permission Request Received ⏳</h2>
+    <p style="color:#64748b;margin:0 0 24px;">Hi ${user.name || 'User'},</p>
+    <p style="color:#374151;font-size:14px;line-height:1.6;">We have received your request to apply for an additional International Driving Permit (IDP).</p>
+    <p style="color:#374151;font-size:14px;line-height:1.6;">Our verification team is reviewing your request. You will receive an email update as soon as a decision is made.</p>
+    <div style="text-align:center;">${ctaButton(`${APP_URL}/dashboard`, 'Go to Dashboard', BRAND_BLUE)}</div>
+    <p style="color:#94a3b8;font-size:12px;margin-top:24px;">If you have any questions in the meantime, feel free to contact us on WhatsApp.</p>
+  `;
+  return baseTemplate(content, 'Multiple IDP Permission Request Submitted');
+}
+
+export async function sendUserPermissionRequestedEmail(
+  user: { name?: string | null; email: string }
+): Promise<void> {
+  const html = userPermissionRequestedEmail(user);
+  await sendEmail(
+    user.email,
+    'We received your request to apply for an additional IDP ⏳',
+    html
+  );
+}
+
+// ── 13. User Notification: Permission Decision ──────────────────────────────
+export function userPermissionDecisionEmail(
+  user: { name?: string | null },
+  approved: boolean
+): string {
+  const heading = approved ? 'Permission Granted! ✅' : 'Permission Request Update';
+  const color = approved ? BRAND_NAVY : '#dc2626';
+  const message = approved
+    ? 'Congratulations! Your request to create an additional International Driving Permit has been approved.'
+    : 'Thank you for your interest. Unfortunately, your request to create an additional International Driving Permit could not be approved at this time.';
+  
+  const content = `
+    <h2 style="color:${color};font-size:22px;font-weight:900;margin:0 0 8px;">${heading}</h2>
+    <p style="color:#64748b;margin:0 0 24px;">Hi ${user.name || 'User'},</p>
+    <p style="color:#374151;font-size:14px;line-height:1.6;">${message}</p>
+    ${approved ? `
+      <p style="color:#374151;font-size:14px;line-height:1.6;">You can now proceed to create your new IDP application immediately.</p>
+      <div style="text-align:center;">${ctaButton(`${APP_URL}/apply`, 'Apply for New IDP Now →', BRAND_GREEN)}</div>
+    ` : `
+      <p style="color:#374151;font-size:14px;line-height:1.6;">Please contact our support team on WhatsApp for further assistance or if you believe this was an error.</p>
+      <div style="text-align:center;">${ctaButton('https://wa.me/66934531077', '💬 Contact Support on WhatsApp', BRAND_GREEN)}</div>
+    `}
+  `;
+  return baseTemplate(content, approved ? 'Multiple IDP Permission Granted' : 'Multiple IDP Permission Denied');
+}
+
+export async function sendUserPermissionDecisionEmail(
+  user: { name?: string | null; email: string },
+  approved: boolean
+): Promise<void> {
+  const subject = approved
+    ? 'Approved: You can now apply for another IDP! 🎉'
+    : 'Update on your IDP permission request';
+  const html = userPermissionDecisionEmail(user, approved);
+  await sendEmail(user.email, subject, html);
+}
