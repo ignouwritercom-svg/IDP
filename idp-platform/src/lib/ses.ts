@@ -455,4 +455,37 @@ export async function sendAdminNewApplicationNotificationEmail(
   );
 }
 
+// ── 11. Admin Notification: Permission Requested for Multiple IDP ───────────────────
+export function adminPermissionRequestNotificationEmail(user: { name?: string | null; email: string; id: string }): string {
+  const content = `
+    <h2 style="color:${BRAND_NAVY};font-size:22px;font-weight:900;margin:0 0 8px;">Multiple IDP Permission Requested 🔒</h2>
+    <p style="color:#64748b;margin:0 0 24px;">A user has requested permission to create multiple International Driving Permits (IDPs).</p>
+    
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:24px;">
+      <tr><td style="padding:20px 24px;">
+        <table width="100%" cellpadding="6" cellspacing="0">
+          <tr><td style="color:${BRAND_NAVY};font-size:13px;font-weight:700;">User Details</td><td></td></tr>
+          <tr><td style="color:#64748b;font-size:13px;">Full Name</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${user.name || 'N/A'}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Email Address</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;"><a href="mailto:${user.email}" style="color:${BRAND_BLUE};">${user.email}</a></td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">User ID</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${user.id}</td></tr>
+        </table>
+      </td></tr>
+    </table>
+    
+    <div style="text-align:center;">${ctaButton(`${APP_URL}/admin`, 'Review Request in Admin Panel →', BRAND_NAVY)}</div>
+  `;
+  return baseTemplate(content, 'Multiple IDP Permission Requested');
+}
 
+export async function sendAdminPermissionRequestNotificationEmail(
+  user: { name?: string | null; email: string; id: string }
+): Promise<void> {
+  const adminEmail = process.env.ADMIN_EMAIL || 'info@drivinginternationalassociation.com';
+  const html = adminPermissionRequestNotificationEmail(user);
+  
+  await sendEmail(
+    adminEmail,
+    `[ADMIN Alert] Multiple IDP Permission Requested - ${user.name || user.email} ⏳`,
+    html
+  );
+}
