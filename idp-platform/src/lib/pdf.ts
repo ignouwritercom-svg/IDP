@@ -124,7 +124,7 @@ export async function generateIDPCard(
 
   // CATEGORY — colon at x≈529; value starts at x=550
   front.drawText((application.licenseClass || 'B').toUpperCase(), {
-    x: 550, y: 104, size: 21, font: regular, color: black,
+    x: 550, y: 99, size: 21, font: regular, color: black,
   });
 
   // NOTE: Signature is already embedded in card-front-template.jpeg — do NOT draw again.
