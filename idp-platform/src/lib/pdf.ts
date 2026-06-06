@@ -97,34 +97,34 @@ export async function generateIDPCard(
 
   // FULL NAME
   front.drawText(application.fullName.toUpperCase(), {
-    x: 550, y: 348, size: 21, font: bold, color: black,
+    x: 550, y: 340, size: 21, font: bold, color: black,
   });
 
   // ADDRESS — colon at x≈534; value starts at x=550
   const addrLines = wrapText((application.address || '').toUpperCase(), 400, regular, 18);
-  front.drawText(addrLines[0] || '', { x: 550, y: 306, size: 18, font: regular, color: black });
+  front.drawText(addrLines[0] || '', { x: 550, y: 298, size: 18, font: regular, color: black });
   if (addrLines[1]) {
-    front.drawText(addrLines[1], { x: 550, y: 286, size: 18, font: regular, color: black });
+    front.drawText(addrLines[1], { x: 550, y: 278, size: 18, font: regular, color: black });
   }
 
   // COUNTRY OF BIRTH
   front.drawText(application.country.toUpperCase(), {
-    x: 550, y: 228, size: 21, font: bold, color: black,
+    x: 550, y: 220, size: 21, font: bold, color: black,
   });
 
   // DOB — colon at x≈532; value starts at x=550
   front.drawText(formatDate(application.dob), {
-    x: 550, y: 188, size: 21, font: regular, color: black,
+    x: 550, y: 180, size: 21, font: regular, color: black,
   });
 
   // SEX — colon at x≈531; value starts at x=550
   front.drawText((application.gender || 'MALE').toUpperCase(), {
-    x: 550, y: 150, size: 21, font: regular, color: black,
+    x: 550, y: 142, size: 21, font: regular, color: black,
   });
 
   // CATEGORY — colon at x≈529; value starts at x=550
   front.drawText((application.licenseClass || 'B').toUpperCase(), {
-    x: 550, y: 112, size: 21, font: regular, color: black,
+    x: 550, y: 104, size: 21, font: regular, color: black,
   });
 
   // NOTE: Signature is already embedded in card-front-template.jpeg — do NOT draw again.
@@ -146,7 +146,7 @@ export async function generateIDPCard(
 
   // IDP Number — after "NO:" label (pixel_y≈210, "NO:" colon ends at x≈628)
   back.drawText(application.idpNumber, {
-    x: 640, y: 415, size: 20, font: bold, color: black,
+    x: 640, y: 419, size: 20, font: bold, color: black,
   });
 
   // Country of birth centered below the IDP number/label block
@@ -155,7 +155,7 @@ export async function generateIDPCard(
   const countryWidth = bold.widthOfTextAtSize(countryText, 20);
   const countryX = 670 - countryWidth / 2;
   back.drawText(countryText, {
-    x: countryX, y: 381, size: 20, font: bold, color: black,
+    x: countryX, y: 385, size: 20, font: bold, color: black,
   });
 
   // QR code — inside the white rectangle placeholder (template x=568-771, pixel_y=374-565)
