@@ -97,34 +97,34 @@ export async function generateIDPCard(
 
   // FULL NAME
   front.drawText(application.fullName.toUpperCase(), {
-    x: 550, y: 332, size: 21, font: bold, color: black,
+    x: 550, y: 348, size: 21, font: bold, color: black,
   });
 
   // ADDRESS — colon at x≈534; value starts at x=550
   const addrLines = wrapText((application.address || '').toUpperCase(), 400, regular, 18);
-  front.drawText(addrLines[0] || '', { x: 550, y: 290, size: 18, font: regular, color: black });
+  front.drawText(addrLines[0] || '', { x: 550, y: 306, size: 18, font: regular, color: black });
   if (addrLines[1]) {
-    front.drawText(addrLines[1], { x: 550, y: 270, size: 18, font: regular, color: black });
+    front.drawText(addrLines[1], { x: 550, y: 286, size: 18, font: regular, color: black });
   }
 
   // COUNTRY OF BIRTH
   front.drawText(application.country.toUpperCase(), {
-    x: 550, y: 212, size: 21, font: bold, color: black,
+    x: 550, y: 228, size: 21, font: bold, color: black,
   });
 
   // DOB — colon at x≈532; value starts at x=550
   front.drawText(formatDate(application.dob), {
-    x: 550, y: 172, size: 21, font: regular, color: black,
+    x: 550, y: 188, size: 21, font: regular, color: black,
   });
 
   // SEX — colon at x≈531; value starts at x=550
   front.drawText((application.gender || 'MALE').toUpperCase(), {
-    x: 550, y: 134, size: 21, font: regular, color: black,
+    x: 550, y: 150, size: 21, font: regular, color: black,
   });
 
   // CATEGORY — colon at x≈529; value starts at x=550
   front.drawText((application.licenseClass || 'B').toUpperCase(), {
-    x: 550, y: 96, size: 21, font: regular, color: black,
+    x: 550, y: 112, size: 21, font: regular, color: black,
   });
 
   // NOTE: Signature is already embedded in card-front-template.jpeg — do NOT draw again.
