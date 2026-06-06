@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { ExternalLink, Eye, EyeOff, Edit2, RefreshCw, MapPin, Globe, Plus, Trash2 } from 'lucide-react';
+import { ExternalLink, Eye, EyeOff, Edit2, RefreshCw, MapPin, Globe, Plus, Trash2, Upload } from 'lucide-react';
+import { BulkUploadModal } from '@/components/admin/BulkUploadModal';
 
 interface DestinationPage {
   id: string;
@@ -35,6 +36,7 @@ export default function AdminDestinationsPage() {
   const [editModal, setEditModal] = useState<EditModal | null>(null);
   const [saving, setSaving] = useState(false);
   const [addModalOpen, setAddModalOpen] = useState(false);
+  const [bulkModalOpen, setBulkModalOpen] = useState(false);
   const [newDest, setNewDest] = useState({
     pageType: 'HUB' as 'HUB' | 'CITY',
     region: 'Southeast Asia',
@@ -255,6 +257,13 @@ export default function AdminDestinationsPage() {
           <p className="text-sm text-muted mt-1">SEO-optimized IDP landing pages by country and city</p>
         </div>
         <div className="flex gap-3">
+          <button
+            onClick={() => setBulkModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-blue text-white rounded-xl font-bold text-sm hover:bg-navy transition-colors"
+            id="bulk-import-destinations-btn"
+          >
+            <Upload className="w-4 h-4" /> Bulk Import
+          </button>
           <button
             onClick={() => setAddModalOpen(true)}
             className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-xl font-bold text-sm hover:bg-green-700 transition-colors"
@@ -672,6 +681,15 @@ export default function AdminDestinationsPage() {
           </div>
         </div>
       )}
+
+      <BulkUploadModal
+        isOpen={bulkModalOpen}
+        onClose={() => setBulkModalOpen(false)}
+        entityType="destinations"
+        onImportSuccess={() => {
+          fetchPages();
+        }}
+      />
     </div>
   );
 }

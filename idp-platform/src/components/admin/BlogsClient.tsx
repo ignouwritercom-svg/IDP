@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock, Upload } from "lucide-react";
 import Link from "next/link";
+import { BulkUploadModal } from "@/components/admin/BulkUploadModal";
 
 interface BlogsClientProps {
   blogs: any[];
@@ -11,6 +13,7 @@ interface BlogsClientProps {
 
 export function BlogsClient({ blogs }: BlogsClientProps) {
   const router = useRouter();
+  const [bulkModalOpen, setBulkModalOpen] = useState(false);
 
   const handleToggleStatus = async (id: string, currentStatus: string) => {
     const nextStatus = currentStatus === "PUBLISHED" ? "DRAFT" : "PUBLISHED";
@@ -49,12 +52,21 @@ export function BlogsClient({ blogs }: BlogsClientProps) {
           <h1 className="font-sora font-black text-navy text-2xl">Blogs</h1>
           <p className="text-muted text-xs">Publish articles, SEO driving guides, and news updates.</p>
         </div>
-        <Link
-          href="/admin/blogs/new"
-          className="btn-primary py-2.5 px-6 font-black text-xs flex items-center gap-1.5 self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" /> New Post
-        </Link>
+        <div className="flex gap-3 self-start sm:self-auto">
+          <button
+            onClick={() => setBulkModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2.5 bg-blue text-white rounded-xl font-black text-xs hover:bg-navy transition-colors"
+            id="bulk-import-blogs-btn"
+          >
+            <Upload className="w-4 h-4" /> Bulk Import
+          </button>
+          <Link
+            href="/admin/blogs/new"
+            className="btn-primary py-2.5 px-6 font-black text-xs flex items-center gap-1.5"
+          >
+            <Plus className="w-4 h-4" /> New Post
+          </Link>
+        </div>
       </div>
 
       <div className="bg-white border border-border-custom rounded-3xl overflow-hidden shadow-sm">
@@ -140,6 +152,15 @@ export function BlogsClient({ blogs }: BlogsClientProps) {
           </table>
         </div>
       </div>
+
+      <BulkUploadModal
+        isOpen={bulkModalOpen}
+        onClose={() => setBulkModalOpen(false)}
+        entityType="blogs"
+        onImportSuccess={() => {
+          router.refresh();
+        }}
+      />
     </div>
   );
 }
