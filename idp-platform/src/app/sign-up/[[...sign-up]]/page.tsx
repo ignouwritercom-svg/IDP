@@ -65,7 +65,7 @@ export default function SignUpPage() {
             </p>
           </div>
         ) : (
-          <SignUp />
+          <SignUp fallbackRedirectUrl="/dashboard" />
         )}
       </div>
     </div>
