@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Upload, FileSpreadsheet, FileText, X, Check, AlertCircle, Trash2, HelpCircle } from "lucide-react";
+import { Upload, FileSpreadsheet, FileText, X, Check, AlertCircle, Trash2, HelpCircle, Search } from "lucide-react";
 import * as XLSX from "xlsx";
 
 interface BulkUploadModalProps {
@@ -22,6 +22,7 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
   const [loading, setLoading] = useState(false);
   const [parsing, setParsing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [previewSearch, setPreviewSearch] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   if (!isOpen) return null;
@@ -258,17 +259,27 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
         // Destination Page mappings
         if (entityType === "destinations") {
           if (normalizedKey === "country") item.country = row[key];
-          else if (normalizedKey === "city" || normalizedKey === "cityname" || normalizedKey === "city_name") item.cityName = row[key];
+          // City / Hub Name (exact Excel header and common variants)
+          else if (normalizedKey === "city / hub name" || normalizedKey === "city" || normalizedKey === "cityname" || normalizedKey === "city_name" || normalizedKey === "hub name" || normalizedKey === "hub") item.cityName = row[key];
           else if (normalizedKey === "region") item.region = row[key];
-          else if (normalizedKey === "type" || normalizedKey === "pagetype" || normalizedKey === "page_type") item.pageType = row[key];
-          else if (normalizedKey === "slug") item.slug = row[key];
+          // Page Type (exact Excel header and common variants)
+          else if (normalizedKey === "page type" || normalizedKey === "type" || normalizedKey === "pagetype" || normalizedKey === "page_type") item.pageType = row[key];
+          // Page URL Slug (exact Excel header and common variants)
+          else if (normalizedKey === "page url slug" || normalizedKey === "slug" || normalizedKey === "url slug") item.slug = row[key];
           else if (normalizedKey === "url" || normalizedKey === "urlpath" || normalizedKey === "url_path") item.urlPath = row[key];
-          else if (normalizedKey === "h1" || normalizedKey === "heading") item.h1 = row[key];
-          else if (normalizedKey === "body" || normalizedKey === "bodycontent" || normalizedKey === "body_content") item.bodyContent = row[key];
-          else if (normalizedKey === "tip" || normalizedKey === "insidertip" || normalizedKey === "insider_tip") item.insiderTip = row[key];
-          else if (normalizedKey === "disclaimer") item.disclaimer = row[key];
-          else if (normalizedKey === "metatitle" || normalizedKey === "meta_title") item.metaTitle = row[key];
-          else if (normalizedKey === "metadescription" || normalizedKey === "meta_description") item.metaDescription = row[key];
+          // H1 Heading (exact Excel header)
+          else if (normalizedKey === "h1 heading" || normalizedKey === "h1" || normalizedKey === "heading") item.h1 = row[key];
+          // Main Content Body (exact Excel header and common variants)
+          else if (normalizedKey === "main content body" || normalizedKey === "body" || normalizedKey === "bodycontent" || normalizedKey === "body_content" || normalizedKey === "content body" || normalizedKey === "main content") item.bodyContent = row[key];
+          // Local Insider Tip (exact Excel header and common variants)
+          else if (normalizedKey === "local insider tip" || normalizedKey === "insider tip" || normalizedKey === "tip" || normalizedKey === "insidertip" || normalizedKey === "insider_tip" || normalizedKey === "local tip") item.insiderTip = row[key];
+          else if (normalizedKey === "disclaimer" || normalizedKey === "disclaimer / compliance note") item.disclaimer = row[key];
+          // Meta Title with special chars (≤60 chars) — normalised will strip the ≤ symbol
+          else if (normalizedKey.startsWith("meta title")) item.metaTitle = row[key];
+          // Meta Description with special chars (≤160 chars)
+          else if (normalizedKey.startsWith("meta description")) item.metaDescription = row[key];
+          // Internal Link Logic
+          else if (normalizedKey === "internal link logic" || normalizedKey === "internal links") item.internalLinks = row[key];
         }
         // Blog mappings
         else {
@@ -289,13 +300,38 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
       if (entityType === "destinations") {
         if (!item.country && row.country) item.country = row.country;
         if (!item.country && row.Country) item.country = row.Country;
+        // City / Hub Name fallbacks
         if (!item.cityName && row.cityName) item.cityName = row.cityName;
+        if (!item.cityName && row['City / Hub Name']) item.cityName = row['City / Hub Name'];
         if (!item.cityName && row.City) item.cityName = row.City;
+        // Page Type fallbacks
+        if (!item.pageType && row['Page Type']) item.pageType = row['Page Type'];
         if (!item.pageType && row.pageType) item.pageType = row.pageType;
         if (!item.pageType && row.Type) item.pageType = row.Type;
         if (!item.region && row.Region) item.region = row.Region;
+        // Main Content Body fallbacks
+        if (!item.bodyContent && row['Main Content Body']) item.bodyContent = row['Main Content Body'];
         if (!item.bodyContent && row.bodyContent) item.bodyContent = row.bodyContent;
+        // Local Insider Tip fallbacks
+        if (!item.insiderTip && row['Local Insider Tip']) item.insiderTip = row['Local Insider Tip'];
         if (!item.insiderTip && row.insiderTip) item.insiderTip = row.insiderTip;
+        // H1 Heading fallbacks
+        if (!item.h1 && row['H1 Heading']) item.h1 = row['H1 Heading'];
+        // Meta title/description — handle Excel column names with special characters (≤60, ≤160)
+        if (!item.metaTitle) {
+          const metaTitleKey = Object.keys(row).find(k => k.toLowerCase().startsWith('meta title'));
+          if (metaTitleKey) item.metaTitle = row[metaTitleKey];
+        }
+        if (!item.metaDescription) {
+          const metaDescKey = Object.keys(row).find(k => k.toLowerCase().startsWith('meta description'));
+          if (metaDescKey) item.metaDescription = row[metaDescKey];
+        }
+        // Slug: if Page URL Slug starts with '/', strip it to get slug
+        if (!item.slug && row['Page URL Slug']) {
+          const urlSlug = String(row['Page URL Slug']).trim();
+          item.urlPath = urlSlug;
+          item.slug = urlSlug.replace(/^\//, '');
+        }
       } else {
         if (!item.title && row.title) item.title = row.title;
         if (!item.title && row.Title) item.title = row.Title;
@@ -496,12 +532,46 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
                     setParsedData([]);
                     setFile(null);
                     setPastedText("");
+                    setPreviewSearch("");
                   }}
                   className="text-xs text-red-500 font-bold hover:underline flex items-center gap-1"
                 >
                   <Trash2 className="w-4 h-4" /> Clear and Start Over
                 </button>
               </div>
+
+              {/* Preview Search Bar */}
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted pointer-events-none" />
+                <input
+                  type="text"
+                  value={previewSearch}
+                  onChange={(e) => setPreviewSearch(e.target.value)}
+                  placeholder={`Search across ${parsedData.length} rows...`}
+                  className="w-full pl-8 pr-4 py-2 rounded-xl border border-border-custom text-xs font-bold focus:outline-none focus:border-blue"
+                  id="bulk-preview-search"
+                />
+                {previewSearch && (
+                  <button
+                    onClick={() => setPreviewSearch("")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-navy"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {/* Filtered count */}
+              {previewSearch && (() => {
+                const matchCount = parsedData.filter(row =>
+                  Object.values(row).some(v => String(v).toLowerCase().includes(previewSearch.toLowerCase()))
+                ).length;
+                return (
+                  <p className="text-[11px] text-muted font-bold">
+                    Showing {matchCount} of {parsedData.length} rows matching <span className="text-blue">&ldquo;{previewSearch}&rdquo;</span>
+                  </p>
+                );
+              })()}
 
               <div className="border border-border-custom rounded-2xl overflow-hidden shadow-sm">
                 <div className="overflow-x-auto max-h-[300px]">
@@ -522,7 +592,12 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border-custom">
-                      {parsedData.map((row, index) => (
+                      {parsedData
+                        .filter(row =>
+                          !previewSearch ||
+                          Object.values(row).some(v => String(v).toLowerCase().includes(previewSearch.toLowerCase()))
+                        )
+                        .map((row, index) => (
                         <tr key={index} className="hover:bg-bg-custom/30 transition-colors">
                           {headers.slice(0, 5).map((h) => (
                             <td key={h} className="px-4 py-2.5 text-navy/80 truncate max-w-[120px]" title={row[h]}>
