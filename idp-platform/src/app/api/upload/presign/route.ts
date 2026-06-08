@@ -37,15 +37,21 @@ export async function POST(req: NextRequest) {
 
   if (applicationId) {
     const app = await prisma.application.findUnique({ where: { id: applicationId } });
-    if (app && (app.status === 'PENDING' || app.status === 'UNDER_REVIEW')) {
+    if (app) {
       if (userId) {
         const user = await prisma.user.findUnique({ where: { clerkId: userId } });
-        if (user && (user.role === 'ADMIN' || app.userId === user.id)) {
-          authorized = true;
+        if (user) {
+          if (user.role === 'ADMIN') {
+            authorized = true;
+          } else if (app.userId === user.id && (app.status === 'PENDING' || app.status === 'UNDER_REVIEW')) {
+            authorized = true;
+          }
         }
       } else {
         // Guest user uploading right after payment (on the success page)
-        authorized = true;
+        if (app.status === 'PENDING') {
+          authorized = true;
+        }
       }
     }
   } else {

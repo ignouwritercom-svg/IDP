@@ -144,7 +144,7 @@ export function ApplicationReviewPanel({
         body: file,
       });
 
-      setEditFields(prev => ({ ...prev, [fieldName]: cloudFrontUrl }));
+      setEditFields(prev => ({ ...prev, [fieldName]: key }));
       alert(`${fieldName.replace("Url", "")} uploaded successfully!`);
     } catch (err: any) {
       alert("Failed to upload document: " + err.message);
