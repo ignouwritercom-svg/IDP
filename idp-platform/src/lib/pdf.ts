@@ -350,9 +350,6 @@ export async function generateIDPBooklet(
   // IDP number footer on pages 2-10 (cover has its own prominent field, skip it)
   pages.slice(1, 10).forEach(p => drawBottomNo(p, reg, application.idpNumber));
 
-  // For the back cover (page 11), draw it further to the right to avoid overlapping "Instant IDP Verification"
-  p11.drawText(application.idpNumber, { x: 410, y: 45, size: 9, font: reg, color: rgb(0, 0, 0) });
-
   return await pdfDoc.save();
 }
 
