@@ -806,17 +806,19 @@ function Step2({
           </div>
           <div>
             <label className="block text-[10px] font-black text-navy uppercase mb-1">Country *</label>
-            <select
-              {...register("licenseCountry")}
-              className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 text-xs font-bold text-navy outline-none focus:border-blue"
-            >
-              <option value="">Select country...</option>
-              {countries.map((c) => (
-                <option key={c.id || c.name} value={c.name}>
-                  {c.flag} {c.name}
-                </option>
-              ))}
-            </select>
+            <Controller
+              name="licenseCountry"
+              control={control}
+              render={({ field }) => (
+                <SearchableCountrySelect
+                  value={field.value || ""}
+                  onChange={field.onChange}
+                  countries={countries}
+                  placeholder="Search country…"
+                  compact
+                />
+              )}
+            />
             {errors.licenseCountry && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.licenseCountry.message}</p>}
           </div>
         </div>
@@ -869,17 +871,22 @@ function Step2({
             </div>
             <div>
               <label className="block text-[10px] font-black text-navy uppercase mb-1">Country *</label>
-              <select
-                {...register("shippingCountry")}
-                className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 text-xs font-bold text-navy outline-none focus:border-blue"
-              >
-                <option value="">Select country...</option>
-                {countries.map((c) => (
-                  <option key={c.id || c.name} value={c.name}>
-                    {c.flag} {c.name}
-                  </option>
-                ))}
-              </select>
+              <Controller
+                name="shippingCountry"
+                control={control}
+                render={({ field }) => (
+                  <SearchableCountrySelect
+                    value={field.value || ""}
+                    onChange={field.onChange}
+                    countries={countries}
+                    placeholder="Search country…"
+                    compact
+                  />
+                )}
+              />
+              {errors.shippingCountry && (
+                <p className="text-red-500 text-[10px] font-bold mt-1">{errors.shippingCountry.message}</p>
+              )}
             </div>
           </div>
         </div>
