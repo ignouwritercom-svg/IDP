@@ -95,6 +95,8 @@ export function PageForm({ initialData }: PageFormProps) {
   // Fix: read isActive boolean to determine status
   const [title, setTitle] = useState(initialData?.title || "");
   const [content, setContent] = useState(initialData?.content || "");
+  const [category, setCategory] = useState(initialData?.category || "General");
+  const [customCategory, setCustomCategory] = useState("");
   const [seoTitle, setSeoTitle] = useState(initialData?.seoTitle || "");
   const [seoDescription, setSeoDescription] = useState(initialData?.seoDescription || "");
   const [ogImage, setOgImage] = useState(initialData?.ogImage || "");
@@ -104,6 +106,18 @@ export function PageForm({ initialData }: PageFormProps) {
   const [status, setStatus] = useState<"DRAFT" | "PUBLISHED">(
     initialData ? (initialData.isActive ? "PUBLISHED" : "DRAFT") : "DRAFT"
   );
+
+  const PAGE_CATEGORIES = [
+    "Transport & Licensing",
+    "Road Safety",
+    "Travel Guides",
+    "Legal & Compliance",
+    "IDP Resources",
+    "General",
+    "__custom__",
+  ];
+
+  const effectiveCategory = category === "__custom__" ? customCategory : category;
 
   const [isSaving, setIsSaving] = useState(false);
   const [savedOk, setSavedOk] = useState(false);
@@ -125,6 +139,7 @@ export function PageForm({ initialData }: PageFormProps) {
         id: initialData?.id,
         title,
         content,
+        category: effectiveCategory || "General",
         seoTitle: seoTitle || title.slice(0, 60),
         seoDescription,
         ogImage,
@@ -240,6 +255,42 @@ export function PageForm({ initialData }: PageFormProps) {
                 {status === "PUBLISHED"
                   ? "✅ Page is live and visible to the public."
                   : "🔒 Page is saved as draft and hidden from public."}
+              </p>
+            </div>
+
+            {/* Category */}
+            <div className="space-y-2">
+              <label className="text-muted flex items-center gap-1.5">
+                <Globe className="w-3 h-3" /> Page Category
+              </label>
+              <select
+                value={PAGE_CATEGORIES.includes(category) ? category : "__custom__"}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setCategory(val);
+                  if (val !== "__custom__") setCustomCategory("");
+                }}
+                className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold"
+              >
+                <option value="Transport & Licensing">🚗 Transport & Licensing</option>
+                <option value="Road Safety">🛡️ Road Safety</option>
+                <option value="Travel Guides">✈️ Travel Guides</option>
+                <option value="Legal & Compliance">⚖️ Legal & Compliance</option>
+                <option value="IDP Resources">📋 IDP Resources</option>
+                <option value="General">🌐 General</option>
+                <option value="__custom__">➕ Add Custom Category…</option>
+              </select>
+              {category === "__custom__" && (
+                <input
+                  type="text"
+                  value={customCategory}
+                  onChange={(e) => setCustomCategory(e.target.value)}
+                  placeholder="e.g. Insurance, Rentals…"
+                  className="w-full border border-border-custom bg-white rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold"
+                />
+              )}
+              <p className="text-[10px] text-muted">
+                Pages are grouped by category in the &ldquo;Know More&rdquo; navbar menu.
               </p>
             </div>
 

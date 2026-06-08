@@ -203,6 +203,7 @@ model Page {
   slug           String   @unique
   title          String
   content        String
+  category       String   @default("General")
   seoTitle       String?
   seoDescription String?
   ogImage        String?
