@@ -2,6 +2,7 @@ import { PDFDocument, rgb, StandardFonts, PDFPage, PDFFont } from 'pdf-lib';
 import { format } from 'date-fns';
 import fs from 'fs';
 import path from 'path';
+import sharp from 'sharp';
 import { ApplicationForPDF } from '../types';
 
 const formatDate = (date?: Date | null) =>
@@ -68,8 +69,17 @@ export async function generateIDPCard(
 
   let profileImg = null;
   if (profilePhotoBytes) {
-    try       { profileImg = await pdfDoc.embedJpg(profilePhotoBytes); }
-    catch (_) { try { profileImg = await pdfDoc.embedPng(profilePhotoBytes); } catch { /* skip */ } }
+    try {
+      const normalizedJpgBytes = await sharp(profilePhotoBytes)
+        .rotate()
+        .jpeg({ quality: 95 })
+        .toBuffer();
+      profileImg = await pdfDoc.embedJpg(normalizedJpgBytes);
+    } catch (err) {
+      console.error("Failed to normalize profile photo with sharp in ID Card, attempting raw embed:", err);
+      try       { profileImg = await pdfDoc.embedJpg(profilePhotoBytes); }
+      catch (_) { try { profileImg = await pdfDoc.embedPng(profilePhotoBytes); } catch { /* skip */ } }
+    }
   }
 
   const bold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
@@ -183,8 +193,17 @@ export async function generateIDPBooklet(
 
   let profileImg = null;
   if (profilePhotoBytes) {
-    try       { profileImg = await pdfDoc.embedJpg(profilePhotoBytes); }
-    catch (_) { try { profileImg = await pdfDoc.embedPng(profilePhotoBytes); } catch { /* skip */ } }
+    try {
+      const normalizedJpgBytes = await sharp(profilePhotoBytes)
+        .rotate()
+        .jpeg({ quality: 95 })
+        .toBuffer();
+      profileImg = await pdfDoc.embedJpg(normalizedJpgBytes);
+    } catch (err) {
+      console.error("Failed to normalize profile photo with sharp in Booklet, attempting raw embed:", err);
+      try       { profileImg = await pdfDoc.embedJpg(profilePhotoBytes); }
+      catch (_) { try { profileImg = await pdfDoc.embedPng(profilePhotoBytes); } catch { /* skip */ } }
+    }
   }
 
   const reg  = await pdfDoc.embedFont(StandardFonts.Helvetica);
