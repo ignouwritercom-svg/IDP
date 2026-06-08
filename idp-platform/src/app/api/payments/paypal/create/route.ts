@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { createOrder } from '@/lib/paypal';
 
 const schema = z.object({
-  amount: z.number().positive(),
+  amount: z.number().min(1, 'PayPal requires a minimum amount of $1.00 USD'),
   currency: z.string().default('USD'),
 });
 

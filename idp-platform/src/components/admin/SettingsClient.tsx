@@ -139,6 +139,7 @@ export function SettingsClient({ settings }: SettingsClientProps) {
                   <input
                     type="number"
                     step="0.01"
+                    min="1.00"
                     required
                     value={digitalPrice}
                     onChange={(e) => setDigitalPrice(e.target.value)}
@@ -150,6 +151,7 @@ export function SettingsClient({ settings }: SettingsClientProps) {
                   <input
                     type="number"
                     step="0.01"
+                    min="1.00"
                     required
                     value={physicalKitPrice}
                     onChange={(e) => setPhysicalKitPrice(e.target.value)}

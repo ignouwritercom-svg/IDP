@@ -209,8 +209,8 @@ export async function generateIDPBooklet(
   p1.drawText(application.idpNumber, { x: idpX, y: 651, size: 13, font: bold, color: black });
 
   // Dates & License — placed in the dotted-line area, raised by 4 points to sit neatly above the dots
-  p1.drawText(formatDate(application.expiryDate), { x: 200, y: 476, size: 12, font: bold, color: black });
-  p1.drawText(formatDate(application.issueDate),  { x: 200, y: 442, size: 12, font: bold, color: black });
+  p1.drawText(formatDate(application.expiryDate), { x: 265, y: 476, size: 12, font: bold, color: black });
+  p1.drawText(formatDate(application.issueDate),  { x: 265, y: 442, size: 12, font: bold, color: black });
   p1.drawText(application.licenseNumber || '',    { x: 265, y: 408, size: 12, font: bold, color: black });
 
   // Draw stamp on the left side of the Authorized Signatory section
