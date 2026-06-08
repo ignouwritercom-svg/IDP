@@ -137,6 +137,9 @@ model Blog {
   tags             String
   seoTitle         String?
   seoDescription   String?
+  ogImage          String?
+  canonicalUrl     String?
+  robots           String?   @default("index, follow")
   status           String    @default("DRAFT")
   publishedAt      DateTime?
   authorId         String
@@ -202,7 +205,11 @@ model Page {
   content        String
   seoTitle       String?
   seoDescription String?
+  ogImage        String?
+  canonicalUrl   String?
+  robots         String?  @default("index, follow")
   isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }
 

@@ -39,11 +39,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   } catch { /* DB not available during build, skip */ }
 
-  // Blog pages
+  // Blog posts (published only)
   let blogPages: MetadataRoute.Sitemap = [];
   try {
     const blogs = await prisma.blog.findMany({
-      where: { publishedAt: { not: null } },
+      where: { status: 'PUBLISHED', publishedAt: { not: null } },
       select: { slug: true, updatedAt: true },
     });
     blogPages = blogs.map((b) => ({
@@ -54,9 +54,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   } catch { /* DB not available during build, skip */ }
 
-  // Destination pages
+  // CMS Pages (active/published only)
+  let cmsPages: MetadataRoute.Sitemap = [];
+  try {
+    const pages = await prisma.page.findMany({
+      where: { isActive: true },
+      select: { slug: true, updatedAt: true },
+    });
+    // Exclude slugs that already have hardcoded routes above
+    const staticSlugs = new Set(['terms', 'privacy', 'refunds', 'about', 'contact', 'faq', 'pricing']);
+    cmsPages = pages
+      .filter((p) => !staticSlugs.has(p.slug))
+      .map((p) => ({
+        url: `${APP_URL}/${p.slug}`,
+        lastModified: p.updatedAt,
+        changeFrequency: 'monthly' as const,
+        priority: 0.5,
+      }));
+  } catch { /* DB not available during build, skip */ }
+
+  // Destination / IDP pages
   let destinationPages: MetadataRoute.Sitemap = [
-    // Listing page
     { url: `${APP_URL}/idp`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
   ];
   try {
@@ -75,5 +93,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
   } catch { /* DB not available during build, skip */ }
 
-  return [...staticPages, ...countryPages, ...blogPages, ...destinationPages];
+  return [
+    ...staticPages,
+    ...countryPages,
+    ...blogPages,
+    ...cmsPages,
+    ...destinationPages,
+  ];
 }

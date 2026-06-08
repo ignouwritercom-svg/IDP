@@ -1,0 +1,203 @@
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { prisma } from "@/lib/prisma";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import Script from "next/script";
+
+const APP_URL =
+  process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+// ─── Tiptap JSON → clean HTML ─────────────────────────────────────────────
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function renderNodes(nodes: any[]): string {
+  if (!Array.isArray(nodes)) return "";
+  return nodes.map(renderNode).join("");
+}
+
+function renderNode(node: any): string {
+  if (!node) return "";
+  if (node.type === "text") {
+    let text = escapeHtml(node.text || "");
+    if (Array.isArray(node.marks)) {
+      for (const mark of node.marks) {
+        if (mark.type === "bold") text = `<strong>${text}</strong>`;
+        else if (mark.type === "italic") text = `<em>${text}</em>`;
+        else if (mark.type === "underline") text = `<u>${text}</u>`;
+        else if (mark.type === "strike") text = `<s>${text}</s>`;
+        else if (mark.type === "code") text = `<code>${text}</code>`;
+        else if (mark.type === "link") {
+          const href = mark.attrs?.href || "#";
+          const target = mark.attrs?.target || "_blank";
+          text = `<a href="${escapeHtml(href)}" target="${escapeHtml(target)}" rel="noopener noreferrer">${text}</a>`;
+        }
+      }
+    }
+    return text;
+  }
+
+  const childHtml = renderNodes(node.content);
+  switch (node.type) {
+    case "paragraph": return `<p>${childHtml || "&nbsp;"}</p>`;
+    case "heading": {
+      const level = node.attrs?.level || 2;
+      return `<h${level}>${childHtml}</h${level}>`;
+    }
+    case "bulletList": return `<ul>${childHtml}</ul>`;
+    case "orderedList": return `<ol>${childHtml}</ol>`;
+    case "listItem": return `<li>${childHtml}</li>`;
+    case "blockquote": return `<blockquote>${childHtml}</blockquote>`;
+    case "horizontalRule": return "<hr />";
+    case "hardBreak": return "<br />";
+    case "image": {
+      const src = node.attrs?.src || "";
+      const alt = node.attrs?.alt || "";
+      return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" class="my-6 max-w-full rounded-xl border border-border-custom shadow-md" />`;
+    }
+    default: return childHtml;
+  }
+}
+
+function renderTiptapJsonToHtml(jsonString: string): string {
+  if (!jsonString) return "";
+  if (!jsonString.trim().startsWith("{")) return jsonString;
+  try {
+    const doc = JSON.parse(jsonString);
+    if (!doc || doc.type !== "doc" || !Array.isArray(doc.content)) return jsonString;
+    return renderNodes(doc.content);
+  } catch {
+    return jsonString;
+  }
+}
+
+// ─── SEO Metadata ─────────────────────────────────────────────────────────
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const page = await prisma.page.findUnique({ where: { slug } });
+
+  if (!page || !page.isActive) return { title: "Page Not Found" };
+
+  const seoTitle = page.seoTitle || `${page.title} | DIA`;
+  const seoDesc = page.seoDescription || `${page.title} — Driving International Association`;
+  const canonical = page.canonicalUrl || `${APP_URL}/${page.slug}`;
+  const ogImg = page.ogImage || `${APP_URL}/og-home.jpg`;
+  const robotsDirective = page.robots || "index, follow";
+  const isNoIndex = robotsDirective.includes("noindex");
+
+  return {
+    title: seoTitle,
+    description: seoDesc,
+    alternates: { canonical },
+    robots: {
+      index: !isNoIndex,
+      follow: !robotsDirective.includes("nofollow"),
+      googleBot: { index: !isNoIndex, follow: !robotsDirective.includes("nofollow") },
+    },
+    openGraph: {
+      type: "website",
+      title: seoTitle,
+      description: seoDesc,
+      url: canonical,
+      siteName: "Driving International Association",
+      images: [{ url: ogImg, width: 1200, height: 630, alt: page.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoTitle,
+      description: seoDesc,
+      images: [ogImg],
+    },
+  };
+}
+
+// Static params for known published pages
+export async function generateStaticParams() {
+  try {
+    const pages = await prisma.page.findMany({
+      where: { isActive: true },
+      select: { slug: true },
+    });
+    return pages.map((p) => ({ slug: p.slug }));
+  } catch {
+    return [];
+  }
+}
+
+export const revalidate = 3600;
+
+// ─── Page Renderer ─────────────────────────────────────────────────────────
+export default async function CmsPage({ params }: Props) {
+  const { slug } = await params;
+
+  const page = await prisma.page.findUnique({ where: { slug } });
+
+  // 404 for missing or unpublished pages
+  if (!page || !page.isActive) notFound();
+
+  const parsedHtml = renderTiptapJsonToHtml(page.content);
+
+  const webPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.title,
+    description: page.seoDescription || page.title,
+    url: page.canonicalUrl || `${APP_URL}/${page.slug}`,
+    publisher: {
+      "@type": "Organization",
+      name: "Driving International Association",
+      url: APP_URL,
+    },
+    dateModified: page.updatedAt.toISOString(),
+    inLanguage: "en-US",
+  };
+
+  return (
+    <main className="flex-1 flex flex-col bg-white">
+      <Script
+        id={`cms-page-jsonld-${page.id}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+        strategy="beforeInteractive"
+      />
+      <Header />
+
+      {/* Hero Bar */}
+      <div className="bg-gradient-to-r from-navy to-blue py-10 px-4 text-center">
+        <div className="max-w-3xl mx-auto">
+          <h1 className="font-sora text-2xl md:text-4xl font-black text-white leading-tight">
+            {page.title}
+          </h1>
+          <p className="text-white/60 text-xs mt-2 font-bold uppercase tracking-wider">
+            Last updated: {new Date(page.updatedAt).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </p>
+        </div>
+      </div>
+
+      {/* Content */}
+      <article className="py-12 md:py-16 px-4 max-w-4xl mx-auto w-full">
+        <div
+          className="rich-text-content leading-relaxed text-text-custom"
+          dangerouslySetInnerHTML={{ __html: parsedHtml }}
+        />
+      </article>
+
+      <Footer />
+    </main>
+  );
+}

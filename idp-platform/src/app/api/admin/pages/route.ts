@@ -3,6 +3,31 @@ import { checkRoleApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import slugify from "slugify";
 
+/** Extract plain text from a Tiptap JSON string for use in SEO fallbacks */
+function extractPlainText(content: string): string {
+  if (!content) return "";
+  if (!content.trim().startsWith("{")) return content; // already plain text / HTML
+  try {
+    const doc = JSON.parse(content);
+    const extract = (nodes: any[]): string => {
+      if (!Array.isArray(nodes)) return "";
+      return nodes
+        .map((node) => {
+          if (node.type === "text") return node.text || "";
+          if (Array.isArray(node.content)) return extract(node.content);
+          return "";
+        })
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+    };
+    if (doc?.content) return extract(doc.content);
+    return "";
+  } catch {
+    return content;
+  }
+}
+
 export async function GET(req: NextRequest) {
   const isAdmin = await checkRoleApi("ADMIN");
   if (!isAdmin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -20,7 +45,16 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const { title, content, seoTitle, seoDescription, status } = body;
+    const {
+      title,
+      content,
+      seoTitle,
+      seoDescription,
+      ogImage,
+      canonicalUrl,
+      robots,
+      status,
+    } = body;
 
     if (!title || !content) {
       return NextResponse.json({ error: "Title and content are required" }, { status: 400 });
@@ -35,13 +69,22 @@ export async function POST(req: NextRequest) {
       count++;
     }
 
+    // Extract plain text for seoDescription fallback (avoids raw JSON bleed)
+    const plainText = extractPlainText(content);
+    const resolvedSeoDesc = seoDescription?.trim()
+      ? seoDescription.slice(0, 160)
+      : plainText.slice(0, 160);
+
     const page = await prisma.page.create({
       data: {
         title,
         slug,
         content,
-        seoTitle: seoTitle || title.slice(0, 60),
-        seoDescription: seoDescription || content.slice(0, 160),
+        seoTitle: seoTitle?.trim() ? seoTitle.slice(0, 60) : title.slice(0, 60),
+        seoDescription: resolvedSeoDesc,
+        ogImage: ogImage || null,
+        canonicalUrl: canonicalUrl || null,
+        robots: robots || "index, follow",
         isActive: status === "PUBLISHED",
       },
     });
@@ -59,7 +102,17 @@ export async function PUT(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const { id, title, content, seoTitle, seoDescription, status } = body;
+    const {
+      id,
+      title,
+      content,
+      seoTitle,
+      seoDescription,
+      ogImage,
+      canonicalUrl,
+      robots,
+      status,
+    } = body;
 
     const existing = await prisma.page.findUnique({ where: { id } });
     if (!existing) {
@@ -77,15 +130,28 @@ export async function PUT(req: NextRequest) {
       }
     }
 
+    // Extract plain text for fallback only if seoDescription is missing
+    const resolvedContent = content || existing.content;
+    const plainText = extractPlainText(resolvedContent);
+    const resolvedSeoDesc =
+      seoDescription?.trim()
+        ? seoDescription.slice(0, 160)
+        : existing.seoDescription?.trim()
+        ? existing.seoDescription
+        : plainText.slice(0, 160);
+
     const updated = await prisma.page.update({
       where: { id },
       data: {
         title: title || existing.title,
         slug,
-        content: content || existing.content,
-        seoTitle: seoTitle || existing.seoTitle,
-        seoDescription: seoDescription || existing.seoDescription,
-        isActive: status !== undefined ? (status === "PUBLISHED") : existing.isActive,
+        content: resolvedContent,
+        seoTitle: seoTitle?.trim() ? seoTitle.slice(0, 60) : existing.seoTitle,
+        seoDescription: resolvedSeoDesc,
+        ogImage: ogImage !== undefined ? ogImage || null : existing.ogImage,
+        canonicalUrl: canonicalUrl !== undefined ? canonicalUrl || null : existing.canonicalUrl,
+        robots: robots || existing.robots || "index, follow",
+        isActive: status !== undefined ? status === "PUBLISHED" : existing.isActive,
       },
     });
 

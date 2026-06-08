@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock, Upload } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock, Upload, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { BulkUploadModal } from "@/components/admin/BulkUploadModal";
 
@@ -76,8 +76,9 @@ export function BlogsClient({ blogs }: BlogsClientProps) {
               <tr>
                 <th className="px-6 py-4">Article</th>
                 <th className="px-6 py-4">Category</th>
+                <th className="px-6 py-4">SEO</th>
                 <th className="px-6 py-4">Status</th>
-                <th className="px-6 py-4">Published Date</th>
+                <th className="px-6 py-4">Published</th>
                 <th className="px-6 py-4 text-right">Actions</th>
               </tr>
             </thead>
@@ -86,31 +87,45 @@ export function BlogsClient({ blogs }: BlogsClientProps) {
                 <tr key={blog.id} className="hover:bg-bg-custom/40 transition-colors">
                   <td className="px-6 py-4">
                     <div className="font-black text-navy text-sm">{blog.title}</div>
-                    <div className="text-[10px] text-muted truncate max-w-xs">{blog.slug}</div>
+                    {blog.seoTitle && (
+                      <div className="text-[10px] text-muted mt-0.5 font-bold truncate max-w-[200px]">🔍 {blog.seoTitle}</div>
+                    )}
+                    <div className="text-[10px] text-muted/60 font-mono mt-0.5 truncate max-w-[200px]">{blog.slug}</div>
                   </td>
                   <td className="px-6 py-4 font-bold text-navy/80">{blog.category}</td>
                   <td className="px-6 py-4">
+                    <div className="flex flex-col gap-1">
+                      <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded w-fit ${
+                        blog.ogImage ? "bg-blue/10 text-blue" : "bg-gray-100 text-gray-400"
+                      }`}>
+                        {blog.ogImage ? "✓ OG" : "No OG"}
+                      </span>
+                      <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded w-fit ${
+                        blog.robots?.includes("noindex") ? "bg-red-100 text-red-500" : "bg-green-100 text-green-600"
+                      }`}>
+                        {blog.robots || "index, follow"}
+                      </span>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4">
                     <button
                       onClick={() => handleToggleStatus(blog.id, blog.status)}
-                      className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 transition-all ${
+                      className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full flex items-center gap-1 transition-all hover:opacity-80 ${
                         blog.status === "PUBLISHED"
                           ? "bg-green-100 text-green-700"
                           : "bg-yellow-100 text-yellow-800"
                       }`}
+                      title={blog.status === "PUBLISHED" ? "Click to set as Draft" : "Click to Publish"}
                     >
                       {blog.status === "PUBLISHED" ? (
-                        <>
-                          <CheckCircle className="w-3.5 h-3.5" /> Published
-                        </>
+                        <><CheckCircle className="w-3.5 h-3.5" /> Published</>
                       ) : (
-                        <>
-                          <Clock className="w-3.5 h-3.5" /> Draft
-                        </>
+                        <><Clock className="w-3.5 h-3.5" /> Draft</>
                       )}
                     </button>
                   </td>
-                  <td className="px-6 py-4 text-muted">
-                    {blog.publishedAt ? format(new Date(blog.publishedAt), "MMM dd, yyyy") : "N/A"}
+                  <td className="px-6 py-4 text-muted font-bold">
+                    {blog.publishedAt ? format(new Date(blog.publishedAt), "MMM dd, yyyy") : "Not published"}
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex gap-1 justify-end">
@@ -118,10 +133,10 @@ export function BlogsClient({ blogs }: BlogsClientProps) {
                         href={`/blog/${blog.slug}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-1.5 hover:bg-bg-custom text-navy rounded-lg transition-colors"
-                        title="View Publicly"
+                        className="p-1.5 hover:bg-blue/10 text-blue rounded-lg transition-colors"
+                        title="View live post"
                       >
-                        <Eye className="w-4 h-4" />
+                        <ExternalLink className="w-4 h-4" />
                       </a>
                       <Link
                         href={`/admin/blogs/${blog.id}/edit`}

@@ -8,6 +8,9 @@ import { Calendar, Clock, ArrowLeft, Tag, BookOpen, ChevronRight, User, AlertTri
 import { format } from "date-fns";
 import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
+import Script from "next/script";
+
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -128,21 +131,57 @@ function escapeHtml(unsafe: string): string {
     .replace(/'/g, "&#039;");
 }
 
-// Dynamic SEO metadata generation
+// Dynamic SEO metadata generation — full OG + Twitter + canonical + robots
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await prisma.blog.findUnique({
-    where: { slug },
-  });
+  const post = await prisma.blog.findUnique({ where: { slug } });
 
-  if (!post) {
-    return { title: "Article Not Found" };
-  }
+  if (!post) return { title: "Article Not Found" };
+
+  const seoTitle = post.seoTitle || `${post.title} | DIA`;
+  const seoDesc = post.seoDescription || post.excerpt || `Read our expert guide about ${post.title}.`;
+  const ogImg = post.ogImage || post.featuredImageUrl || `${APP_URL}/og-home.jpg`;
+  const canonical = post.canonicalUrl || `${APP_URL}/blog/${post.slug}`;
+  const robotsDirective = post.robots || "index, follow";
+  const isNoIndex = robotsDirective.includes("noindex");
 
   return {
-    title: post.seoTitle || `${post.title} | Driving International Association`,
-    description: post.seoDescription || post.excerpt || `Read our expert guide about ${post.title}.`,
+    title: seoTitle,
+    description: seoDesc,
+    alternates: { canonical },
+    robots: {
+      index: !isNoIndex,
+      follow: !robotsDirective.includes("nofollow"),
+      googleBot: { index: !isNoIndex, follow: !robotsDirective.includes("nofollow") },
+    },
+    openGraph: {
+      type: "article",
+      title: seoTitle,
+      description: seoDesc,
+      url: canonical,
+      siteName: "Driving International Association",
+      images: [{ url: ogImg, width: 1200, height: 630, alt: post.title }],
+      publishedTime: post.publishedAt?.toISOString(),
+      modifiedTime: post.updatedAt?.toISOString(),
+      section: post.category || "Driving Guides",
+      tags: post.tags ? post.tags.split(",").map((t) => t.trim()) : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoTitle,
+      description: seoDesc,
+      images: [ogImg],
+    },
   };
+}
+
+// Static params for ISR — generate slugs for all published posts
+export async function generateStaticParams() {
+  const posts = await prisma.blog.findMany({
+    where: { status: "PUBLISHED" },
+    select: { slug: true },
+  });
+  return posts.map((p) => ({ slug: p.slug }));
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -213,8 +252,46 @@ export default async function BlogPostPage({ params }: Props) {
   const publishDate = post.publishedAt || post.createdAt;
   const tagsList = post.tags ? post.tags.split(",").map((t) => t.trim()) : [];
 
+  // Build Article JSON-LD structured data
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.seoDescription || post.excerpt || "",
+    image: post.ogImage || post.featuredImageUrl || `${APP_URL}/og-home.jpg`,
+    datePublished: (post.publishedAt || post.createdAt).toISOString(),
+    dateModified: post.updatedAt.toISOString(),
+    author: {
+      "@type": "Organization",
+      name: "DIA Editorial Board",
+      url: APP_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Driving International Association",
+      url: APP_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${APP_URL}/images/dia-logo.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": post.canonicalUrl || `${APP_URL}/blog/${post.slug}`,
+    },
+    keywords: post.tags || post.category || "",
+    articleSection: post.category || "Driving Guides",
+    inLanguage: "en-US",
+  };
+
   return (
     <main className="flex-1 flex flex-col bg-white">
+      <Script
+        id={`article-jsonld-${post.id}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        strategy="beforeInteractive"
+      />
       <Header />
 
       {/* Admin Preview Mode Warning Bar */}

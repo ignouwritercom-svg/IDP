@@ -16,9 +16,29 @@ function getReadTime(content: string): string {
 
 export const revalidate = 3600; // Cache and revalidate every hour
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
+
 export const metadata = {
   title: "Official Driving Guides & Travel Blogs | Driving International Association",
   description: "Stay updated with global driving regulations, international road rules, travel tips, and permit requirements from local experts.",
+  alternates: {
+    canonical: `${APP_URL}/blog`,
+  },
+  openGraph: {
+    type: "website" as const,
+    title: "International Driving Permit Guides & Blogs | DIA",
+    description: "Expert advice on global driving laws, car rentals abroad, highway safety, and IDP permit requirements.",
+    url: `${APP_URL}/blog`,
+    siteName: "Driving International Association",
+    images: [{ url: `${APP_URL}/og-home.jpg`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: "International Driving Permit Guides & Blogs | DIA",
+    description: "Expert advice on global driving laws, car rentals abroad, highway safety and IDP requirements.",
+    images: [`${APP_URL}/og-home.jpg`],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default async function BlogFeedPage() {

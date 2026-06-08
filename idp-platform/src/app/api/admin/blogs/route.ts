@@ -4,6 +4,31 @@ import { prisma } from "@/lib/prisma";
 import slugify from "slugify";
 import { auth } from "@clerk/nextjs/server";
 
+/** Extract plain text from a Tiptap JSON string for SEO fallbacks */
+function extractPlainText(content: string): string {
+  if (!content) return "";
+  if (!content.trim().startsWith("{")) return content;
+  try {
+    const doc = JSON.parse(content);
+    const extract = (nodes: any[]): string => {
+      if (!Array.isArray(nodes)) return "";
+      return nodes
+        .map((node) => {
+          if (node.type === "text") return node.text || "";
+          if (Array.isArray(node.content)) return extract(node.content);
+          return "";
+        })
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+    };
+    if (doc?.content) return extract(doc.content);
+    return "";
+  } catch {
+    return content;
+  }
+}
+
 export async function GET(req: NextRequest) {
   const isAdmin = await checkRoleApi("ADMIN");
   if (!isAdmin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -24,7 +49,20 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const { title, excerpt, content, featuredImageUrl, category, tags, seoTitle, seoDescription, status } = body;
+    const {
+      title,
+      excerpt,
+      content,
+      featuredImageUrl,
+      category,
+      tags,
+      seoTitle,
+      seoDescription,
+      ogImage,
+      canonicalUrl,
+      robots,
+      status,
+    } = body;
 
     if (!title || !content) {
       return NextResponse.json({ error: "Title and content are required" }, { status: 400 });
@@ -34,11 +72,18 @@ export async function POST(req: NextRequest) {
     let slug = baseSlug;
     let count = 1;
 
-    // Check slug uniqueness
     while (await prisma.blog.findUnique({ where: { slug } })) {
       slug = `${baseSlug}-${count}`;
       count++;
     }
+
+    // Build a clean seoDescription — never use raw JSON
+    const plainText = extractPlainText(content);
+    const resolvedSeoDesc = seoDescription?.trim()
+      ? seoDescription.slice(0, 160)
+      : excerpt?.trim()
+      ? excerpt.slice(0, 160)
+      : plainText.slice(0, 160);
 
     const blog = await prisma.blog.create({
       data: {
@@ -49,8 +94,11 @@ export async function POST(req: NextRequest) {
         featuredImageUrl: featuredImageUrl || null,
         category: category || "General",
         tags: tags || "",
-        seoTitle: seoTitle || title.slice(0, 60),
-        seoDescription: seoDescription || (excerpt ? excerpt.slice(0, 160) : ""),
+        seoTitle: seoTitle?.trim() ? seoTitle.slice(0, 60) : title.slice(0, 60),
+        seoDescription: resolvedSeoDesc,
+        ogImage: ogImage || featuredImageUrl || null,
+        canonicalUrl: canonicalUrl || null,
+        robots: robots || "index, follow",
         status: status || "DRAFT",
         authorId: userId,
         publishedAt: status === "PUBLISHED" ? new Date() : null,
@@ -70,7 +118,21 @@ export async function PUT(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const { id, title, excerpt, content, featuredImageUrl, category, tags, seoTitle, seoDescription, status } = body;
+    const {
+      id,
+      title,
+      excerpt,
+      content,
+      featuredImageUrl,
+      category,
+      tags,
+      seoTitle,
+      seoDescription,
+      ogImage,
+      canonicalUrl,
+      robots,
+      status,
+    } = body;
 
     const existing = await prisma.blog.findUnique({ where: { id } });
     if (!existing) {
@@ -88,20 +150,38 @@ export async function PUT(req: NextRequest) {
       }
     }
 
+    const resolvedContent = content || existing.content;
+    const resolvedExcerpt = excerpt !== undefined ? excerpt : existing.excerpt;
+    const plainText = extractPlainText(resolvedContent);
+
+    const resolvedSeoDesc = seoDescription?.trim()
+      ? seoDescription.slice(0, 160)
+      : existing.seoDescription?.trim()
+      ? existing.seoDescription
+      : resolvedExcerpt?.trim()
+      ? (resolvedExcerpt as string).slice(0, 160)
+      : plainText.slice(0, 160);
+
+    const newStatus = status || existing.status;
+    const wasPublished = existing.status !== "PUBLISHED" && newStatus === "PUBLISHED";
+
     const updated = await prisma.blog.update({
       where: { id },
       data: {
         title: title || existing.title,
         slug,
-        content: content || existing.content,
-        excerpt: excerpt !== undefined ? excerpt : existing.excerpt,
-        featuredImageUrl: featuredImageUrl !== undefined ? featuredImageUrl : existing.featuredImageUrl,
+        content: resolvedContent,
+        excerpt: resolvedExcerpt,
+        featuredImageUrl: featuredImageUrl !== undefined ? featuredImageUrl || null : existing.featuredImageUrl,
         category: category || existing.category,
         tags: tags !== undefined ? tags : existing.tags,
-        seoTitle: seoTitle || existing.seoTitle,
-        seoDescription: seoDescription || existing.seoDescription,
-        status: status || existing.status,
-        publishedAt: status === "PUBLISHED" && existing.status !== "PUBLISHED" ? new Date() : existing.publishedAt,
+        seoTitle: seoTitle?.trim() ? seoTitle.slice(0, 60) : existing.seoTitle,
+        seoDescription: resolvedSeoDesc,
+        ogImage: ogImage !== undefined ? ogImage || null : existing.ogImage,
+        canonicalUrl: canonicalUrl !== undefined ? canonicalUrl || null : existing.canonicalUrl,
+        robots: robots || existing.robots || "index, follow",
+        status: newStatus,
+        publishedAt: wasPublished ? new Date() : existing.publishedAt,
       },
     });
 
