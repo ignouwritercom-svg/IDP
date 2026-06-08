@@ -9,6 +9,7 @@ import Script from "next/script";
 import { useCartStore } from "@/store/cartStore";
 import { useGeoStore } from "@/store/geoStore";
 import { Check, ChevronRight, ShieldCheck, HelpCircle, ArrowRight, ArrowLeft, MapPin } from "lucide-react";
+import { SearchableCountrySelect } from "./SearchableCountrySelect";
 
 // Pricing Configs
 const USD_PRICES = {
@@ -338,84 +339,26 @@ function Step1({
         <p className="text-muted text-sm text-center max-w-sm mx-auto">Apply online, get verified in minutes, and receive your permit wherever you are.</p>
       </div>
 
-      {/* Issuing Country Dropdown */}
+      {/* Issuing Country — Searchable */}
       <div>
         <label className="block text-xs font-black text-navy uppercase tracking-wider mb-1.5">Which country issued your license?</label>
-        <select
-          value={isOtherIssuing ? "Other" : issuingCountry}
-          onChange={(e) => {
-            const val = e.target.value;
-            if (val === "Other") {
-              setIsOtherIssuing(true);
-              setIssuingCountry(customIssuing || "");
-            } else {
-              setIsOtherIssuing(false);
-              setIssuingCountry(val);
-            }
-          }}
-          className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-base font-bold text-navy outline-none focus:border-blue"
-        >
-          {countries.map((c) => (
-            <option key={c.id || c.name} value={c.name}>
-              {c.flag} {c.name}
-            </option>
-          ))}
-          <option value="Other">➕ Other (Not in list)...</option>
-        </select>
-
-        {isOtherIssuing && (
-          <input
-            type="text"
-            placeholder="Type issuing country name..."
-            value={customIssuing}
-            onChange={(e) => {
-              const val = e.target.value;
-              setCustomIssuing(val);
-              setIssuingCountry(val);
-            }}
-            className="mt-2 w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-base font-bold text-navy outline-none focus:border-blue"
-          />
-        )}
+        <SearchableCountrySelect
+          value={issuingCountry}
+          onChange={(val) => setIssuingCountry(val)}
+          countries={countries}
+          placeholder="Search issuing country…"
+        />
       </div>
 
-      {/* Destination Country Dropdown */}
+      {/* Destination Country — Searchable */}
       <div>
         <label className="block text-xs font-black text-navy uppercase tracking-wider mb-1.5">Select Destination Country</label>
-        <select
-          value={isOtherDest ? "Other" : destinationCountry}
-          onChange={(e) => {
-            const val = e.target.value;
-            if (val === "Other") {
-              setIsOtherDest(true);
-              setDestinationCountry(customDest || "");
-            } else {
-              setIsOtherDest(false);
-              setDestinationCountry(val);
-            }
-          }}
-          className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-base font-bold text-navy outline-none focus:border-blue"
-        >
-          {countries.map((c) => (
-            <option key={c.id || c.name} value={c.name}>
-              {c.flag} {c.name}
-            </option>
-          ))}
-          <option value="Other">➕ Other (Not in list)...</option>
-        </select>
-
-        {isOtherDest && (
-          <input
-            type="text"
-            placeholder="Type destination country name..."
-            value={customDest}
-            onChange={(e) => {
-              const val = e.target.value;
-              setCustomDest(val);
-              setDestinationCountry(val);
-            }}
-            className="mt-2 w-full border border-border-custom bg-white rounded-xl px-4 py-3 text-base font-bold text-navy outline-none focus:border-blue"
-          />
-        )}
+        <SearchableCountrySelect
+          value={destinationCountry}
+          onChange={(val) => setDestinationCountry(val)}
+          countries={countries}
+          placeholder="Search destination country…"
+        />
       </div>
 
       {/* Country Specific Validity Warning / Description */}
@@ -578,7 +521,7 @@ function Step2({
   savedData?: Partial<PersonalForm>;
 }) {
   const { productType } = useCartStore();
-  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<PersonalForm>({
+  const { register, handleSubmit, setValue, watch, control, formState: { errors } } = useForm<PersonalForm>({
     resolver: zodResolver(personalSchema),
     defaultValues: {
       phoneCode: "+91",
@@ -731,37 +674,41 @@ function Step2({
         </div>
       </div>
 
-      {/* Birth & Residence Country */}
+      {/* Birth & Residence Country — Searchable */}
       <div className="grid md:grid-cols-2 gap-4">
         <div>
           <label className="block text-[10px] font-black text-navy uppercase mb-1">Country of Birth *</label>
-          <select
-            {...register("countryOfBirth")}
-            className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 text-xs font-bold text-navy outline-none focus:border-blue"
-          >
-            <option value="">Select country...</option>
-            {countries.map((c) => (
-              <option key={c.id || c.name} value={c.name}>
-                {c.flag} {c.name}
-              </option>
-            ))}
-          </select>
+          <Controller
+            name="countryOfBirth"
+            control={control}
+            render={({ field }) => (
+              <SearchableCountrySelect
+                value={field.value || ""}
+                onChange={field.onChange}
+                countries={countries}
+                placeholder="Search country…"
+                compact
+              />
+            )}
+          />
           {errors.countryOfBirth && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.countryOfBirth.message}</p>}
         </div>
 
         <div>
           <label className="block text-[10px] font-black text-navy uppercase mb-1">Country of Residence *</label>
-          <select
-            {...register("countryOfResidence")}
-            className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 text-xs font-bold text-navy outline-none focus:border-blue"
-          >
-            <option value="">Select country...</option>
-            {countries.map((c) => (
-              <option key={c.id || c.name} value={c.name}>
-                {c.flag} {c.name}
-              </option>
-            ))}
-          </select>
+          <Controller
+            name="countryOfResidence"
+            control={control}
+            render={({ field }) => (
+              <SearchableCountrySelect
+                value={field.value || ""}
+                onChange={field.onChange}
+                countries={countries}
+                placeholder="Search country…"
+                compact
+              />
+            )}
+          />
           {errors.countryOfResidence && <p className="text-red-500 text-[10px] font-bold mt-1">{errors.countryOfResidence.message}</p>}
         </div>
       </div>
