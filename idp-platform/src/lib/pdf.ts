@@ -224,8 +224,8 @@ export async function generateIDPBooklet(
       color: rgb(1, 1, 1),
     });
 
-    // Draw the high-res transparent stamp centered over that area (x-center=110, y-center=140, size=140x140)
-    p1.drawImage(stampImg, { x: 40, y: 70, width: 140, height: 140, opacity: 0.85 });
+    // Draw the big stamp centered over that area (x-center=110, y-center=140, size=380x380 to offset transparent padding)
+    p1.drawImage(stampImg, { x: -80, y: -50, width: 380, height: 380, opacity: 0.85 });
   }
 
   // NOTE: Template already has DIA signature embedded — do NOT draw sigImg again.
@@ -262,8 +262,8 @@ export async function generateIDPBooklet(
   }
 
   if (stampImg) {
-    // Centered at the bottom edge of the photo frame (x-center=401, y-center=498, size=140x140)
-    p5.drawImage(stampImg, { x: 331, y: 428, width: 140, height: 140, opacity: 0.75 });
+    // Centered at the bottom edge of the photo frame (x-center=401, y-center=498, size=360x360 to offset padding)
+    p5.drawImage(stampImg, { x: 221, y: 318, width: 360, height: 360, opacity: 0.75 });
   }
 
   // Draw category stamp next to selected categories
@@ -283,12 +283,12 @@ export async function generateIDPBooklet(
   selectedCategories.forEach(cat => {
     const yCenter = categoryYMap[cat];
     if (yCenter && stampImg) {
-      // Draw the stamp centered in Column 2 (x-center=127.5, size=75x75, centered at yCenter - 18)
+      // Draw the stamp centered in Column 2 (x-center=127.5, size=220x220, shifted 18pt down to center the logo perfectly)
       p5.drawImage(stampImg, {
-        x: 90,
-        y: yCenter - 55.5,
-        width: 75,
-        height: 75,
+        x: 17.5,
+        y: yCenter - 128,
+        width: 220,
+        height: 220,
         opacity: 0.75,
       });
     }
@@ -324,19 +324,18 @@ export async function generateIDPBooklet(
   }
 
   if (stampImg) {
-    // Centered at the bottom edge of the photo frame (x-center=401, y-center=498, size=140x140)
-    p7.drawImage(stampImg, { x: 331, y: 428, width: 140, height: 140, opacity: 0.75 });
+    p7.drawImage(stampImg, { x: 221, y: 318, width: 360, height: 360, opacity: 0.75 });
   }
 
   selectedCategories.forEach(cat => {
     const yCenter = categoryYMap[cat];
     if (yCenter && stampImg) {
-      // Draw the stamp centered in Column 2 (x-center=127.5, size=75x75, centered at yCenter - 18)
+      // Draw the stamp centered in Column 2 (x-center=127.5, size=220x220, shifted 18pt down to center the logo perfectly)
       p7.drawImage(stampImg, {
-        x: 90,
-        y: yCenter - 55.5,
-        width: 75,
-        height: 75,
+        x: 17.5,
+        y: yCenter - 128,
+        width: 220,
+        height: 220,
         opacity: 0.75,
       });
     }
