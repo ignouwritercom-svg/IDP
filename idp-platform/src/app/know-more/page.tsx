@@ -56,11 +56,16 @@ const CATEGORY_META: Record<string, { icon: string; color: string; desc: string 
 };
 
 export default async function KnowMorePage() {
-  const pages = await prisma.page.findMany({
-    where: { isActive: true },
-    select: { id: true, title: true, slug: true, category: true, updatedAt: true },
-    orderBy: [{ category: "asc" }, { title: "asc" }],
-  });
+  const pages = await prisma.$queryRaw<
+    { id: string; title: string; slug: string; category: string; updatedAt: Date }[]
+  >`
+    SELECT id, title, slug,
+           COALESCE(category, 'General') AS category,
+           "updatedAt"
+    FROM "Page"
+    WHERE "isActive" = true
+    ORDER BY category ASC, title ASC
+  `;
 
   // Group by category
   const grouped: Record<string, typeof pages> = {};

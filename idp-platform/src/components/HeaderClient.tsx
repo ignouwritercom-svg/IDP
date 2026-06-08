@@ -90,30 +90,11 @@ export function HeaderClient() {
   const [scannerOpen, setScannerOpen] = useState(false);
   const [signInDropdownOpen, setSignInDropdownOpen] = useState(false);
   const signInDropdownRef = useRef<HTMLDivElement>(null);
-  const [knowMoreOpen, setKnowMoreOpen] = useState(false);
-  const [pagesGrouped, setPagesGrouped] = useState<Record<string, { id: string; title: string; slug: string }[]>>({});
-  const [pagesLoaded, setPagesLoaded] = useState(false);
-  const knowMoreRef = useRef<HTMLDivElement>(null);
-
-  // Fetch pages for Know More dropdown
-  const fetchKnowMorePages = async () => {
-    if (pagesLoaded) return;
-    try {
-      const res = await fetch("/api/pages");
-      const data = await res.json();
-      setPagesGrouped(data.grouped || {});
-      setPagesLoaded(true);
-    } catch { setPagesLoaded(true); }
-  };
-
   // Close sign-in dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (signInDropdownRef.current && !signInDropdownRef.current.contains(e.target as Node)) {
         setSignInDropdownOpen(false);
-      }
-      if (knowMoreRef.current && !knowMoreRef.current.contains(e.target as Node)) {
-        setKnowMoreOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -462,84 +443,18 @@ export function HeaderClient() {
               );
             })}
 
-            {/* Know More mega-dropdown */}
-            <div
-              ref={knowMoreRef}
-              className="relative"
-              onMouseEnter={() => { setKnowMoreOpen(true); fetchKnowMorePages(); }}
-              onMouseLeave={() => setKnowMoreOpen(false)}
+            {/* Know More link */}
+            <Link
+              href="/know-more"
+              className={`relative text-[14px] font-bold tracking-wide transition-all duration-200 hover:text-white pb-1.5 pt-1.5 ${
+                pathname?.startsWith("/know-more") ? "text-[#e20074]" : "text-white/80"
+              }`}
             >
-              <button
-                onClick={() => { setKnowMoreOpen((v) => !v); fetchKnowMorePages(); }}
-                className={`relative text-[14px] font-bold tracking-wide transition-all duration-200 hover:text-white pb-1.5 pt-1.5 flex items-center gap-1 ${
-                  pathname?.startsWith("/know-more") ? "text-[#e20074]" : "text-white/80"
-                }`}
-              >
-                Know More
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${knowMoreOpen ? "rotate-180" : ""}`} />
-                {pathname?.startsWith("/know-more") && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#e20074] rounded-full" />
-                )}
-              </button>
-
-              {knowMoreOpen && (
-                <div className="absolute left-0 top-full mt-2 bg-white rounded-2xl shadow-2xl border border-border-custom z-50 overflow-hidden w-[560px] max-h-[420px] overflow-y-auto">
-                  {/* Header */}
-                  <div className="flex items-center justify-between px-5 py-3 border-b border-border-custom bg-navy">
-                    <div>
-                      <p className="font-sora font-black text-white text-sm">Know More</p>
-                      <p className="text-white/60 text-[10px] font-bold">Expert guides & resources</p>
-                    </div>
-                    <Link
-                      href="/know-more"
-                      onClick={() => setKnowMoreOpen(false)}
-                      className="text-[10px] font-black text-white/70 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition-colors"
-                    >
-                      View All →
-                    </Link>
-                  </div>
-
-                  {Object.keys(pagesGrouped).length === 0 && (
-                    <div className="px-5 py-8 text-center text-muted text-xs font-bold">
-                      {pagesLoaded ? "No pages published yet." : "Loading…"}
-                    </div>
-                  )}
-
-                  {/* Category columns */}
-                  <div className="grid grid-cols-2 gap-0 divide-x divide-border-custom">
-                    {Object.entries(pagesGrouped).map(([cat, catPages]) => {
-                      const icons: Record<string, string> = {
-                        "Transport & Licensing": "🚗",
-                        "Road Safety": "🛡️",
-                        "Travel Guides": "✈️",
-                        "Legal & Compliance": "⚖️",
-                        "IDP Resources": "📋",
-                        "General": "🌐",
-                      };
-                      return (
-                        <div key={cat} className="p-4">
-                          <p className="text-[9px] font-black text-muted uppercase tracking-widest mb-2 flex items-center gap-1">
-                            <span>{icons[cat] ?? "📄"}</span> {cat}
-                          </p>
-                          <div className="space-y-1">
-                            {catPages.map((page) => (
-                              <Link
-                                key={page.id}
-                                href={`/${page.slug}`}
-                                onClick={() => setKnowMoreOpen(false)}
-                                className="block text-xs font-bold text-navy hover:text-blue hover:pl-1 transition-all py-1 leading-snug"
-                              >
-                                {page.title}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+              Know More
+              {pathname?.startsWith("/know-more") && (
+                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#e20074] rounded-full" />
               )}
-            </div>
+            </Link>
           </nav>
 
           {/* Right Action buttons */}
