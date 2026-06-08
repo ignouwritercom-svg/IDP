@@ -887,7 +887,7 @@ function Step2({
 
       {/* Info notice */}
       <div className="bg-[#f0f4ff] border border-blue/10 rounded-xl p-4 text-[11px] text-slate-700 leading-relaxed font-medium">
-        📷 <strong>Document Upload Notice:</strong> Upload your driving license photo and passport-size photo after payment via your success portal. No upload needed right now — credentials will be emailed after payment.
+        📷 <strong>Document Upload Notice:</strong> Upload your driving license (front & back) and a profile photo after payment via your success portal. No upload needed right now — credentials will be emailed after payment.
       </div>
 
       {/* Actions */}

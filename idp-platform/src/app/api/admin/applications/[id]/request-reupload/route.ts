@@ -40,11 +40,11 @@ export async function POST(
 
     if (passport) {
       dataToUpdate.passportUrl = null;
-      requestedDocs.push("Passport Photo");
+      requestedDocs.push("License Back");
     }
     if (license) {
       dataToUpdate.licenseUrl = null;
-      requestedDocs.push("Driving License Photo");
+      requestedDocs.push("License Front");
     }
     if (profile) {
       dataToUpdate.profilePhotoUrl = null;

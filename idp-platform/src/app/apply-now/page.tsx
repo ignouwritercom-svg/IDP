@@ -79,7 +79,7 @@ export default function ApplyNowPage() {
       num: "2",
       emoji: "📷",
       title: "Upload Documents",
-      desc: "Upload your domestic driving license (front & back) + a passport-size photo."
+      desc: "Upload your domestic driving license (front & back) and a profile photo."
     },
     {
       num: "3",

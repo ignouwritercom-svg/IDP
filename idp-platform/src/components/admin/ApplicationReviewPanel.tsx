@@ -652,7 +652,7 @@ export function ApplicationReviewPanel({
                         {[
                           { field: "profilePhotoUrl", label: "Profile Photo" },
                           { field: "licenseUrl", label: "License Front" },
-                          { field: "passportUrl", label: "Passport Page" }
+                          { field: "passportUrl", label: "License Back" }
                         ].map((doc) => (
                           <div key={doc.field} className="space-y-2 text-center">
                             <label className="text-muted block font-bold text-[10px] uppercase tracking-wide">{doc.label}</label>
@@ -813,7 +813,7 @@ export function ApplicationReviewPanel({
                   {[
                     { label: "Profile Photo", url: app.profilePhotoUrl },
                     { label: "License Front", url: app.licenseUrl },
-                    { label: "Passport Page", url: app.passportUrl },
+                    { label: "License Back", url: app.passportUrl },
                   ].map((doc) => (
                     <div key={doc.label} className="space-y-2 text-center">
                       <a
@@ -1179,7 +1179,7 @@ export function ApplicationReviewPanel({
                         onChange={(e) => setReuploadPassport(e.target.checked)}
                         className="rounded border-border-custom text-blue focus:ring-blue h-4 w-4"
                       />
-                      <span>Passport Photo</span>
+                      <span>License Back</span>
                     </label>
 
                     <label className="flex items-center gap-2.5 text-xs font-bold text-navy cursor-pointer">
@@ -1189,7 +1189,7 @@ export function ApplicationReviewPanel({
                         onChange={(e) => setReuploadLicense(e.target.checked)}
                         className="rounded border-border-custom text-blue focus:ring-blue h-4 w-4"
                       />
-                      <span>Driving License Photo</span>
+                      <span>License Front</span>
                     </label>
 
                     <label className="flex items-center gap-2.5 text-xs font-bold text-navy cursor-pointer">
@@ -1209,7 +1209,7 @@ export function ApplicationReviewPanel({
                   <textarea
                     value={reuploadNotes}
                     onChange={(e) => setReuploadNotes(e.target.value)}
-                    placeholder="Describe what was wrong (e.g., Passport photo is cropped, please upload a clear full-page photo)..."
+                    placeholder="Describe what was wrong (e.g., License Back photo is blurry, please upload a clear photo)..."
                     className="w-full border border-border-custom rounded-xl p-3 text-xs outline-none focus:border-blue h-24"
                   />
                 </div>

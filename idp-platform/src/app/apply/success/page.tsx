@@ -114,11 +114,11 @@ function SuccessContent() {
               <div className="space-y-6">
                 <div className="grid md:grid-cols-3 gap-4 text-left">
                   <DocumentUploader
-                    label="Passport Photo *"
-                    fieldName="passport"
+                    label="Profile Photo *"
+                    fieldName="profile"
                     applicationId={applicationId}
-                    folder="passports"
-                    onUploadComplete={(_, key) => setPassportKey(key)}
+                    folder="profiles"
+                    onUploadComplete={(_, key) => setProfileKey(key)}
                   />
                   <DocumentUploader
                     label="Driving License (Front) *"
@@ -128,11 +128,11 @@ function SuccessContent() {
                     onUploadComplete={(_, key) => setLicenseKey(key)}
                   />
                   <DocumentUploader
-                    label="Profile Photo (Selfie) *"
-                    fieldName="profile"
+                    label="Driving License (Back) *"
+                    fieldName="passport"
                     applicationId={applicationId}
-                    folder="profiles"
-                    onUploadComplete={(_, key) => setProfileKey(key)}
+                    folder="passports"
+                    onUploadComplete={(_, key) => setPassportKey(key)}
                   />
                 </div>
 

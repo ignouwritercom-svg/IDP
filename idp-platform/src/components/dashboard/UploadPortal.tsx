@@ -82,25 +82,25 @@ export function UploadPortal({ applications }: { applications: Application[] }) 
             </div>
 
             <DocumentUploader
-              label="Passport Photo"
-              fieldName="passport"
+              label="Profile Photo"
+              fieldName="profile"
               applicationId={app.id}
-              folder="passports"
-              onUploadComplete={(_, key) => setUpload(app.id, "passportKey", key)}
+              folder="profiles"
+              onUploadComplete={(_, key) => setUpload(app.id, "profileKey", key)}
             />
             <DocumentUploader
-              label="Driving License Photo"
+              label="Driving License (Front)"
               fieldName="license"
               applicationId={app.id}
               folder="licenses"
               onUploadComplete={(_, key) => setUpload(app.id, "licenseKey", key)}
             />
             <DocumentUploader
-              label="Profile Photo"
-              fieldName="profile"
+              label="Driving License (Back)"
+              fieldName="passport"
               applicationId={app.id}
-              folder="profiles"
-              onUploadComplete={(_, key) => setUpload(app.id, "profileKey", key)}
+              folder="passports"
+              onUploadComplete={(_, key) => setUpload(app.id, "passportKey", key)}
             />
 
             <button
