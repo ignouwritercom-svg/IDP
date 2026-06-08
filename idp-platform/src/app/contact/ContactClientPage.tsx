@@ -812,7 +812,7 @@ export function ContactClientPage() {
                   {getCmsText("site_edit:contact:call_phone", "+66 93 453 1077")}
                 </a>
               </p>
-              <small>{getCmsText("site_edit:contact:call_hours", "Mon–Sun · 9 AM – 9 PM ICT (Thailand Time)")}</small>
+              <small>{getCmsText("site_edit:contact:call_hours", "Mon–Sun · 9 AM – 9 PM ICT")}</small>
             </div>
             <div className="qcard">
               <div className="qcard-icon">✉️</div>
@@ -914,7 +914,7 @@ export function ContactClientPage() {
                     name="countryOfLicense"
                     value={formData.countryOfLicense}
                     onChange={handleInputChange}
-                    placeholder="e.g. India"
+                    placeholder="e.g. United Kingdom"
                     required
                   />
                 </div>
@@ -1022,7 +1022,7 @@ export function ContactClientPage() {
                   </span>
                 </div>
                 <p style={{ fontSize: "11.5px", color: "var(--text-muted)", marginTop: "12px" }}>
-                  All times in ICT — Thailand Time
+                  All times in ICT
                 </p>
               </div>
 

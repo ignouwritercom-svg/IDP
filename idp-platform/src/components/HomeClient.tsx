@@ -544,8 +544,12 @@ export function HomeClient() {
                 href={`/idp/${c.slug}`}
                 className="bg-white border border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-blue/50 hover:shadow-md transition-all cursor-pointer group"
               >
-                <div className="w-12 h-12 bg-blue/5 rounded-full flex items-center justify-center text-2xl transition-transform group-hover:scale-110 duration-200">
-                  {c.flag}
+                <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center transition-transform group-hover:scale-110 duration-200 border border-slate-200/60 shadow-sm bg-white shrink-0">
+                  <img
+                    src={`https://flagcdn.com/w80/${c.code.toLowerCase()}.png`}
+                    alt={`${c.name} flag`}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <h4 className="font-sora text-sm font-black text-navy leading-tight group-hover:text-blue transition-all">{c.name}</h4>
               </Link>

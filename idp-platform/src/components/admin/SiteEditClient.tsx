@@ -42,7 +42,7 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
     "site_edit:contact:hero_subtitle": initialSettings["site_edit:contact:hero_subtitle"] || "Questions about your IDP, application status, or documentation? Our team responds within 2 hours, every day of the week.",
     "site_edit:contact:call_title": initialSettings["site_edit:contact:call_title"] || "Call Us",
     "site_edit:contact:call_phone": initialSettings["site_edit:contact:call_phone"] || "+66 93 453 1077",
-    "site_edit:contact:call_hours": initialSettings["site_edit:contact:call_hours"] || "Mon–Sun · 9 AM – 9 PM ICT (Thailand Time)",
+    "site_edit:contact:call_hours": initialSettings["site_edit:contact:call_hours"] || "Mon–Sun · 9 AM – 9 PM ICT",
     "site_edit:contact:email_title": initialSettings["site_edit:contact:email_title"] || "Email Us",
     "site_edit:contact:email_address": initialSettings["site_edit:contact:email_address"] || "info@drivinginternationalassociation.com",
     "site_edit:contact:email_desc": initialSettings["site_edit:contact:email_desc"] || "Response within 2 business hours",

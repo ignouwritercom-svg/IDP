@@ -157,16 +157,6 @@ export default function PricingPage() {
           ))}
         </div>
 
-        {/* Guarantee Banner */}
-        <div className="mt-10 bg-green-50 border border-green-200 rounded-2xl p-6 flex items-center gap-4 text-center md:text-left flex-col md:flex-row">
-          <div className="text-4xl shrink-0">🛡️</div>
-          <div>
-            <h3 className="font-sora font-black text-green-800 text-lg">100% Money-Back Guarantee</h3>
-            <p className="text-green-700 text-sm mt-1">
-              If your IDP is not accepted anywhere in the world for any reason, we refund you in full. No questions asked. We are that confident.
-            </p>
-          </div>
-        </div>
 
         {/* FAQ */}
         <div className="mt-16">
