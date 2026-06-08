@@ -221,13 +221,16 @@ export default function AboutPage() {
               <p className="text-slate-600 text-xs md:text-sm">
                 If your IDP is not accepted anywhere in the world, we offer a 100% full refund — no questions asked.
               </p>
+              <p className="text-slate-400 text-[10px] md:text-xs">
+                For more information, please see our <Link href="/legal-disclaimer" className="text-blue hover:underline font-semibold">legal section</Link>.
+              </p>
             </div>
-            <Link
-              href="/apply"
-              className="bg-navy hover:bg-slate-900 text-white font-bold text-xs py-3 px-6 rounded-xl shrink-0 transition-all"
+            <button
+              disabled
+              className="bg-navy/50 text-white/80 font-bold text-xs py-3 px-6 rounded-xl shrink-0 cursor-default select-none pointer-events-none"
             >
               Get Protected Now
-            </Link>
+            </button>
           </div>
         </div>
       </section>

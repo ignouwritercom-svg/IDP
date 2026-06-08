@@ -236,7 +236,7 @@ async function main() {
 }
 
 async function seedDestinationPages() {
-  const filePath = path.join(process.cwd(), 'reference', 'content', 'DIA_Region1_SoutheastAsia_Compliant.xlsx');
+  const filePath = path.join(process.cwd(), 'reference', 'content', 'DIA Master AllPages 575.xlsx');
   
   let workbook: XLSX.WorkBook;
   try {
@@ -250,11 +250,10 @@ async function seedDestinationPages() {
   const sheet = workbook.Sheets[sheetName];
   const rows = XLSX.utils.sheet_to_json(sheet) as Record<string, string>[];
 
-  // Only process rows with a valid URL slug and Compliant status
+  // Process all rows with a valid URL slug starting with '/'
   const validRows = rows.filter(row =>
     row['Page URL Slug'] &&
-    String(row['Page URL Slug']).startsWith('/') &&
-    String(row['Status'] ?? '').includes('Compliant')
+    String(row['Page URL Slug']).startsWith('/')
   );
 
   console.log(`Seeding ${validRows.length} destination pages...`);

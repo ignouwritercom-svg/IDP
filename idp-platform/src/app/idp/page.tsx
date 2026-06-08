@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { IDPListClient } from '@/components/IDPListClient';
 
 export const revalidate = 86400;
 
@@ -31,11 +32,6 @@ interface DestPage {
   pageType: string;
 }
 
-/** Route URL for a destination page: /idp/{slug} */
-function idpHref(slug: string) {
-  return `/idp/${slug}`;
-}
-
 export default async function IDPListingPage() {
   let pages: DestPage[] = [];
   try {
@@ -52,15 +48,6 @@ export default async function IDPListingPage() {
       },
     });
   } catch { /* DB not ready at build */ }
-
-  // Group by country
-  const grouped = pages.reduce<Record<string, DestPage[]>>((acc, page) => {
-    if (!acc[page.country]) acc[page.country] = [];
-    acc[page.country].push(page);
-    return acc;
-  }, {});
-
-  const countries = Object.keys(grouped).sort();
 
   return (
     <>
@@ -103,54 +90,8 @@ export default async function IDPListingPage() {
           </div>
         </div>
 
-        {/* Country Sections */}
-        <div className="idp-list-content">
-          {countries.map((country) => {
-            const countryPages = grouped[country];
-            const hubPage = countryPages.find((p) => p.pageType === 'HUB');
-            const cityPages = countryPages.filter((p) => p.pageType === 'CITY');
-
-            return (
-              <section key={country} className="idp-country-section">
-                <div className="idp-country-section__inner">
-                  <h2 className="idp-country-section__title">{country}</h2>
-
-                  {/* Hub Page Card */}
-                  {hubPage && (
-                    <Link href={idpHref(hubPage.slug)} className="idp-hub-card" id={`hub-${hubPage.slug}`}>
-                      <div className="idp-hub-card__left">
-                        <span className="idp-hub-card__badge">🏛️ Country Guide</span>
-                        <h3 className="idp-hub-card__name">{hubPage.cityName.replace(/\s*[Hh]ub\s*$/, "")}</h3>
-                        <p className="idp-hub-card__desc">{hubPage.metaDescription}</p>
-                      </div>
-                      <span className="idp-hub-card__link">View Full Guide →</span>
-                    </Link>
-                  )}
-
-                  {/* City Page Grid */}
-                  {cityPages.length > 0 && (
-                    <div className="idp-city-grid">
-                      {cityPages.map((city) => (
-                        <Link key={city.slug} href={idpHref(city.slug)} className="idp-city-card" id={`city-${city.slug}`}>
-                          <span className="idp-city-card__type">🏙️ City Guide</span>
-                          <h3 className="idp-city-card__name">{city.cityName}</h3>
-                          <p className="idp-city-card__desc">{city.metaDescription}</p>
-                          <span className="idp-city-card__link">View Guide →</span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </section>
-            );
-          })}
-
-          {pages.length === 0 && (
-            <div style={{ textAlign: 'center', padding: '80px 24px', color: '#64748b', fontFamily: 'var(--font-dmsans)' }}>
-              Destination guides loading...
-            </div>
-          )}
-        </div>
+        {/* Country Sections with Interactive Search */}
+        <IDPListClient initialPages={pages} />
 
         {/* Bottom CTA */}
         <section className="idp-list-cta">

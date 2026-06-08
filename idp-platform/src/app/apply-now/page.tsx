@@ -134,14 +134,14 @@ export default function ApplyNowPage() {
   ];
 
   const destinations = [
-    { name: "Thailand", code: "TH" },
-    { name: "UAE / Dubai", code: "AE" },
-    { name: "United States", code: "US" },
-    { name: "United Kingdom", code: "GB" },
-    { name: "Spain", code: "ES" },
-    { name: "Bali (Indonesia)", code: "ID" },
-    { name: "Japan", code: "JP" },
-    { name: "Malaysia", code: "MY" }
+    { code: "TH", name: "Thailand", slug: "idp-thailand", flag: "🇹🇭" },
+    { code: "ID", name: "Indonesia", slug: "idp-indonesia", flag: "🇮🇩" },
+    { code: "MY", name: "Malaysia", slug: "idp-malaysia", flag: "🇲🇾" },
+    { code: "SG", name: "Singapore", slug: "idp-singapore", flag: "🇸🇬" },
+    { code: "VN", name: "Vietnam", slug: "idp-vietnam", flag: "🇻🇳" },
+    { code: "PH", name: "Philippines", slug: "idp-philippines", flag: "🇵🇭" },
+    { code: "KH", name: "Cambodia", slug: "idp-cambodia", flag: "🇰🇭" },
+    { code: "BN", name: "Brunei", slug: "idp-brunei", flag: "🇧🇳" }
   ];
 
   return (
@@ -561,15 +561,21 @@ export default function ApplyNowPage() {
           {destinations.map((d, idx) => (
             <Link
               key={idx}
-              href={`/idp`}
-              className="bg-white border border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-blue/40 hover:-translate-y-0.5 transition-all cursor-pointer"
+              href={`/idp/${d.slug}`}
+              className="bg-white border border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-blue/50 hover:shadow-md transition-all cursor-pointer group"
             >
-              <div className="w-10 h-10 bg-blue/8 text-blue font-bold rounded-full flex items-center justify-center text-sm font-sora">
-                {d.code}
+              <div className="w-12 h-12 bg-blue/5 rounded-full flex items-center justify-center text-2xl transition-transform group-hover:scale-110 duration-200">
+                {d.flag}
               </div>
-              <h4 className="font-sora text-sm font-black text-navy leading-tight">{d.name}</h4>
+              <h4 className="font-sora text-sm font-black text-navy leading-tight group-hover:text-blue transition-all">{d.name}</h4>
             </Link>
           ))}
+        </div>
+
+        <div className="text-center pt-10">
+          <Link href="/idp" className="text-blue font-extrabold text-sm hover:underline inline-flex items-center gap-1">
+            View All 189+ Countries <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 

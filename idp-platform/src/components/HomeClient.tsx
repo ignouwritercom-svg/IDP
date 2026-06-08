@@ -530,22 +530,22 @@ export function HomeClient() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
             {[
-              { code: "TH", name: "Thailand", slug: "idp-thailand" },
-              { code: "ID", name: "Indonesia", slug: "idp-indonesia" },
-              { code: "MY", name: "Malaysia", slug: "idp-malaysia" },
-              { code: "SG", name: "Singapore", slug: "idp-singapore" },
-              { code: "VN", name: "Vietnam", slug: "idp-vietnam" },
-              { code: "PH", name: "Philippines", slug: "idp-philippines" },
-              { code: "KH", name: "Cambodia", slug: "idp-cambodia" },
-              { code: "BN", name: "Brunei", slug: "idp-brunei" }
+              { code: "TH", name: "Thailand", slug: "idp-thailand", flag: "🇹🇭" },
+              { code: "ID", name: "Indonesia", slug: "idp-indonesia", flag: "🇮🇩" },
+              { code: "MY", name: "Malaysia", slug: "idp-malaysia", flag: "🇲🇾" },
+              { code: "SG", name: "Singapore", slug: "idp-singapore", flag: "🇸🇬" },
+              { code: "VN", name: "Vietnam", slug: "idp-vietnam", flag: "🇻🇳" },
+              { code: "PH", name: "Philippines", slug: "idp-philippines", flag: "🇵🇭" },
+              { code: "KH", name: "Cambodia", slug: "idp-cambodia", flag: "🇰🇭" },
+              { code: "BN", name: "Brunei", slug: "idp-brunei", flag: "🇧🇳" }
             ].map((c, idx) => (
               <Link
                 key={idx}
                 href={`/idp/${c.slug}`}
                 className="bg-white border border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-blue/50 hover:shadow-md transition-all cursor-pointer group"
               >
-                <div className="w-10 h-10 bg-blue/10 text-blue font-bold rounded-full flex items-center justify-center text-sm font-sora group-hover:bg-blue group-hover:text-white transition-all">
-                  {c.code}
+                <div className="w-12 h-12 bg-blue/5 rounded-full flex items-center justify-center text-2xl transition-transform group-hover:scale-110 duration-200">
+                  {c.flag}
                 </div>
                 <h4 className="font-sora text-sm font-black text-navy leading-tight group-hover:text-blue transition-all">{c.name}</h4>
               </Link>
