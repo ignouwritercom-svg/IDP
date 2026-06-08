@@ -4,8 +4,16 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
-import { ClerkUserButton } from "@/components/ClerkUserButton";
-import { useAuth, useUser } from "@/lib/clerk";
+import dynamic from "next/dynamic";
+
+const DesktopAuth = dynamic(() => import("./header/AuthenticatedActions").then(m => m.DesktopAuth), {
+  ssr: false,
+});
+
+const MobileAuth = dynamic(() => import("./header/AuthenticatedActions").then(m => m.MobileAuth), {
+  ssr: false,
+});
+
 import {
   X,
   ArrowRight,
@@ -61,17 +69,15 @@ const CURRENCIES = [
   { code: "CNY", name: "Chinese Yuan", symbol: "¥" },
 ];
 
-interface HeaderClientProps {
-  userId?: string | null;
-}
+export function HeaderClient() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
-  const { userId: authUserId } = useAuth();
-  const { user } = useUser();
-  const userId = propUserId || authUserId;
-  const userEmail = user?.primaryEmailAddress?.emailAddress;
-  const isAdmin = userEmail === "diaofficial101@gmail.com";
-  const dashboardHref = isAdmin ? "/admin" : "/dashboard";
+  useEffect(() => {
+    const isDev = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+    const hasSession = document.cookie.includes("__session") || isDev;
+    setIsLoggedIn(hasSession);
+  }, []);
+
   const pathname = usePathname();
   const router = useRouter();
   const { language, currency, setGeo } = useGeoStore();
@@ -393,6 +399,7 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
                 src="/images/dia-logo.png"
                 alt="Driving International Association Logo"
                 fill
+                sizes="56px"
                 priority
                 className="object-cover"
               />
@@ -424,17 +431,8 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
           {/* Right Action buttons */}
           <div className="flex items-center gap-4">
             {/* Authenticated Dashboard/User buttons or Sign In */}
-            {userId ? (
-              <div className="hidden md:flex items-center gap-3">
-                <Link
-                  href={dashboardHref}
-                  className="flex items-center gap-1.5 text-xs font-bold text-white/90 hover:text-white bg-white/10 hover:bg-white/20 transition-all rounded-lg px-3.5 py-2 border border-white/10"
-                >
-                  <LayoutDashboard className="w-3.5 h-3.5" />
-                  {isAdmin ? "Admin Panel" : "Dashboard"}
-                </Link>
-                <ClerkUserButton />
-              </div>
+            {isLoggedIn ? (
+              <DesktopAuth />
             ) : (
               <Link
                 href="/sign-in"
@@ -513,20 +511,8 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
             </button>
 
             <div className="mt-auto border-t border-white/10 pt-8 flex flex-col gap-4">
-              {userId ? (
-                <div className="flex items-center justify-between bg-white/5 rounded-xl p-4">
-                  <div className="flex items-center gap-3">
-                    <ClerkUserButton />
-                    <span className="text-white font-bold text-sm">My Account</span>
-                  </div>
-                  <Link
-                    href={dashboardHref}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-xs font-bold text-white bg-blue rounded-lg px-3 py-2"
-                  >
-                    {isAdmin ? "Admin Dashboard" : "Dashboard"}
-                  </Link>
-                </div>
+              {isLoggedIn ? (
+                <MobileAuth onCloseMobile={() => setMobileMenuOpen(false)} />
               ) : (
                 <div className="flex gap-4">
                   <Link

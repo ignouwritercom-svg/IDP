@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { DM_Sans, Sora, Geist_Mono } from "next/font/google";
-import { ClerkProvider } from "@/lib/clerk";
 import { GeoProvider } from "@/components/GeoProvider";
 import { OrganizationJsonLd } from "@/components/JsonLd";
 import "./globals.css";
@@ -81,21 +80,19 @@ export default async function RootLayout({
   const initialCmsData = await getCMSData();
 
   return (
-    <ClerkProvider>
-      <html
-        lang="en"
-        className={`${dmSans.variable} ${sora.variable} ${geistMono.variable} h-full antialiased`}
-      >
-        <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
-          <OrganizationJsonLd />
-          <CMSProvider initialData={initialCmsData}>
-            <GeoProvider>
-              {children}
-              <LanguageTranslator />
-            </GeoProvider>
-          </CMSProvider>
-        </body>
-      </html>
-    </ClerkProvider>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${sora.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
+        <OrganizationJsonLd />
+        <CMSProvider initialData={initialCmsData}>
+          <GeoProvider>
+            {children}
+            <LanguageTranslator />
+          </GeoProvider>
+        </CMSProvider>
+      </body>
+    </html>
   );
 }
