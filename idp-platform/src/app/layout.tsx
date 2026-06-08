@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, DM_Sans, Sora, Geist_Mono } from "next/font/google";
+import { DM_Sans, Sora, Geist_Mono } from "next/font/google";
 import { ClerkProvider } from "@/lib/clerk";
 import { GeoProvider } from "@/components/GeoProvider";
 import { OrganizationJsonLd } from "@/components/JsonLd";
@@ -7,7 +7,6 @@ import "./globals.css";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const dmSans = DM_Sans({ variable: "--font-dmsans", subsets: ["latin"], display: "swap" });
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
@@ -52,19 +51,44 @@ export const metadata: Metadata = {
 
 import { LanguageTranslator } from "@/components/LanguageTranslator";
 import { CMSProvider } from "@/components/CMSProvider";
+import { prisma } from "@/lib/prisma";
 
-export default function RootLayout({
+async function getCMSData() {
+  try {
+    const settings = await prisma.setting.findMany({
+      where: {
+        key: {
+          startsWith: "site_edit:",
+        },
+      },
+    });
+
+    const cmsData: Record<string, string> = {};
+    settings.forEach((s) => {
+      cmsData[s.key] = s.value;
+    });
+
+    return cmsData;
+  } catch (e) {
+    console.error("Failed to fetch CMS settings on server:", e);
+    return {};
+  }
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const initialCmsData = await getCMSData();
+
   return (
     <ClerkProvider>
       <html
         lang="en"
-        className={`${inter.variable} ${dmSans.variable} ${sora.variable} ${geistMono.variable} h-full antialiased`}
+        className={`${dmSans.variable} ${sora.variable} ${geistMono.variable} h-full antialiased`}
       >
         <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
           <OrganizationJsonLd />
-          <CMSProvider>
+          <CMSProvider initialData={initialCmsData}>
             <GeoProvider>
               {children}
               <LanguageTranslator />

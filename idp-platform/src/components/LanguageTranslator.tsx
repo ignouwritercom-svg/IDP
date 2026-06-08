@@ -97,9 +97,10 @@ export function LanguageTranslator() {
     }
   }, []);
 
-  /* Inject GT script once */
+  /* Inject GT script once, only if non-English language is selected */
   useEffect(() => {
     if (!hydrated || gtReady.current) return;
+    if (language === "en") return;
     gtReady.current = true;
     (window as any).googleTranslateElementInit = () => {
       new (window as any).google.translate.TranslateElement(
@@ -113,7 +114,7 @@ export function LanguageTranslator() {
       s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
       document.body.appendChild(s);
     }
-  }, [hydrated]);
+  }, [hydrated, language]);
 
   /* Language change handler */
   useEffect(() => {

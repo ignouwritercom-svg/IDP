@@ -20,7 +20,7 @@ import {
   LayoutDashboard,
   Globe
 } from "lucide-react";
-import { Html5Qrcode } from "html5-qrcode";
+import type { Html5Qrcode } from "html5-qrcode";
 import { useGeoStore } from "@/store/geoStore";
 import { useTranslation } from "@/hooks/useTranslation";
 import { getCurrencySymbol } from "@/lib/currency";
@@ -250,7 +250,8 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
 
       try {
         setCameraError(null);
-        const html5Qrcode = new Html5Qrcode(elementId);
+        const { Html5Qrcode: Html5QrcodeClass } = await import("html5-qrcode");
+        const html5Qrcode = new Html5QrcodeClass(elementId);
         html5QrcodeRef.current = html5Qrcode;
 
         await html5Qrcode.start(
@@ -324,7 +325,8 @@ export function HeaderClient({ userId: propUserId }: HeaderClientProps) {
     setScanResult(null);
 
     try {
-      const html5Qrcode = new Html5Qrcode("dia-qr-file-detector");
+      const { Html5Qrcode: Html5QrcodeClass } = await import("html5-qrcode");
+      const html5Qrcode = new Html5QrcodeClass("dia-qr-file-detector");
       const decodedText = await html5Qrcode.scanFile(file, true);
       playSuccessSound();
       validateIDP(decodedText);

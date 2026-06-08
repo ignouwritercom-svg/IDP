@@ -11,9 +11,15 @@ interface CMSContextType {
 
 const CMSContext = createContext<CMSContextType | undefined>(undefined);
 
-export function CMSProvider({ children }: { children: React.ReactNode }) {
-  const [cmsData, setCmsData] = useState<Record<string, string>>({});
-  const [loading, setLoading] = useState(true);
+export function CMSProvider({
+  children,
+  initialData = {},
+}: {
+  children: React.ReactNode;
+  initialData?: Record<string, string>;
+}) {
+  const [cmsData, setCmsData] = useState<Record<string, string>>(initialData);
+  const [loading, setLoading] = useState(Object.keys(initialData).length === 0);
 
   const fetchCmsData = async () => {
     try {
@@ -31,8 +37,10 @@ export function CMSProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    fetchCmsData();
-  }, []);
+    if (Object.keys(initialData).length === 0) {
+      fetchCmsData();
+    }
+  }, [initialData]);
 
   const getCmsText = (key: string, defaultValue: string): string => {
     return cmsData[key] || defaultValue;
