@@ -429,7 +429,7 @@ export function HeaderClient() {
           </nav>
 
           {/* Right Action buttons */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             {/* Authenticated Dashboard/User buttons or Sign In */}
             {isLoggedIn ? (
               <DesktopAuth />
@@ -445,19 +445,20 @@ export function HeaderClient() {
             {/* Preference Setting Trigger Button */}
             <button
               onClick={() => setPreferenceOpen(true)}
-              className="relative flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-[12px] px-3.5 py-2 text-white transition-all cursor-pointer notranslate group"
+              className="relative flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-[12px] px-2.5 py-2 sm:px-3.5 text-white transition-all cursor-pointer notranslate group"
             >
               <Globe className="w-3.5 h-3.5 text-white/85 shrink-0" />
-              <span className="font-black text-xs uppercase">{language} / {currency || "USD"}</span>
+              <span className="font-black text-[10px] sm:text-xs uppercase">{language} / {currency || "USD"}</span>
             </button>
 
             {/* Outlined Verify IDP CTA Button */}
             <button
               onClick={() => setScannerOpen(true)}
-              className="border border-white/80 rounded-[12px] px-5 py-2.5 text-white text-xs md:text-sm font-black flex items-center hover:bg-white/10 hover:border-white transition-all duration-250 cursor-pointer shadow-sm tracking-wide"
+              className="border border-white/80 rounded-[12px] px-2.5 py-2 sm:px-5 sm:py-2.5 text-white text-xs md:text-sm font-black flex items-center hover:bg-white/10 hover:border-white transition-all duration-250 cursor-pointer shadow-sm tracking-wide"
             >
-              Verify IDP
-              <ArrowRight className="w-4 h-4 ml-2.5 transition-transform group-hover:translate-x-1" />
+              <QrCode className="w-3.5 h-3.5 mr-1 sm:hidden" />
+              <span>Verify<span className="hidden sm:inline"> IDP</span></span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1.5 sm:ml-2.5 transition-transform group-hover:translate-x-1 hidden sm:inline" />
             </button>
 
             {/* Mobile Menu Button */}

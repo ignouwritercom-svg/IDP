@@ -61,9 +61,17 @@ export function PartnerModal({ isOpen, onClose }: PartnerModalProps) {
       />
 
       {/* Modal Content */}
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl transition-all border border-slate-100 flex flex-col md:flex-row max-h-[90vh]">
+      <div className="relative w-full max-w-2xl overflow-y-auto md:overflow-hidden rounded-3xl bg-white shadow-2xl transition-all border border-slate-100 flex flex-col md:flex-row max-h-[90vh]">
+        {/* Close Button */}
+        <button 
+          onClick={onClose} 
+          className="absolute top-4 right-4 p-1.5 rounded-full bg-slate-950/40 hover:bg-slate-950/60 text-white md:bg-slate-100 md:hover:bg-slate-200 md:text-slate-500 md:hover:text-slate-700 transition-colors z-20"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
         {/* Left Side: Benefits (Navy Gradient) */}
-        <div className="bg-[#001A66] p-8 text-white md:w-1/2 flex flex-col justify-between relative overflow-hidden">
+        <div className="bg-[#001A66] p-8 text-white md:w-1/2 flex flex-col justify-between relative overflow-hidden shrink-0">
           <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl pointer-events-none" />
           
           <div className="relative z-10 space-y-6">
@@ -118,13 +126,7 @@ export function PartnerModal({ isOpen, onClose }: PartnerModalProps) {
         </div>
 
         {/* Right Side: Form (White Background) */}
-        <div className="p-8 md:w-1/2 flex flex-col justify-between overflow-y-auto">
-          <button 
-            onClick={onClose} 
-            className="absolute top-4 right-4 p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 transition-colors z-10"
-          >
-            <X className="w-4 h-4" />
-          </button>
+        <div className="p-8 md:w-1/2 flex flex-col justify-between md:overflow-y-auto shrink-0 relative">
 
           {status === "success" ? (
             <div className="my-auto text-center space-y-4 py-8">

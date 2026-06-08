@@ -50,7 +50,7 @@ export default function ApplyNowPage() {
   }, []);
 
   // Interactive selection state
-  const [selectedValidity, setSelectedValidity] = useState<1 | 2 | 3>(3); // 3 Years default (Best value)
+  const [selectedValidity, setSelectedValidity] = useState<1 | 2 | 3>(1); // 1 Year default
 
   const handleSelectPlan = (productType: "DIGITAL" | "NFC_KIT") => {
     const basePrice = prices[productType][selectedValidity];

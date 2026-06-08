@@ -108,39 +108,39 @@ type PersonalForm = z.infer<typeof personalSchema>;
 // ── STEP INDICATOR ─────────────────────────────────────────────────────────
 function StepIndicator({ current }: { current: number }) {
   return (
-    <div className="flex items-center justify-center gap-4 mb-8">
+    <div className="flex items-center justify-center gap-1.5 sm:gap-4 mb-8">
       {/* Step 1 */}
-      <div className="flex items-center gap-2">
-        <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+      <div className="flex items-center gap-1 sm:gap-2">
+        <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-[10px] sm:text-xs transition-all ${
           current > 0 ? "bg-[#22c55e] text-white" : current === 0 ? "bg-blue text-white ring-4 ring-blue/20" : "bg-slate-200 text-slate-500"
         }`}>
           {current > 0 ? "✓" : "1"}
         </div>
-        <span className={`text-xs font-black ${current === 0 ? "text-navy" : "text-slate-400"}`}>Start</span>
+        <span className={`text-[10px] sm:text-xs font-black ${current === 0 ? "text-navy" : "text-slate-400"}`}>Start</span>
       </div>
 
-      <div className={`w-12 h-0.5 transition-all ${current > 0 ? "bg-[#22c55e]" : "bg-slate-200"}`} />
+      <div className={`w-4 sm:w-12 h-0.5 transition-all ${current > 0 ? "bg-[#22c55e]" : "bg-slate-200"}`} />
 
       {/* Step 2 */}
-      <div className="flex items-center gap-2">
-        <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+      <div className="flex items-center gap-1 sm:gap-2">
+        <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-[10px] sm:text-xs transition-all ${
           current > 1 ? "bg-[#22c55e] text-white" : current === 1 ? "bg-blue text-white ring-4 ring-blue/20" : "bg-slate-200 text-slate-500"
         }`}>
           {current > 1 ? "✓" : "2"}
         </div>
-        <span className={`text-xs font-black ${current === 1 ? "text-navy" : "text-slate-400"}`}>Driver Info</span>
+        <span className={`text-[10px] sm:text-xs font-black ${current === 1 ? "text-navy" : "text-slate-400"}`}>Driver Info</span>
       </div>
 
-      <div className={`w-12 h-0.5 transition-all ${current > 1 ? "bg-[#22c55e]" : "bg-slate-200"}`} />
+      <div className={`w-4 sm:w-12 h-0.5 transition-all ${current > 1 ? "bg-[#22c55e]" : "bg-slate-200"}`} />
 
       {/* Step 3 */}
-      <div className="flex items-center gap-2">
-        <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+      <div className="flex items-center gap-1 sm:gap-2">
+        <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-[10px] sm:text-xs transition-all ${
           current === 2 ? "bg-blue text-white ring-4 ring-blue/20" : "bg-slate-200 text-slate-500"
         }`}>
           3
         </div>
-        <span className={`text-xs font-black ${current === 2 ? "text-navy" : "text-slate-400"}`}>Payment</span>
+        <span className={`text-[10px] sm:text-xs font-black ${current === 2 ? "text-navy" : "text-slate-400"}`}>Payment</span>
       </div>
     </div>
   );
@@ -554,11 +554,11 @@ function Step1({
         </div>
 
         {/* Security badges */}
-        <div className="flex items-center justify-center gap-2.5 text-[9px] font-bold text-muted">
-          <span className="bg-slate-150 px-2 py-1 rounded">🔒 SSL Secure</span>
-          <span className="bg-slate-150 px-2 py-1 rounded">🛡️ GDPR</span>
-          <span className="bg-slate-150 px-2 py-1 rounded">💳 PCI DSS</span>
-          <span className="bg-slate-150 px-2 py-1 rounded">⭐ 50K+ Drivers</span>
+        <div className="flex flex-wrap items-center justify-center gap-2 text-[9px] font-bold text-muted">
+          <span className="bg-slate-150 px-2 py-1 rounded shrink-0">🔒 SSL Secure</span>
+          <span className="bg-slate-150 px-2 py-1 rounded shrink-0">🛡️ GDPR</span>
+          <span className="bg-slate-150 px-2 py-1 rounded shrink-0">💳 PCI DSS</span>
+          <span className="bg-slate-150 px-2 py-1 rounded shrink-0">⭐ 50K+ Drivers</span>
         </div>
       </div>
     </div>
@@ -1294,8 +1294,8 @@ export function ApplicationForm({
   
   // Country & Form selections
   const [countries, setCountries] = useState<any[]>([]);
-  const [issuingCountry, setIssuingCountry] = useState("India");
-  const [destinationCountry, setDestinationCountry] = useState("Belize");
+  const [issuingCountry, setIssuingCountry] = useState("");
+  const [destinationCountry, setDestinationCountry] = useState("");
   const [personalData, setPersonalData] = useState<PersonalForm | null>(null);
   
   const [isLoaded, setIsLoaded] = useState(false);
@@ -1336,16 +1336,37 @@ export function ApplicationForm({
           setCountries(data);
           
           // Set initial defaults from list if available
-          const defaultIssuing = data.find(c => c.name === "India") || data[0];
-          const defaultDest = data.find(c => c.name === "Belize") || data[1] || data[0];
-          if (defaultIssuing) setIssuingCountry(defaultIssuing.name);
-          if (defaultDest) setDestinationCountry(defaultDest.name);
+          setIssuingCountry((prev) => {
+            if (prev) return prev; // Keep loaded draft value
+            const detectedName = useGeoStore.getState().countryName || "India";
+            const matched = data.find(c => c.name.toLowerCase() === detectedName.toLowerCase());
+            return matched ? matched.name : (data.find(c => c.name === "India")?.name || data[0].name);
+          });
+          setDestinationCountry((prev) => {
+            if (prev) return prev;
+            const matched = data.find(c => c.name === "Belize");
+            return matched ? matched.name : (data[1]?.name || data[0].name);
+          });
         } else {
           setCountries(FALLBACK_COUNTRIES);
+          setIssuingCountry((prev) => {
+            if (prev) return prev;
+            const detectedName = useGeoStore.getState().countryName || "India";
+            const matched = FALLBACK_COUNTRIES.find(c => c.name.toLowerCase() === detectedName.toLowerCase());
+            return matched ? matched.name : "India";
+          });
+          setDestinationCountry((prev) => prev || "Belize");
         }
       })
       .catch(() => {
         setCountries(FALLBACK_COUNTRIES);
+        setIssuingCountry((prev) => {
+          if (prev) return prev;
+          const detectedName = useGeoStore.getState().countryName || "India";
+          const matched = FALLBACK_COUNTRIES.find(c => c.name.toLowerCase() === detectedName.toLowerCase());
+          return matched ? matched.name : "India";
+        });
+        setDestinationCountry((prev) => prev || "Belize");
       });
   }, []);
 
