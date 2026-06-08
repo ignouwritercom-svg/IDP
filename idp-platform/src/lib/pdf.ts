@@ -107,8 +107,8 @@ export async function generateIDPCard(
     front.drawText(addrLines[1], { x: 550, y: 278, size: 18, font: regular, color: black });
   }
 
-  // COUNTRY OF BIRTH
-  front.drawText(application.country.toUpperCase(), {
+  // COUNTRY OF BIRTH (actual birth country)
+  front.drawText((application.countryOfBirth || application.country).toUpperCase(), {
     x: 550, y: 220, size: 21, font: bold, color: black,
   });
 
@@ -149,8 +149,7 @@ export async function generateIDPCard(
     x: 640, y: 419, size: 20, font: bold, color: black,
   });
 
-  // Country of birth centered below the IDP number/label block
-  // Center point of the right-side text block is approximately x=670.
+  // License-issuing country centered below the IDP number
   const countryText = application.country.toUpperCase();
   const countryWidth = bold.widthOfTextAtSize(countryText, 20);
   const countryX = 670 - countryWidth / 2;
@@ -234,10 +233,10 @@ export async function generateIDPBooklet(
   // ── PAGE 4 · PARTICULAR CONCERNING THE DRIVER (English) ─────────────────────
   const p4 = pages[3];
 
-  drawVal(p4, toTitleCase(application.fullName),         755);
-  drawVal(p4, toTitleCase(application.parentName || ''), 731);
-  drawVal(p4, application.country.toUpperCase(),         706);
-  drawVal(p4, formatDate(application.dob),               682);
+  drawVal(p4, toTitleCase(application.fullName),                                      755);
+  drawVal(p4, toTitleCase(application.parentName || ''),                              731);
+  drawVal(p4, (application.countryOfBirth || application.country).toUpperCase(),      706);
+  drawVal(p4, formatDate(application.dob),                                            682);
 
   // Address wraps at a narrower width (200 pt) to avoid overlapping the pre-printed index numbers at the end of the line
   const addrEn = wrapText(application.address || '', 200, bold, 11);
@@ -298,10 +297,10 @@ export async function generateIDPBooklet(
   // ── PAGE 6 · INDICATIONS RELATIVES AU CONDUCTEUR (French) ───────────────────
   const p6 = pages[5];
 
-  drawVal(p6, toTitleCase(application.fullName),         746);
-  drawVal(p6, '',                                        722);
-  drawVal(p6, application.country.toUpperCase(),         697);
-  drawVal(p6, formatDate(application.dob),               673);
+  drawVal(p6, toTitleCase(application.fullName),                                      746);
+  drawVal(p6, '',                                                                      722);
+  drawVal(p6, (application.countryOfBirth || application.country).toUpperCase(),      697);
+  drawVal(p6, formatDate(application.dob),                                            673);
 
   const addrFr = wrapText(application.address || '', 200, bold, 11);
   addrFr.slice(0, 3).forEach((line, index) => {
