@@ -43,7 +43,7 @@ function wrapText(text: string, maxWidth: number, font: PDFFont, size: number): 
 function drawBottomNo(page: PDFPage, font: PDFFont, idpNumber: string) {
   // Template "No." footer: label baseline at x=311.7, y=45.06, size=12pt.
   // Place number after "No." with a gap; match baseline y=45.
-  page.drawText(idpNumber, { x: 348, y: 45, size: 9, font, color: rgb(0, 0, 0) });
+  page.drawText(idpNumber.toUpperCase(), { x: 348, y: 45, size: 9, font, color: rgb(0, 0, 0) });
 }
 
 // ─── IDP CARD ─────────────────────────────────────────────────────────────────
@@ -216,21 +216,22 @@ export async function generateIDPBooklet(
 
   // Helper to draw left-aligned values in the booklet (at x=270, size=11)
   const drawVal = (page: PDFPage, value: string, y: number) => {
-    page.drawText(value, { x: 270, y, size: 11, font: bold, color: black });
+    page.drawText(value.toUpperCase(), { x: 270, y, size: 11, font: bold, color: black });
   };
 
   // ── PAGE 1 · COVER ──────────────────────────────────────────────────────────
   const p1 = pages[0];
 
   // IDP number — centered on the page width (W = 595.28) and raised slightly above dots
-  const idpWidth = bold.widthOfTextAtSize(application.idpNumber, 13);
+  const idpUpper = application.idpNumber.toUpperCase();
+  const idpWidth = bold.widthOfTextAtSize(idpUpper, 13);
   const idpX = 297.64 - idpWidth / 2;
-  p1.drawText(application.idpNumber, { x: idpX, y: 651, size: 13, font: bold, color: black });
+  p1.drawText(idpUpper, { x: idpX, y: 651, size: 13, font: bold, color: black });
 
   // Dates & License — placed in the dotted-line area, raised by 4 points to sit neatly above the dots
-  p1.drawText(formatDate(application.expiryDate), { x: 265, y: 476, size: 12, font: bold, color: black });
-  p1.drawText(formatDate(application.issueDate),  { x: 265, y: 442, size: 12, font: bold, color: black });
-  p1.drawText(application.licenseNumber || '',    { x: 265, y: 408, size: 12, font: bold, color: black });
+  p1.drawText(formatDate(application.expiryDate).toUpperCase(), { x: 265, y: 476, size: 12, font: bold, color: black });
+  p1.drawText(formatDate(application.issueDate).toUpperCase(),  { x: 265, y: 442, size: 12, font: bold, color: black });
+  p1.drawText((application.licenseNumber || '').toUpperCase(),    { x: 265, y: 408, size: 12, font: bold, color: black });
 
   // Draw stamp on the left side of the Authorized Signatory section
   if (stampImg) {
@@ -252,13 +253,13 @@ export async function generateIDPBooklet(
   // ── PAGE 4 · PARTICULAR CONCERNING THE DRIVER (English) ─────────────────────
   const p4 = pages[3];
 
-  drawVal(p4, toTitleCase(application.fullName),                                      755);
-  drawVal(p4, toTitleCase(application.parentName || ''),                              731);
+  drawVal(p4, application.fullName.toUpperCase(),                                      755);
+  drawVal(p4, (application.parentName || '').toUpperCase(),                              731);
   drawVal(p4, (application.countryOfBirth || application.country).toUpperCase(),      706);
-  drawVal(p4, formatDate(application.dob),                                            682);
+  drawVal(p4, formatDate(application.dob).toUpperCase(),                                682);
 
   // Address wraps at a narrower width (200 pt) to avoid overlapping the pre-printed index numbers at the end of the line
-  const addrEn = wrapText(application.address || '', 200, bold, 11);
+  const addrEn = wrapText((application.address || '').toUpperCase(), 200, bold, 11);
   addrEn.slice(0, 3).forEach((line, index) => {
     p4.drawText(line, { x: 270, y: 657 - index * 14, size: 11, font: bold, color: black });
   });
@@ -316,12 +317,12 @@ export async function generateIDPBooklet(
   // ── PAGE 6 · INDICATIONS RELATIVES AU CONDUCTEUR (French) ───────────────────
   const p6 = pages[5];
 
-  drawVal(p6, toTitleCase(application.fullName),                                      746);
+  drawVal(p6, application.fullName.toUpperCase(),                                      746);
   drawVal(p6, '',                                                                      722);
   drawVal(p6, (application.countryOfBirth || application.country).toUpperCase(),      697);
-  drawVal(p6, formatDate(application.dob),                                            673);
+  drawVal(p6, formatDate(application.dob).toUpperCase(),                                673);
 
-  const addrFr = wrapText(application.address || '', 200, bold, 11);
+  const addrFr = wrapText((application.address || '').toUpperCase(), 200, bold, 11);
   addrFr.slice(0, 3).forEach((line, index) => {
     p6.drawText(line, { x: 270, y: 648 - index * 14, size: 11, font: bold, color: black });
   });

@@ -17,6 +17,7 @@ async function main() {
     expiryDate: new Date(new Date().getFullYear() + 3, new Date().getMonth(), new Date().getDate()),
     validity: 3,
     destinationCountry: 'UNITED KINGDOM',
+    licenseClass: 'A, B, C',
   };
 
   console.log('Generating QR code...');
