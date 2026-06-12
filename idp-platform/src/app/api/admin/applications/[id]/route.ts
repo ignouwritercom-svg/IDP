@@ -34,6 +34,7 @@ export async function PUT(
       profilePhotoUrl,
       licenseUrl,
       passportUrl,
+      shippingAddress,
     } = body;
 
     // Check if application exists
@@ -43,6 +44,16 @@ export async function PUT(
 
     if (!application) {
       return NextResponse.json({ error: "Application not found" }, { status: 404 });
+    }
+
+    let newAdminNotes = application.adminNotes || "";
+    if (shippingAddress !== undefined) {
+      const shippingRegex = /([\s|]*SHIPPING ADDRESS:\s*)([^\n|]*)/i;
+      if (shippingRegex.test(newAdminNotes)) {
+        newAdminNotes = newAdminNotes.replace(shippingRegex, `$1${shippingAddress}`);
+      } else if (shippingAddress) {
+        newAdminNotes = newAdminNotes ? `${newAdminNotes} | SHIPPING ADDRESS: ${shippingAddress}` : `SHIPPING ADDRESS: ${shippingAddress}`;
+      }
     }
 
     // Update application details
@@ -64,6 +75,7 @@ export async function PUT(
         parentName: parentName !== undefined ? parentName : application.parentName,
         destinationCountry: destinationCountry !== undefined ? destinationCountry : application.destinationCountry,
         address: address !== undefined ? address : application.address,
+        adminNotes: newAdminNotes,
         profilePhotoUrl: profilePhotoUrl !== undefined ? profilePhotoUrl : application.profilePhotoUrl,
         licenseUrl: licenseUrl !== undefined ? licenseUrl : application.licenseUrl,
         passportUrl: passportUrl !== undefined ? passportUrl : application.passportUrl,

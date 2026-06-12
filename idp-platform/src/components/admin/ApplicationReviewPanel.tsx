@@ -50,6 +50,7 @@ export function ApplicationReviewPanel({
     parentName: "",
     destinationCountry: "",
     address: "",
+    shippingAddress: "",
     profilePhotoUrl: "",
     licenseUrl: "",
     passportUrl: "",
@@ -60,14 +61,14 @@ export function ApplicationReviewPanel({
     setNotes(initialApp.adminNotes || "");
 
     // Detect custom shipping address in adminNotes
-    let initialShippingAddr = initialApp.address || "";
+    let initialShippingAddr = "";
     if (initialApp.adminNotes) {
       const match = initialApp.adminNotes.match(/SHIPPING ADDRESS:\s*([^\n|]+)/i);
       if (match && match[1]) {
         initialShippingAddr = match[1].trim();
       }
     }
-    setShippingAddress(initialShippingAddr);
+    setShippingAddress(initialShippingAddr || initialApp.address || "");
 
     setEditFields({
       fullName: initialApp.fullName || "",
@@ -85,6 +86,7 @@ export function ApplicationReviewPanel({
       parentName: (initialApp as any).parentName || "",
       destinationCountry: initialApp.destinationCountry || "",
       address: initialApp.address || "",
+      shippingAddress: initialShippingAddr,
       profilePhotoUrl: initialApp.profilePhotoUrl || "",
       licenseUrl: initialApp.licenseUrl || "",
       passportUrl: initialApp.passportUrl || "",
@@ -646,14 +648,31 @@ export function ApplicationReviewPanel({
                         />
                       </div>
                     </div>
-                    <div>
-                      <label className="text-muted block font-bold mb-1">Residential / License Address</label>
-                      <textarea
-                        value={editFields.address}
-                        onChange={(e) => setEditFields(prev => ({ ...prev, address: e.target.value }))}
-                        rows={2}
-                        className="w-full border border-border-custom rounded-xl p-3 outline-none focus:border-blue font-black text-navy resize-none"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-muted block font-bold mb-1">Residential / License Address</label>
+                        <textarea
+                          value={editFields.address}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, address: e.target.value }))}
+                          rows={2}
+                          className="w-full border border-border-custom rounded-xl p-3 outline-none focus:border-blue font-black text-navy resize-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-muted block font-bold mb-1">
+                          📦 Shipping Address
+                          {app.productType !== "NFC_KIT" && (
+                            <span className="text-blue font-normal ml-1.5">(Digital Request)</span>
+                          )}
+                        </label>
+                        <textarea
+                          value={editFields.shippingAddress}
+                          onChange={(e) => setEditFields(prev => ({ ...prev, shippingAddress: e.target.value }))}
+                          rows={2}
+                          placeholder={app.productType !== "NFC_KIT" ? "Digital IDP Request - No shipping required" : "Enter shipping address"}
+                          className="w-full border border-border-custom rounded-xl p-3 outline-none focus:border-blue font-black text-navy resize-none"
+                        />
+                      </div>
                     </div>
 
                     {/* Replace document uploads inside admin review */}
@@ -784,20 +803,24 @@ export function ApplicationReviewPanel({
                       <label className="text-muted block font-bold">Residential / License Address</label>
                       <span className="font-black text-navy whitespace-pre-wrap">{app.address || "N/A"}</span>
                     </div>
-                    {(() => {
-                      if (app.adminNotes) {
-                        const match = app.adminNotes.match(/SHIPPING ADDRESS:\s*([^\n|]+)/i);
-                        if (match && match[1]) {
-                          return (
-                            <div className="col-span-1 sm:col-span-2 mt-2">
-                              <label className="text-orange-600 block font-bold">📦 Delivery / Shipping Address</label>
-                              <span className="font-black text-navy whitespace-pre-wrap">{match[1].trim()}</span>
-                            </div>
-                          );
-                        }
-                      }
-                      return null;
-                    })()}
+                    <div className="col-span-1 sm:col-span-2">
+                      <label className="text-muted block font-bold">📦 Shipping Address</label>
+                      <span className="font-black text-navy whitespace-pre-wrap">
+                        {app.productType === "NFC_KIT" ? (
+                          (() => {
+                            if (app.adminNotes) {
+                              const match = app.adminNotes.match(/SHIPPING ADDRESS:\s*([^\n|]+)/i);
+                              if (match && match[1]) {
+                                return match[1].trim();
+                              }
+                            }
+                            return "N/A";
+                          })()
+                        ) : (
+                          <span className="text-blue font-bold">Digital IDP Request (No physical shipping required)</span>
+                        )}
+                      </span>
+                    </div>
                   </div>
                 )}
               </div>
