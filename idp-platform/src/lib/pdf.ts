@@ -303,12 +303,12 @@ export async function generateIDPBooklet(
   selectedCategories.forEach(cat => {
     const yCenter = categoryYMap[cat];
     if (yCenter && stampImg) {
-      // Draw the stamp centered in Column 2 (x-center=127.5, size=220x220, shifted 18pt down to center the logo perfectly)
+      // Draw the stamp centered in Column 2 (x-center=127.5, y-center=yCenter-18, visible size=~37pt)
       p5.drawImage(stampImg, {
-        x: 17.5,
-        y: yCenter - 128,
-        width: 220,
-        height: 220,
+        x: 57.5,
+        y: yCenter - 88,
+        width: 140,
+        height: 140,
         opacity: 0.75,
       });
     }
@@ -350,12 +350,12 @@ export async function generateIDPBooklet(
   selectedCategories.forEach(cat => {
     const yCenter = categoryYMap[cat];
     if (yCenter && stampImg) {
-      // Draw the stamp centered in Column 2 (x-center=127.5, size=220x220, shifted 18pt down to center the logo perfectly)
+      // Draw the stamp centered in Column 2 (x-center=127.5, y-center=yCenter-18, visible size=~37pt)
       p7.drawImage(stampImg, {
-        x: 17.5,
-        y: yCenter - 128,
-        width: 220,
-        height: 220,
+        x: 57.5,
+        y: yCenter - 88,
+        width: 140,
+        height: 140,
         opacity: 0.75,
       });
     }
