@@ -936,10 +936,14 @@ function Step3({
   const [error, setError] = useState<string | null>(null);
 
   const buildApplicationData = () => {
-    // Format full address
-    let fullAddress = undefined;
+    // Format license address (residential)
+    const licenseAddress = `${personalData.licenseStreetAddress}, ${personalData.licenseCity}, ${personalData.licenseState} ${personalData.licenseZipCode}, ${personalData.licenseCountry}`;
+
+    // Format shipping address if NFC Smart Kit is ordered
+    let notes = `Categories: ${personalData.licenseClass.join(", ")} | Parent/Guardian: ${personalData.parentName || "None"}`;
     if (productType === "NFC_KIT" && personalData.streetAddress) {
-      fullAddress = `${personalData.streetAddress}, ${personalData.city}, ${personalData.state} ${personalData.zipCode}, ${personalData.shippingCountry}`;
+      const shippingAddress = `${personalData.streetAddress}, ${personalData.city}, ${personalData.state} ${personalData.zipCode}, ${personalData.shippingCountry}`;
+      notes += ` | SHIPPING ADDRESS: ${shippingAddress}`;
     }
 
     const name = `${personalData.firstName} ${personalData.lastName || ""}`.trim();
@@ -953,7 +957,7 @@ function Step3({
       phone: phone,
       dob: personalData.dob || undefined,
       country: issuingCountry,
-      address: fullAddress,
+      address: licenseAddress,
       destinationCountry: destinationCountry,
       licenseNumber: personalData.licenseNumber || undefined,
       gender: personalData.sex,
@@ -966,7 +970,7 @@ function Step3({
       finalAmount,
       couponCode: couponCode ?? undefined,
       discountAmount: discount,
-      adminNotes: `Categories: ${personalData.licenseClass.join(", ")} | Parent/Guardian: ${personalData.parentName || "None"}`,
+      adminNotes: notes,
     };
   };
 

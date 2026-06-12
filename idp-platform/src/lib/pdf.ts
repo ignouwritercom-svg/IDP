@@ -293,22 +293,22 @@ export async function generateIDPBooklet(
     .filter(Boolean);
 
   const categoryYMap: Record<string, number> = {
-    A: 660.6,
-    B: 613.8,
-    C: 567.0,
-    D: 520.2,
-    E: 473.4,
+    A: 650,
+    B: 590,
+    C: 530,
+    D: 470,
+    E: 410,
   };
 
   selectedCategories.forEach(cat => {
     const yCenter = categoryYMap[cat];
     if (yCenter && stampImg) {
-      // Draw the stamp centered in Column 2 (x-center=127.5, y-center=yCenter-18, visible size=~37pt)
+      // Draw the stamp centered at x=135 (x=75), y=yCenter (y=yCenter-60), size=120x120
       p5.drawImage(stampImg, {
-        x: 57.5,
-        y: yCenter - 88,
-        width: 140,
-        height: 140,
+        x: 75,
+        y: yCenter - 60,
+        width: 120,
+        height: 120,
         opacity: 0.75,
       });
     }
@@ -318,7 +318,7 @@ export async function generateIDPBooklet(
   const p6 = pages[5];
 
   drawVal(p6, application.fullName.toUpperCase(),                                      746);
-  drawVal(p6, '',                                                                      722);
+  drawVal(p6, (application.parentName || '').toUpperCase(),                              722);
   drawVal(p6, (application.countryOfBirth || application.country).toUpperCase(),      697);
   drawVal(p6, formatDate(application.dob).toUpperCase(),                                673);
 
@@ -350,12 +350,12 @@ export async function generateIDPBooklet(
   selectedCategories.forEach(cat => {
     const yCenter = categoryYMap[cat];
     if (yCenter && stampImg) {
-      // Draw the stamp centered in Column 2 (x-center=127.5, y-center=yCenter-18, visible size=~37pt)
+      // Draw the stamp centered at x=135 (x=75), y=yCenter (y=yCenter-60), size=120x120
       p7.drawImage(stampImg, {
-        x: 57.5,
-        y: yCenter - 88,
-        width: 140,
-        height: 140,
+        x: 75,
+        y: yCenter - 60,
+        width: 120,
+        height: 120,
         opacity: 0.75,
       });
     }

@@ -58,6 +58,17 @@ export function ApplicationReviewPanel({
   useEffect(() => {
     setApp(initialApp);
     setNotes(initialApp.adminNotes || "");
+
+    // Detect custom shipping address in adminNotes
+    let initialShippingAddr = initialApp.address || "";
+    if (initialApp.adminNotes) {
+      const match = initialApp.adminNotes.match(/SHIPPING ADDRESS:\s*([^\n|]+)/i);
+      if (match && match[1]) {
+        initialShippingAddr = match[1].trim();
+      }
+    }
+    setShippingAddress(initialShippingAddr);
+
     setEditFields({
       fullName: initialApp.fullName || "",
       email: initialApp.email || "",
@@ -636,7 +647,7 @@ export function ApplicationReviewPanel({
                       </div>
                     </div>
                     <div>
-                      <label className="text-muted block font-bold mb-1">Shipping Address (Pincode & City details)</label>
+                      <label className="text-muted block font-bold mb-1">Residential / License Address</label>
                       <textarea
                         value={editFields.address}
                         onChange={(e) => setEditFields(prev => ({ ...prev, address: e.target.value }))}
@@ -770,9 +781,23 @@ export function ApplicationReviewPanel({
                       <span className="font-black text-navy">{app.destinationCountry || "N/A"}</span>
                     </div>
                     <div className="col-span-1 sm:col-span-2">
-                      <label className="text-muted block font-bold">Shipping Address</label>
+                      <label className="text-muted block font-bold">Residential / License Address</label>
                       <span className="font-black text-navy whitespace-pre-wrap">{app.address || "N/A"}</span>
                     </div>
+                    {(() => {
+                      if (app.adminNotes) {
+                        const match = app.adminNotes.match(/SHIPPING ADDRESS:\s*([^\n|]+)/i);
+                        if (match && match[1]) {
+                          return (
+                            <div className="col-span-1 sm:col-span-2 mt-2">
+                              <label className="text-orange-600 block font-bold">📦 Delivery / Shipping Address</label>
+                              <span className="font-black text-navy whitespace-pre-wrap">{match[1].trim()}</span>
+                            </div>
+                          );
+                        }
+                      }
+                      return null;
+                    })()}
                   </div>
                 )}
               </div>
