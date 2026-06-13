@@ -1,4 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { NextResponse } from "next/server";
 
 const isProtectedRoute = createRouteMatcher([
   "/admin(.*)",
@@ -7,6 +8,20 @@ const isProtectedRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
+  const { pathname } = req.nextUrl;
+
+  if (
+    pathname === "/ADMIN" ||
+    pathname.startsWith("/ADMIN/") ||
+    pathname === "/Admin" ||
+    pathname.startsWith("/Admin/")
+  ) {
+    const newPath = pathname.replace(/^\/(ADMIN|Admin)/, "/admin");
+    const url = req.nextUrl.clone();
+    url.pathname = newPath;
+    return NextResponse.redirect(url, 308);
+  }
+
   if (isProtectedRoute(req)) {
     await auth.protect();
   }
