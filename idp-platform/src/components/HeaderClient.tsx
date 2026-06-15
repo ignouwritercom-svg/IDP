@@ -488,7 +488,7 @@ export function HeaderClient() {
                         <UserCircle2 className="w-4 h-4 text-blue" />
                       </div>
                       <div>
-                        <p className="text-xs font-black text-navy">Traveler / Customer</p>
+                        <p className="text-xs font-black text-navy">Sign In as User</p>
                         <p className="text-[10px] text-muted font-bold">Manage your IDP applications</p>
                       </div>
                     </Link>
@@ -503,7 +503,7 @@ export function HeaderClient() {
                         <Briefcase className="w-4 h-4 text-yellow-600" />
                       </div>
                       <div>
-                        <p className="text-xs font-black text-navy">Partner / Agent</p>
+                        <p className="text-xs font-black text-navy">Sign In as Partner</p>
                         <p className="text-[10px] text-muted font-bold">Access partner dashboard & earnings</p>
                       </div>
                     </Link>
@@ -553,7 +553,7 @@ export function HeaderClient() {
 
         {/* Mobile Dropdown Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-0 top-[80px] z-40 bg-[#0033cc]/98 backdrop-blur-lg flex flex-col px-6 py-8 border-t border-white/5 animate-fade-in">
+          <div className="lg:hidden fixed inset-0 top-[80px] z-40 bg-[#0033cc]/98 backdrop-blur-lg flex flex-col px-6 pt-8 pb-24 overflow-y-auto border-t border-white/5 animate-fade-in">
             <nav className="flex flex-col gap-6 text-base font-bold text-white/80">
               {navLinks.map((link) => {
                 const active = isLinkActive(link.href);
@@ -617,7 +617,7 @@ export function HeaderClient() {
                       <UserCircle2 className="w-4 h-4 text-blue-300" />
                     </div>
                     <div>
-                      <p className="text-sm font-black text-white">Traveler / Customer</p>
+                      <p className="text-sm font-black text-white">Sign In as User</p>
                       <p className="text-[10px] text-white/50 font-bold">Manage IDP applications</p>
                     </div>
                   </Link>
@@ -631,7 +631,7 @@ export function HeaderClient() {
                       <Briefcase className="w-4 h-4 text-yellow-400" />
                     </div>
                     <div>
-                      <p className="text-sm font-black text-white">Partner / Agent</p>
+                      <p className="text-sm font-black text-white">Sign In as Partner</p>
                       <p className="text-[10px] text-white/50 font-bold">Access partner dashboard</p>
                     </div>
                   </Link>
