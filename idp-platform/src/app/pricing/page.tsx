@@ -94,7 +94,7 @@ export default function PricingPage() {
       </section>
 
       {/* Plans */}
-      <div className="max-w-5xl mx-auto px-4 -mt-16 pb-20">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 -mt-16 pb-20">
         <div className="grid md:grid-cols-2 gap-6">
           {activePlans.map((plan) => (
             <div
