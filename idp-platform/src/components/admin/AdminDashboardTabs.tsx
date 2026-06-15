@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { format } from "date-fns";
 import { ChevronRight, Check, X, ShieldAlert, FileText, User } from "lucide-react";
+import { getCurrencySymbol } from "@/lib/currency";
 
 interface Application {
   id: string;
@@ -13,6 +14,7 @@ interface Application {
   validity: number;
   status: string;
   finalAmount: number;
+  currency?: string;
 }
 
 interface PermissionRequestUser {
@@ -217,7 +219,7 @@ export function AdminDashboardTabs({
                     </span>
                   </td>
                   <td className="px-5 py-3 text-right font-bold text-navy">
-                    ${app.finalAmount.toFixed(2)}
+                    {getCurrencySymbol(app.currency || "USD")}{app.finalAmount.toFixed(2)}
                   </td>
                 </tr>
               ))}

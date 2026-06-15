@@ -6,6 +6,7 @@ import { ApplicationReviewPanel } from "./ApplicationReviewPanel";
 import { format } from "date-fns";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { Search, Eye, Check, AlertCircle, FileText, Mail, Trash } from "lucide-react";
+import { getCurrencySymbol } from "@/lib/currency";
 
 interface ApplicationsClientProps {
   applications: any[];
@@ -123,7 +124,10 @@ export function ApplicationsClient({
     {
       header: "Amount",
       accessorKey: "finalAmount",
-      cell: (row) => <span className="font-black text-navy">${row.finalAmount.toFixed(2)}</span>,
+      cell: (row) => {
+        const symbol = getCurrencySymbol(row.currency || "USD");
+        return <span className="font-black text-navy">{symbol}{row.finalAmount.toFixed(2)}</span>;
+      },
     },
     {
       header: "Date",

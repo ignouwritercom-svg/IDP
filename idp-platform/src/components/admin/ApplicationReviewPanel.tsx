@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { X, Check, AlertCircle, Mail, FileText, Truck, ArrowRight, Loader2 } from "lucide-react";
 import Image from "next/image";
+import { getCurrencySymbol } from "@/lib/currency";
 
 interface ApplicationReviewPanelProps {
   application: any;
@@ -843,7 +844,9 @@ export function ApplicationReviewPanel({
                   </div>
                   <div>
                     <label className="text-muted block font-bold">Payment Amount</label>
-                    <span className="font-black text-green-700">${app.finalAmount.toFixed(2)} USD</span>
+                    <span className="font-black text-green-700">
+                      {getCurrencySymbol(app.currency || "USD")}{app.finalAmount.toFixed(2)} {app.currency || "USD"}
+                    </span>
                   </div>
                   <div>
                     <label className="text-muted block font-bold">Payment Method</label>
