@@ -377,8 +377,67 @@ body.translated-rtl {
   color: #001A66;
 }
 .rich-text-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
   border-radius: 16px;
   margin: 2.5rem auto;
+  box-shadow: 0 4px 20px -2px rgba(0,0,0,0.08);
+  border: 1px solid #e2e8f0;
+}
+
+/* Tiptap Editor ProseMirror Visual Styles */
+.ProseMirror {
+  outline: none;
+  min-height: 300px;
+}
+.ProseMirror p {
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+}
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3 {
+  font-family: var(--font-sora), sans-serif;
+  font-weight: 800;
+  color: #001A66;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+.ProseMirror h1 { font-size: 2rem; }
+.ProseMirror h2 { font-size: 1.6rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem; }
+.ProseMirror h3 { font-size: 1.3rem; }
+.ProseMirror ul,
+.ProseMirror ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+.ProseMirror ul { list-style-type: disc; }
+.ProseMirror ol { list-style-type: decimal; }
+.ProseMirror li {
+  margin-bottom: 0.4rem;
+}
+.ProseMirror blockquote {
+  border-left: 4px solid #0033CC;
+  background: #f0f4ff;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  border-radius: 0 10px 10px 0;
+  color: #001A66;
+}
+.ProseMirror a {
+  color: #0033CC;
+  text-decoration: underline;
+  font-weight: bold;
+}
+.ProseMirror img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 2rem auto;
   box-shadow: 0 4px 20px -2px rgba(0,0,0,0.08);
   border: 1px solid #e2e8f0;
 }

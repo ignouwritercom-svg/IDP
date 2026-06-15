@@ -14,6 +14,7 @@ import {
   Bot,
   CheckCircle2,
   AlertCircle,
+  Upload,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -106,6 +107,41 @@ export function PageForm({ initialData }: PageFormProps) {
   const [status, setStatus] = useState<"DRAFT" | "PUBLISHED">(
     initialData ? (initialData.isActive ? "PUBLISHED" : "DRAFT") : "DRAFT"
   );
+  const [featuredImageUrl, setFeaturedImageUrl] = useState(initialData?.featuredImageUrl || "");
+  const [isUploading, setIsUploading] = useState(false);
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    try {
+      const key = `uploads/page-${Date.now()}-${file.name.replace(/\s+/g, "-")}`;
+      const presignResponse = await fetch("/api/upload/presign", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key, mimeType: file.type }),
+      });
+
+      if (!presignResponse.ok) throw new Error("Failed to get presigned URL");
+      const { uploadUrl, cloudFrontUrl } = await presignResponse.json();
+
+      const uploadResult = await fetch(uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": file.type },
+        body: file,
+      });
+
+      if (!uploadResult.ok) throw new Error("Upload to S3 failed");
+      setFeaturedImageUrl(cloudFrontUrl);
+      // Auto-populate OG image if not set
+      if (!ogImage) setOgImage(cloudFrontUrl);
+    } catch (err: any) {
+      alert(`Image upload failed: ${err.message}`);
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const PAGE_CATEGORIES = [
     "Transport & Licensing",
@@ -146,6 +182,7 @@ export function PageForm({ initialData }: PageFormProps) {
         canonicalUrl,
         robots,
         status,
+        featuredImageUrl,
       };
 
       const response = await fetch("/api/admin/pages", {
@@ -309,6 +346,42 @@ export function PageForm({ initialData }: PageFormProps) {
                 <option value="noindex, nofollow">No Index + No Follow</option>
               </select>
             </div>
+          </div>
+
+          {/* Featured Image */}
+          <div className="bg-white border border-border-custom rounded-3xl p-5 shadow-sm space-y-4">
+            <h3 className="font-sora font-black text-navy text-xs uppercase tracking-wider border-b border-border-custom pb-2 flex items-center gap-2">
+              <ImageIcon className="w-3.5 h-3.5" /> Cover Image
+            </h3>
+            {featuredImageUrl ? (
+              <div className="relative aspect-video rounded-2xl overflow-hidden border border-border-custom bg-bg-custom">
+                <img src={featuredImageUrl} alt="Featured" className="w-full h-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => setFeaturedImageUrl("")}
+                  className="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white font-black px-2.5 py-1 rounded-full text-[9px] uppercase tracking-wider transition-all"
+                >
+                  Remove
+                </button>
+              </div>
+            ) : (
+              <label className="border-2 border-dashed border-border-custom hover:border-blue bg-bg-custom/40 rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all">
+                {isUploading ? (
+                  <Loader2 className="w-8 h-8 text-blue animate-spin mb-2" />
+                ) : (
+                  <Upload className="w-8 h-8 text-muted mb-2" />
+                )}
+                <span className="font-bold text-navy">Click to upload cover image</span>
+                <span className="text-[10px] text-muted mt-1">PNG, JPG or WEBP (Max 10MB)</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  disabled={isUploading}
+                  className="hidden"
+                />
+              </label>
+            )}
           </div>
 
           {/* SEO */}

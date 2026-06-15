@@ -55,6 +55,7 @@ export async function POST(req: NextRequest) {
       canonicalUrl,
       robots,
       status,
+      featuredImageUrl,
     } = body;
 
     if (!title || !content) {
@@ -85,6 +86,7 @@ export async function POST(req: NextRequest) {
         seoTitle: seoTitle?.trim() ? seoTitle.slice(0, 60) : title.slice(0, 60),
         seoDescription: resolvedSeoDesc,
         ogImage: ogImage || null,
+        featuredImageUrl: featuredImageUrl || null,
         canonicalUrl: canonicalUrl || null,
         robots: robots || "index, follow",
         isActive: status === "PUBLISHED",
@@ -115,6 +117,7 @@ export async function PUT(req: NextRequest) {
       canonicalUrl,
       robots,
       status,
+      featuredImageUrl,
     } = body;
 
     const existing = await prisma.page.findUnique({ where: { id } });
@@ -153,6 +156,7 @@ export async function PUT(req: NextRequest) {
         seoTitle: seoTitle?.trim() ? seoTitle.slice(0, 60) : existing.seoTitle,
         seoDescription: resolvedSeoDesc,
         ogImage: ogImage !== undefined ? ogImage || null : existing.ogImage,
+        featuredImageUrl: featuredImageUrl !== undefined ? featuredImageUrl || null : existing.featuredImageUrl,
         canonicalUrl: canonicalUrl !== undefined ? canonicalUrl || null : existing.canonicalUrl,
         robots: robots || existing.robots || "index, follow",
         isActive: status !== undefined ? status === "PUBLISHED" : existing.isActive,

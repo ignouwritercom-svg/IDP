@@ -189,6 +189,19 @@ export default async function CmsPage({ params }: Props) {
         </div>
       </div>
 
+      {/* Cover Image */}
+      {page.featuredImageUrl && (
+        <div className="max-w-4xl mx-auto px-4 mt-10">
+          <div className="relative aspect-[21/9] w-full rounded-2xl overflow-hidden shadow-md border border-border-custom bg-bg-custom">
+            <img
+              src={page.featuredImageUrl}
+              alt={page.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      )}
+
       {/* Content */}
       <article className="py-12 md:py-16 px-4 max-w-4xl mx-auto w-full">
         <div
