@@ -69,7 +69,17 @@ export default function SignInPage() {
             </p>
           </div>
         ) : (
-          <SignIn fallbackRedirectUrl="/dashboard" />
+          <div className="space-y-4">
+            <SignIn fallbackRedirectUrl="/dashboard" />
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center">
+              <p className="text-gold text-xs font-black flex items-center justify-center gap-1.5 uppercase tracking-wider">
+                ⚠️ OTP Code Not Arriving?
+              </p>
+              <p className="text-white/85 text-[10px] mt-1.5 font-bold leading-relaxed">
+                Please check your <strong className="text-white underline">Spam</strong> or <strong className="text-white underline">Junk</strong> folder. Sometimes verification emails can be filtered there.
+              </p>
+            </div>
+          </div>
         )}
       </div>
     </div>
