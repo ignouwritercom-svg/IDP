@@ -13,7 +13,7 @@ function getReadTime(content: string): string {
   return `${minutes} min read`;
 }
 
-export const revalidate = 3600; // Cache and revalidate every hour
+export const revalidate = 60;
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 

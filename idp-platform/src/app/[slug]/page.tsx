@@ -135,7 +135,8 @@ export async function generateStaticParams() {
   }
 }
 
-export const revalidate = 3600;
+export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 // ─── Page Renderer ─────────────────────────────────────────────────────────
 export default async function CmsPage({ params }: Props) {

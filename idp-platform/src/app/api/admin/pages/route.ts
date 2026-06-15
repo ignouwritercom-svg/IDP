@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { checkRoleApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import slugify from "slugify";
+import { revalidatePath } from "next/cache";
 
 /** Extract plain text from a Tiptap JSON string for use in SEO fallbacks */
 function extractPlainText(content: string): string {
@@ -93,6 +94,10 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    // Revalidate the live page immediately
+    revalidatePath(`/${page.slug}`);
+    revalidatePath("/");
+
     return NextResponse.json(page);
   } catch (error: any) {
     console.error("Page creation failed:", error);
@@ -162,6 +167,11 @@ export async function PUT(req: NextRequest) {
         isActive: status !== undefined ? status === "PUBLISHED" : existing.isActive,
       },
     });
+
+    // Revalidate both old slug (if title changed) and new slug
+    revalidatePath(`/${existing.slug}`);
+    revalidatePath(`/${updated.slug}`);
+    revalidatePath("/");
 
     return NextResponse.json(updated);
   } catch (error: any) {

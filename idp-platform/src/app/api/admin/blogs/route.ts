@@ -3,6 +3,7 @@ import { checkRoleApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import slugify from "slugify";
 import { auth } from "@clerk/nextjs/server";
+import { revalidatePath } from "next/cache";
 
 /** Extract plain text from a Tiptap JSON string for SEO fallbacks */
 function extractPlainText(content: string): string {
@@ -105,6 +106,9 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    revalidatePath(`/blog/${blog.slug}`);
+    revalidatePath("/blog");
+
     return NextResponse.json(blog);
   } catch (error: any) {
     console.error("Blog creation failed:", error);
@@ -184,6 +188,10 @@ export async function PUT(req: NextRequest) {
         publishedAt: wasPublished ? new Date() : existing.publishedAt,
       },
     });
+
+    revalidatePath(`/blog/${existing.slug}`);
+    revalidatePath(`/blog/${updated.slug}`);
+    revalidatePath("/blog");
 
     return NextResponse.json(updated);
   } catch (error: any) {
