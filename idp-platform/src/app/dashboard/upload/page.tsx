@@ -10,6 +10,16 @@ export default async function UploadPage() {
       applications: {
         where: { status: { in: ["PENDING", "UNDER_REVIEW"] } },
         orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          productType: true,
+          validity: true,
+          status: true,
+          passportUrl: true,
+          licenseUrl: true,
+          profilePhotoUrl: true,
+          adminNotes: true,
+        },
       },
     },
   });
