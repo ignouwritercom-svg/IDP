@@ -1026,6 +1026,14 @@ export function ContactClientPage() {
                 </p>
               </div>
 
+              {/* Address Box */}
+              <div className="info-box">
+                <h3>{getCmsText("site_edit:contact:address_title", "Official Address")}</h3>
+                <p style={{ color: "var(--text-muted)", fontSize: "13.5px", lineHeight: "1.6", whiteSpace: "pre-line" }}>
+                  {getCmsText("site_edit:contact:address_value", "Driving International Association\n120 Moo 3 Chaengwattana Road\nLak Si, Bangkok 10210, Thailand")}
+                </p>
+              </div>
+
               {/* Social Box */}
               <div className="info-box">
                 <h3>Follow Us</h3>

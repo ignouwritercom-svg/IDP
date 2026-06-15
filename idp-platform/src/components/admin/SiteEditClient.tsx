@@ -48,6 +48,8 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
     "site_edit:contact:email_desc": initialSettings["site_edit:contact:email_desc"] || "Response within 2 business hours",
     "site_edit:contact:form_title": initialSettings["site_edit:contact:form_title"] || "Send Us a Message",
     "site_edit:contact:form_subtitle": initialSettings["site_edit:contact:form_subtitle"] || "Fill in the details below and our team will get back to you promptly. All enquiries are fully confidential.",
+    "site_edit:contact:address_title": initialSettings["site_edit:contact:address_title"] || "Official Address",
+    "site_edit:contact:address_value": initialSettings["site_edit:contact:address_value"] || "Driving International Association\n120 Moo 3 Chaengwattana Road\nLak Si, Bangkok 10210, Thailand",
 
     // Legal Defaults
     "site_edit:legal:refunds_intro": initialSettings["site_edit:legal:refunds_intro"] || "Everything in one place — Driving International Association's complete policy framework for International Driving Permit services.",
@@ -388,6 +390,24 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
                   value={formData["site_edit:contact:email_desc"]}
                   onChange={(e) => handleChange("site_edit:contact:email_desc", e.target.value)}
                   className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+              </div>
+
+              {/* Address Card */}
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50">
+                <label className="text-xs font-black text-blue">Address Box Title</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:address_title"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:address_title", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[10px] font-bold text-slate-500 mt-2">Official Address Value</label>
+                <textarea
+                  rows={3}
+                  value={formData["site_edit:contact:address_value"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:address_value", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue resize-none"
                 />
               </div>
 
