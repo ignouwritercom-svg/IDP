@@ -87,7 +87,7 @@ export function ApplicationReviewPanel({
       parentName: (initialApp as any).parentName || "",
       destinationCountry: initialApp.destinationCountry || "",
       address: initialApp.address || "",
-      shippingAddress: initialShippingAddr,
+      shippingAddress: initialShippingAddr || initialApp.address || "",
       profilePhotoUrl: initialApp.profilePhotoUrl || "",
       licenseUrl: initialApp.licenseUrl || "",
       passportUrl: initialApp.passportUrl || "",
@@ -815,7 +815,7 @@ export function ApplicationReviewPanel({
                                 return match[1].trim();
                               }
                             }
-                            return "N/A";
+                            return app.address || "N/A";
                           })()
                         ) : (
                           <span className="text-blue font-bold">Digital IDP Request (No physical shipping required)</span>

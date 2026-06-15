@@ -211,6 +211,7 @@ interface Props {
   className?: string;
   /** Smaller variant for Step 2 grid fields */
   compact?: boolean;
+  disabled?: boolean;
 }
 
 export function SearchableCountrySelect({
@@ -220,6 +221,7 @@ export function SearchableCountrySelect({
   countries,
   className = "",
   compact = false,
+  disabled = false,
 }: Props) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -267,8 +269,9 @@ export function SearchableCountrySelect({
       {/* Trigger Button */}
       <button
         type="button"
+        disabled={disabled}
         onClick={() => setOpen((v) => !v)}
-        className={`w-full border border-border-custom bg-white rounded-xl px-4 ${py} ${textSize} font-bold text-navy outline-none focus:border-blue flex items-center justify-between gap-2 hover:border-blue/50 transition-colors`}
+        className={`w-full border border-border-custom bg-white rounded-xl px-4 ${py} ${textSize} font-bold text-navy outline-none focus:border-blue flex items-center justify-between gap-2 hover:border-blue/50 transition-colors disabled:opacity-60 disabled:bg-slate-50 disabled:pointer-events-none`}
       >
         <span className={`truncate ${!selected ? "text-muted" : ""}`}>
           {selected ? `${selected.flag ?? "🌍"} ${selected.name}` : placeholder}

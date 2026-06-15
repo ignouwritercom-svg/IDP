@@ -30,6 +30,7 @@ const schema = z.object({
     finalAmount: z.number(),
     couponCode: z.string().optional(),
     discountAmount: z.number().default(0),
+    adminNotes: z.string().optional(),
   }),
 });
 
@@ -105,6 +106,7 @@ export async function POST(req: NextRequest) {
       finalAmount: applicationData.finalAmount,
       couponCode: applicationData.couponCode,
       discountAmount: applicationData.discountAmount,
+      adminNotes: applicationData.adminNotes,
       payment: {
         create: {
           provider: 'PAYPAL',

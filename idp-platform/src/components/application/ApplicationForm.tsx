@@ -535,6 +535,44 @@ function Step2({
   const watchLicenseClass = watch("licenseClass") || [];
   const watchPhoneCode = watch("phoneCode");
 
+  const [sameAsLicense, setSameAsLicense] = useState(() => {
+    if (savedData) {
+      return (
+        savedData.streetAddress === savedData.licenseStreetAddress &&
+        savedData.city === savedData.licenseCity &&
+        savedData.state === savedData.licenseState &&
+        savedData.zipCode === savedData.licenseZipCode &&
+        savedData.shippingCountry === savedData.licenseCountry &&
+        !!savedData.licenseStreetAddress
+      );
+    }
+    return false;
+  });
+
+  const watchLicenseStreet = watch("licenseStreetAddress");
+  const watchLicenseCity = watch("licenseCity");
+  const watchLicenseState = watch("licenseState");
+  const watchLicenseZip = watch("licenseZipCode");
+  const watchLicenseCountry = watch("licenseCountry");
+
+  useEffect(() => {
+    if (sameAsLicense) {
+      setValue("streetAddress", watchLicenseStreet || "");
+      setValue("city", watchLicenseCity || "");
+      setValue("state", watchLicenseState || "");
+      setValue("zipCode", watchLicenseZip || "");
+      setValue("shippingCountry", watchLicenseCountry || "");
+    }
+  }, [
+    sameAsLicense,
+    watchLicenseStreet,
+    watchLicenseCity,
+    watchLicenseState,
+    watchLicenseZip,
+    watchLicenseCountry,
+    setValue,
+  ]);
+
   const handleClassToggle = (code: string) => {
     const current = [...watchLicenseClass];
     const index = current.indexOf(code);
@@ -830,6 +868,15 @@ function Step2({
           <div className="space-y-1">
             <h3 className="font-sora font-black text-navy text-sm uppercase">📦 Shipping Address</h3>
             <p className="text-muted text-[10px]">Where should we send your physical NFC Smart Kit?</p>
+            <label className="flex items-center gap-2 text-[11px] font-bold text-navy cursor-pointer mt-2">
+              <input
+                type="checkbox"
+                checked={sameAsLicense}
+                onChange={(e) => setSameAsLicense(e.target.checked)}
+                className="rounded border-border-custom text-blue focus:ring-blue h-3.5 w-3.5 cursor-pointer"
+              />
+              <span>Same as license address</span>
+            </label>
           </div>
 
           <div>
@@ -837,7 +884,10 @@ function Step2({
             <input
               {...register("streetAddress")}
               placeholder="Enter street address"
-              className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+              readOnly={sameAsLicense}
+              className={`w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue ${
+                sameAsLicense ? "bg-slate-50 text-slate-500 cursor-not-allowed" : ""
+              }`}
             />
           </div>
 
@@ -847,7 +897,10 @@ function Step2({
               <input
                 {...register("city")}
                 placeholder="Enter city"
-                className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+                readOnly={sameAsLicense}
+                className={`w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue ${
+                  sameAsLicense ? "bg-slate-50 text-slate-500 cursor-not-allowed" : ""
+                }`}
               />
             </div>
             <div>
@@ -855,7 +908,10 @@ function Step2({
               <input
                 {...register("state")}
                 placeholder="Enter state / province"
-                className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+                readOnly={sameAsLicense}
+                className={`w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue ${
+                  sameAsLicense ? "bg-slate-50 text-slate-500 cursor-not-allowed" : ""
+                }`}
               />
             </div>
           </div>
@@ -866,7 +922,10 @@ function Step2({
               <input
                 {...register("zipCode")}
                 placeholder="Enter PIN / ZIP Code"
-                className="w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue"
+                readOnly={sameAsLicense}
+                className={`w-full border border-border-custom rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-blue ${
+                  sameAsLicense ? "bg-slate-50 text-slate-500 cursor-not-allowed" : ""
+                }`}
               />
             </div>
             <div>
@@ -881,6 +940,7 @@ function Step2({
                     countries={countries}
                     placeholder="Search country…"
                     compact
+                    disabled={sameAsLicense}
                   />
                 )}
               />
