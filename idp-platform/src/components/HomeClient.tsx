@@ -256,7 +256,7 @@ export function HomeClient() {
                 {
                   emoji: "⚡",
                   title: getCmsText("site_edit:home:whatis_card3_title", "How Fast You Receive It:"),
-                  desc: getCmsText("site_edit:home:whatis_card3_desc", "Your Digital IDP arrives by email within 2–4 hours. The physical NFC Smart Kit digital copy is sent instantly, with the physical booklet and card dispatched within 5–7 working days by courier.")
+                  desc: getCmsText("site_edit:home:whatis_card3_desc", "Your Digital IDP arrives by email within 2–4 hours. The physical NFC Smart Kit digital copy is sent instantly, with the physical booklet and card dispatched within 7–15 working days by courier.")
                 },
                 {
                   emoji: "🛡️",

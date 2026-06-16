@@ -83,7 +83,7 @@ export default async function TrackingPage() {
                   )}
                   <div className="flex justify-between">
                     <span className="text-muted font-bold">Estimated Delivery</span>
-                    <span className="font-bold">5–7 Working Days</span>
+                    <span className="font-bold">7–15 Working Days</span>
                   </div>
                   {app.shipment.trackingUrl && (
                     <a href={app.shipment.trackingUrl} target="_blank" rel="noreferrer"

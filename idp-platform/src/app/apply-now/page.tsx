@@ -91,7 +91,7 @@ export default function ApplyNowPage() {
       num: "4",
       emoji: "📦",
       title: "NFC Kit Delivered",
-      desc: "Smart card + booklet home delivery in 5–7 working days with worldwide tracking."
+      desc: "Smart card + booklet home delivery in 7–15 working days with worldwide tracking."
     }
   ];
 
@@ -315,7 +315,7 @@ export default function ApplyNowPage() {
               {
                 emoji: "🎁",
                 title: "Premium Travel Kit",
-                desc: "High-quality protective wallet holder, instructions checklist, and global road guide kit shipped together in 5-7 days."
+                desc: "High-quality protective wallet holder, instructions checklist, and global road guide kit shipped together in 7–15 days."
               }
             ].map((item, idx) => (
               <div key={idx} className="bg-white border border-slate-200 rounded-3xl p-6.5 shadow-sm hover:border-blue/30 transition-all flex flex-col justify-between">

@@ -418,7 +418,7 @@ function Step1({
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Physical NFC card + IDP Booklet</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Required for UAE, USA, Thailand, Spain</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> NFC Tap to Verify - Live QR Code</li>
-              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Instant digital + physical kit in 5–7 days</li>
+              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Instant digital + physical kit in 7–15 days</li>
             </ul>
           </div>
 

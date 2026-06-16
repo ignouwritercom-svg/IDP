@@ -33,7 +33,7 @@ export function ApplyCTACard({ cityName, country, requiresPhysical }: ApplyCTACa
         <ul className="apply-card__trust">
           <li>🛡️ 100% Money-Back Guarantee</li>
           <li>⚡ Digital: 2–4 hours</li>
-          <li>📦 Physical kit: 5–7 days</li>
+          <li>📦 Physical kit: 7–15 days</li>
           <li>✅ All major car rental agencies</li>
         </ul>
       </div>

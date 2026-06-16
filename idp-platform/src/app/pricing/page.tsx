@@ -40,7 +40,7 @@ const plans = [
       "✅ NFC smart card (tap to verify)",
       "✅ Digital PDF copy included",
       "✅ Valid in ALL countries worldwide",
-      "✅ 5–7 day tracked shipping",
+      "✅ 7–15 day tracked shipping",
     ],
     cta: "Apply — NFC Kit",
     highlight: true,
@@ -48,7 +48,7 @@ const plans = [
 ];
 
 const faqs = [
-  { q: "How fast will I receive my IDP?", a: "Digital IDPs are emailed within 2–4 hours of document approval. Physical NFC Kits ship within 24 hours of approval and arrive in 5–7 working days." },
+  { q: "How fast will I receive my IDP?", a: "Digital IDPs are emailed within 2–4 hours of document approval. Physical NFC Kits ship within 24 hours of approval and arrive in 7–15 working days." },
   { q: "What is your refund policy?", a: "We offer a 100% money-back guarantee. If your IDP is not accepted anywhere in the world, contact us for a full refund — no questions asked." },
   { q: "Can I upgrade from Digital to NFC Kit?", a: "Yes! Contact support within 7 days of purchase and we'll upgrade you by charging only the price difference." },
   { q: "Is the IDP valid immediately?", a: "Your IDP becomes valid once our team approves your documents (usually within a few hours). The PDF is emailed immediately upon approval." },

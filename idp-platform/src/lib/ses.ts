@@ -162,7 +162,7 @@ export function applicationApprovedEmail(
     <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:16px;font-size:12px;color:#78350f;">
       🔒 Verify this IDP online: <a href="${APP_URL}/verify/${app.id}" style="color:${BRAND_BLUE};font-weight:700;">${APP_URL}/verify/${app.id}</a>
     </div>
-    ${app.productType === 'NFC_KIT' ? `<p style="color:#64748b;font-size:13px;margin-top:16px;">📦 Your physical NFC Smart Kit will be dispatched within 5–7 working days.</p>` : ''}
+    ${app.productType === 'NFC_KIT' ? `<p style="color:#64748b;font-size:13px;margin-top:16px;">📦 Your physical NFC Smart Kit will be dispatched within 7–15 working days.</p>` : ''}
   `;
   return baseTemplate(content, 'Your IDP is Ready');
 }
@@ -223,7 +223,7 @@ export function shippingDispatchedEmail(
     <div style="background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;padding:20px 24px;margin-bottom:24px;">
       <table width="100%" cellpadding="6" cellspacing="0">
         <tr><td style="color:#64748b;font-size:13px;">AWB / Tracking No</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${shipment.awbNumber || 'Pending'}</td></tr>
-        <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Estimated Delivery</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">5–7 Working Days</td></tr>
+        <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Estimated Delivery</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">7–15 Working Days</td></tr>
         <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Ship To</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${shipment.recipientName}</td></tr>
       </table>
     </div>
