@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Eye } from "lucide-react";
-import { StatusBadge } from "@/app/dashboard/page";
+import { StatusBadge } from "./StatusBadge";
 import { ViewApplicationModal } from "./ViewApplicationModal";
 
 interface Application {

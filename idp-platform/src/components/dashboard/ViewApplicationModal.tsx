@@ -2,7 +2,7 @@
 
 import React from "react";
 import { X, User, FileText, Calendar, MapPin, Download, Eye } from "lucide-react";
-import { StatusBadge } from "@/app/dashboard/page";
+import { StatusBadge } from "./StatusBadge";
 
 interface Application {
   id: string;
