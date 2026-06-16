@@ -1,6 +1,5 @@
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { ClerkProvider } from "@/lib/clerk";
 import { AdminLayoutShell } from "@/components/admin/AdminLayoutShell";
 
 export const dynamic = 'force-dynamic';
@@ -14,10 +13,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   });
 
   return (
-    <ClerkProvider>
-      <AdminLayoutShell pendingCount={pendingCount}>
-        {children}
-      </AdminLayoutShell>
-    </ClerkProvider>
+    <AdminLayoutShell pendingCount={pendingCount}>
+      {children}
+    </AdminLayoutShell>
   );
 }

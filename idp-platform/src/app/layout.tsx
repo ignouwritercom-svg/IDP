@@ -51,6 +51,7 @@ export const metadata: Metadata = {
 import { LanguageTranslator } from "@/components/LanguageTranslator";
 import { CMSProvider } from "@/components/CMSProvider";
 import { prisma } from "@/lib/prisma";
+import { ClerkProvider } from "@/lib/clerk";
 
 async function getCMSData() {
   try {
@@ -87,10 +88,12 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
         <OrganizationJsonLd />
         <CMSProvider initialData={initialCmsData}>
-          <GeoProvider>
-            {children}
-            <LanguageTranslator />
-          </GeoProvider>
+          <ClerkProvider>
+            <GeoProvider>
+              {children}
+              <LanguageTranslator />
+            </GeoProvider>
+          </ClerkProvider>
         </CMSProvider>
       </body>
     </html>

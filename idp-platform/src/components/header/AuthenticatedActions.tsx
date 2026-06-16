@@ -2,14 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { ClerkProvider, useAuth, useUser, UserButton } from "@/lib/clerk";
+import { useAuth, useUser, UserButton } from "@/lib/clerk";
 import { LayoutDashboard, ChevronDown, UserCircle2, Briefcase } from "lucide-react";
 
 export function DesktopAuth() {
   return (
-    <ClerkProvider>
-      <DesktopAuthInner />
-    </ClerkProvider>
+    <DesktopAuthInner />
   );
 }
 
@@ -109,9 +107,7 @@ function DesktopAuthInner() {
 
 export function MobileAuth({ onCloseMobile }: { onCloseMobile: () => void }) {
   return (
-    <ClerkProvider>
-      <MobileAuthInner onCloseMobile={onCloseMobile} />
-    </ClerkProvider>
+    <MobileAuthInner onCloseMobile={onCloseMobile} />
   );
 }
 
