@@ -27,6 +27,19 @@ export async function POST(req: NextRequest) {
       }
       slug = slug.toLowerCase().trim();
 
+      // Clean leading slash/blog prefix if present
+      while (true) {
+        if (slug.startsWith("/blog/")) {
+          slug = slug.substring(6);
+        } else if (slug.startsWith("blog/")) {
+          slug = slug.substring(5);
+        } else if (slug.startsWith("/")) {
+          slug = slug.substring(1);
+        } else {
+          break;
+        }
+      }
+
       const upserted = await prisma.blog.upsert({
         where: { slug },
         update: {
