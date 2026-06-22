@@ -100,7 +100,7 @@ export function BlogClientPage({ initialBlogs }: BlogClientPageProps) {
         </div>
 
         {/* Categories Horizontal Scroll */}
-        <div className="w-full md:w-auto overflow-x-auto scrollbar-none flex gap-2 pb-1 md:pb-0 justify-start md:justify-end">
+        <div className="w-full md:w-auto overflow-x-auto scrollbar-none flex gap-2 pb-1 md:pb-0 justify-start">
           {categories.map((cat) => {
             const count = categoryCounts[cat || ""] || 0;
             const isActive = activeCategory === cat;

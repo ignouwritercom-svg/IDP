@@ -613,11 +613,11 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.08)_0%,transparent_50%)] pointer-events-none" />
 
         <div className="container mx-auto max-w-6xl px-4 text-center relative z-10">
-          <div className="eyebrow-pill bg-white/10 text-white border border-white/20 mb-6">
+          <div className="glass-pill inline-flex items-center px-4 py-1.5 rounded-full mb-6 text-white uppercase tracking-widest text-[11px] font-extrabold">
             DIA LEGAL CENTRE
           </div>
-          <h1 className="section-heading text-white text-4xl md:text-5xl font-black mb-4 tracking-tight">
-            Guarantees, Policies & <em>Legal Info</em>
+          <h1 className="font-sora text-white text-4xl md:text-5xl font-black mb-4 tracking-tight">
+            Guarantees, Policies & <em className="text-gold italic">Legal Info</em>
           </h1>
           <p className="max-w-2xl mx-auto text-white/80 text-base md:text-lg mb-8 leading-relaxed font-sans">
             Everything in one place — Driving International Association&apos;s complete policy framework and legal guidelines.

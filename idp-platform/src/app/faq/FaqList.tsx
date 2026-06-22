@@ -1,8 +1,8 @@
 "use client";
-
-import React, { useState } from "react";
+ 
+import React, { useState, useMemo } from "react";
 import { Search, MessageCircle } from "lucide-react";
-
+ 
 interface FAQItem {
   id: string;
   question: string;
@@ -11,47 +11,65 @@ interface FAQItem {
   order: number;
   isActive: boolean;
 }
-
+ 
 interface FaqListProps {
   faqs: FAQItem[];
 }
 
-const CATEGORIES = [
-  { id: "all", label: "All Questions" },
+const STATIC_CATEGORIES = [
   { id: "basics", label: "IDP Basics", bg: "bg-[#E8EEFF]", text: "text-[#0033CC]" },
   { id: "countries", label: "Country Guides", bg: "bg-[#FFF3E0]", text: "text-[#E65100]" },
   { id: "apply", label: "How to Apply", bg: "bg-[#E8FFF0]", text: "text-[#00AA44]" },
   { id: "pricing", label: "Plans & Pricing", bg: "bg-[#F3E5F5]", text: "text-[#6A1B9A]" },
   { id: "policy", label: "Refund & Policy", bg: "bg-[#FFEBEE]", text: "text-[#CC0000]" },
 ];
-
+ 
 export default function FaqList({ faqs }: FaqListProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id || null);
 
+  // Compute dynamic category list combining defaults and database categories
+  const categories = useMemo(() => {
+    const list = [...STATIC_CATEGORIES];
+    faqs.forEach((faq) => {
+      if (faq.category) {
+        const exists = list.some((c) => c.id === faq.category);
+        if (!exists) {
+          list.push({
+            id: faq.category,
+            label: faq.category,
+            bg: "bg-[#F3F4F6]",
+            text: "text-[#4B5563]",
+          });
+        }
+      }
+    });
+    return [{ id: "all", label: "All Questions", bg: "bg-[#E8EEFF]", text: "text-[#0033CC]" }, ...list];
+  }, [faqs]);
+ 
   const filteredFaqs = faqs.filter((faq) => {
     // Category match
     const categoryMatch = activeCategory === "all" || faq.category === activeCategory;
-
+ 
     // Search match
     const searchLower = searchQuery.toLowerCase();
     const matchesSearch =
       faq.question.toLowerCase().includes(searchLower) ||
       faq.answer.toLowerCase().includes(searchLower) ||
       (faq.category || "").toLowerCase().includes(searchLower);
-
+ 
     return categoryMatch && matchesSearch;
   });
-
+ 
   const toggleFaq = (id: string) => {
     setOpenId(openId === id ? null : id);
   };
-
+ 
   const getCategoryDetails = (catId: string | null) => {
     const defaultDetails = { label: "General", bg: "bg-[#E8EEFF]", text: "text-[#0033CC]" };
     if (!catId) return defaultDetails;
-    return CATEGORIES.find((c) => c.id === catId) || defaultDetails;
+    return categories.find((c) => c.id === catId) || defaultDetails;
   };
 
   return (
@@ -72,7 +90,7 @@ export default function FaqList({ faqs }: FaqListProps) {
 
       {/* Category Pills */}
       <div className="flex gap-2 flex-wrap mb-8">
-        {CATEGORIES.map((cat) => {
+        {categories.map((cat) => {
           const isActive = activeCategory === cat.id;
           return (
             <button

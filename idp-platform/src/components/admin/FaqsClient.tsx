@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Edit, Trash2, ArrowUp, ArrowDown, HelpCircle, Save, X, Loader2, Search } from "lucide-react";
 
@@ -26,12 +26,25 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [category, setCategory] = useState("basics");
+  const [customCategory, setCustomCategory] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Sync state when props change
   useEffect(() => {
     setFaqs(initialFaqs);
   }, [initialFaqs]);
+
+  // Compute existing custom categories in current FAQs
+  const existingCustomCategories = useMemo(() => {
+    const custom = new Set<string>();
+    const defaults = ["basics", "countries", "apply", "pricing", "policy"];
+    faqs.forEach((faq) => {
+      if (faq.category && !defaults.includes(faq.category)) {
+        custom.add(faq.category);
+      }
+    });
+    return Array.from(custom);
+  }, [faqs]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,9 +53,15 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
       const isEdit = !!editingFaq;
       const url = "/api/admin/faqs";
       const method = isEdit ? "PUT" : "POST";
+      
+      const finalCategory = category === "new" ? customCategory.trim() : category;
+      if (!finalCategory) {
+        throw new Error("Category is required");
+      }
+
       const payload = isEdit 
-        ? { id: editingFaq.id, question, answer, category, order: editingFaq.order }
-        : { question, answer, category };
+        ? { id: editingFaq.id, question, answer, category: finalCategory, order: editingFaq.order }
+        : { question, answer, category: finalCategory };
 
       const response = await fetch(url, {
         method,
@@ -58,6 +77,7 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
       setQuestion("");
       setAnswer("");
       setCategory("basics");
+      setCustomCategory("");
       router.refresh();
     } catch (err: any) {
       alert(err.message);
@@ -70,7 +90,14 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
     setEditingFaq(faq);
     setQuestion(faq.question);
     setAnswer(faq.answer);
-    setCategory(faq.category || "basics");
+    
+    const defaults = ["basics", "countries", "apply", "pricing", "policy"];
+    if (faq.category && !defaults.includes(faq.category)) {
+      setCategory(faq.category);
+    } else {
+      setCategory(faq.category || "basics");
+    }
+    setCustomCategory("");
     setIsOpen(true);
   };
 
@@ -151,6 +178,7 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
             setQuestion("");
             setAnswer("");
             setCategory("basics");
+            setCustomCategory("");
             setIsOpen(true);
           }}
           className="btn-primary py-2.5 px-6 font-black flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
@@ -298,7 +326,12 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
                 <select
                   required
                   value={category}
-                  onChange={(e) => setCategory(e.target.value)}
+                  onChange={(e) => {
+                    setCategory(e.target.value);
+                    if (e.target.value !== "new") {
+                      setCustomCategory("");
+                    }
+                  }}
                   className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold text-navy"
                 >
                   <option value="basics">IDP Basics</option>
@@ -306,7 +339,27 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
                   <option value="apply">How to Apply</option>
                   <option value="pricing">Plans & Pricing</option>
                   <option value="policy">Refund & Policy</option>
+                  {existingCustomCategories.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                  <option value="new">+ Create New Category...</option>
                 </select>
+
+                {category === "new" && (
+                  <div className="mt-3 animate-fade-in">
+                    <label className="block text-muted mb-1">New Category Name</label>
+                    <input
+                      type="text"
+                      required
+                      value={customCategory}
+                      onChange={(e) => setCustomCategory(e.target.value)}
+                      placeholder="e.g. Verification, Renewal"
+                      className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold text-navy"
+                    />
+                  </div>
+                )}
               </div>
 
               <div>
