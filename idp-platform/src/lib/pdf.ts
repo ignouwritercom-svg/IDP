@@ -244,8 +244,8 @@ export async function generateIDPBooklet(
       color: rgb(1, 1, 1),
     });
 
-    // Draw the big stamp centered over that area (x-center=110, y-center=140, size=380x380 to offset transparent padding)
-    p1.drawImage(stampImg, { x: -80, y: -50, width: 380, height: 380, opacity: 0.85 });
+    // Draw the stamp centered over that area (x-center=110, y-center=140, size=130x130, no transparent padding)
+    p1.drawImage(stampImg, { x: 45, y: 75, width: 130, height: 130, opacity: 0.85 });
   }
 
   // NOTE: Template already has DIA signature embedded — do NOT draw sigImg again.
@@ -282,8 +282,8 @@ export async function generateIDPBooklet(
   }
 
   if (stampImg) {
-    // Centered at the bottom edge of the photo frame (x-center=401, y-center=498, size=360x360 to offset padding)
-    p5.drawImage(stampImg, { x: 221, y: 318, width: 360, height: 360, opacity: 0.75 });
+    // Centered at the bottom edge of the photo frame (x-center=401, y-center=498, size=100x100, no padding)
+    p5.drawImage(stampImg, { x: 351, y: 448, width: 100, height: 100, opacity: 0.75 });
   }
 
   // Draw category stamp next to selected categories
@@ -303,12 +303,12 @@ export async function generateIDPBooklet(
   selectedCategories.forEach(cat => {
     const yCenter = categoryYMap[cat];
     if (yCenter && stampImg) {
-      // Draw the stamp centered at x=135 (x=75), y=yCenter (y=yCenter-60), size=120x120
+      // Draw the stamp centered in the Column 1 blank rectangle (x=75, size=50x50, no padding, shifted up)
       p5.drawImage(stampImg, {
         x: 75,
-        y: yCenter - 60,
-        width: 120,
-        height: 120,
+        y: yCenter - 18,
+        width: 50,
+        height: 50,
         opacity: 0.75,
       });
     }
@@ -344,18 +344,19 @@ export async function generateIDPBooklet(
   }
 
   if (stampImg) {
-    p7.drawImage(stampImg, { x: 221, y: 318, width: 360, height: 360, opacity: 0.75 });
+    // Centered at the bottom edge of the photo frame (x-center=401, y-center=498, size=100x100, no padding)
+    p7.drawImage(stampImg, { x: 351, y: 448, width: 100, height: 100, opacity: 0.75 });
   }
 
   selectedCategories.forEach(cat => {
     const yCenter = categoryYMap[cat];
     if (yCenter && stampImg) {
-      // Draw the stamp centered at x=135 (x=75), y=yCenter (y=yCenter-60), size=120x120
+      // Draw the stamp centered in the Column 1 blank rectangle (x=75, size=50x50, no padding, shifted up)
       p7.drawImage(stampImg, {
         x: 75,
-        y: yCenter - 60,
-        width: 120,
-        height: 120,
+        y: yCenter - 18,
+        width: 50,
+        height: 50,
         opacity: 0.75,
       });
     }
