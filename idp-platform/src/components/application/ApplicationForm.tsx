@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -299,6 +299,35 @@ function Step1({
   const destCountryObj = countries.find((c) => c.name === destinationCountry);
   const requiresPhysical = destCountryObj?.requiresPhysical || false;
 
+  // Dynamically calculate allowed validity years for the destination country
+  const allowedYears = useMemo<number[]>(() => {
+    if (destCountryObj?.validityYears) {
+      try {
+        const parsed = JSON.parse(destCountryObj.validityYears);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error("Error parsing validityYears:", e);
+      }
+    }
+    return [1, 2, 3];
+  }, [destCountryObj]);
+
+  // Adjust validity choice if the new country doesn't support the current selection
+  useEffect(() => {
+    if (destCountryObj && !allowedYears.includes(activeValidity)) {
+      setValidity(allowedYears[0] as 1 | 2 | 3);
+    }
+  }, [destCountryObj, allowedYears, activeValidity, setValidity]);
+
+  // Auto-select NFC_KIT (Print + Digital) if country requires physical
+  useEffect(() => {
+    if (requiresPhysical && activeProduct !== "NFC_KIT") {
+      setProduct("NFC_KIT");
+    }
+  }, [requiresPhysical, activeProduct, setProduct]);
+
   return (
     <div className="space-y-6">
       {/* Order Summary Box */}
@@ -361,36 +390,67 @@ function Step1({
         />
       </div>
 
-      {/* Country Specific Validity Warning / Description */}
-      <div className={`p-4 rounded-xl text-sm font-bold ${requiresPhysical ? "bg-orange-50 border border-orange-200 text-orange-800" : "bg-blue/5 border border-blue/10 text-navy"}`}>
-        {requiresPhysical ? (
-          <div>
-            ⚠️ <strong>{destinationCountry}</strong> requires a PHYSICAL printed IDP booklet. A digital-only permit will NOT be accepted.
+      {/* Country Specific Travel Regulation Alert */}
+      {destCountryObj && (
+        <div className={`p-5 rounded-2xl border text-sm space-y-2 transition-all duration-300 ${
+          destCountryObj.alertColor === "green"
+            ? "bg-emerald-50/70 border-emerald-200 text-emerald-950"
+            : destCountryObj.alertColor === "blue"
+            ? "bg-blue-50/70 border-blue-200 text-blue-950"
+            : destCountryObj.alertColor === "orange"
+            ? "bg-amber-50/70 border-amber-200 text-amber-950"
+            : "bg-slate-100/70 border-slate-300 text-slate-900"
+        }`}>
+          <div className="flex items-start gap-2.5">
+            <span className="text-lg leading-none mt-0.5">
+              {destCountryObj.alertColor === "green" ? "✅" :
+               destCountryObj.alertColor === "blue" ? "ℹ️" :
+               destCountryObj.alertColor === "orange" ? "⚠️" : "🚫"}
+            </span>
+            <div className="space-y-1.5">
+              <h4 className="font-bold text-base leading-snug">
+                {destCountryObj.websiteTitle || `${destinationCountry} Requirements`}
+              </h4>
+              <p className="font-medium text-xs leading-relaxed opacity-90">
+                {destCountryObj.websiteMessage}
+              </p>
+              {destCountryObj.dualConventionLine && (
+                <div className="text-[11px] font-bold opacity-80 pt-1 border-t border-current/10">
+                  {destCountryObj.dualConventionLine}
+                </div>
+              )}
+            </div>
           </div>
-        ) : (
-          <div>
-            🌐 <strong>{destinationCountry}</strong>: Printed + Digital IDP ({activeValidity} Year validity) or Digital-only format available. Accepted in 189+ countries.
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Permit Validity Selector */}
       <div>
         <label className="block text-xs font-black text-navy uppercase tracking-wider mb-1.5">Permit Validity</label>
         <div className="grid grid-cols-3 gap-3">
-          {([1, 2, 3] as const).map((yr) => (
-            <button
-              key={yr}
-              type="button"
-              onClick={() => setValidity(yr)}
-              className={`border-2 rounded-xl p-4 text-center font-sora font-black transition-all ${
-                activeValidity === yr ? "border-blue bg-blue/5 text-blue ring-2 ring-blue/10" : "border-border-custom hover:border-blue text-navy bg-white"
-              }`}
-            >
-              <div className="text-xl">{yr} Year{yr > 1 ? "s" : ""}</div>
-              <div className="text-xs text-muted mt-0.5">expires {currentYear + yr}</div>
-            </button>
-          ))}
+          {([1, 2, 3] as const).map((yr) => {
+            const isAllowed = allowedYears.includes(yr);
+            return (
+              <button
+                key={yr}
+                type="button"
+                disabled={!isAllowed}
+                onClick={() => setValidity(yr)}
+                className={`border-2 rounded-xl p-4 text-center font-sora font-black transition-all ${
+                  !isAllowed
+                    ? "opacity-40 cursor-not-allowed border-slate-100 bg-slate-50 text-slate-400"
+                    : activeValidity === yr
+                    ? "border-blue bg-blue/5 text-blue ring-2 ring-blue/10"
+                    : "border-border-custom hover:border-blue text-navy bg-white"
+                }`}
+              >
+                <div className="text-xl">{yr} Year{yr > 1 ? "s" : ""}</div>
+                <div className="text-xs text-muted mt-0.5">
+                  {isAllowed ? `expires ${currentYear + yr}` : "Not accepted"}
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -416,7 +476,7 @@ function Step1({
             </div>
             <ul className="space-y-1.5 text-xs text-slate-600">
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Physical NFC card + IDP Booklet</li>
-              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Required for UAE, USA, Thailand, Spain</li>
+              <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> {requiresPhysical ? `Required for ${destinationCountry}` : "Required for countries requiring physical copy"}</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> NFC Tap to Verify - Live QR Code</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Instant digital + physical kit in 7–15 days</li>
             </ul>
@@ -444,7 +504,7 @@ function Step1({
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Instant email delivery</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Digital IDP booklet (multiple languages)</li>
               <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-green shrink-0" /> Digital English ID card included</li>
-              <li className="flex items-center gap-1.5 text-red-500 font-bold"><Check className="w-3.5 h-3.5 text-red-500 shrink-0" /> ⚠️ Not valid alone in UAE, Spain, Thailand</li>
+              <li className="flex items-center gap-1.5 text-red-500 font-bold"><Check className="w-3.5 h-3.5 text-red-500 shrink-0" /> {requiresPhysical ? `⚠️ Not valid alone in ${destinationCountry}` : "⚠️ Not valid alone in physical-only countries"}</li>
             </ul>
           </div>
         </div>

@@ -124,6 +124,19 @@ model Country {
   isActive          Boolean  @default(true)
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
+
+  // Dynamic Travel Regulation fields
+  idpValid           Boolean  @default(true)
+  category           String   @default("STANDARD")
+  validityYears      String   @default("[]") // JSON array representation of validity years (e.g. "[1, 2, 3]")
+  format             String   @default("Physical + Digital")
+  physicalAccepted   Boolean  @default(true)
+  digitalAccepted    Boolean  @default(true)
+  alertColor         String   @default("green")
+  websiteTitle       String?
+  websiteMessage     String?  @db.Text
+  dualConventionLine String?
+  showChat           Boolean  @default(false)
 }
 
 model Blog {

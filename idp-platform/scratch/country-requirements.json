@@ -1,0 +1,3118 @@
+{
+  "Afghanistan": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Afghanistan accepts all IDP formats",
+    "website_message": "Afghanistan is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Albania": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Albania accepts all IDP formats",
+    "website_message": "Albania is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Algeria": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Algeria accepts all IDP formats",
+    "website_message": "Algeria is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Andorra": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Andorra accepts all IDP formats",
+    "website_message": "Andorra is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Angola": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Angola accepts all IDP formats",
+    "website_message": "Angola is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Antigua and Barbuda": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Antigua and Barbuda accepts all IDP formats",
+    "website_message": "Antigua and Barbuda is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Argentina": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Argentina accepts all IDP formats",
+    "website_message": "Argentina is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Armenia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Armenia accepts all IDP formats",
+    "website_message": "Armenia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Australia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Australia accepts all IDP formats",
+    "website_message": "Australia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Austria": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Austria accepts all IDP formats",
+    "website_message": "Austria is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Azerbaijan": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Azerbaijan accepts all IDP formats",
+    "website_message": "Azerbaijan is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Bahamas": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Bahamas accepts all IDP formats",
+    "website_message": "Bahamas is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Bahrain": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Bahrain accepts all IDP formats",
+    "website_message": "Bahrain is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Bangladesh": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Bangladesh accepts all IDP formats",
+    "website_message": "Bangladesh is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Barbados": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Barbados accepts all IDP formats",
+    "website_message": "Barbados is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Belarus": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Belarus accepts all IDP formats",
+    "website_message": "Belarus is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Belgium": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Belgium accepts all IDP formats",
+    "website_message": "Belgium is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Benin": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Benin accepts all IDP formats",
+    "website_message": "Benin is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Bhutan": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Bhutan accepts all IDP formats",
+    "website_message": "Bhutan is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Bolivia": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Bolivia accepts all IDP formats",
+    "website_message": "Bolivia is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Bosnia and Herzegovina": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Bosnia and Herzegovina accepts all IDP formats",
+    "website_message": "Bosnia and Herzegovina is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Botswana": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Botswana accepts all IDP formats",
+    "website_message": "Botswana is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Brazil": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Brazil accepts all IDP formats",
+    "website_message": "Brazil is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Brunei Darussalam": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Brunei Darussalam accepts all IDP formats",
+    "website_message": "Brunei Darussalam is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Bulgaria": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Bulgaria accepts all IDP formats",
+    "website_message": "Bulgaria is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Burkina Faso": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Burkina Faso accepts all IDP formats",
+    "website_message": "Burkina Faso is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Burundi": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Burundi accepts all IDP formats",
+    "website_message": "Burundi is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Cabo Verde": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Cabo Verde accepts all IDP formats",
+    "website_message": "Cabo Verde is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Cambodia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Cambodia accepts all IDP formats",
+    "website_message": "Cambodia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Cameroon": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Cameroon accepts all IDP formats",
+    "website_message": "Cameroon is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Canada": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Canada accepts all IDP formats",
+    "website_message": "Canada is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Central African Republic": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Central African Republic accepts all IDP formats",
+    "website_message": "Central African Republic is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Chad": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Chad accepts all IDP formats",
+    "website_message": "Chad is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Chile": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Chile accepts all IDP formats",
+    "website_message": "Chile is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "China": {
+    "idp_valid": false,
+    "category": "NO_IDP",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Not Applicable",
+    "physical_accepted": false,
+    "digital_accepted": false,
+    "alert_color": "gray",
+    "website_title": "China — International Driving Permits Not Recognized",
+    "website_message": "China does not recognize internationally issued driving permits from any organization. A locally issued driving authorization is required to drive legally here. Your DIA document remains valid for use in all other countries where IDPs are recognized — so it is still a worthwhile document for your future international travels.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Comoros": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Comoros accepts all IDP formats",
+    "website_message": "Comoros is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Congo": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Congo accepts all IDP formats",
+    "website_message": "Congo is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Costa Rica": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Costa Rica accepts all IDP formats",
+    "website_message": "Costa Rica is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Cote d'Ivoire": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Cote d'Ivoire accepts all IDP formats",
+    "website_message": "Cote d'Ivoire is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Croatia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Croatia accepts all IDP formats",
+    "website_message": "Croatia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Cuba": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Cuba accepts all IDP formats",
+    "website_message": "Cuba is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Cyprus": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Cyprus accepts all IDP formats",
+    "website_message": "Cyprus is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Czech Republic": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Czech Republic accepts all IDP formats",
+    "website_message": "Czech Republic is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Democratic Republic of the Congo": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Democratic Republic of the Congo accepts all IDP formats",
+    "website_message": "Democratic Republic of the Congo is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Denmark": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Denmark accepts all IDP formats",
+    "website_message": "Denmark is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Djibouti": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Djibouti accepts all IDP formats",
+    "website_message": "Djibouti is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Dominican Republic": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Dominican Republic accepts all IDP formats",
+    "website_message": "Dominican Republic is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Ecuador": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Ecuador accepts all IDP formats",
+    "website_message": "Ecuador is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Egypt": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Egypt accepts all IDP formats",
+    "website_message": "Egypt is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "El Salvador": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "El Salvador accepts all IDP formats",
+    "website_message": "El Salvador is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Equatorial Guinea": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Equatorial Guinea accepts all IDP formats",
+    "website_message": "Equatorial Guinea is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Eritrea": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Eritrea accepts all IDP formats",
+    "website_message": "Eritrea is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Estonia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Estonia accepts all IDP formats",
+    "website_message": "Estonia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Eswatini": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Eswatini accepts all IDP formats",
+    "website_message": "Eswatini is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Ethiopia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Ethiopia accepts all IDP formats",
+    "website_message": "Ethiopia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Fiji": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Fiji accepts all IDP formats",
+    "website_message": "Fiji is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Finland": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Finland accepts all IDP formats",
+    "website_message": "Finland is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "France": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "France accepts all IDP formats",
+    "website_message": "France is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Gabon": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Gabon accepts all IDP formats",
+    "website_message": "Gabon is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Georgia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Georgia accepts all IDP formats",
+    "website_message": "Georgia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Germany": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Germany accepts all IDP formats",
+    "website_message": "Germany is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Ghana": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Ghana accepts all IDP formats",
+    "website_message": "Ghana is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Greece": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Greece accepts all IDP formats",
+    "website_message": "Greece is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Guatemala": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Guatemala accepts all IDP formats",
+    "website_message": "Guatemala is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Guinea": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Guinea accepts all IDP formats",
+    "website_message": "Guinea is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Guinea-Bissau": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Guinea-Bissau accepts all IDP formats",
+    "website_message": "Guinea-Bissau is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Guyana": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Guyana accepts all IDP formats",
+    "website_message": "Guyana is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Haiti": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Haiti accepts all IDP formats",
+    "website_message": "Haiti is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Holy See": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Holy See accepts all IDP formats",
+    "website_message": "Holy See is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Honduras": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Honduras accepts all IDP formats",
+    "website_message": "Honduras is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Hong Kong": {
+    "idp_valid": true,
+    "category": "PHYSICAL_1YEAR_ONLY",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1
+    ],
+    "format": "Physical Only (1 Year)",
+    "physical_accepted": true,
+    "digital_accepted": false,
+    "alert_color": "orange",
+    "website_title": "Hong Kong requires a printed IDP booklet",
+    "website_message": "Hong Kong requires a physical printed IDP booklet. Digital-only formats are not recognized by local authorities here. We have selected the 1-year printed booklet for your trip. Your DIA document remains valid for travel to all other countries within its validity period.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": true
+  },
+  "Hungary": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Hungary accepts all IDP formats",
+    "website_message": "Hungary is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Iceland": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Iceland accepts all IDP formats",
+    "website_message": "Iceland is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "India": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "India accepts all IDP formats",
+    "website_message": "India is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Indonesia": {
+    "idp_valid": true,
+    "category": "PHYSICAL_1YEAR_ONLY",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1
+    ],
+    "format": "Physical Only (1 Year)",
+    "physical_accepted": true,
+    "digital_accepted": false,
+    "alert_color": "orange",
+    "website_title": "Indonesia requires a printed IDP booklet",
+    "website_message": "Indonesia requires a physical printed IDP booklet. Digital-only formats are not recognized by local authorities here. We have selected the 1-year printed booklet for your trip. Your DIA document remains valid for travel to all other countries within its validity period.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": true
+  },
+  "Iran": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Iran accepts all IDP formats",
+    "website_message": "Iran is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Iraq": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Iraq accepts all IDP formats",
+    "website_message": "Iraq is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Ireland": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Ireland accepts all IDP formats",
+    "website_message": "Ireland is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Israel": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Israel accepts all IDP formats",
+    "website_message": "Israel is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Italy": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Italy accepts all IDP formats",
+    "website_message": "Italy is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Jamaica": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Jamaica accepts all IDP formats",
+    "website_message": "Jamaica is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Japan": {
+    "idp_valid": true,
+    "category": "PHYSICAL_1YEAR_ONLY",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1
+    ],
+    "format": "Physical Only (1 Year)",
+    "physical_accepted": true,
+    "digital_accepted": false,
+    "alert_color": "orange",
+    "website_title": "Japan requires a printed IDP booklet",
+    "website_message": "Japan requires a physical printed IDP booklet. Digital-only formats are not recognized by local authorities here. We have selected the 1-year printed booklet for your trip. Your DIA document remains valid for travel to all other countries within its validity period.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": true
+  },
+  "Jordan": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Jordan accepts all IDP formats",
+    "website_message": "Jordan is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Kazakhstan": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Kazakhstan accepts all IDP formats",
+    "website_message": "Kazakhstan is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Kenya": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Kenya accepts all IDP formats",
+    "website_message": "Kenya is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Kiribati": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Kiribati accepts all IDP formats",
+    "website_message": "Kiribati is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Kuwait": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Kuwait accepts all IDP formats",
+    "website_message": "Kuwait is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Kyrgyzstan": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Kyrgyzstan accepts all IDP formats",
+    "website_message": "Kyrgyzstan is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Laos": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Laos accepts all IDP formats",
+    "website_message": "Laos is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Latvia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Latvia accepts all IDP formats",
+    "website_message": "Latvia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Lebanon": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Lebanon accepts all IDP formats",
+    "website_message": "Lebanon is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Lesotho": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Lesotho accepts all IDP formats",
+    "website_message": "Lesotho is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Liberia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Liberia accepts all IDP formats",
+    "website_message": "Liberia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Libya": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Libya accepts all IDP formats",
+    "website_message": "Libya is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Liechtenstein": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Liechtenstein accepts all IDP formats",
+    "website_message": "Liechtenstein is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Lithuania": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Lithuania accepts all IDP formats",
+    "website_message": "Lithuania is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Luxembourg": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Luxembourg accepts all IDP formats",
+    "website_message": "Luxembourg is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Madagascar": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Madagascar accepts all IDP formats",
+    "website_message": "Madagascar is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Malawi": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Malawi accepts all IDP formats",
+    "website_message": "Malawi is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Malaysia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Malaysia accepts all IDP formats",
+    "website_message": "Malaysia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Maldives": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Maldives accepts all IDP formats",
+    "website_message": "Maldives is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Mali": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Mali accepts all IDP formats",
+    "website_message": "Mali is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Malta": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Malta accepts all IDP formats",
+    "website_message": "Malta is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Marshall Islands": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Marshall Islands accepts all IDP formats",
+    "website_message": "Marshall Islands is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Mexico": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Mexico accepts all IDP formats",
+    "website_message": "Mexico is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Micronesia": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Micronesia accepts all IDP formats",
+    "website_message": "Micronesia is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Moldova": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Moldova accepts all IDP formats",
+    "website_message": "Moldova is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Monaco": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Monaco accepts all IDP formats",
+    "website_message": "Monaco is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Mongolia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Mongolia accepts all IDP formats",
+    "website_message": "Mongolia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Montenegro": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Montenegro accepts all IDP formats",
+    "website_message": "Montenegro is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Morocco": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Morocco accepts all IDP formats",
+    "website_message": "Morocco is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Myanmar": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Myanmar accepts all IDP formats",
+    "website_message": "Myanmar is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Namibia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Namibia accepts all IDP formats",
+    "website_message": "Namibia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Nauru": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Nauru accepts all IDP formats",
+    "website_message": "Nauru is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Netherlands": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Netherlands accepts all IDP formats",
+    "website_message": "Netherlands is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "New Zealand": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "New Zealand accepts all IDP formats",
+    "website_message": "New Zealand is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Nicaragua": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Nicaragua accepts all IDP formats",
+    "website_message": "Nicaragua is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Niger": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Niger accepts all IDP formats",
+    "website_message": "Niger is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Nigeria": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Nigeria accepts all IDP formats",
+    "website_message": "Nigeria is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "North Korea": {
+    "idp_valid": false,
+    "category": "NO_IDP",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Not Applicable",
+    "physical_accepted": false,
+    "digital_accepted": false,
+    "alert_color": "gray",
+    "website_title": "North Korea — International Driving Permits Not Recognized",
+    "website_message": "North Korea does not recognize internationally issued driving permits from any organization. A locally issued driving authorization is required to drive legally here. Your DIA document remains valid for use in all other countries where IDPs are recognized — so it is still a worthwhile document for your future international travels.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "North Macedonia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "North Macedonia accepts all IDP formats",
+    "website_message": "North Macedonia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Norway": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Norway accepts all IDP formats",
+    "website_message": "Norway is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Oman": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Oman accepts all IDP formats",
+    "website_message": "Oman is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Pakistan": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Pakistan accepts all IDP formats",
+    "website_message": "Pakistan is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Palau": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Palau accepts all IDP formats",
+    "website_message": "Palau is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Panama": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Panama accepts all IDP formats",
+    "website_message": "Panama is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Papua New Guinea": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Papua New Guinea accepts all IDP formats",
+    "website_message": "Papua New Guinea is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Paraguay": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Paraguay accepts all IDP formats",
+    "website_message": "Paraguay is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Peru": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Peru accepts all IDP formats",
+    "website_message": "Peru is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Philippines": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Philippines accepts all IDP formats",
+    "website_message": "Philippines is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Poland": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Poland accepts all IDP formats",
+    "website_message": "Poland is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Portugal": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Portugal accepts all IDP formats",
+    "website_message": "Portugal is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Qatar": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Qatar accepts all IDP formats",
+    "website_message": "Qatar is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Republic of Korea": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Republic of Korea accepts all IDP formats",
+    "website_message": "Republic of Korea is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Romania": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Romania accepts all IDP formats",
+    "website_message": "Romania is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Russia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Russia accepts all IDP formats",
+    "website_message": "Russia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Rwanda": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Rwanda accepts all IDP formats",
+    "website_message": "Rwanda is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Samoa": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Samoa accepts all IDP formats",
+    "website_message": "Samoa is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "San Marino": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "San Marino accepts all IDP formats",
+    "website_message": "San Marino is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Sao Tome and Principe": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Sao Tome and Principe accepts all IDP formats",
+    "website_message": "Sao Tome and Principe is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Saudi Arabia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Saudi Arabia accepts all IDP formats",
+    "website_message": "Saudi Arabia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Senegal": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Senegal accepts all IDP formats",
+    "website_message": "Senegal is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Serbia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Serbia accepts all IDP formats",
+    "website_message": "Serbia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Seychelles": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Seychelles accepts all IDP formats",
+    "website_message": "Seychelles is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Sierra Leone": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Sierra Leone accepts all IDP formats",
+    "website_message": "Sierra Leone is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Singapore": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Singapore accepts all IDP formats",
+    "website_message": "Singapore is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Slovakia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Slovakia accepts all IDP formats",
+    "website_message": "Slovakia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Slovenia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Slovenia accepts all IDP formats",
+    "website_message": "Slovenia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Solomon Islands": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Solomon Islands accepts all IDP formats",
+    "website_message": "Solomon Islands is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Somalia": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Somalia accepts all IDP formats",
+    "website_message": "Somalia is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "South Africa": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "South Africa accepts all IDP formats",
+    "website_message": "South Africa is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "South Korea": {
+    "idp_valid": true,
+    "category": "PHYSICAL_1YEAR_ONLY",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1
+    ],
+    "format": "Physical Only (1 Year)",
+    "physical_accepted": true,
+    "digital_accepted": false,
+    "alert_color": "orange",
+    "website_title": "South Korea requires a printed IDP booklet",
+    "website_message": "South Korea requires a physical printed IDP booklet. Digital-only formats are not recognized by local authorities here. We have selected the 1-year printed booklet for your trip. Your DIA document remains valid for travel to all other countries within its validity period.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": true
+  },
+  "South Sudan": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "South Sudan accepts all IDP formats",
+    "website_message": "South Sudan is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Spain": {
+    "idp_valid": true,
+    "category": "PHYSICAL_1YEAR_ONLY",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1
+    ],
+    "format": "Physical Only (1 Year)",
+    "physical_accepted": true,
+    "digital_accepted": false,
+    "alert_color": "orange",
+    "website_title": "Spain requires a printed IDP booklet",
+    "website_message": "Spain requires a physical printed IDP booklet. Digital-only formats are not recognized by local authorities here. We have selected the 1-year printed booklet for your trip. Your DIA document remains valid for travel to all other countries within its validity period.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": true
+  },
+  "Sri Lanka": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Sri Lanka accepts all IDP formats",
+    "website_message": "Sri Lanka is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "State of Palestine": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "State of Palestine accepts all IDP formats",
+    "website_message": "State of Palestine is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Sudan": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Sudan accepts all IDP formats",
+    "website_message": "Sudan is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Sweden": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Sweden accepts all IDP formats",
+    "website_message": "Sweden is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Switzerland": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Switzerland accepts all IDP formats",
+    "website_message": "Switzerland is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Syria": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Syria accepts all IDP formats",
+    "website_message": "Syria is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Taiwan": {
+    "idp_valid": true,
+    "category": "PHYSICAL_1YEAR_ONLY",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1
+    ],
+    "format": "Physical Only (1 Year)",
+    "physical_accepted": true,
+    "digital_accepted": false,
+    "alert_color": "orange",
+    "website_title": "Taiwan requires a printed IDP booklet",
+    "website_message": "Taiwan requires a physical printed IDP booklet. Digital-only formats are not recognized by local authorities here. We have selected the 1-year printed booklet for your trip. Your DIA document remains valid for travel to all other countries within its validity period.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": true
+  },
+  "Tajikistan": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Tajikistan accepts all IDP formats",
+    "website_message": "Tajikistan is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Thailand": {
+    "idp_valid": true,
+    "category": "PHYSICAL_1YEAR_ONLY",
+    "convention": "Geneva 1949 + Vienna 1968",
+    "validity_years": [
+      1
+    ],
+    "format": "Physical Only (1 Year)",
+    "physical_accepted": true,
+    "digital_accepted": false,
+    "alert_color": "orange",
+    "website_title": "Thailand requires a printed IDP booklet",
+    "website_message": "Thailand requires a physical printed IDP booklet. Digital-only formats are not recognized by local authorities here. We have selected the 1-year printed booklet for your trip. Your DIA document remains valid for travel to all other countries within its validity period.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": true
+  },
+  "Timor-Leste": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Timor-Leste accepts all IDP formats",
+    "website_message": "Timor-Leste is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Togo": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Togo accepts all IDP formats",
+    "website_message": "Togo is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Tonga": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Tonga accepts all IDP formats",
+    "website_message": "Tonga is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Trinidad and Tobago": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Trinidad and Tobago accepts all IDP formats",
+    "website_message": "Trinidad and Tobago is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Tunisia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Tunisia accepts all IDP formats",
+    "website_message": "Tunisia is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Turkey": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Turkey accepts all IDP formats",
+    "website_message": "Turkey is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Turkmenistan": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Turkmenistan accepts all IDP formats",
+    "website_message": "Turkmenistan is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Tuvalu": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Tuvalu accepts all IDP formats",
+    "website_message": "Tuvalu is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Uganda": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Uganda accepts all IDP formats",
+    "website_message": "Uganda is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Ukraine": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Ukraine accepts all IDP formats",
+    "website_message": "Ukraine is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "United Arab Emirates": {
+    "idp_valid": true,
+    "category": "PHYSICAL_1YEAR_ONLY",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1
+    ],
+    "format": "Physical Only (1 Year)",
+    "physical_accepted": true,
+    "digital_accepted": false,
+    "alert_color": "orange",
+    "website_title": "United Arab Emirates requires a printed IDP booklet",
+    "website_message": "United Arab Emirates requires a physical printed IDP booklet. Digital-only formats are not recognized by local authorities here. We have selected the 1-year printed booklet for your trip. Your DIA document remains valid for travel to all other countries within its validity period.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": true
+  },
+  "United Kingdom": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "United Kingdom accepts all IDP formats",
+    "website_message": "United Kingdom is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "United States of America": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "United States of America accepts all IDP formats",
+    "website_message": "United States of America is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Uruguay": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Uruguay accepts all IDP formats",
+    "website_message": "Uruguay is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Uzbekistan": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Vienna 1968",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Uzbekistan accepts all IDP formats",
+    "website_message": "Uzbekistan is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Vanuatu": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Vanuatu accepts all IDP formats",
+    "website_message": "Vanuatu is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Venezuela": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Venezuela accepts all IDP formats",
+    "website_message": "Venezuela is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  },
+  "Vietnam": {
+    "idp_valid": true,
+    "category": "PHYSICAL_1YEAR_ONLY",
+    "convention": "Geneva 1949 + Vienna 1968",
+    "validity_years": [
+      1
+    ],
+    "format": "Physical Only (1 Year)",
+    "physical_accepted": true,
+    "digital_accepted": false,
+    "alert_color": "orange",
+    "website_title": "Vietnam requires a printed IDP booklet",
+    "website_message": "Vietnam recognizes IDPs under the 1968 Vienna Convention. A physical printed booklet is required — digital formats are not accepted by local authorities. Only the 1-year printed IDP booklet is valid in Vietnam. DIA's booklet covers both the 1949 Geneva and 1968 Vienna Conventions, making it valid throughout Vietnam.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": true
+  },
+  "Yemen": {
+    "idp_valid": false,
+    "category": "NON_MEMBER",
+    "convention": "None",
+    "validity_years": [],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "blue",
+    "website_title": "Yemen accepts all IDP formats",
+    "website_message": "Yemen is not a signatory to the 1949 Geneva or 1968 Vienna Road Traffic Conventions. Your DIA document serves as a certified multilingual translation of your domestic license — recognized by major car rental agencies and helpful at local checkpoints. Always carry your original license alongside it.",
+    "dual_convention_line": null,
+    "show_chat": true
+  },
+  "Zimbabwe": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "convention": "Geneva 1949",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "Zimbabwe accepts all IDP formats",
+    "website_message": "Zimbabwe is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
+    "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
+    "show_chat": false
+  }
+}

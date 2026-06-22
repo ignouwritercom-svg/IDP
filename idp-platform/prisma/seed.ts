@@ -93,54 +93,111 @@ const CD = [
 
 async function main() {
   console.log('Seeding countries...');
-  for (const c of CD) {
-    let convention = 'BOTH';
-    if (c.conv === 'G') convention = 'GENEVA';
-    if (c.conv === 'V') convention = 'VIENNA';
+  const reqsData = require('../scratch/country-requirements.json');
+  const entries = Object.entries(reqsData);
+  
+  const nameToCd = new Map(CD.map(item => [item.n.toLowerCase(), item]));
 
-    let drivingSide = c.side === 'L' ? 'LEFT' : 'RIGHT';
+  function getSlug(name: string): string {
+    const overrides: Record<string, string> = {
+      'united arab emirates': 'uae',
+      'indonesia': 'indonesia',
+      'united kingdom': 'uk',
+      'czech republic': 'czech-rep',
+      'papua new guinea': 'papua-ng',
+      'usa': 'usa',
+      'russia': 'russia'
+    };
+    const lower = name.toLowerCase().trim();
+    if (overrides[lower]) return overrides[lower];
+    return lower.replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
 
-    let status = 'ACCEPTED';
-    if (c.st === 'no') status = 'NOT_ACCEPTED';
-    if (c.st === 'lim') status = 'LIMITED';
+  function getFlagEmoji(name: string): string {
+    const cdItem = nameToCd.get(name.toLowerCase());
+    if (cdItem) return cdItem.f;
+    
+    const customFlags: Record<string, string> = {
+      "afghanistan": "🇦🇫", "andorra": "🇦🇩", "antigua and barbuda": "🇦🇬", "armenia": "🇦🇲",
+      "azerbaijan": "🇦🇿", "bahamas": "🇧🇸", "bahrain": "🇧🇭", "bangladesh": "🇧🇩",
+      "barbados": "🇧🇧", "belarus": "🇧🇾", "benin": "🇧🇯", "bhutan": "🇧🇹",
+      "bolivia": "🇧🇴", "bosnia and herzegovina": "🇧🇦", "botswana": "🇧🇼",
+      "brunei darussalam": "🇧🇳", "bulgaria": "🇧🇬", "burkina faso": "🇧🇫", "burundi": "🇧🇮",
+      "cabo verde": "🇨🇻", "central african republic": "🇨🇫", "chad": "🇹🇩",
+      "comoros": "🇰🇲", "congo": "🇨🇬", "democratic republic of the congo": "🇨🇩",
+      "djibouti": "🇩🇯", "dominican republic": "🇩🇴", "ecuador": "🇪🇨", "el salvador": "🇸🇻",
+      "equatorial guinea": "🇬🇶", "eritrea": "🇪🇷", "eswatini": "🇸🇿", "gabon": "🇬🇦",
+      "guinea": "🇬🇳", "guinea-bissau": "🇬🇼", "hong kong": "🇭🇰", "kiribati": "🇰🇮",
+      "libya": "🇱🇾", "maldives": "🇲🇻", "marshall islands": "🇲🇭", "micronesia": "🇫🇲",
+      "nauru": "🇳🇷", "nicaragua": "🇳🇮", "north korea": "🇰🇵", "palau": "🇵🇼",
+      "panama": "🇵🇦", "samoa": "🇼🇸", "sao tome and principe": "🇸🇹", "solomon islands": "🇸🇧",
+      "somalia": "🇸🇴", "south sudan": "🇸🇸", "sudan": "🇸🇩", "timor-leste": "🇹🇱",
+      "tonga": "🇹🇴", "tuvalu": "🇹🇻", "vanuatu": "🇻🇺", "yemen": "🇾🇪"
+    };
+    const lower = name.toLowerCase().trim();
+    if (customFlags[lower]) return customFlags[lower];
+    return "🌐";
+  }
+
+  for (const [name, data]: [string, any] of entries) {
+    const slug = getSlug(name);
+    const isPhysical = !data.digital_accepted;
+    const maxVal = data.validity_years && data.validity_years.length > 0
+      ? Math.max(...data.validity_years)
+      : 3;
+
+    const cdItem = nameToCd.get(name.toLowerCase());
+    const drivingSide = cdItem?.side === 'L' ? 'LEFT' : 'RIGHT';
+    const continent = cdItem?.cont || 'Unknown';
+    const flag = getFlagEmoji(name);
+
+    let dbStatus = 'ACCEPTED';
+    if (!data.idp_valid) {
+      dbStatus = 'NOT_ACCEPTED';
+      if (data.category === 'NON_MEMBER') {
+        dbStatus = 'ACCEPTED';
+      }
+    }
+    if (data.category === 'NO_IDP') {
+      dbStatus = 'NOT_ACCEPTED';
+    }
+
+    const payload = {
+      name,
+      flag,
+      requiresPhysical: isPhysical,
+      maxValidity: maxVal,
+      status: dbStatus,
+      isActive: true,
+      
+      idpValid: data.idp_valid,
+      category: data.category,
+      validityYears: JSON.stringify(data.validity_years),
+      format: data.format,
+      physicalAccepted: data.physical_accepted,
+      digitalAccepted: data.digital_accepted,
+      alertColor: data.alert_color,
+      websiteTitle: data.website_title,
+      websiteMessage: data.website_message,
+      dualConventionLine: data.dual_convention_line,
+      showChat: data.show_chat,
+    };
 
     await prisma.country.upsert({
-      where: { slug: c.id },
-      update: {
-        name: c.n,
-        flag: c.f,
-        continent: c.cont,
-        convention,
-        requiresPhysical: c.phys,
-        drivingSide,
-        maxValidity: c.v3 ? 3 : 1,
-        status,
-        citySpeedLimit: c.city,
-        highwaySpeedLimit: c.hw,
-        heroImageUrl: c.img,
-        notes: c.note,
-        isActive: true,
-      },
+      where: { slug },
+      update: payload,
       create: {
-        slug: c.id,
-        name: c.n,
-        flag: c.f,
-        continent: c.cont,
-        convention,
-        requiresPhysical: c.phys,
+        slug,
+        continent,
+        convention: data.convention,
         drivingSide,
-        maxValidity: c.v3 ? 3 : 1,
-        status,
-        citySpeedLimit: c.city,
-        highwaySpeedLimit: c.hw,
-        heroImageUrl: c.img,
-        notes: c.note,
-        isActive: true,
-        seoTitle: `International Driving Permit for ${c.n} | DIA`,
-        seoDescription: `Apply for an International Driving Permit in ${c.n}. Complete foreign driver information, road rules, speed limits, and requirements.`,
+        seoTitle: `International Driving Permit for ${name} | DIA`,
+        seoDescription: `Apply for an International Driving Permit in ${name}. Complete foreign driver information, road rules, speed limits, and requirements.`,
+        ...payload,
       },
     });
   }
+
 
   console.log('Seeding Settings...');
   const settings = [
