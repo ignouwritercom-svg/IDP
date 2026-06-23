@@ -286,12 +286,19 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <main className="flex-1 flex flex-col bg-white">
-      <Script
-        id={`article-jsonld-${post.id}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-        strategy="beforeInteractive"
-      />
+      {post.structuredData ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: post.structuredData }}
+        />
+      ) : (
+        <Script
+          id={`article-jsonld-${post.id}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+          strategy="beforeInteractive"
+        />
+      )}
       <Header />
 
       {/* Admin Preview Mode Warning Bar */}

@@ -152,6 +152,7 @@ model Blog {
   seoDescription   String?
   ogImage          String?
   canonicalUrl     String?
+  structuredData   String?
   robots           String?   @default("index, follow")
   status           String    @default("DRAFT")
   publishedAt      DateTime?
@@ -222,6 +223,7 @@ model Page {
   seoDescription   String?
   ogImage          String?
   canonicalUrl     String?
+  structuredData   String?
   robots           String?  @default("index, follow")
   isActive         Boolean  @default(true)
   createdAt        DateTime @default(now())

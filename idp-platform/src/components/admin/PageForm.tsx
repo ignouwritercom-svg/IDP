@@ -108,6 +108,7 @@ export function PageForm({ initialData }: PageFormProps) {
     initialData ? (initialData.isActive ? "PUBLISHED" : "DRAFT") : "DRAFT"
   );
   const [featuredImageUrl, setFeaturedImageUrl] = useState(initialData?.featuredImageUrl || "");
+  const [structuredData, setStructuredData] = useState(initialData?.structuredData || "");
   const [isUploading, setIsUploading] = useState(false);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -180,6 +181,7 @@ export function PageForm({ initialData }: PageFormProps) {
         seoDescription,
         ogImage,
         canonicalUrl,
+        structuredData,
         robots,
         status,
         featuredImageUrl,
@@ -463,6 +465,20 @@ export function PageForm({ initialData }: PageFormProps) {
                 className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold"
               />
               <p className="text-[10px] text-muted">Leave empty to auto-generate from page slug.</p>
+            </div>
+
+            <div className="space-y-2 border-t border-border-custom pt-4">
+              <label className="text-muted">Structured Data / JSON-LD Schema (Optional)</label>
+              <textarea
+                rows={5}
+                value={structuredData}
+                onChange={(e) => setStructuredData(e.target.value)}
+                placeholder='e.g. { "@context": "https://schema.org", "@type": "WebPage", ... }'
+                className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue font-bold font-mono text-[11px] resize-y"
+              />
+              <p className="text-[10px] text-slate-400 font-medium">
+                Provide the raw JSON-LD markup without &lt;script&gt; tags. Make sure the JSON is valid.
+              </p>
             </div>
           </div>
         </div>

@@ -105,6 +105,7 @@ export function BlogForm({ initialData }: BlogFormProps) {
   const [canonicalUrl, setCanonicalUrl] = useState(initialData?.canonicalUrl || "");
   const [robots, setRobots] = useState(initialData?.robots || "index, follow");
   const [status, setStatus] = useState<"DRAFT" | "PUBLISHED">(initialData?.status || "DRAFT");
+  const [structuredData, setStructuredData] = useState(initialData?.structuredData || "");
 
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -168,6 +169,7 @@ export function BlogForm({ initialData }: BlogFormProps) {
         seoDescription: seoDescription || excerpt.slice(0, 160),
         ogImage: ogImage || featuredImageUrl || "",
         canonicalUrl,
+        structuredData,
         robots,
         status,
       };
@@ -452,6 +454,20 @@ export function BlogForm({ initialData }: BlogFormProps) {
                 className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold"
               />
               <p className="text-[10px] text-muted">Leave empty to auto-generate from post slug.</p>
+            </div>
+
+            <div className="space-y-2 border-t border-border-custom pt-4">
+              <label className="text-muted">Structured Data / JSON-LD Schema (Optional)</label>
+              <textarea
+                rows={5}
+                value={structuredData}
+                onChange={(e) => setStructuredData(e.target.value)}
+                placeholder='e.g. { "@context": "https://schema.org", "@type": "BlogPosting", ... }'
+                className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue font-bold font-mono text-[11px] resize-y"
+              />
+              <p className="text-[10px] text-slate-400 font-medium">
+                Provide the raw JSON-LD markup without &lt;script&gt; tags. Make sure the JSON is valid.
+              </p>
             </div>
           </div>
         </div>

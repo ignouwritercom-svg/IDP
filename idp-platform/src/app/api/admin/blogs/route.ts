@@ -61,6 +61,7 @@ export async function POST(req: NextRequest) {
       seoDescription,
       ogImage,
       canonicalUrl,
+      structuredData,
       robots,
       status,
     } = body;
@@ -99,6 +100,7 @@ export async function POST(req: NextRequest) {
         seoDescription: resolvedSeoDesc,
         ogImage: ogImage || featuredImageUrl || null,
         canonicalUrl: canonicalUrl || null,
+        structuredData: structuredData || null,
         robots: robots || "index, follow",
         status: status || "DRAFT",
         authorId: userId,
@@ -134,6 +136,7 @@ export async function PUT(req: NextRequest) {
       seoDescription,
       ogImage,
       canonicalUrl,
+      structuredData,
       robots,
       status,
     } = body;
@@ -183,6 +186,7 @@ export async function PUT(req: NextRequest) {
         seoDescription: resolvedSeoDesc,
         ogImage: ogImage !== undefined ? ogImage || null : existing.ogImage,
         canonicalUrl: canonicalUrl !== undefined ? canonicalUrl || null : existing.canonicalUrl,
+        structuredData: structuredData !== undefined ? structuredData || null : existing.structuredData,
         robots: robots || existing.robots || "index, follow",
         status: newStatus,
         publishedAt: wasPublished ? new Date() : existing.publishedAt,

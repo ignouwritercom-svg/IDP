@@ -166,12 +166,19 @@ export default async function CmsPage({ params }: Props) {
 
   return (
     <main className="flex-1 flex flex-col bg-white">
-      <Script
-        id={`cms-page-jsonld-${page.id}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
-        strategy="beforeInteractive"
-      />
+      {page.structuredData ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: page.structuredData }}
+        />
+      ) : (
+        <Script
+          id={`cms-page-jsonld-${page.id}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+          strategy="beforeInteractive"
+        />
+      )}
       <Header />
 
       {/* Hero Bar */}
