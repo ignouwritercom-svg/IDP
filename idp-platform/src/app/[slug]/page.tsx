@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Script from "next/script";
+import { CustomStructuredData } from "@/components/JsonLd";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
@@ -167,10 +168,7 @@ export default async function CmsPage({ params }: Props) {
   return (
     <main className="flex-1 flex flex-col bg-white">
       {page.structuredData ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: page.structuredData }}
-        />
+        <CustomStructuredData data={page.structuredData} />
       ) : (
         <Script
           id={`cms-page-jsonld-${page.id}`}

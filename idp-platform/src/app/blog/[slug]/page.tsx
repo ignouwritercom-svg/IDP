@@ -9,6 +9,7 @@ import { format } from "date-fns";
 import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
 import Script from "next/script";
+import { CustomStructuredData } from "@/components/JsonLd";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
@@ -287,10 +288,7 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <main className="flex-1 flex flex-col bg-white">
       {post.structuredData ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: post.structuredData }}
-        />
+        <CustomStructuredData data={post.structuredData} />
       ) : (
         <Script
           id={`article-jsonld-${post.id}`}

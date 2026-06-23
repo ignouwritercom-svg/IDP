@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import FaqList from "./FaqList";
 import { getSeoMetadata, DEFAULT_METADATA } from "@/lib/seo";
 import type { Metadata } from "next";
-import { WebPageJsonLd, FaqJsonLd } from "@/components/JsonLd";
+import { WebPageJsonLd, FaqJsonLd, CustomStructuredData } from "@/components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getSeoMetadata("faqs");
@@ -24,10 +24,7 @@ export default async function FAQPage() {
   return (
     <main className="flex-1 flex flex-col bg-[#f2f4f8]">
       {seo?.structuredData ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: seo.structuredData }}
-        />
+        <CustomStructuredData data={seo.structuredData} />
       ) : (
         <>
           <WebPageJsonLd name={name} description={description} urlPath="/faq" />

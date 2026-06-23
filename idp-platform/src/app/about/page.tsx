@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { getSeoMetadata, DEFAULT_METADATA } from "@/lib/seo";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
-import { WebPageJsonLd } from "@/components/JsonLd";
+import { WebPageJsonLd, CustomStructuredData } from "@/components/JsonLd";
 import {
   ShieldCheck,
   Zap,
@@ -107,10 +107,7 @@ export default async function AboutPage() {
   return (
     <main className="flex-1 flex flex-col bg-bg-custom">
       {seo?.structuredData ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: seo.structuredData }}
-        />
+        <CustomStructuredData data={seo.structuredData} />
       ) : (
         <WebPageJsonLd name={name} description={description} urlPath="/about" />
       )}

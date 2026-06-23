@@ -4,7 +4,7 @@ import { LegalContent } from "@/components/LegalContent";
 import { getSeoMetadata, DEFAULT_METADATA } from "@/lib/seo";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
-import { WebPageJsonLd } from "@/components/JsonLd";
+import { WebPageJsonLd, CustomStructuredData } from "@/components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getSeoMetadata("privacy");
@@ -18,10 +18,7 @@ export default async function PrivacyPage() {
   return (
     <main className="flex-1 flex flex-col min-h-screen bg-bg-custom">
       {seo?.structuredData ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: seo.structuredData }}
-        />
+        <CustomStructuredData data={seo.structuredData} />
       ) : (
         <WebPageJsonLd name={name} description={description} urlPath="/privacy" />
       )}

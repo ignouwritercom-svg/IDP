@@ -155,3 +155,20 @@ export function WebPageJsonLd({
     />
   );
 }
+
+export function CustomStructuredData({ data }: { data: string }) {
+  if (!data) return null;
+  
+  // Strip any accidental script tag wrappings
+  const cleaned = data
+    .replace(/<script[^>]*>/gi, "")
+    .replace(/<\/script>/gi, "")
+    .trim();
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: cleaned }}
+    />
+  );
+}
