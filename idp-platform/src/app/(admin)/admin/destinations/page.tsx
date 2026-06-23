@@ -18,6 +18,8 @@ interface DestinationPage {
   bodyContent: string;
   insiderTip: string;
   disclaimer: string;
+  structuredData?: string | null;
+  canonicalUrl?: string | null;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
@@ -51,6 +53,8 @@ export default function AdminDestinationsPage() {
     insiderTip: '',
     internalLinks: '[]',
     disclaimer: 'Driving International Association (DIA) is a private independent travel documentation support platform providing International Driving Permit (IDP) assistance and multilingual translation support services. DIA is not affiliated with any government authority, RTO, DMV, or licensing agency. Travelers should verify local regulations independently and always carry a valid domestic driving license.',
+    structuredData: '',
+    canonicalUrl: '',
   });
   const [isManual, setIsManual] = useState({
     slug: false,
@@ -122,6 +126,8 @@ export default function AdminDestinationsPage() {
           h1: editModal.page.h1,
           bodyContent: editModal.page.bodyContent,
           insiderTip: editModal.page.insiderTip,
+          structuredData: editModal.page.structuredData || null,
+          canonicalUrl: editModal.page.canonicalUrl || null,
         }),
       });
       setPages((prev) => prev.map((p) => p.id === editModal.page.id ? editModal.page : p));
@@ -215,6 +221,8 @@ export default function AdminDestinationsPage() {
           insiderTip: '',
           internalLinks: '[]',
           disclaimer: 'Driving International Association (DIA) is a private independent travel documentation support platform providing International Driving Permit (IDP) assistance and multilingual translation support services. DIA is not affiliated with any government authority, RTO, DMV, or licensing agency. Travelers should verify local regulations independently and always carry a valid domestic driving license.',
+          structuredData: '',
+          canonicalUrl: '',
         });
         setIsManual({
           slug: false,
@@ -438,6 +446,18 @@ export default function AdminDestinationsPage() {
                 </div>
               ))}
 
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Canonical URL (optional)</label>
+                <input
+                  type="url"
+                  placeholder="e.g. https://drivinginternationalassociation.com/idp/idp-spain"
+                  value={editModal.page.canonicalUrl || ''}
+                  onChange={(e) => setEditModal({ ...editModal, page: { ...editModal.page, canonicalUrl: e.target.value } })}
+                  className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue"
+                  id="edit-canonicalUrl"
+                />
+              </div>
+
               {[
                 { label: 'Body Content', key: 'bodyContent' as const, rows: 8 },
                 { label: 'Insider Tip', key: 'insiderTip' as const, rows: 3 },
@@ -453,6 +473,21 @@ export default function AdminDestinationsPage() {
                   />
                 </div>
               ))}
+
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Structured Data / JSON-LD Schema (optional)</label>
+                <textarea
+                  rows={4}
+                  placeholder='e.g. { "@context": "https://schema.org", "@type": "Article", ... }'
+                  value={editModal.page.structuredData || ''}
+                  onChange={(e) => setEditModal({ ...editModal, page: { ...editModal.page, structuredData: e.target.value } })}
+                  className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm font-mono text-xs focus:outline-none focus:border-blue resize-y"
+                  id="edit-structuredData"
+                />
+                <p className="text-[10px] text-slate-400 font-medium mt-1">
+                  Provide the raw JSON-LD markup without &lt;script&gt; tags. Make sure the JSON is valid.
+                </p>
+              </div>
             </div>
             <div className="p-6 border-t border-border-custom flex gap-3 justify-end">
               <button
@@ -624,6 +659,19 @@ export default function AdminDestinationsPage() {
                 />
               </div>
 
+              {/* Canonical URL */}
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Canonical URL (optional)</label>
+                <input
+                  type="url"
+                  placeholder="e.g. https://drivinginternationalassociation.com/idp/idp-spain"
+                  value={newDest.canonicalUrl}
+                  onChange={(e) => setNewDest({ ...newDest, canonicalUrl: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue"
+                  id="add-canonicalUrl"
+                />
+              </div>
+
               {/* Body Content */}
               <div>
                 <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Body Content</label>
@@ -648,6 +696,22 @@ export default function AdminDestinationsPage() {
                   className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm focus:outline-none focus:border-blue resize-none"
                   id="add-insiderTip"
                 />
+              </div>
+
+              {/* Structured Data / JSON-LD Schema */}
+              <div>
+                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Structured Data / JSON-LD Schema (optional)</label>
+                <textarea
+                  rows={4}
+                  placeholder='e.g. { "@context": "https://schema.org", "@type": "Article", ... }'
+                  value={newDest.structuredData}
+                  onChange={(e) => setNewDest({ ...newDest, structuredData: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-border-custom text-sm font-mono text-xs focus:outline-none focus:border-blue resize-y"
+                  id="add-structuredData"
+                />
+                <p className="text-[10px] text-slate-400 font-medium mt-1">
+                  Provide the raw JSON-LD markup without &lt;script&gt; tags. Make sure the JSON is valid.
+                </p>
               </div>
 
               {/* Disclaimer */}

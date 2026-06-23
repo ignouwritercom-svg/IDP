@@ -14,7 +14,7 @@ export async function PATCH(req: Request, { params }: Props) {
     const { id } = await params;
     const body = await req.json();
 
-    const allowed = ['isActive', 'metaTitle', 'metaDescription', 'h1', 'bodyContent', 'insiderTip'];
+    const allowed = ['isActive', 'metaTitle', 'metaDescription', 'h1', 'bodyContent', 'insiderTip', 'structuredData', 'canonicalUrl'];
     const data = Object.fromEntries(
       Object.entries(body).filter(([key]) => allowed.includes(key))
     );

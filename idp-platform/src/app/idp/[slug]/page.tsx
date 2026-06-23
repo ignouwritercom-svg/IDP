@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { DestinationPageTemplate } from '@/components/destination/DestinationPageTemplate';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { CustomStructuredData } from '@/components/JsonLd';
 
 export const revalidate = 86400; // 24 hours ISR
 
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         title: page.metaTitle,
         description: page.metaDescription,
-        url: `${APP_URL}/idp/${page.slug}`,
+        url: page.canonicalUrl || `${APP_URL}/idp/${page.slug}`,
         type: 'article',
         siteName: 'Driving International Association',
       },
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: page.metaDescription,
       },
       alternates: {
-        canonical: `${APP_URL}/idp/${page.slug}`,
+        canonical: page.canonicalUrl || `${APP_URL}/idp/${page.slug}`,
       },
     };
   } catch {
@@ -125,10 +126,14 @@ export default async function DestinationPageRoute({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateStructuredData(page)) }}
-      />
+      {page.structuredData ? (
+        <CustomStructuredData data={page.structuredData} />
+      ) : (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(generateStructuredData(page)) }}
+        />
+      )}
       <Header />
       <DestinationPageTemplate
         page={page}

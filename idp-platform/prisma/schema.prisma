@@ -287,6 +287,8 @@ model DestinationPage {
   insiderTip      String
   internalLinks   String
   disclaimer      String
+  structuredData  String?
+  canonicalUrl    String?
   isActive        Boolean  @default(true)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
