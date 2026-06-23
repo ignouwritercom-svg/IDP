@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock, Upload, ExternalLink } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock, Upload, ExternalLink, Search, X } from "lucide-react";
 import Link from "next/link";
 import { BulkUploadModal } from "@/components/admin/BulkUploadModal";
 
@@ -14,6 +14,27 @@ interface BlogsClientProps {
 export function BlogsClient({ blogs }: BlogsClientProps) {
   const router = useRouter();
   const [bulkModalOpen, setBulkModalOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const [categoryFilter, setCategoryFilter] = useState("ALL");
+
+  const uniqueCategories = Array.from(new Set(blogs.map((b) => b.category).filter(Boolean))) as string[];
+
+  const filteredBlogs = blogs.filter((blog) => {
+    const matchesSearch =
+      !searchTerm ||
+      blog.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      blog.slug?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      blog.category?.toLowerCase().includes(searchTerm.toLowerCase());
+
+    const matchesStatus =
+      statusFilter === "ALL" || blog.status === statusFilter;
+
+    const matchesCategory =
+      categoryFilter === "ALL" || blog.category === categoryFilter;
+
+    return matchesSearch && matchesStatus && matchesCategory;
+  });
 
   const handleToggleStatus = async (id: string, currentStatus: string) => {
     const nextStatus = currentStatus === "PUBLISHED" ? "DRAFT" : "PUBLISHED";
@@ -70,6 +91,59 @@ export function BlogsClient({ blogs }: BlogsClientProps) {
       </div>
 
       <div className="bg-white border border-border-custom rounded-3xl overflow-hidden shadow-sm">
+        {/* Search & Filter Controls */}
+        <div className="p-4 border-b border-border-custom bg-bg-custom/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex-1 max-w-md relative">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/60" />
+            <input
+              type="text"
+              placeholder="Search articles by title, category, or slug..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full border border-border-custom bg-white rounded-xl pl-10 pr-8 py-2 outline-none focus:border-blue font-bold text-navy placeholder:text-muted/60 text-xs"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 hover:bg-bg-custom rounded text-muted hover:text-navy"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-3 text-xs">
+            <div className="flex items-center gap-2">
+              <label className="text-[10px] text-muted uppercase font-black tracking-wider">Status:</label>
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="border border-border-custom bg-white rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy cursor-pointer"
+              >
+                <option value="ALL">All Status</option>
+                <option value="PUBLISHED">Published</option>
+                <option value="DRAFT">Draft</option>
+              </select>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <label className="text-[10px] text-muted uppercase font-black tracking-wider">Category:</label>
+              <select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                className="border border-border-custom bg-white rounded-xl px-3 py-2 outline-none focus:border-blue font-black text-navy cursor-pointer max-w-[180px]"
+              >
+                <option value="ALL">All Categories</option>
+                {uniqueCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead className="bg-navy text-white text-xs uppercase tracking-wider">
@@ -83,7 +157,7 @@ export function BlogsClient({ blogs }: BlogsClientProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-border-custom text-xs">
-              {blogs.map((blog) => (
+              {filteredBlogs.map((blog) => (
                 <tr key={blog.id} className="hover:bg-bg-custom/40 transition-colors">
                   <td className="px-6 py-4">
                     <div className="font-black text-navy text-sm">{blog.title}</div>
@@ -156,10 +230,12 @@ export function BlogsClient({ blogs }: BlogsClientProps) {
                   </td>
                 </tr>
               ))}
-              {blogs.length === 0 && (
+              {filteredBlogs.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="text-center py-12 text-muted font-bold">
-                    No articles published yet. Let&apos;s create one!
+                  <td colSpan={6} className="text-center py-12 text-muted font-bold">
+                    {blogs.length === 0 
+                      ? "No articles published yet. Let's create one!" 
+                      : "No articles match the search/filter criteria."}
                   </td>
                 </tr>
               )}
