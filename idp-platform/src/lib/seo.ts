@@ -52,7 +52,7 @@ export async function getSeoMetadata(pageKey: string): Promise<Metadata> {
       const ogTitle = seo.ogTitle || title;
       const ogDescription = seo.ogDescription || description;
       const ogImg = seo.ogImage || `${APP_URL}/og-home.jpg`;
-      const canonical = `${APP_URL}/${pageKey === "home" ? "" : pageKey}`;
+      const canonical = seo.canonicalUrl || `${APP_URL}/${pageKey === "home" ? "" : pageKey}`;
 
       return {
         title: {

@@ -21,6 +21,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
     ogImage: "",
     twitterCard: "summary_large_image",
     structuredData: "",
+    canonicalUrl: "",
   };
 
   const [title, setTitle] = useState(currentRecord.title);
@@ -30,6 +31,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
   const [ogImage, setOgImage] = useState(currentRecord.ogImage || "");
   const [twitterCard, setTwitterCard] = useState(currentRecord.twitterCard || "summary_large_image");
   const [structuredData, setStructuredData] = useState(currentRecord.structuredData || "");
+  const [canonicalUrl, setCanonicalUrl] = useState(currentRecord.canonicalUrl || "");
 
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -46,6 +48,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
       ogImage: "",
       twitterCard: "summary_large_image",
       structuredData: "",
+      canonicalUrl: "",
     };
     setTitle(found.title);
     setDescription(found.description);
@@ -54,6 +57,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
     setOgImage(found.ogImage || "");
     setTwitterCard(found.twitterCard || "summary_large_image");
     setStructuredData(found.structuredData || "");
+    setCanonicalUrl(found.canonicalUrl || "");
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -73,6 +77,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
           ogImage,
           twitterCard,
           structuredData,
+          canonicalUrl,
         }),
       });
 
@@ -141,6 +146,17 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. Apply online in minutes. Get your digital translation immediately..."
               className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue font-bold resize-none"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-muted">Canonical URL (Optional)</label>
+            <input
+              type="text"
+              value={canonicalUrl}
+              onChange={(e) => setCanonicalUrl(e.target.value)}
+              placeholder="e.g. https://drivinginternationalassociation.com/about"
+              className="w-full border border-border-custom bg-bg-custom rounded-xl px-4 py-2.5 outline-none focus:border-blue font-bold"
             />
           </div>
 

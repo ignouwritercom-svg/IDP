@@ -238,6 +238,7 @@ model SeoMeta {
   ogImage        String?
   twitterCard    String   @default("summary_large_image")
   structuredData String?
+  canonicalUrl   String?
   updatedAt      DateTime @updatedAt
 }
 

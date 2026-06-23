@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   if (!isAdmin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
-    const { pageKey, title, description, ogTitle, ogDescription, ogImage, twitterCard, structuredData } = await req.json();
+    const { pageKey, title, description, ogTitle, ogDescription, ogImage, twitterCard, structuredData, canonicalUrl } = await req.json();
     if (!pageKey || !title || !description) {
       return NextResponse.json({ error: "Page key, title, and description are required" }, { status: 400 });
     }
@@ -33,6 +33,7 @@ export async function POST(req: NextRequest) {
         ogImage: ogImage || null,
         twitterCard: twitterCard || "summary_large_image",
         structuredData: structuredData || null,
+        canonicalUrl: canonicalUrl || null,
       },
       create: {
         pageKey,
@@ -43,6 +44,7 @@ export async function POST(req: NextRequest) {
         ogImage: ogImage || null,
         twitterCard: twitterCard || "summary_large_image",
         structuredData: structuredData || null,
+        canonicalUrl: canonicalUrl || null,
       },
     });
 
