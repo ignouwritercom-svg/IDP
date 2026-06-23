@@ -20,6 +20,7 @@ import Link from "next/link";
 
 interface BlogFormProps {
   initialData?: any;
+  existingCategories?: string[];
 }
 
 const APP_URL =
@@ -89,15 +90,23 @@ function SeoScoreIndicator({ title, description }: { title: string; description:
   );
 }
 
-export function BlogForm({ initialData }: BlogFormProps) {
+export function BlogForm({ initialData, existingCategories }: BlogFormProps) {
   const router = useRouter();
   const isEdit = !!initialData;
+
+  const DEFAULT_CATEGORIES = ["Driving Guides", "Travel Tips", "Licensing Rules"];
+  const allCategories = Array.from(new Set([
+    ...(existingCategories || []),
+    ...DEFAULT_CATEGORIES,
+    ...(initialData?.category ? [initialData.category] : [])
+  ]));
 
   const [title, setTitle] = useState(initialData?.title || "");
   const [excerpt, setExcerpt] = useState(initialData?.excerpt || "");
   const [content, setContent] = useState(initialData?.content || "");
   const [featuredImageUrl, setFeaturedImageUrl] = useState(initialData?.featuredImageUrl || "");
-  const [category, setCategory] = useState(initialData?.category || "Driving Guides");
+  const [category, setCategory] = useState(initialData?.category || allCategories[0] || "Driving Guides");
+  const [customCategory, setCustomCategory] = useState("");
   const [tags, setTags] = useState(initialData?.tags || "");
   const [seoTitle, setSeoTitle] = useState(initialData?.seoTitle || "");
   const [seoDescription, setSeoDescription] = useState(initialData?.seoDescription || "");
@@ -163,7 +172,7 @@ export function BlogForm({ initialData }: BlogFormProps) {
         excerpt,
         content,
         featuredImageUrl,
-        category,
+        category: category === "__custom__" ? customCategory : category,
         tags,
         seoTitle: seoTitle || title.slice(0, 60),
         seoDescription: seoDescription || excerpt.slice(0, 160),
@@ -301,14 +310,32 @@ export function BlogForm({ initialData }: BlogFormProps) {
 
             <div className="space-y-2">
               <label className="text-muted">Category</label>
-              <input
-                type="text"
-                required
+              <select
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                placeholder="Driving Guides"
-                className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold"
-              />
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setCategory(val);
+                  if (val !== "__custom__") setCustomCategory("");
+                }}
+                className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold animate-fade-in"
+              >
+                {allCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    📁 {cat}
+                  </option>
+                ))}
+                <option value="__custom__">➕ Add Custom Category…</option>
+              </select>
+              {category === "__custom__" && (
+                <input
+                  type="text"
+                  required
+                  value={customCategory}
+                  onChange={(e) => setCustomCategory(e.target.value)}
+                  placeholder="e.g. Road Trips, Car Rentals…"
+                  className="w-full border border-border-custom bg-white rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold"
+                />
+              )}
             </div>
 
             <div className="space-y-2">

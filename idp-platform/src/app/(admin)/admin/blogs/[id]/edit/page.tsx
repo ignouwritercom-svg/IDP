@@ -14,5 +14,13 @@ export default async function EditBlogPostPage({ params }: PageProps) {
 
   if (!blog) return notFound();
 
-  return <BlogForm initialData={blog} />;
+  const blogs = await prisma.blog.findMany({
+    select: { category: true },
+    distinct: ["category"],
+  });
+  const categories = blogs
+    .map((b) => b.category)
+    .filter((c): c is string => typeof c === "string" && c.trim() !== "");
+
+  return <BlogForm initialData={blog} existingCategories={categories} />;
 }
