@@ -20,6 +20,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
     ogDescription: "",
     ogImage: "",
     twitterCard: "summary_large_image",
+    structuredData: "",
   };
 
   const [title, setTitle] = useState(currentRecord.title);
@@ -28,6 +29,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
   const [ogDescription, setOgDescription] = useState(currentRecord.ogDescription || "");
   const [ogImage, setOgImage] = useState(currentRecord.ogImage || "");
   const [twitterCard, setTwitterCard] = useState(currentRecord.twitterCard || "summary_large_image");
+  const [structuredData, setStructuredData] = useState(currentRecord.structuredData || "");
 
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -43,6 +45,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
       ogDescription: "",
       ogImage: "",
       twitterCard: "summary_large_image",
+      structuredData: "",
     };
     setTitle(found.title);
     setDescription(found.description);
@@ -50,6 +53,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
     setOgDescription(found.ogDescription || "");
     setOgImage(found.ogImage || "");
     setTwitterCard(found.twitterCard || "summary_large_image");
+    setStructuredData(found.structuredData || "");
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -68,6 +72,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
           ogDescription,
           ogImage,
           twitterCard,
+          structuredData,
         }),
       });
 
@@ -171,6 +176,20 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
               placeholder="Custom graph indexing card summary..."
               className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue font-bold resize-none"
             />
+          </div>
+
+          <div className="space-y-2 border-t border-border-custom pt-4">
+            <label className="text-muted">Structured Data / JSON-LD Schema (Optional)</label>
+            <textarea
+              rows={5}
+              value={structuredData}
+              onChange={(e) => setStructuredData(e.target.value)}
+              placeholder='e.g. { "@context": "https://schema.org", "@type": "WebPage", ... }'
+              className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue font-bold font-mono text-[11px] resize-y"
+            />
+            <p className="text-[10px] text-slate-400 font-medium">
+              Provide the raw JSON-LD markup without &lt;script&gt; tags. Make sure the JSON is valid.
+            </p>
           </div>
 
           <div className="flex justify-end pt-2">

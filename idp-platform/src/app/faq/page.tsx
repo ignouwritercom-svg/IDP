@@ -15,8 +15,16 @@ export default async function FAQPage() {
     orderBy: { order: "asc" },
   });
 
+  const seo = await prisma.seoMeta.findUnique({ where: { pageKey: "faqs" } });
+
   return (
     <main className="flex-1 flex flex-col bg-[#f2f4f8]">
+      {seo?.structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: seo.structuredData }}
+        />
+      )}
       <Header />
 
       {/* Hero */}

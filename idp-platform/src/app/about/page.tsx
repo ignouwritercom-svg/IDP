@@ -3,6 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { getSeoMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
+import { prisma } from "@/lib/prisma";
 import {
   ShieldCheck,
   Zap,
@@ -24,7 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return getSeoMetadata("about");
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const seo = await prisma.seoMeta.findUnique({ where: { pageKey: "about" } });
   const stats = [
     { num: "189+", label: "Countries Recognised", icon: <Globe className="w-5 h-5 text-blue" /> },
     { num: "50K+", label: "IDPs Issued", icon: <Award className="w-5 h-5 text-blue" /> },
@@ -100,6 +102,12 @@ export default function AboutPage() {
 
   return (
     <main className="flex-1 flex flex-col bg-bg-custom">
+      {seo?.structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: seo.structuredData }}
+        />
+      )}
       <Header />
 
       <style dangerouslySetInnerHTML={{
