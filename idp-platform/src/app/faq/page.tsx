@@ -2,11 +2,12 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
 import FaqList from "./FaqList";
+import { getSeoMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "International Driving Permit FAQs — All Your IDP Questions Answered | DIA",
-  description: "Complete FAQ guide for International Driving Permit (IDP). 20 expert answers covering Dubai, USA, Thailand, application process, pricing, documents, and more.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getSeoMetadata("faqs");
+}
 
 export default async function FAQPage() {
   const faqs = await prisma.fAQ.findMany({

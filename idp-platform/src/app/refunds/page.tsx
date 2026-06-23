@@ -1,11 +1,12 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LegalContent } from "@/components/LegalContent";
+import { getSeoMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Refund Policy & Guarantees — Driving International Association",
-  description: "Driving International Association's refund policy, support rules, and service guarantees.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getSeoMetadata("refunds");
+}
 
 export default function RefundsPage() {
   return (

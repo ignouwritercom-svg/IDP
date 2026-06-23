@@ -1,8 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { getSeoMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 import {
   ShieldCheck,
   Zap,
@@ -19,6 +19,10 @@ import {
   ArrowRight,
   Info
 } from "lucide-react";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getSeoMetadata("about");
+}
 
 export default function AboutPage() {
   const stats = [

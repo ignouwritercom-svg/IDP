@@ -1,11 +1,12 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LegalContent } from "@/components/LegalContent";
+import { getSeoMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Privacy Policy — Driving International Association",
-  description: "Driving International Association's privacy and personal data protection policy.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getSeoMetadata("privacy");
+}
 
 export default function PrivacyPage() {
   return (

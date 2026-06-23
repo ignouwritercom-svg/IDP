@@ -1,9 +1,10 @@
 import { ContactClientPage } from "./ContactClientPage";
+import { getSeoMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Contact Us — Driving International Association",
-  description: "Questions about your IDP, application status, or documentation? Our team responds within 2 hours, every day of the week.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getSeoMetadata("contact");
+}
 
 export default function ContactPage() {
   return <ContactClientPage />;

@@ -258,10 +258,10 @@ export async function generateIDPBooklet(
   drawVal(p4, (application.countryOfBirth || application.country).toUpperCase(),      706);
   drawVal(p4, formatDate(application.dob).toUpperCase(),                                682);
 
-  // Address wraps at a narrower width (200 pt) to avoid overlapping the pre-printed index numbers at the end of the line
-  const addrEn = wrapText((application.address || '').toUpperCase(), 200, bold, 11);
+  // Address wraps at a narrower width (240 pt) to avoid overlapping the pre-printed index numbers, using size 8 to fit in 2 lines
+  const addrEn = wrapText((application.address || '').toUpperCase(), 240, bold, 8);
   addrEn.slice(0, 3).forEach((line, index) => {
-    p4.drawText(line, { x: 270, y: 657 - index * 14, size: 11, font: bold, color: black });
+    p4.drawText(line, { x: 270, y: 657 - index * 10, size: 8, font: bold, color: black });
   });
 
   // ── PAGE 5 · VEHICLE CATEGORIES + PHOTO (English) ───────────────────────────
@@ -322,9 +322,9 @@ export async function generateIDPBooklet(
   drawVal(p6, (application.countryOfBirth || application.country).toUpperCase(),      697);
   drawVal(p6, formatDate(application.dob).toUpperCase(),                                673);
 
-  const addrFr = wrapText((application.address || '').toUpperCase(), 200, bold, 11);
+  const addrFr = wrapText((application.address || '').toUpperCase(), 240, bold, 8);
   addrFr.slice(0, 3).forEach((line, index) => {
-    p6.drawText(line, { x: 270, y: 648 - index * 14, size: 11, font: bold, color: black });
+    p6.drawText(line, { x: 270, y: 648 - index * 10, size: 8, font: bold, color: black });
   });
 
   // ── PAGE 7 · VEHICLE CATEGORIES + PHOTO (French) ────────────────────────────

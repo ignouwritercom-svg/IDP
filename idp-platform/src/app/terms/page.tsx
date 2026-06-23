@@ -1,11 +1,12 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LegalContent } from "@/components/LegalContent";
+import { getSeoMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Terms & Conditions — Driving International Association",
-  description: "Driving International Association's terms of service and membership rules.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getSeoMetadata("terms");
+}
 
 export default function TermsPage() {
   return (
