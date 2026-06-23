@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
-const DEFAULT_METADATA: Record<string, { title: string; description: string }> = {
+export const DEFAULT_METADATA: Record<string, { title: string; description: string }> = {
   home: {
     title: "International Driving Permit",
     description: "Apply for your International Driving Permit online. Accepted in 189+ countries. Fast digital delivery in 2–4 hours. 100% money-back guarantee.",

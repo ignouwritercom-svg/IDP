@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { getSeoMetadata } from "@/lib/seo";
+import { getSeoMetadata, DEFAULT_METADATA } from "@/lib/seo";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import { WebPageJsonLd } from "@/components/JsonLd";
 import {
   ShieldCheck,
   Zap,
@@ -100,13 +101,18 @@ export default async function AboutPage() {
     }
   ];
 
+  const name = seo?.title || DEFAULT_METADATA.about.title;
+  const description = seo?.description || DEFAULT_METADATA.about.description;
+
   return (
     <main className="flex-1 flex flex-col bg-bg-custom">
-      {seo?.structuredData && (
+      {seo?.structuredData ? (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: seo.structuredData }}
         />
+      ) : (
+        <WebPageJsonLd name={name} description={description} urlPath="/about" />
       )}
       <Header />
 

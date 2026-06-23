@@ -121,3 +121,37 @@ export function CountryBreadcrumbJsonLd({
     />
   );
 }
+
+export function WebPageJsonLd({
+  name,
+  description,
+  urlPath,
+  dateModified,
+}: {
+  name: string;
+  description: string;
+  urlPath: string;
+  dateModified?: string;
+}) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description,
+    url: `${APP_URL}${urlPath}`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Driving International Association',
+      url: APP_URL,
+    },
+    ...(dateModified ? { dateModified } : {}),
+    inLanguage: 'en-US',
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}

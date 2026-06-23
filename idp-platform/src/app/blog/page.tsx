@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { Sparkles } from "lucide-react";
 import { BlogClientPage } from "@/components/BlogClientPage";
 import Link from "next/link";
+import { WebPageJsonLd } from "@/components/JsonLd";
 
 // Estimate reading time dynamically
 function getReadTime(content: string): string {
@@ -59,6 +60,11 @@ export default async function BlogFeedPage() {
 
   return (
     <main className="flex-1 flex flex-col bg-white">
+      <WebPageJsonLd
+        name="Official Driving Guides & Travel Blogs"
+        description="Stay updated with global driving regulations, international road rules, travel tips, and permit requirements from local experts."
+        urlPath="/blog"
+      />
       <Header />
 
       {/* Hero Section */}

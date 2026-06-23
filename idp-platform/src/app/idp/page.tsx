@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { IDPListClient } from '@/components/IDPListClient';
+import { WebPageJsonLd } from '@/components/JsonLd';
 
 export const revalidate = 86400;
 
@@ -51,6 +52,11 @@ export default async function IDPListingPage() {
 
   return (
     <>
+      <WebPageJsonLd
+        name="International Driving Permit by Country | IDP Destination Guide"
+        description="Find IDP requirements, driving rules, and local tips for Southeast Asia and 150+ countries. Apply for your International Driving Permit online."
+        urlPath="/idp"
+      />
       <Header />
       <main>
         {/* Hero */}

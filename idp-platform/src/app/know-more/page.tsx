@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
 import type { Metadata } from "next";
 import { KnowMoreClientPage } from "@/components/KnowMoreClientPage";
+import { WebPageJsonLd } from "@/components/JsonLd";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
@@ -39,6 +40,11 @@ export default async function KnowMorePage() {
 
   return (
     <main className="flex-1 flex flex-col bg-white">
+      <WebPageJsonLd
+        name="Know More — IDP Guides, Road Safety & Travel Resources"
+        description="Explore expert guides on international driving permits, road safety, transport licensing, travel tips, and legal compliance from Driving International Association."
+        urlPath="/know-more"
+      />
       <Header />
 
       {/* Hero */}
