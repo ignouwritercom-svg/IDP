@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "International Driving Permit | DIA",
-    template: "%s | DIA",
+    default: "International Driving Permit",
+    template: "%s",
   },
   description:
     "Apply for your International Driving Permit online. Accepted in 189+ countries. Fast digital delivery in 2–4 hours. 100% money-back guarantee.",

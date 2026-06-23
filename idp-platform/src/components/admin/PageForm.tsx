@@ -404,7 +404,7 @@ export function PageForm({ initialData }: PageFormProps) {
                 value={seoTitle}
                 onChange={(e) => setSeoTitle(e.target.value)}
                 maxLength={60}
-                placeholder="Terms and Conditions | DIA..."
+                placeholder="Terms and Conditions..."
                 className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold"
               />
             </div>

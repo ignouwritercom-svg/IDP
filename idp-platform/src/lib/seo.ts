@@ -5,7 +5,7 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternational
 
 const DEFAULT_METADATA: Record<string, { title: string; description: string }> = {
   home: {
-    title: "International Driving Permit | DIA",
+    title: "International Driving Permit",
     description: "Apply for your International Driving Permit online. Accepted in 189+ countries. Fast digital delivery in 2–4 hours. 100% money-back guarantee.",
   },
   about: {
@@ -17,7 +17,7 @@ const DEFAULT_METADATA: Record<string, { title: string; description: string }> =
     description: "No hidden fees. No renewal subscriptions. Pay once, drive internationally.",
   },
   faqs: {
-    title: "International Driving Permit FAQs — All Your IDP Questions Answered | DIA",
+    title: "International Driving Permit FAQs — All Your IDP Questions Answered",
     description: "Complete FAQ guide for International Driving Permit (IDP). 20 expert answers covering Dubai, USA, Thailand, application process, pricing, documents, and more.",
   },
   contact: {

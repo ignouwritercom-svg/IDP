@@ -25,7 +25,7 @@ export const metadata = {
   },
   openGraph: {
     type: "website" as const,
-    title: "International Driving Permit Guides & Blogs | DIA",
+    title: "International Driving Permit Guides & Blogs",
     description: "Expert advice on global driving laws, car rentals abroad, highway safety, and IDP permit requirements.",
     url: `${APP_URL}/blog`,
     siteName: "Driving International Association",
@@ -33,7 +33,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image" as const,
-    title: "International Driving Permit Guides & Blogs | DIA",
+    title: "International Driving Permit Guides & Blogs",
     description: "Expert advice on global driving laws, car rentals abroad, highway safety and IDP requirements.",
     images: [`${APP_URL}/og-home.jpg`],
   },

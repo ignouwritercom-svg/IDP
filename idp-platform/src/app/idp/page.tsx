@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       'Find IDP requirements, driving rules, and local tips for Southeast Asia and 150+ countries. Apply for your International Driving Permit online.',
     openGraph: {
-      title: 'International Driving Permit Destination Guide | DIA',
+      title: 'International Driving Permit Destination Guide',
       description: 'Country-specific IDP rules, driving tips, and requirements for Southeast Asia.',
       type: 'website',
     },

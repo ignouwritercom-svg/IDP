@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!page || !page.isActive) return { title: "Page Not Found" };
 
-  const seoTitle = page.seoTitle || `${page.title} | DIA`;
+  const seoTitle = page.seoTitle || page.title;
   const seoDesc = page.seoDescription || `${page.title} — Driving International Association`;
   const canonical = page.canonicalUrl || `${APP_URL}/${page.slug}`;
   const ogImg = page.ogImage || `${APP_URL}/og-home.jpg`;

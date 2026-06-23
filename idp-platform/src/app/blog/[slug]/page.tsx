@@ -138,7 +138,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!post) return { title: "Article Not Found" };
 
-  const seoTitle = post.seoTitle || `${post.title} | DIA`;
+  const seoTitle = post.seoTitle || post.title;
   const seoDesc = post.seoDescription || post.excerpt || `Read our expert guide about ${post.title}.`;
   const ogImg = post.ogImage || post.featuredImageUrl || `${APP_URL}/og-home.jpg`;
   const canonical = post.canonicalUrl || `${APP_URL}/blog/${post.slug}`;

@@ -9,13 +9,13 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternational
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Know More | DIA — IDP Guides, Road Safety & Travel Resources",
+  title: "Know More — IDP Guides, Road Safety & Travel Resources",
   description:
     "Explore expert guides on international driving permits, road safety, transport licensing, travel tips, and legal compliance from Driving International Association.",
   alternates: { canonical: `${APP_URL}/know-more` },
   openGraph: {
     type: "website",
-    title: "Know More | DIA Resource Hub",
+    title: "Know More Resource Hub",
     description: "Expert IDP and driving resources organized by category.",
     url: `${APP_URL}/know-more`,
     siteName: "Driving International Association",
