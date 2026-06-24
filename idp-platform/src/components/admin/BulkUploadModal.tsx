@@ -7,7 +7,7 @@ import * as XLSX from "xlsx";
 interface BulkUploadModalProps {
   isOpen: boolean;
   onClose: () => void;
-  entityType: "destinations" | "blogs";
+  entityType: "destinations" | "blogs" | "pages";
   onImportSuccess: () => void;
 }
 
@@ -220,7 +220,9 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
         // Fallback default headers if no header row
         const defaultHeaders = entityType === "destinations"
           ? ["country", "cityName", "region", "pageType", "bodyContent", "insiderTip"]
-          : ["title", "content", "category", "excerpt", "tags", "status", "structuredData"];
+          : entityType === "blogs"
+          ? ["title", "content", "category", "excerpt", "tags", "status", "structuredData"]
+          : ["title", "content", "category", "status", "seoTitle", "seoDescription", "structuredData"];
         
         setHeaders(defaultHeaders);
         const rows = lines.map((line) => {
@@ -282,7 +284,7 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           else if (normalizedKey === "internal link logic" || normalizedKey === "internal links") item.internalLinks = row[key];
         }
         // Blog mappings
-        else {
+        else if (entityType === "blogs") {
           if (normalizedKey === "title") item.title = row[key];
           else if (normalizedKey === "content" || normalizedKey === "body" || normalizedKey === "article") item.content = row[key];
           else if (normalizedKey === "excerpt" || normalizedKey === "description" || normalizedKey === "summary") item.excerpt = row[key];
@@ -292,6 +294,22 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           else if (normalizedKey === "slug") item.slug = row[key];
           else if (normalizedKey === "seo_title" || normalizedKey === "seotitle") item.seoTitle = row[key];
           else if (normalizedKey === "seo_description" || normalizedKey === "seodescription") item.seoDescription = row[key];
+          else if (normalizedKey === "featured_image" || normalizedKey === "featuredimageurl" || normalizedKey === "image") item.featuredImageUrl = row[key];
+          else if (normalizedKey === "structured_data" || normalizedKey === "structureddata" || normalizedKey === "json_ld" || normalizedKey === "jsonld" || normalizedKey === "schema") item.structuredData = row[key];
+        }
+        // Page mappings
+        else if (entityType === "pages") {
+          if (normalizedKey === "title") item.title = row[key];
+          else if (normalizedKey === "content" || normalizedKey === "body" || normalizedKey === "article") item.content = row[key];
+          else if (normalizedKey === "category") item.category = row[key];
+          else if (normalizedKey === "status") item.status = row[key]?.toUpperCase() === "PUBLISHED" ? "PUBLISHED" : "DRAFT";
+          else if (normalizedKey === "isactive" || normalizedKey === "active") item.isActive = row[key]?.toLowerCase() === "true" || row[key] === "1";
+          else if (normalizedKey === "slug") item.slug = row[key];
+          else if (normalizedKey === "seo_title" || normalizedKey === "seotitle") item.seoTitle = row[key];
+          else if (normalizedKey === "seo_description" || normalizedKey === "seodescription") item.seoDescription = row[key];
+          else if (normalizedKey === "og_image" || normalizedKey === "ogimage") item.ogImage = row[key];
+          else if (normalizedKey === "canonical_url" || normalizedKey === "canonicalurl") item.canonicalUrl = row[key];
+          else if (normalizedKey === "robots") item.robots = row[key];
           else if (normalizedKey === "featured_image" || normalizedKey === "featuredimageurl" || normalizedKey === "image") item.featuredImageUrl = row[key];
           else if (normalizedKey === "structured_data" || normalizedKey === "structureddata" || normalizedKey === "json_ld" || normalizedKey === "jsonld" || normalizedKey === "schema") item.structuredData = row[key];
         }
@@ -333,13 +351,26 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           item.urlPath = urlSlug;
           item.slug = urlSlug.replace(/^\//, '');
         }
-      } else {
+      } else if (entityType === "blogs") {
         if (!item.title && row.title) item.title = row.title;
         if (!item.title && row.Title) item.title = row.Title;
         if (!item.content && row.content) item.content = row.content;
         if (!item.content && row.Content) item.content = row.Content;
         if (!item.category && row.Category) item.category = row.Category;
         if (!item.tags && row.tags) item.tags = row.tags;
+        if (!item.structuredData) {
+          const structuredDataKey = Object.keys(row).find(k => {
+            const lk = k.toLowerCase();
+            return lk === "structureddata" || lk === "structured_data" || lk === "jsonld" || lk === "json_ld" || lk === "schema";
+          });
+          if (structuredDataKey) item.structuredData = row[structuredDataKey];
+        }
+      } else if (entityType === "pages") {
+        if (!item.title && row.title) item.title = row.title;
+        if (!item.title && row.Title) item.title = row.Title;
+        if (!item.content && row.content) item.content = row.content;
+        if (!item.content && row.Content) item.content = row.Content;
+        if (!item.category && row.Category) item.category = row.Category;
         if (!item.structuredData) {
           const structuredDataKey = Object.keys(row).find(k => {
             const lk = k.toLowerCase();
@@ -362,13 +393,17 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
     });
 
     if (invalidRows.length > 0) {
-      setError(`Some rows are missing required fields. Destinations require 'Country'. Blogs require 'Title' and 'Content'.`);
+      setError(`Some rows are missing required fields. Destinations require 'Country'. Blogs and Pages require 'Title' and 'Content'.`);
       setLoading(false);
       return;
     }
 
     try {
-      const url = entityType === "destinations" ? "/api/admin/destinations/bulk" : "/api/admin/blogs/bulk";
+      const url = entityType === "destinations" 
+        ? "/api/admin/destinations/bulk" 
+        : entityType === "blogs"
+        ? "/api/admin/blogs/bulk"
+        : "/api/admin/pages/bulk";
       const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -393,7 +428,10 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
     if (entityType === "destinations") {
       return `Country,CityName,Region,PageType,BodyContent,InsiderTip\nSpain,Madrid,Europe,CITY,Driving in Spain is straightforward...,Stay on the right side of the road.\nFrance,,Europe,HUB,Welcome to France driving guide...,Carry a warning triangle in the trunk.`;
     }
-    return `Title,Content,Category,Excerpt,Tags,Status\nDriving Tips in Italy,Detailed tips on Italian roads...,Driving,How to drive safely in Rome.,italy;tips;driving,PUBLISHED\nUSA Highway Guide,Exploring the long scenic routes...,Travel,Guide to road trips.,usa;guide;travel,DRAFT`;
+    if (entityType === "blogs") {
+      return `Title,Content,Category,Excerpt,Tags,Status\nDriving Tips in Italy,Detailed tips on Italian roads...,Driving,How to drive safely in Rome.,italy;tips;driving,PUBLISHED\nUSA Highway Guide,Exploring the long scenic routes...,Travel,Guide to road trips.,usa;guide;travel,DRAFT`;
+    }
+    return `Title,Content,Category,Status,seoTitle,seoDescription\nAbout Us,We are a leading IDP provider...,General,PUBLISHED,About Us - IDP Provider,Learn more about our services.\nTerms of Service,These terms govern your use...,Legal,PUBLISHED,Terms of Service,Read our terms of service.`;
   };
 
   return (
@@ -403,7 +441,7 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
         {/* Header */}
         <div className="px-6 py-5 bg-navy text-white flex justify-between items-center">
           <div>
-            <h2 className="font-sora text-lg font-black tracking-tight">Bulk Import: {entityType === "destinations" ? "Destinations" : "Blogs"}</h2>
+            <h2 className="font-sora text-lg font-black tracking-tight">Bulk Import: {entityType === "destinations" ? "Destinations" : entityType === "blogs" ? "Blogs" : "Pages"}</h2>
             <p className="text-xs text-white/70 mt-0.5">Upload files or paste raw data to add multiple items at once</p>
           </div>
           <button 

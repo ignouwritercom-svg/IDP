@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock, ExternalLink } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock, ExternalLink, Upload } from "lucide-react";
 import Link from "next/link";
+import { BulkUploadModal } from "@/components/admin/BulkUploadModal";
 
 interface PagesClientProps {
   pages: any[];
@@ -11,6 +13,7 @@ interface PagesClientProps {
 
 export function PagesClient({ pages }: PagesClientProps) {
   const router = useRouter();
+  const [bulkModalOpen, setBulkModalOpen] = useState(false);
 
   // Page model uses isActive boolean, not a status string
   const handleToggleStatus = async (id: string, isActive: boolean) => {
@@ -56,12 +59,21 @@ export function PagesClient({ pages }: PagesClientProps) {
             Manage standalone informational pages. Published pages are accessible at their slug URL.
           </p>
         </div>
-        <Link
-          href="/admin/pages/new"
-          className="btn-primary py-2.5 px-6 font-black text-xs flex items-center gap-1.5 self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" /> Create Page
-        </Link>
+        <div className="flex gap-3 self-start sm:self-auto">
+          <button
+            onClick={() => setBulkModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2.5 bg-blue text-white rounded-xl font-black text-xs hover:bg-navy transition-colors"
+            id="bulk-import-pages-btn"
+          >
+            <Upload className="w-4 h-4" /> Bulk Import
+          </button>
+          <Link
+            href="/admin/pages/new"
+            className="btn-primary py-2.5 px-6 font-black text-xs flex items-center gap-1.5"
+          >
+            <Plus className="w-4 h-4" /> Create Page
+          </Link>
+        </div>
       </div>
 
       {/* Stats row */}
@@ -205,6 +217,14 @@ export function PagesClient({ pages }: PagesClientProps) {
           </table>
         </div>
       </div>
+      <BulkUploadModal
+        isOpen={bulkModalOpen}
+        onClose={() => setBulkModalOpen(false)}
+        entityType="pages"
+        onImportSuccess={() => {
+          router.refresh();
+        }}
+      />
     </div>
   );
 }
