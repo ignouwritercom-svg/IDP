@@ -220,7 +220,7 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
         // Fallback default headers if no header row
         const defaultHeaders = entityType === "destinations"
           ? ["country", "cityName", "region", "pageType", "bodyContent", "insiderTip"]
-          : ["title", "content", "category", "excerpt", "tags", "status"];
+          : ["title", "content", "category", "excerpt", "tags", "status", "structuredData"];
         
         setHeaders(defaultHeaders);
         const rows = lines.map((line) => {
@@ -293,6 +293,7 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           else if (normalizedKey === "seo_title" || normalizedKey === "seotitle") item.seoTitle = row[key];
           else if (normalizedKey === "seo_description" || normalizedKey === "seodescription") item.seoDescription = row[key];
           else if (normalizedKey === "featured_image" || normalizedKey === "featuredimageurl" || normalizedKey === "image") item.featuredImageUrl = row[key];
+          else if (normalizedKey === "structured_data" || normalizedKey === "structureddata" || normalizedKey === "json_ld" || normalizedKey === "jsonld" || normalizedKey === "schema") item.structuredData = row[key];
         }
       });
 
@@ -339,6 +340,13 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
         if (!item.content && row.Content) item.content = row.Content;
         if (!item.category && row.Category) item.category = row.Category;
         if (!item.tags && row.tags) item.tags = row.tags;
+        if (!item.structuredData) {
+          const structuredDataKey = Object.keys(row).find(k => {
+            const lk = k.toLowerCase();
+            return lk === "structureddata" || lk === "structured_data" || lk === "jsonld" || lk === "json_ld" || lk === "schema";
+          });
+          if (structuredDataKey) item.structuredData = row[structuredDataKey];
+        }
       }
 
       return item;

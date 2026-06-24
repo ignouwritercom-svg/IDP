@@ -53,6 +53,7 @@ export async function POST(req: NextRequest) {
           seoDescription: item.seoDescription || (item.excerpt ? item.excerpt.slice(0, 160) : ""),
           status: item.status || "DRAFT",
           publishedAt: item.status === "PUBLISHED" ? new Date() : null,
+          structuredData: item.structuredData !== undefined ? (item.structuredData || null) : undefined,
         },
         create: {
           title: item.title,
@@ -67,6 +68,7 @@ export async function POST(req: NextRequest) {
           status: item.status || "DRAFT",
           authorId: userId,
           publishedAt: item.status === "PUBLISHED" ? new Date() : null,
+          structuredData: item.structuredData || null,
         }
       });
       results.push(upserted);
