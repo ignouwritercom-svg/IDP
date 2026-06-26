@@ -306,7 +306,14 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           else if (normalizedKey === "seo_title" || normalizedKey === "seotitle") item.seoTitle = row[key];
           else if (normalizedKey === "seo_description" || normalizedKey === "seodescription") item.seoDescription = row[key];
           else if (normalizedKey === "featured_image" || normalizedKey === "featuredimageurl" || normalizedKey === "image") item.featuredImageUrl = row[key];
-          else if (normalizedKey === "structured_data" || normalizedKey === "structureddata" || normalizedKey === "json_ld" || normalizedKey === "jsonld" || normalizedKey === "schema") item.structuredData = row[key];
+          else if (
+            normalizedKey === "structured_data" ||
+            normalizedKey === "structureddata" ||
+            normalizedKey === "json_ld" ||
+            normalizedKey === "jsonld" ||
+            normalizedKey === "schema" ||
+            (normalizedKey.includes("structured") && (normalizedKey.includes("schema") || normalizedKey.includes("json")))
+          ) item.structuredData = row[key];
         }
         // Page mappings
         else if (entityType === "pages") {
@@ -322,7 +329,14 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           else if (normalizedKey === "canonical_url" || normalizedKey === "canonicalurl") item.canonicalUrl = row[key];
           else if (normalizedKey === "robots") item.robots = row[key];
           else if (normalizedKey === "featured_image" || normalizedKey === "featuredimageurl" || normalizedKey === "image") item.featuredImageUrl = row[key];
-          else if (normalizedKey === "structured_data" || normalizedKey === "structureddata" || normalizedKey === "json_ld" || normalizedKey === "jsonld" || normalizedKey === "schema") item.structuredData = row[key];
+          else if (
+            normalizedKey === "structured_data" ||
+            normalizedKey === "structureddata" ||
+            normalizedKey === "json_ld" ||
+            normalizedKey === "jsonld" ||
+            normalizedKey === "schema" ||
+            (normalizedKey.includes("structured") && (normalizedKey.includes("schema") || normalizedKey.includes("json")))
+          ) item.structuredData = row[key];
         }
       });
 
@@ -390,9 +404,16 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
         if (!item.structuredData) {
           const structuredDataKey = Object.keys(row).find(k => {
             const lk = k.toLowerCase();
-            return lk === "structureddata" || lk === "structured_data" || lk === "jsonld" || lk === "json_ld" || lk === "schema";
+            return (
+              lk === 'structureddata' ||
+              lk === 'structured_data' ||
+              lk === 'jsonld' ||
+              lk === 'json_ld' ||
+              lk === 'schema' ||
+              (lk.includes('structured') && (lk.includes('schema') || lk.includes('json')))
+            );
           });
-          if (structuredDataKey) item.structuredData = row[structuredDataKey];
+          if (structuredDataKey && row[structuredDataKey]) item.structuredData = row[structuredDataKey];
         }
       } else if (entityType === "pages") {
         if (!item.title && row.title) item.title = row.title;
@@ -403,9 +424,16 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
         if (!item.structuredData) {
           const structuredDataKey = Object.keys(row).find(k => {
             const lk = k.toLowerCase();
-            return lk === "structureddata" || lk === "structured_data" || lk === "jsonld" || lk === "json_ld" || lk === "schema";
+            return (
+              lk === 'structureddata' ||
+              lk === 'structured_data' ||
+              lk === 'jsonld' ||
+              lk === 'json_ld' ||
+              lk === 'schema' ||
+              (lk.includes('structured') && (lk.includes('schema') || lk.includes('json')))
+            );
           });
-          if (structuredDataKey) item.structuredData = row[structuredDataKey];
+          if (structuredDataKey && row[structuredDataKey]) item.structuredData = row[structuredDataKey];
         }
       }
 
