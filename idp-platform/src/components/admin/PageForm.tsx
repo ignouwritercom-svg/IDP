@@ -25,6 +25,18 @@ interface PageFormProps {
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
+/** Strip any HTML tags and decode HTML entities from a schema string before saving. */
+function sanitizeSchema(value: string): string {
+  return value
+    .replace(/<[^>]+>/gi, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'")
+    .trim();
+}
+
 function SeoScoreIndicator({ title, description }: { title: string; description: string }) {
   const titleLen = title.length;
   const descLen = description.length;
@@ -181,7 +193,7 @@ export function PageForm({ initialData }: PageFormProps) {
         seoDescription,
         ogImage,
         canonicalUrl,
-        structuredData,
+        structuredData: sanitizeSchema(structuredData),
         robots,
         status,
         featuredImageUrl,

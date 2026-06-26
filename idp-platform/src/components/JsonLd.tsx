@@ -158,17 +158,33 @@ export function WebPageJsonLd({
 
 export function CustomStructuredData({ data }: { data: string }) {
   if (!data) return null;
-  
-  // Strip any accidental script tag wrappings
-  const cleaned = data
-    .replace(/<script[^>]*>/gi, "")
-    .replace(/<\/script>/gi, "")
+
+  // Step 1: Strip ALL HTML tags (e.g. <div>, <script>, <p> etc.)
+  let cleaned = data
+    .replace(/<[^>]+>/gi, "")
     .trim();
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: cleaned }}
-    />
-  );
+  // Step 2: Decode common HTML entities that may have been stored
+  cleaned = cleaned
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'");
+
+  // Step 3: Validate that it is parseable JSON before injecting.
+  // If not valid JSON, bail out to avoid corrupting the page.
+  try {
+    const parsed = JSON.parse(cleaned);
+    const safe = JSON.stringify(parsed);
+    return (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safe }}
+      />
+    );
+  } catch {
+    // Stored value is not valid JSON — skip injection silently.
+    return null;
+  }
 }

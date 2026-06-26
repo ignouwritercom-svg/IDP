@@ -4,6 +4,18 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Save, Settings, Loader2, Check } from "lucide-react";
 
+/** Strip any HTML tags and decode HTML entities from a schema string before saving. */
+function sanitizeSchema(value: string): string {
+  return value
+    .replace(/<[^>]+>/gi, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'")
+    .trim();
+}
+
 interface SeoClientProps {
   seoRecords: any[];
 }
@@ -76,7 +88,7 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
           ogDescription,
           ogImage,
           twitterCard,
-          structuredData,
+          structuredData: sanitizeSchema(structuredData),
           canonicalUrl,
         }),
       });
