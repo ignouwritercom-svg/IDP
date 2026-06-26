@@ -45,9 +45,15 @@ interface DestinationPageTemplateProps {
   countryData: CountryData;
 }
 
+/** Returns true if the string contains HTML markup */
+function isHtml(str: string): boolean {
+  return /<[a-z][\s\S]*>/i.test(str);
+}
+
 export function DestinationPageTemplate({ page, relatedPages, hubPage, countryData }: DestinationPageTemplateProps) {
-  // Split body into paragraphs
-  const paragraphs = page.bodyContent.split(/\n\n+/).filter(Boolean);
+  const bodyIsHtml = isHtml(page.bodyContent);
+  // For plain-text legacy content, split into paragraphs
+  const paragraphs = bodyIsHtml ? [] : page.bodyContent.split(/\n\n+/).filter(Boolean);
   const cleanCityName = page.cityName.replace(/\s*[Hh]ub\s*$/, "");
 
   const cd = countryData ?? {
@@ -110,16 +116,26 @@ export function DestinationPageTemplate({ page, relatedPages, hubPage, countryDa
           {/* LEFT — Body */}
           <article className="dest-body">
             <div className="dest-body__text">
-              {paragraphs.map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
+              {bodyIsHtml ? (
+                // Render stored HTML markup (headings, lists, bold, etc.)
+                <div dangerouslySetInnerHTML={{ __html: page.bodyContent }} />
+              ) : (
+                // Legacy plain-text: split by double newlines into paragraphs
+                paragraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))
+              )}
             </div>
 
             {/* Insider Tip */}
             {page.insiderTip && (
               <div className="dest-insider">
                 <span className="dest-insider__label">💡 Local Insider Tip</span>
-                <p className="dest-insider__text">{page.insiderTip}</p>
+                {isHtml(page.insiderTip) ? (
+                  <div className="dest-insider__text" dangerouslySetInnerHTML={{ __html: page.insiderTip }} />
+                ) : (
+                  <p className="dest-insider__text">{page.insiderTip}</p>
+                )}
               </div>
             )}
 
@@ -283,14 +299,77 @@ export function DestinationPageTemplate({ page, relatedPages, hubPage, countryDa
           .dest-sidebar__sticky { position: static !important; }
         }
 
-        /* Body text */
+        /* Body text — supports both plain-text paragraphs and rich HTML */
         .dest-body__text {
           font-family: var(--font-dmsans);
           font-size: 16px;
           line-height: 1.85;
           color: #1e293b;
         }
-        .dest-body__text p { margin-bottom: 20px; }
+        .dest-body__text p { margin-bottom: 18px; }
+        .dest-body__text h2 {
+          font-family: var(--font-sora);
+          font-size: clamp(18px, 2.5vw, 22px);
+          font-weight: 800;
+          color: #001A66;
+          margin: 32px 0 12px;
+          line-height: 1.3;
+        }
+        .dest-body__text h3 {
+          font-family: var(--font-sora);
+          font-size: clamp(16px, 2vw, 19px);
+          font-weight: 700;
+          color: #001A66;
+          margin: 24px 0 10px;
+          line-height: 1.35;
+        }
+        .dest-body__text h4 {
+          font-family: var(--font-sora);
+          font-size: 16px;
+          font-weight: 700;
+          color: #334155;
+          margin: 20px 0 8px;
+        }
+        .dest-body__text ul,
+        .dest-body__text ol {
+          padding-left: 24px;
+          margin-bottom: 20px;
+        }
+        .dest-body__text ul { list-style-type: disc; }
+        .dest-body__text ol { list-style-type: decimal; }
+        .dest-body__text li {
+          margin-bottom: 8px;
+          line-height: 1.75;
+        }
+        .dest-body__text strong { font-weight: 700; color: #0f172a; }
+        .dest-body__text em { font-style: italic; }
+        .dest-body__text a {
+          color: #0033CC;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          transition: color 0.2s;
+        }
+        .dest-body__text a:hover { color: #001A66; }
+        .dest-body__text blockquote {
+          border-left: 4px solid #0033CC;
+          padding: 12px 20px;
+          margin: 24px 0;
+          background: #eff6ff;
+          border-radius: 0 10px 10px 0;
+          font-style: italic;
+          color: #334155;
+        }
+        .dest-body__text img {
+          max-width: 100%;
+          border-radius: 12px;
+          margin: 24px 0;
+          border: 1px solid #e2e8f0;
+        }
+        .dest-body__text hr {
+          border: none;
+          border-top: 1px solid #e2e8f0;
+          margin: 28px 0;
+        }
 
         /* Insider tip */
         .dest-insider {
