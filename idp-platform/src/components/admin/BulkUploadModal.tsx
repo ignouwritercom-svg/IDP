@@ -282,6 +282,17 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           else if (normalizedKey.startsWith("meta description")) item.metaDescription = row[key];
           // Internal Link Logic
           else if (normalizedKey === "internal link logic" || normalizedKey === "internal links") item.internalLinks = row[key];
+          // Canonical URL
+          else if (normalizedKey === "canonical url" || normalizedKey === "canonicalurl" || normalizedKey === "canonical_url") item.canonicalUrl = row[key];
+          // Structured Data / JSON-LD Schema — matches Excel header "Structured Data / JSON-LD Schema (Optional)"
+          else if (
+            normalizedKey === "structured_data" ||
+            normalizedKey === "structureddata" ||
+            normalizedKey === "json_ld" ||
+            normalizedKey === "jsonld" ||
+            normalizedKey === "schema" ||
+            (normalizedKey.includes("structured") && (normalizedKey.includes("schema") || normalizedKey.includes("json")))
+          ) item.structuredData = row[key];
         }
         // Blog mappings
         else if (entityType === "blogs") {
@@ -350,6 +361,24 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           const urlSlug = String(row['Page URL Slug']).trim();
           item.urlPath = urlSlug;
           item.slug = urlSlug.replace(/^\//, '');
+        }
+        // Canonical URL fallbacks
+        if (!item.canonicalUrl && row['Canonical URL']) item.canonicalUrl = row['Canonical URL'];
+        if (!item.canonicalUrl && row.canonicalUrl) item.canonicalUrl = row.canonicalUrl;
+        // Structured Data fallback — catches "Structured Data / JSON-LD Schema (Optional)"
+        if (!item.structuredData) {
+          const schemaKey = Object.keys(row).find(k => {
+            const lk = k.toLowerCase();
+            return (
+              lk === 'structureddata' ||
+              lk === 'structured_data' ||
+              lk === 'jsonld' ||
+              lk === 'json_ld' ||
+              lk === 'schema' ||
+              (lk.includes('structured') && (lk.includes('schema') || lk.includes('json')))
+            );
+          });
+          if (schemaKey && row[schemaKey]) item.structuredData = row[schemaKey];
         }
       } else if (entityType === "blogs") {
         if (!item.title && row.title) item.title = row.title;

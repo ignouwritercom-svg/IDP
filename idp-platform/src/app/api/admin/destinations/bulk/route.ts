@@ -54,6 +54,8 @@ export async function POST(req: Request) {
           insiderTip: item.insiderTip || '',
           internalLinks: item.internalLinks || '[]',
           disclaimer,
+          structuredData: item.structuredData || null,
+          canonicalUrl: item.canonicalUrl || null,
           isActive: item.isActive !== undefined ? (String(item.isActive).toLowerCase() === 'false' ? false : true) : true,
         },
         create: {
@@ -70,6 +72,8 @@ export async function POST(req: Request) {
           insiderTip: item.insiderTip || '',
           internalLinks: item.internalLinks || '[]',
           disclaimer,
+          structuredData: item.structuredData || null,
+          canonicalUrl: item.canonicalUrl || null,
           isActive: item.isActive !== undefined ? (String(item.isActive).toLowerCase() === 'false' ? false : true) : true,
         },
       });
