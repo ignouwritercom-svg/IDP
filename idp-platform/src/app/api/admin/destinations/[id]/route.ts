@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { auth } from '@clerk/nextjs/server';
+import { revalidatePath } from 'next/cache';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -20,6 +21,10 @@ export async function PATCH(req: Request, { params }: Props) {
     );
 
     const updated = await prisma.destinationPage.update({ where: { id }, data });
+
+    // Revalidate live destination page immediately
+    revalidatePath(`/idp/${updated.slug}`);
+
     return NextResponse.json(updated);
   } catch (e) {
     console.error(e);
@@ -40,3 +45,4 @@ export async function DELETE(_req: Request, { params }: Props) {
     return NextResponse.json({ error: 'Failed to delete destination' }, { status: 500 });
   }
 }
+

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { auth } from '@clerk/nextjs/server';
+import { revalidatePath } from 'next/cache';
 
 export async function GET() {
   try {
@@ -25,6 +26,10 @@ export async function POST(req: Request) {
 
     const body = await req.json();
     const page = await prisma.destinationPage.create({ data: body });
+    
+    // Revalidate the new destination page path immediately
+    revalidatePath(`/idp/${page.slug}`);
+    
     return NextResponse.json(page, { status: 201 });
   } catch (e) {
     console.error(e);

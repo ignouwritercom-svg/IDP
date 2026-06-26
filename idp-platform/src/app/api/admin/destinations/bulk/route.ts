@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { checkRoleApi } from "@/lib/auth";
+import { revalidatePath } from 'next/cache';
 
 export async function POST(req: Request) {
   try {
@@ -77,6 +78,8 @@ export async function POST(req: Request) {
           isActive: item.isActive !== undefined ? (String(item.isActive).toLowerCase() === 'false' ? false : true) : true,
         },
       });
+      // Revalidate page cache
+      revalidatePath(`/idp/${upserted.slug}`);
       results.push(upserted);
     }
 

@@ -30,6 +30,17 @@ interface EditModal {
   open: boolean;
 }
 
+function sanitizeSchema(value: string): string {
+  return value
+    .replace(/<[^>]+>/gi, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'")
+    .trim();
+}
+
 export default function AdminDestinationsPage() {
   const [pages, setPages] = useState<DestinationPage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -117,20 +128,21 @@ export default function AdminDestinationsPage() {
     if (!editModal) return;
     setSaving(true);
     try {
+      const sanitizedData = {
+        metaTitle: editModal.page.metaTitle,
+        metaDescription: editModal.page.metaDescription,
+        h1: editModal.page.h1,
+        bodyContent: editModal.page.bodyContent,
+        insiderTip: editModal.page.insiderTip,
+        structuredData: editModal.page.structuredData ? sanitizeSchema(editModal.page.structuredData) : null,
+        canonicalUrl: editModal.page.canonicalUrl || null,
+      };
       await fetch(`/api/admin/destinations/${editModal.page.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          metaTitle: editModal.page.metaTitle,
-          metaDescription: editModal.page.metaDescription,
-          h1: editModal.page.h1,
-          bodyContent: editModal.page.bodyContent,
-          insiderTip: editModal.page.insiderTip,
-          structuredData: editModal.page.structuredData || null,
-          canonicalUrl: editModal.page.canonicalUrl || null,
-        }),
+        body: JSON.stringify(sanitizedData),
       });
-      setPages((prev) => prev.map((p) => p.id === editModal.page.id ? editModal.page : p));
+      setPages((prev) => prev.map((p) => p.id === editModal.page.id ? { ...p, ...sanitizedData } : p));
       setEditModal(null);
     } catch (e) { console.error(e); }
     finally { setSaving(false); }
@@ -200,7 +212,10 @@ export default function AdminDestinationsPage() {
       const res = await fetch('/api/admin/destinations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newDest),
+        body: JSON.stringify({
+          ...newDest,
+          structuredData: newDest.structuredData ? sanitizeSchema(newDest.structuredData) : null
+        }),
       });
       if (res.ok) {
         const createdPage = await res.json();
@@ -475,7 +490,23 @@ export default function AdminDestinationsPage() {
               ))}
 
               <div>
-                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Structured Data / JSON-LD Schema (optional)</label>
+                <label className="flex items-center justify-between text-xs font-black text-navy uppercase tracking-wide mb-1">
+                  Structured Data / JSON-LD Schema (optional)
+                  {(editModal.page.structuredData || '').trim() && (() => {
+                    const cleaned = (editModal.page.structuredData || '')
+                      .replace(/<[^>]+>/gi, "")
+                      .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+                      .replace(/&amp;/g, "&").replace(/&quot;/g, '"')
+                      .trim();
+                    let valid = false;
+                    try { JSON.parse(cleaned); valid = true; } catch {}
+                    return (
+                      <span className={`text-[9px] font-black px-2 py-0.5 rounded-full ${valid ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600"}`}>
+                        {valid ? "✓ Valid JSON-LD" : "✗ Invalid JSON"}
+                      </span>
+                    );
+                  })()}
+                </label>
                 <textarea
                   rows={4}
                   placeholder='e.g. { "@context": "https://schema.org", "@type": "Article", ... }'
@@ -485,7 +516,7 @@ export default function AdminDestinationsPage() {
                   id="edit-structuredData"
                 />
                 <p className="text-[10px] text-slate-400 font-medium mt-1">
-                  Provide the raw JSON-LD markup without &lt;script&gt; tags. Make sure the JSON is valid.
+                  Paste raw JSON-LD object <strong>or</strong> the &lt;script&gt; block — wrapper tags are stripped automatically.
                 </p>
               </div>
             </div>
@@ -700,7 +731,23 @@ export default function AdminDestinationsPage() {
 
               {/* Structured Data / JSON-LD Schema */}
               <div>
-                <label className="block text-xs font-black text-navy uppercase tracking-wide mb-1">Structured Data / JSON-LD Schema (optional)</label>
+                <label className="flex items-center justify-between text-xs font-black text-navy uppercase tracking-wide mb-1">
+                  Structured Data / JSON-LD Schema (optional)
+                  {(newDest.structuredData || '').trim() && (() => {
+                    const cleaned = (newDest.structuredData || '')
+                      .replace(/<[^>]+>/gi, "")
+                      .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+                      .replace(/&amp;/g, "&").replace(/&quot;/g, '"')
+                      .trim();
+                    let valid = false;
+                    try { JSON.parse(cleaned); valid = true; } catch {}
+                    return (
+                      <span className={`text-[9px] font-black px-2 py-0.5 rounded-full ${valid ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600"}`}>
+                        {valid ? "✓ Valid JSON-LD" : "✗ Invalid JSON"}
+                      </span>
+                    );
+                  })()}
+                </label>
                 <textarea
                   rows={4}
                   placeholder='e.g. { "@context": "https://schema.org", "@type": "Article", ... }'
@@ -710,7 +757,7 @@ export default function AdminDestinationsPage() {
                   id="add-structuredData"
                 />
                 <p className="text-[10px] text-slate-400 font-medium mt-1">
-                  Provide the raw JSON-LD markup without &lt;script&gt; tags. Make sure the JSON is valid.
+                  Paste raw JSON-LD object <strong>or</strong> the &lt;script&gt; block — wrapper tags are stripped automatically.
                 </p>
               </div>
 
