@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRoleApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
+
+/** Map SEO pageKey → actual URL path to revalidate */
+function getPagePath(pageKey: string): string {
+  if (pageKey === "home") return "/";
+  if (pageKey === "faqs") return "/faq";
+  return `/${pageKey}`;
+}
 
 export async function GET(req: NextRequest) {
   const isAdmin = await checkRoleApi("ADMIN");
@@ -48,9 +56,13 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    // Revalidate the live page so changes appear immediately
+    revalidatePath(getPagePath(pageKey));
+
     return NextResponse.json(seo);
   } catch (error: any) {
     console.error("SEO upsert failed:", error);
     return NextResponse.json({ error: error.message || "Failed to update SEO meta" }, { status: 500 });
   }
 }
+

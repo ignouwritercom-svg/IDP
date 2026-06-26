@@ -207,16 +207,33 @@ export function SeoClient({ seoRecords }: SeoClientProps) {
           </div>
 
           <div className="space-y-2 border-t border-border-custom pt-4">
-            <label className="text-muted">Structured Data / JSON-LD Schema (Optional)</label>
+            <label className="text-muted flex items-center justify-between">
+              Structured Data / JSON-LD Schema (Optional)
+              {/* Live JSON validity badge */}
+              {structuredData.trim() && (() => {
+                const cleaned = structuredData
+                  .replace(/<[^>]+>/gi, "")
+                  .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+                  .replace(/&amp;/g, "&").replace(/&quot;/g, '"')
+                  .trim();
+                let valid = false;
+                try { JSON.parse(cleaned); valid = true; } catch {}
+                return (
+                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${valid ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600"}`}>
+                    {valid ? "✓ Valid JSON-LD" : "✗ Invalid JSON"}
+                  </span>
+                );
+              })()}
+            </label>
             <textarea
               rows={5}
               value={structuredData}
               onChange={(e) => setStructuredData(e.target.value)}
-              placeholder='e.g. { "@context": "https://schema.org", "@type": "WebPage", ... }'
+              placeholder='e.g. { "@context": "https://schema.org", "@type": "FAQPage", ... }'
               className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue font-bold font-mono text-[11px] resize-y"
             />
             <p className="text-[10px] text-slate-400 font-medium">
-              Provide the raw JSON-LD markup without &lt;script&gt; tags. Make sure the JSON is valid.
+              Paste raw JSON-LD object <strong>or</strong> the full &lt;script&gt; block — the wrapper tags are stripped automatically before saving.
             </p>
           </div>
 
