@@ -433,7 +433,12 @@ export async function sendAdminNewApplicationNotificationEmail(
   app: any,
   paymentProvider: string
 ): Promise<void> {
-  const adminEmail = process.env.ADMIN_EMAIL || 'info@drivinginternationalassociation.com';
+  // Supports comma-separated emails e.g. "admin@example.com,manager@example.com"
+  const adminEmailEnv = process.env.ADMIN_EMAIL || 'info@drivinginternationalassociation.com';
+  const adminEmails = adminEmailEnv.split(',').map((e) => e.trim()).filter(Boolean);
+
+  console.log(`[Admin Notification] Sending new application alert to: ${adminEmails.join(', ')}`);
+
   const html = adminNewApplicationNotificationEmail({
     id: app.id,
     fullName: app.fullName,
@@ -447,12 +452,21 @@ export async function sendAdminNewApplicationNotificationEmail(
     couponCode: app.couponCode,
     paymentProvider,
   });
-  
-  await sendEmail(
-    adminEmail,
-    `[ADMIN Alert] New IDP Application #${app.id.slice(-8).toUpperCase()} - ${app.fullName} ✅`,
-    html
+
+  const subject = `[ADMIN Alert] New IDP Application #${app.id.slice(-8).toUpperCase()} - ${app.fullName} ✅`;
+
+  // Send to all admin emails
+  const results = await Promise.allSettled(
+    adminEmails.map((email) => sendEmail(email, subject, html))
   );
+
+  results.forEach((result, i) => {
+    if (result.status === 'fulfilled') {
+      console.log(`[Admin Notification] ✅ Email sent successfully to ${adminEmails[i]}`);
+    } else {
+      console.error(`[Admin Notification] ❌ Failed to send to ${adminEmails[i]}:`, result.reason);
+    }
+  });
 }
 
 // ── 11. Admin Notification: Permission Requested for Multiple IDP ───────────────────
