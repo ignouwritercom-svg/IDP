@@ -6,9 +6,26 @@ import "./globals.css";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
-const dmSans = DM_Sans({ variable: "--font-dmsans", subsets: ["latin"], display: "swap" });
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+const dmSans = DM_Sans({
+  variable: "--font-dmsans",
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  weight: ["400", "500", "600", "700", "800", "900"],
+});
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  weight: ["700", "800"],
+});
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false, // Only used in admin/code blocks
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
@@ -85,6 +102,13 @@ export default async function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${sora.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Preconnect to key third-party origins for faster resource loading */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://flagcdn.com" />
+        <link rel="dns-prefetch" href="https://translate.google.com" />
+      </head>
       <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
         <OrganizationJsonLd />
         <CMSProvider initialData={initialCmsData}>

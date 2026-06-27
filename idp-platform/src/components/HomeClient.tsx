@@ -1,30 +1,23 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, lazy, Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useCMS } from "@/components/CMSProvider";
 import { PriceDisplay } from "@/components/PriceDisplay";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { PartnerModal } from "@/components/PartnerModal";
 import {
-  ShieldCheck,
-  Zap,
-  Lock,
-  MessageSquare,
-  Globe,
-  Scale,
-  Phone,
-  Mail,
-  Award,
   CheckCircle2,
   ArrowRight,
-  ExternalLink,
-  BookOpen,
-  FileText,
   Star,
   AlertTriangle
 } from "lucide-react";
+
+// Lazy-load heavy modals — only load JS when opened
+const PartnerModal = lazy(() =>
+  import("@/components/PartnerModal").then((m) => ({ default: m.PartnerModal }))
+);
 
 export function HomeClient() {
   const { t } = useTranslation();
@@ -103,21 +96,9 @@ export function HomeClient() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{
-        __html: `
-          .dark-bg-pattern {
-            background-color: #0033cc;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 8v8m-4-4h8' stroke='rgba(255,255,255,0.08)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
-            background-size: 24px 24px;
-          }
-          .custom-shadow-glow {
-            box-shadow: 0 0 30px -5px rgba(34, 197, 94, 0.4);
-          }
-        `
-      }} />
       {/* SECTION 2: Premium Hero Banner */}
       <section className="dark-bg-pattern text-white pt-24 pb-36 px-4 text-center relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="hero-blur-blob absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-4xl mx-auto relative z-10 space-y-6">
           <div className="glass-pill inline-flex items-center gap-2.5 px-4.5 py-1.5 rounded-full mb-2 uppercase tracking-wider text-[11px] font-black text-white/90">
@@ -225,7 +206,7 @@ export function HomeClient() {
       <section id="what-is-idp" className="py-20 px-4 scroll-mt-20">
         <div className="max-w-6xl mx-auto">
           <div className="bg-[#0033cc] text-white rounded-[32px] p-8 md:p-14 shadow-2xl relative overflow-hidden flex flex-col gap-8">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="hero-blur-blob absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
             {/* Title & Paragraphs */}
             <div className="space-y-6">
@@ -539,16 +520,19 @@ export function HomeClient() {
               { code: "KH", name: "Cambodia", slug: "idp-cambodia", flag: "🇰🇭" },
               { code: "BN", name: "Brunei", slug: "idp-brunei", flag: "🇧🇳" }
             ].map((c, idx) => (
-              <Link
+                <Link
                 key={idx}
                 href={`/idp/${c.slug}`}
                 className="bg-white border border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-blue/50 hover:shadow-md transition-all cursor-pointer group"
               >
-                <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center transition-transform group-hover:scale-110 duration-200 border border-slate-200/60 shadow-sm bg-white shrink-0">
-                  <img
+                <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center transition-transform group-hover:scale-110 duration-200 border border-slate-200/60 shadow-sm bg-white shrink-0 relative">
+                  <Image
                     src={`https://flagcdn.com/w80/${c.code.toLowerCase()}.png`}
                     alt={`${c.name} flag`}
-                    className="w-full h-full object-cover"
+                    fill
+                    className="object-cover"
+                    loading="lazy"
+                    sizes="48px"
                   />
                 </div>
                 <h4 className="font-sora text-sm font-black text-navy leading-tight group-hover:text-blue transition-all">{c.name}</h4>
@@ -642,7 +626,11 @@ export function HomeClient() {
           </div>
         </div>
       </section>
-      <PartnerModal isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />
+      <Suspense fallback={null}>
+        {isPartnerOpen && (
+          <PartnerModal isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />
+        )}
+      </Suspense>
     </>
   );
 }

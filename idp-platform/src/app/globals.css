@@ -386,11 +386,24 @@ body.translated-rtl {
   border: 1px solid #e2e8f0;
 }
 
-/* Tiptap Editor ProseMirror Visual Styles */
-.ProseMirror {
-  outline: none;
-  min-height: 300px;
+/* ── Hero / CTA section background pattern ───────────────────────────────── */
+.dark-bg-pattern {
+  background-color: #0033cc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 8v8m-4-4h8' stroke='rgba(255,255,255,0.08)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 24px 24px;
 }
+
+.custom-shadow-glow {
+  box-shadow: 0 0 30px -5px rgba(34, 197, 94, 0.4);
+}
+
+/* ── Performance: Reduce mobile paint cost of blur blobs ─────────────────── */
+@media (max-width: 768px) {
+  .hero-blur-blob {
+    display: none;
+  }
+}
+
 .ProseMirror p {
   margin-bottom: 1.25rem;
   line-height: 1.75;

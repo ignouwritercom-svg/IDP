@@ -2,29 +2,20 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PriceDisplay } from "@/components/PriceDisplay";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { useCartStore } from "@/store/cartStore";
-import { BASE_PRICES } from "@/config/pricing";
 import { useTranslation } from "@/hooks/useTranslation";
 import {
   ShieldCheck,
-  Zap,
-  Lock,
-  MessageSquare,
-  Globe,
-  Award,
   CheckCircle2,
   ArrowRight,
   Star,
   AlertTriangle,
-  Smartphone,
-  Package,
-  Check,
-  Sparkles,
   ChevronRight
 } from "lucide-react";
 
@@ -147,23 +138,10 @@ export default function ApplyNowPage() {
   return (
     <main className="flex-1 flex flex-col bg-bg-custom">
       <Header />
-      
-      <style dangerouslySetInnerHTML={{
-        __html: `
-          .dark-bg-pattern {
-            background-color: #0033cc;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 8v8m-4-4h8' stroke='rgba(255,255,255,0.08)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
-            background-size: 24px 24px;
-          }
-          .custom-shadow-glow {
-            box-shadow: 0 0 30px -5px rgba(34, 197, 94, 0.4);
-          }
-        `
-      }} />
 
       {/* Hero Section */}
       <section className="dark-bg-pattern text-white pt-20 pb-28 px-4 text-center relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="hero-blur-blob absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="max-w-4xl mx-auto relative z-10 space-y-6">
           <div className="glass-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-2 uppercase tracking-wider text-[11px] font-black text-white/90">
@@ -393,15 +371,15 @@ export default function ApplyNowPage() {
 
               <ul className="space-y-3.5 text-xs">
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-blue shrink-0" />
+                  <span className="text-blue font-bold mr-1">✓</span>
                   <span>Instant Email Delivery in PDF</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-blue shrink-0" />
+                  <span className="text-blue font-bold mr-1">✓</span>
                   <span>Accepted in 120+ countries</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-blue shrink-0" />
+                  <span className="text-blue font-bold mr-1">✓</span>
                   <span>Multiple Language translation</span>
                 </li>
                 <li className="flex items-center gap-2 text-slate-400">
@@ -453,23 +431,23 @@ export default function ApplyNowPage() {
 
               <ul className="space-y-3.5 text-xs">
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green shrink-0" />
+                  <span className="text-green font-bold mr-1">✓</span>
                   <span>Physical Standard translation booklet</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green shrink-0" />
+                  <span className="text-green font-bold mr-1">✓</span>
                   <span>Premium NFC smart card (Tap-to-verify)</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green shrink-0" />
+                  <span className="text-green font-bold mr-1">✓</span>
                   <span>Live QR verify database access</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green shrink-0" />
+                  <span className="text-green font-bold mr-1">✓</span>
                   <span>Accepted in ALL valid destinations (UAE, USA, Spain, Bali)</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green shrink-0" />
+                  <span className="text-green font-bold mr-1">✓</span>
                   <span>Free Global Courier Shipping with tracking</span>
                 </li>
               </ul>
@@ -564,11 +542,14 @@ export default function ApplyNowPage() {
               href={`/idp/${d.slug}`}
               className="bg-white border border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-blue/50 hover:shadow-md transition-all cursor-pointer group"
             >
-              <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center transition-transform group-hover:scale-110 duration-200 border border-slate-200/60 shadow-sm bg-white shrink-0">
-                <img
+              <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center transition-transform group-hover:scale-110 duration-200 border border-slate-200/60 shadow-sm bg-white shrink-0 relative">
+                <Image
                   src={`https://flagcdn.com/w80/${d.code.toLowerCase()}.png`}
                   alt={`${d.name} flag`}
-                  className="w-full h-full object-cover"
+                  fill
+                  className="object-cover"
+                  loading="lazy"
+                  sizes="48px"
                 />
               </div>
               <h4 className="font-sora text-sm font-black text-navy leading-tight group-hover:text-blue transition-all">{d.name}</h4>
