@@ -52,7 +52,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
       {/* Hero */}
       <section className="relative min-h-[400px] flex flex-col items-center justify-center text-center py-16 px-4 overflow-hidden">
         {country.heroImageUrl && (
-          <SafeImage src={country.heroImageUrl} alt={country.name} fill className="object-cover absolute inset-0 z-0" priority />
+          <SafeImage src={country.heroImageUrl} alt={country.name} fill className="object-cover absolute inset-0 z-0" priority sizes="(max-width: 768px) 100vw, 100vw" />
         )}
         <div className="absolute inset-0 bg-gradient-to-br from-navy/95 to-blue/85 z-10" />
         

@@ -171,6 +171,7 @@ export function BlogClientPage({ initialBlogs }: BlogClientPageProps) {
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     priority
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 ) : (
                   <div className="absolute inset-0 bg-navy flex items-center justify-center text-white">
@@ -246,6 +247,7 @@ function BlogCard({ post }: { post: BlogPost }) {
             alt={post.title}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         ) : (
           <div className="absolute inset-0 bg-navy/10 flex items-center justify-center text-navy">

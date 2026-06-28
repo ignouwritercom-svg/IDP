@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Script from "next/script";
+import Image from "next/image";
 import { CustomStructuredData } from "@/components/JsonLd";
 
 const APP_URL =
@@ -65,7 +66,7 @@ function renderNode(node: any): string {
     case "image": {
       const src = node.attrs?.src || "";
       const alt = node.attrs?.alt || "";
-      return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" class="my-6 max-w-full rounded-xl border border-border-custom shadow-md" />`;
+      return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" class="my-6 max-w-full rounded-xl border border-border-custom shadow-md" />`;
     }
     default: return childHtml;
   }
@@ -199,10 +200,13 @@ export default async function CmsPage({ params }: Props) {
       {page.featuredImageUrl && (
         <div className="max-w-4xl mx-auto px-4 mt-10">
           <div className="relative aspect-[21/9] w-full rounded-2xl overflow-hidden shadow-md border border-border-custom bg-bg-custom">
-            <img
+            <Image
               src={page.featuredImageUrl}
               alt={page.title}
-              className="w-full h-full object-cover"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
+              className="object-cover"
             />
           </div>
         </div>

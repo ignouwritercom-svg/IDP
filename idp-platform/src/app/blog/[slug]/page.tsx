@@ -112,7 +112,7 @@ function renderNode(node: any): string {
       const src = node.attrs?.src || "";
       const alt = node.attrs?.alt || "";
       const title = node.attrs?.title || "";
-      return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" title="${escapeHtml(title)}" class="my-6 max-w-full rounded-xl border border-border-custom shadow-md" />`;
+      return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" title="${escapeHtml(title)}" loading="lazy" class="my-6 max-w-full rounded-xl border border-border-custom shadow-md" />`;
     }
     case "horizontalRule":
       return "<hr />";
@@ -365,6 +365,7 @@ export default async function BlogPostPage({ params }: Props) {
               fill
               className="object-cover"
               priority
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
             />
           </div>
         )}
@@ -431,6 +432,7 @@ export default async function BlogPostPage({ params }: Props) {
                         alt={p.title}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                     ) : (
                       <div className="absolute inset-0 bg-navy/10 flex items-center justify-center text-navy">

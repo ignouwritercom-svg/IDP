@@ -86,7 +86,7 @@ export function CountryList({ countries }: { countries: Country[] }) {
                     <div className="custom-card h-full group overflow-hidden cursor-pointer flex flex-col">
                       <div className="h-28 w-full bg-blue/10 relative">
                         {c.heroImageUrl ? (
-                          <SafeImage src={c.heroImageUrl} alt={c.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                          <SafeImage src={c.heroImageUrl} alt={c.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-4xl">{c.flag}</div>
                         )}

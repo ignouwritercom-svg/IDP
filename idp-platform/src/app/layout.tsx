@@ -103,9 +103,7 @@ export default async function RootLayout({
       className={`${dmSans.variable} ${sora.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        {/* Preconnect to key third-party origins for faster resource loading */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Preconnect/dns-prefetch to key third-party origins for faster resource loading */}
         <link rel="dns-prefetch" href="https://flagcdn.com" />
         <link rel="dns-prefetch" href="https://translate.google.com" />
       </head>

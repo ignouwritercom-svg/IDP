@@ -81,6 +81,24 @@ export function HeaderClient() {
   const [tempLanguage, setTempLanguage] = useState(language);
   const [tempCurrency, setTempCurrency] = useState(currency || "USD");
 
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Prevent background scrolling when overlay menus/modals are open on mobile
+  useEffect(() => {
+    if (mobileMenuOpen || scannerOpen || preferenceOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen, scannerOpen, preferenceOpen]);
+
   useEffect(() => {
     if (preferenceOpen) {
       setTempLanguage(language);
@@ -443,7 +461,7 @@ export function HeaderClient() {
               className="relative flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-[12px] px-2.5 py-2 sm:px-3.5 text-white transition-all cursor-pointer notranslate group"
             >
               <Globe className="w-3.5 h-3.5 text-white/85 shrink-0" />
-              <span className="font-black text-[10px] sm:text-xs uppercase">{language} / {currency || "USD"}</span>
+              <span className="font-black text-[10px] sm:text-xs uppercase">{mounted ? `${language} / ${currency || "USD"}` : "en / USD"}</span>
             </button>
 
             {/* Outlined Verify IDP CTA Button */}
@@ -513,7 +531,7 @@ export function HeaderClient() {
                 Preferences
               </span>
               <span className="text-white font-black uppercase text-xs bg-white/10 rounded-lg px-2 py-1">
-                {language} / {currency || "USD"}
+                {mounted ? `${language} / ${currency || "USD"}` : "en / USD"}
               </span>
             </button>
 
