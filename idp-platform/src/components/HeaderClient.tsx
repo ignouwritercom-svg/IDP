@@ -144,8 +144,8 @@ export function HeaderClient() {
               <Image
                 src="/images/dia-logo.png"
                 alt="Driving International Association Logo"
-                fill
-                sizes="56px"
+                width={56}
+                height={56}
                 priority
                 className="object-cover"
               />
