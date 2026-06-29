@@ -180,3 +180,52 @@ export async function PUT(
     return NextResponse.json({ error: error instanceof Error ? error.message : "Failed to update application" }, { status: 500 });
   }
 }
+
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+  const isAdmin = await checkRoleApi("ADMIN");
+  if (!isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    // 1. Find the payment associated with the application to delete any commissions
+    const payment = await prisma.payment.findUnique({
+      where: { applicationId: id },
+    });
+
+    if (payment) {
+      // Delete associated commissions
+      await prisma.commission.deleteMany({
+        where: { paymentId: payment.id },
+      });
+    }
+
+    // 2. Delete associated shipment
+    await prisma.shipment.deleteMany({
+      where: { applicationId: id },
+    });
+
+    // 3. Delete associated payment
+    await prisma.payment.deleteMany({
+      where: { applicationId: id },
+    });
+
+    // 4. Delete the application
+    await prisma.application.delete({
+      where: { id },
+    });
+
+    return NextResponse.json({ success: true, message: "Application deleted successfully" });
+  } catch (error: unknown) {
+    console.error("Failed to delete application:", error);
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Failed to delete application" },
+      { status: 500 }
+    );
+  }
+}
+

@@ -41,7 +41,7 @@ export default async function AdminApplicationsPage({ searchParams }: PageProps)
     ];
   }
 
-  const [applicationsRaw, totalCount] = await Promise.all([
+  const [applicationsRaw, totalCount, physicalCountries] = await Promise.all([
     prisma.application.findMany({
       where,
       orderBy: { [sortBy]: sortDir },
@@ -50,7 +50,32 @@ export default async function AdminApplicationsPage({ searchParams }: PageProps)
       include: { payment: true },
     }),
     prisma.application.count({ where }),
+    prisma.country.findMany({
+      where: { requiresPhysical: true, isActive: true },
+      select: { name: true },
+    }),
   ]);
+
+  const physicalCountryNames = new Set(physicalCountries.map(c => c.name.toLowerCase()));
+
+  // Find duplicates among the fetched applications
+  const paymentIds = applicationsRaw
+    .map(app => app.payment?.providerPaymentId)
+    .filter(Boolean) as string[];
+
+  const duplicateCounts = await prisma.payment.groupBy({
+    by: ['providerPaymentId'],
+    where: {
+      providerPaymentId: { in: paymentIds },
+    },
+    _count: {
+      id: true,
+    },
+  });
+
+  const duplicateMap = new Map(
+    duplicateCounts.map(item => [item.providerPaymentId, item._count.id])
+  );
 
   // Convert raw private S3 keys into secure, temporary presigned download URLs for the admin view
   const applications = await Promise.all(
@@ -97,6 +122,15 @@ export default async function AdminApplicationsPage({ searchParams }: PageProps)
         }
       }
 
+      const isDuplicate = app.payment?.providerPaymentId
+        ? (duplicateMap.get(app.payment.providerPaymentId) || 0) > 1
+        : false;
+
+      const isInvalidDestination =
+        app.productType === "DIGITAL" &&
+        app.destinationCountry &&
+        physicalCountryNames.has(app.destinationCountry.toLowerCase());
+
       return {
         ...app,
         passportUrl: passportPresigned,
@@ -104,6 +138,8 @@ export default async function AdminApplicationsPage({ searchParams }: PageProps)
         profilePhotoUrl: profilePhotoPresigned,
         pdfBookletUrl: pdfBookletPresigned,
         pdfIdCardUrl: pdfIdCardPresigned,
+        isDuplicate,
+        isInvalidDestination: !!isInvalidDestination,
       };
     })
   );

@@ -57,6 +57,21 @@ export function ApplicationsClient({
     }
   };
 
+  const handleDeleteRow = async (id: string) => {
+    if (!confirm("⚠️ WARNING: This will permanently delete this application, its payment records, shipment records, and all associated data. This action CANNOT be undone. Are you sure you want to proceed?")) return;
+    try {
+      const res = await fetch(`/api/admin/applications/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || "Deletion failed");
+      }
+      alert("Application successfully deleted!");
+      router.refresh();
+    } catch (err: any) {
+      alert(err.message);
+    }
+  };
+
   const handleManualAction = async (id: string, actionPath: string, successMessage: string) => {
     try {
       const res = await fetch(`/api/admin/applications/${id}/${actionPath}`, { method: "POST" });
@@ -84,7 +99,19 @@ export function ApplicationsClient({
       accessorKey: "fullName",
       cell: (row) => (
         <div>
-          <div className="font-black text-navy">{row.fullName}</div>
+          <div className="font-black text-navy flex items-center gap-1.5 flex-wrap">
+            {row.fullName}
+            {row.isDuplicate && (
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-black bg-amber-100 text-amber-800 border border-amber-200">
+                ⚠️ DUPLICATE PAYMENT
+              </span>
+            )}
+            {row.isInvalidDestination && (
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-black bg-rose-100 text-rose-800 border border-rose-200">
+                ⚠️ PHYSICAL REQUIRED FOR {row.destinationCountry?.toUpperCase()}
+              </span>
+            )}
+          </div>
           <div className="text-[10px] text-muted">{row.email}</div>
         </div>
       ),
@@ -154,6 +181,13 @@ export function ApplicationsClient({
               <Check className="w-4 h-4" />
             </button>
           )}
+          <button
+            onClick={() => handleDeleteRow(row.id)}
+            className="p-1.5 hover:bg-red-50 text-red-600 rounded-lg transition-colors"
+            title="Delete Application"
+          >
+            <Trash className="w-4 h-4" />
+          </button>
         </div>
       ),
     },

@@ -1117,14 +1117,24 @@ function Step3({
         description: `IDP — ${productType === "NFC_KIT" ? "NFC Smart Kit" : "Digital IDP"}`,
         order_id: orderId,
         handler: async (response: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) => {
-          const verifyRes = await fetch("/api/payments/razorpay/verify", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...response, applicationData: buildApplicationData() }),
-          });
-          const result = await verifyRes.json();
-          if (result.success) onNext(result.applicationId);
-          else setError("Payment verification failed");
+          setPaymentLoading(true);
+          try {
+            const verifyRes = await fetch("/api/payments/razorpay/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ ...response, applicationData: buildApplicationData() }),
+            });
+            const result = await verifyRes.json();
+            if (result.success) {
+              onNext(result.applicationId);
+            } else {
+              setError(result.error || "Payment verification failed");
+            }
+          } catch (err: any) {
+            setError(err.message || "Payment verification failed");
+          } finally {
+            setPaymentLoading(false);
+          }
         },
         theme: { color: "#0033CC" },
       };
@@ -1324,7 +1334,7 @@ function Step3({
           <div className="flex items-center gap-2 mb-1">
             <span className="text-[10px] font-black text-navy uppercase tracking-wider">🌐 PayPal / International Card</span>
           </div>
-          <div id="paypal-button-container" className="w-full min-h-[50px] transition-all duration-300">
+          <div id="paypal-button-container" className={`w-full min-h-[50px] transition-all duration-300 ${paymentLoading ? "pointer-events-none opacity-50" : ""}`}>
             <div className="animate-pulse bg-slate-100 rounded-xl h-12 flex items-center justify-center text-[10px] font-bold text-muted">
               Loading PayPal...
             </div>

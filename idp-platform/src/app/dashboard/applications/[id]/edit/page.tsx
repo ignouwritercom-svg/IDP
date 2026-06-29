@@ -49,6 +49,11 @@ export default async function EditApplicationPage({ params }: { params: Promise<
     );
   }
 
+  const countries = await prisma.country.findMany({
+    where: { isActive: true },
+    select: { name: true, requiresPhysical: true },
+  });
+
   return (
     <div className="max-w-3xl">
       <div className="mb-6">
@@ -59,8 +64,9 @@ export default async function EditApplicationPage({ params }: { params: Promise<
       </div>
       
       <div className="bg-white border border-border-custom rounded-3xl p-6 md:p-8 shadow-sm">
-        <EditApplicationClient application={application} />
+        <EditApplicationClient application={application} countries={countries} />
       </div>
     </div>
   );
 }
+

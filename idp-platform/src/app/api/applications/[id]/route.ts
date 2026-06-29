@@ -63,6 +63,27 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
+  // Validate destinationCountry for Digital applications
+  if (body.destinationCountry) {
+    const dbCountry = await prisma.country.findFirst({
+      where: {
+        name: {
+          equals: body.destinationCountry.trim(),
+          mode: 'insensitive',
+        },
+        isActive: true,
+      },
+    });
+
+    const isDigital = (body.productType || application.productType) === 'DIGITAL';
+    if (dbCountry?.requiresPhysical && isDigital) {
+      return NextResponse.json(
+        { error: `${dbCountry.name} requires a Physical IDP. You cannot choose it with a Digital-only plan.` },
+        { status: 400 }
+      );
+    }
+  }
+
   const updatedApplication = await prisma.application.update({
     where: { id: id },
     data: body,
@@ -70,3 +91,4 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   return NextResponse.json({ application: updatedApplication });
 }
+

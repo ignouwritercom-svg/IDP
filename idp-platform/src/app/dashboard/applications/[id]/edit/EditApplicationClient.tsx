@@ -4,7 +4,18 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 
-export function EditApplicationClient({ application }: { application: any }) {
+interface Country {
+  name: string;
+  requiresPhysical: boolean;
+}
+
+export function EditApplicationClient({
+  application,
+  countries = [],
+}: {
+  application: any;
+  countries?: Country[];
+}) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   
@@ -24,13 +35,23 @@ export function EditApplicationClient({ application }: { application: any }) {
     address: application.address || "",
   });
 
+  const selectedCountryObj = countries.find(
+    (c) => c.name.toLowerCase() === fields.destinationCountry.trim().toLowerCase()
+  );
+  const isInvalidDestination = application.productType === "DIGITAL" && selectedCountryObj?.requiresPhysical;
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFields((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isInvalidDestination) {
+      alert(`Error: ${selectedCountryObj?.name} only accepts Physical IDPs. Your application is for a Digital-only IDP.`);
+      return;
+    }
     setIsSubmitting(true);
+
     
     try {
       const payload: any = { ...fields, status: "UNDER_REVIEW" };
@@ -194,8 +215,17 @@ export function EditApplicationClient({ application }: { application: any }) {
             name="destinationCountry"
             value={fields.destinationCountry}
             onChange={handleChange}
-            className="w-full border border-border-custom rounded-xl px-4 py-2.5 outline-none focus:border-blue font-black text-navy"
+            className={`w-full border rounded-xl px-4 py-2.5 outline-none font-black text-navy ${
+              isInvalidDestination
+                ? "border-red-500 focus:border-red-500 bg-red-50/20"
+                : "border-border-custom focus:border-blue"
+            }`}
           />
+          {isInvalidDestination && (
+            <p className="text-red-500 text-xs font-bold mt-1.5 flex items-center gap-1">
+              <span>⚠️</span> {selectedCountryObj.name} only accepts Physical IDPs. Since you purchased a Digital-only IDP, you cannot select this country. Please change the destination or contact support to upgrade your order.
+            </p>
+          )}
         </div>
         <div className="col-span-1 sm:col-span-2">
           <label className="text-muted block font-bold mb-1.5">
@@ -221,8 +251,8 @@ export function EditApplicationClient({ application }: { application: any }) {
         </button>
         <button
           type="submit"
-          disabled={isSubmitting}
-          className="btn-primary px-8 py-2.5 flex items-center gap-2"
+          disabled={isSubmitting || isInvalidDestination}
+          className="btn-primary px-8 py-2.5 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
           Save Changes

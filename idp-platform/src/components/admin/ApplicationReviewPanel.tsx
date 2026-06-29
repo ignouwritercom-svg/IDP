@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, Check, AlertCircle, Mail, FileText, Truck, ArrowRight, Loader2 } from "lucide-react";
+import { X, Check, AlertCircle, Mail, FileText, Truck, ArrowRight, Loader2, Trash } from "lucide-react";
 import Image from "next/image";
 import { getCurrencySymbol } from "@/lib/currency";
 
@@ -31,6 +31,7 @@ export function ApplicationReviewPanel({
   const [isSubmittingApproval, setIsSubmittingApproval] = useState(false);
   const [isSubmittingPdf, setIsSubmittingPdf] = useState(false);
   const [isResendingEmail, setIsResendingEmail] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [isEditing, setIsEditing] = useState(false);
   const [isSavingChanges, setIsSavingChanges] = useState(false);
@@ -273,6 +274,27 @@ export function ApplicationReviewPanel({
     }
   };
 
+  const handleDelete = async () => {
+    if (!confirm("⚠️ WARNING: This will permanently delete this application, its payment records, shipment records, and all associated data. This action CANNOT be undone. Are you sure you want to proceed?")) return;
+    setIsDeleting(true);
+    try {
+      const response = await fetch(`/api/admin/applications/${app.id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.error || "Delete failed");
+      }
+      alert("Application successfully deleted!");
+      onRefresh();
+      onClose();
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   const handleReject = async () => {
     if (!rejectionReason.trim()) {
       alert("Rejection reason is required");
@@ -460,6 +482,30 @@ export function ApplicationReviewPanel({
 
         {/* Content Area */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
+          {app.isDuplicate && (
+            <div className="bg-amber-50 border border-amber-200 text-amber-950 px-5 py-3 rounded-2xl text-xs font-bold space-y-1">
+              <div className="flex items-center gap-1.5 text-amber-800">
+                <AlertCircle className="w-4 h-4" />
+                <span>Duplicate Payment / Record Alert</span>
+              </div>
+              <p className="font-normal text-slate-600">
+                Another application exists in the database with the exact same payment ID (<strong>{app.payment?.providerPaymentId}</strong>). This usually happens when the payment verification is retried or double-submitted. You may want to delete this record if it is a duplicate.
+              </p>
+            </div>
+          )}
+
+          {app.isInvalidDestination && (
+            <div className="bg-rose-50 border border-rose-200 text-rose-950 px-5 py-3 rounded-2xl text-xs font-bold space-y-1">
+              <div className="flex items-center gap-1.5 text-rose-800">
+                <AlertCircle className="w-4 h-4" />
+                <span>Physical IDP Required Alert</span>
+              </div>
+              <p className="font-normal text-slate-600">
+                This applicant ordered a <strong>Digital IDP Only</strong>, but selected <strong>{app.destinationCountry}</strong> as their destination, which only accepts <strong>Physical IDPs</strong>. This application should be rejected or edited, or the customer must upgrade to a physical kit.
+              </p>
+            </div>
+          )}
+
           {/* Status pipeline */}
           <div className="bg-white border border-border-custom rounded-3xl p-5 shadow-sm">
             <div className="flex items-center justify-between mb-4">
@@ -1087,6 +1133,18 @@ export function ApplicationReviewPanel({
                     )}
                   </div>
                 )}
+              </div>
+
+              {/* Danger Zone */}
+              <div className="bg-red-50/50 border border-red-100 rounded-3xl p-5 space-y-3 mt-3">
+                <h3 className="font-sora font-black text-red-800 text-xs uppercase tracking-wider">Danger Zone</h3>
+                <button
+                  onClick={handleDelete}
+                  disabled={isDeleting}
+                  className="w-full bg-red-600 hover:bg-red-700 text-white font-black text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all shadow-md shadow-red-600/10"
+                >
+                  {isDeleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash className="w-4 h-4" />} Delete Application
+                </button>
               </div>
             </div>
           </div>

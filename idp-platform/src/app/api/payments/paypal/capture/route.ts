@@ -45,6 +45,21 @@ export async function POST(req: NextRequest) {
 
   const { orderId, applicationData } = parsed.data;
 
+  // Idempotency check: prevent duplicate application creation for the same order/payment
+  const existingPayment = await prisma.payment.findFirst({
+    where: { providerPaymentId: orderId },
+    select: { applicationId: true },
+  });
+
+  if (existingPayment) {
+    console.log(`PayPal order ${orderId} already processed. Returning existing application: ${existingPayment.applicationId}`);
+    return NextResponse.json({
+      success: true,
+      applicationId: existingPayment.applicationId,
+      message: 'Payment already verified.',
+    });
+  }
+
   const capture = await captureOrder(orderId);
   const captureStatus = (capture as { status?: string }).status;
   if (captureStatus !== 'COMPLETED') {

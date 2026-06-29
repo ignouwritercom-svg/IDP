@@ -50,6 +50,21 @@ export async function POST(req: NextRequest) {
   const isValid = verifySignature(razorpay_order_id, razorpay_payment_id, razorpay_signature);
   if (!isValid) return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400 });
 
+  // Idempotency check: prevent duplicate application creation for the same payment
+  const existingPayment = await prisma.payment.findFirst({
+    where: { providerPaymentId: razorpay_payment_id },
+    select: { applicationId: true },
+  });
+
+  if (existingPayment) {
+    console.log(`Payment ${razorpay_payment_id} already processed. Returning existing application: ${existingPayment.applicationId}`);
+    return NextResponse.json({
+      success: true,
+      applicationId: existingPayment.applicationId,
+      message: 'Payment already verified.',
+    });
+  }
+
   // Get or create user record
   let userIdToLink = '';
   let plainPassword: string | null = null;
