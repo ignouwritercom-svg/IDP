@@ -5,7 +5,11 @@ import Link from "next/link";
 import { useGeoStore } from "@/store/geoStore";
 import { getCurrencySymbol } from "@/lib/currency";
 import { Coins } from "lucide-react";
-import { PartnerModal } from "@/components/PartnerModal";
+import dynamic from "next/dynamic";
+
+const PartnerModal = dynamic(() => import("@/components/PartnerModal").then((m) => m.PartnerModal), {
+  ssr: false,
+});
 
 const CURRENCIES = [
   { code: "USD", label: "$ USD" },
@@ -192,7 +196,9 @@ export function Footer() {
         </a>
       </div>
 
-      <PartnerModal isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />
+      {isPartnerOpen && (
+        <PartnerModal isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />
+      )}
     </>
   );
 }

@@ -13,11 +13,66 @@ function isLocalHost() {
   return false;
 }
 
+let clerkInitialized = false;
+
 export function ClerkProvider({ children, ...props }: any) {
   const [mounted, setMounted] = React.useState(false);
+  const [clerkReady, setClerkReady] = React.useState(false);
 
   React.useEffect(() => {
     setMounted(true);
+    
+    if (isLocalHost() || isDev) {
+      clerkInitialized = true;
+      setClerkReady(true);
+      return;
+    }
+
+    // Check if we should mount immediately or defer
+    const isPublic = !window.location.pathname.startsWith("/dashboard") && 
+                     !window.location.pathname.startsWith("/admin") &&
+                     !window.location.pathname.startsWith("/sign-in") &&
+                     !window.location.pathname.startsWith("/sign-up");
+                     
+    const hasSession = document.cookie.includes("__session") || document.cookie.includes("clerk-db-session");
+
+    if (!isPublic || hasSession) {
+      clerkInitialized = true;
+      setClerkReady(true);
+    } else {
+      // Defer Clerk initialization until user interaction or timeout to optimize FCP/LCP/TBT
+      const loadClerk = () => {
+        clerkInitialized = true;
+        setClerkReady(true);
+      };
+      
+      let loaded = false;
+      const triggerLoad = () => {
+        if (loaded) return;
+        loaded = true;
+        loadClerk();
+        
+        // Clean up listeners
+        window.removeEventListener("scroll", triggerLoad);
+        window.removeEventListener("mousemove", triggerLoad);
+        window.removeEventListener("touchstart", triggerLoad);
+      };
+
+      // Add scroll/interaction listeners
+      window.addEventListener("scroll", triggerLoad, { passive: true });
+      window.addEventListener("mousemove", triggerLoad, { passive: true });
+      window.addEventListener("touchstart", triggerLoad, { passive: true });
+
+      // Fallback timeout to ensure it eventually loads
+      const timeoutId = setTimeout(triggerLoad, 3000);
+
+      return () => {
+        clearTimeout(timeoutId);
+        window.removeEventListener("scroll", triggerLoad);
+        window.removeEventListener("mousemove", triggerLoad);
+        window.removeEventListener("touchstart", triggerLoad);
+      };
+    }
   }, []);
 
   if (isDev) {
@@ -34,6 +89,10 @@ export function ClerkProvider({ children, ...props }: any) {
     return <>{children}</>;
   }
 
+  if (!clerkReady) {
+    return <>{children}</>;
+  }
+
   return <ClerkReal.ClerkProvider {...props}>{children}</ClerkReal.ClerkProvider>;
 }
 
@@ -46,7 +105,26 @@ export function useAuth() {
       signOut: () => {},
     };
   }
-  return ClerkReal.useAuth();
+
+  if (!clerkInitialized) {
+    return {
+      userId: null,
+      isLoaded: false,
+      isSignedIn: false,
+      signOut: () => {},
+    };
+  }
+
+  try {
+    return ClerkReal.useAuth();
+  } catch (err) {
+    return {
+      userId: null,
+      isLoaded: false,
+      isSignedIn: false,
+      signOut: () => {},
+    };
+  }
 }
 
 export function useUser() {
@@ -69,7 +147,24 @@ export function useUser() {
       isSignedIn: true,
     };
   }
-  return ClerkReal.useUser();
+
+  if (!clerkInitialized) {
+    return {
+      user: null,
+      isLoaded: false,
+      isSignedIn: false,
+    };
+  }
+
+  try {
+    return ClerkReal.useUser();
+  } catch (err) {
+    return {
+      user: null,
+      isLoaded: false,
+      isSignedIn: false,
+    };
+  }
 }
 
 export function UserButton(props: any) {
@@ -82,5 +177,10 @@ export function UserButton(props: any) {
       </div>
     );
   }
+
+  if (!clerkInitialized) {
+    return <div className="w-8 h-8 rounded-full bg-slate-200 animate-pulse" />;
+  }
+
   return <ClerkReal.UserButton {...props} />;
 }
