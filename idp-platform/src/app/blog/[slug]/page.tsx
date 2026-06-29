@@ -178,11 +178,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // Static params for ISR — generate slugs for all published posts
 export async function generateStaticParams() {
-  const posts = await prisma.blog.findMany({
-    where: { status: "PUBLISHED" },
-    select: { slug: true },
-  });
-  return posts.map((p) => ({ slug: p.slug }));
+  try {
+    const posts = await prisma.blog.findMany({
+      where: { status: "PUBLISHED" },
+      select: { slug: true },
+    });
+    const isCloudBuild = process.env.NETLIFY === 'true' || process.env.VERCEL === 'true';
+    if (!isCloudBuild) {
+      return posts.slice(0, 5).map((p) => ({ slug: p.slug }));
+    }
+    return posts.map((p) => ({ slug: p.slug }));
+  } catch {
+    return [];
+  }
 }
 
 export default async function BlogPostPage({ params }: Props) {

@@ -19,6 +19,10 @@ export async function generateStaticParams() {
       where: { isActive: true },
       select: { slug: true },
     });
+    const isCloudBuild = process.env.NETLIFY === 'true' || process.env.VERCEL === 'true';
+    if (!isCloudBuild) {
+      return pages.slice(0, 5).map((p) => ({ slug: p.slug }));
+    }
     return pages.map((p) => ({ slug: p.slug }));
   } catch {
     return [];

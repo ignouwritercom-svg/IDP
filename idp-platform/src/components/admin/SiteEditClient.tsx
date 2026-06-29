@@ -51,6 +51,38 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
     "site_edit:contact:address_title": initialSettings["site_edit:contact:address_title"] || "Official Address",
     "site_edit:contact:address_value": initialSettings["site_edit:contact:address_value"] || "Driving International Association\n120 Moo 3 Chaengwattana Road\nLak Si, Bangkok 10210, Thailand",
 
+    "site_edit:contact:whatsapp_title": initialSettings["site_edit:contact:whatsapp_title"] || "Instant WhatsApp Support",
+    "site_edit:contact:whatsapp_desc": initialSettings["site_edit:contact:whatsapp_desc"] || "Get real-time help with your IDP application — fastest way to reach our support team.",
+    "site_edit:contact:whatsapp_phone": initialSettings["site_edit:contact:whatsapp_phone"] || "+66 934 531 077",
+    "site_edit:contact:whatsapp_url": initialSettings["site_edit:contact:whatsapp_url"] || "https://wa.me/66934531077",
+
+    "site_edit:contact:hours_title": initialSettings["site_edit:contact:hours_title"] || "Support Hours",
+    "site_edit:contact:hours_weekday": initialSettings["site_edit:contact:hours_weekday"] || "9 AM – 9 PM",
+    "site_edit:contact:hours_weekday_badge": initialSettings["site_edit:contact:hours_weekday_badge"] || "OPEN",
+    "site_edit:contact:hours_saturday": initialSettings["site_edit:contact:hours_saturday"] || "10 AM – 6 PM",
+    "site_edit:contact:hours_sunday": initialSettings["site_edit:contact:hours_sunday"] || "10 AM – 4 PM",
+    "site_edit:contact:hours_whatsapp": initialSettings["site_edit:contact:hours_whatsapp"] || "24 / 7",
+    "site_edit:contact:hours_whatsapp_badge": initialSettings["site_edit:contact:hours_whatsapp_badge"] || "ALWAYS",
+    "site_edit:contact:hours_timezone": initialSettings["site_edit:contact:hours_timezone"] || "All times in ICT",
+
+    "site_edit:contact:social_facebook": initialSettings["site_edit:contact:social_facebook"] || "https://www.facebook.com/share/1FTZ2V9vnJ/",
+    "site_edit:contact:social_instagram": initialSettings["site_edit:contact:social_instagram"] || "https://www.instagram.com/theofficial_idp",
+    "site_edit:contact:social_email": initialSettings["site_edit:contact:social_email"] || "info@drivinginternationalassociation.com",
+
+    "site_edit:contact:stat_1_val": initialSettings["site_edit:contact:stat_1_val"] || "150+",
+    "site_edit:contact:stat_1_lbl": initialSettings["site_edit:contact:stat_1_lbl"] || "Countries Accepted",
+    "site_edit:contact:stat_2_val": initialSettings["site_edit:contact:stat_2_val"] || "50K+",
+    "site_edit:contact:stat_2_lbl": initialSettings["site_edit:contact:stat_2_lbl"] || "IDPs Issued",
+    "site_edit:contact:stat_3_val": initialSettings["site_edit:contact:stat_3_val"] || "<2 hrs",
+    "site_edit:contact:stat_3_lbl": initialSettings["site_edit:contact:stat_3_lbl"] || "Avg Response Time",
+    "site_edit:contact:stat_4_val": initialSettings["site_edit:contact:stat_4_val"] || "24/7",
+    "site_edit:contact:stat_4_lbl": initialSettings["site_edit:contact:stat_4_lbl"] || "WhatsApp Support",
+
+    "site_edit:contact:trust_title": initialSettings["site_edit:contact:trust_title"] || "100% Money-Back Guarantee",
+    "site_edit:contact:trust_desc": initialSettings["site_edit:contact:trust_desc"] || "If your IDP is not accepted anywhere in the world, we issue a full refund — no questions asked. Trusted by 50,000+ international drivers.",
+    "site_edit:contact:trust_cta_text": initialSettings["site_edit:contact:trust_cta_text"] || "Apply for Your IDP →",
+    "site_edit:contact:trust_cta_url": initialSettings["site_edit:contact:trust_cta_url"] || "https://drivinginternationalassociation.com/driver-license-app/",
+
     // Legal Defaults
     "site_edit:legal:refunds_intro": initialSettings["site_edit:legal:refunds_intro"] || "Everything in one place — Driving International Association's complete policy framework for International Driving Permit services.",
     "site_edit:legal:privacy_intro": initialSettings["site_edit:legal:privacy_intro"] || "We value your privacy and security. This policy outlines how we handle and protect your personal information.",
@@ -428,6 +460,275 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
                   value={formData["site_edit:contact:form_subtitle"]}
                   onChange={(e) => handleChange("site_edit:contact:form_subtitle", e.target.value)}
                   className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue resize-none"
+                />
+              </div>
+            </div>
+
+            {/* WhatsApp Box & Socials */}
+            <h3 className="font-sora font-black text-navy text-sm border-b border-slate-100 pb-2 mt-8">
+              WhatsApp Support Box & Social Links
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* WhatsApp Support Box */}
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50">
+                <label className="text-xs font-black text-blue">WhatsApp Card Title</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:whatsapp_title"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:whatsapp_title", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[10px] font-bold text-slate-500 mt-2">WhatsApp Card Description</label>
+                <textarea
+                  rows={2}
+                  value={formData["site_edit:contact:whatsapp_desc"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:whatsapp_desc", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue resize-none"
+                />
+                <label className="text-[10px] font-bold text-slate-500 mt-2">WhatsApp Display Phone</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:whatsapp_phone"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:whatsapp_phone", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[10px] font-bold text-slate-500 mt-2">WhatsApp URL (API Link)</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:whatsapp_url"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:whatsapp_url", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+              </div>
+
+              {/* Social links */}
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50">
+                <label className="text-xs font-black text-blue">Social Media Links</label>
+                <label className="text-[10px] font-bold text-slate-500 mt-2">Facebook URL</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:social_facebook"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:social_facebook", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[10px] font-bold text-slate-500 mt-2">Instagram URL</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:social_instagram"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:social_instagram", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[10px] font-bold text-slate-500 mt-2">Email Address (Follow box)</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:social_email"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:social_email", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+              </div>
+            </div>
+
+            {/* Support Hours */}
+            <h3 className="font-sora font-black text-navy text-sm border-b border-slate-100 pb-2 mt-8">
+              Support Hours Settings
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50">
+                <label className="text-xs font-black text-blue">Hours Card Title</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:hours_title"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:hours_title", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[10px] font-bold text-slate-500 mt-2">Timezone Warning Label</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:hours_timezone"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:hours_timezone", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50">
+                <label className="text-xs font-black text-blue">Hours Schedule Rows</label>
+                
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <div>
+                    <label className="text-[10px] font-bold text-slate-500">Weekday Hours</label>
+                    <input
+                      type="text"
+                      value={formData["site_edit:contact:hours_weekday"] || ""}
+                      onChange={(e) => handleChange("site_edit:contact:hours_weekday", e.target.value)}
+                      className="p-2 border border-slate-200 rounded-lg text-xs font-medium bg-white outline-none focus:border-blue w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-slate-500">Weekday Badge</label>
+                    <input
+                      type="text"
+                      value={formData["site_edit:contact:hours_weekday_badge"] || ""}
+                      onChange={(e) => handleChange("site_edit:contact:hours_weekday_badge", e.target.value)}
+                      className="p-2 border border-slate-200 rounded-lg text-xs font-medium bg-white outline-none focus:border-blue w-full"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <div>
+                    <label className="text-[10px] font-bold text-slate-500">Saturday Hours</label>
+                    <input
+                      type="text"
+                      value={formData["site_edit:contact:hours_saturday"] || ""}
+                      onChange={(e) => handleChange("site_edit:contact:hours_saturday", e.target.value)}
+                      className="p-2 border border-slate-200 rounded-lg text-xs font-medium bg-white outline-none focus:border-blue w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-slate-500">Sunday Hours</label>
+                    <input
+                      type="text"
+                      value={formData["site_edit:contact:hours_sunday"] || ""}
+                      onChange={(e) => handleChange("site_edit:contact:hours_sunday", e.target.value)}
+                      className="p-2 border border-slate-200 rounded-lg text-xs font-medium bg-white outline-none focus:border-blue w-full"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <div>
+                    <label className="text-[10px] font-bold text-slate-500">WhatsApp Hours</label>
+                    <input
+                      type="text"
+                      value={formData["site_edit:contact:hours_whatsapp"] || ""}
+                      onChange={(e) => handleChange("site_edit:contact:hours_whatsapp", e.target.value)}
+                      className="p-2 border border-slate-200 rounded-lg text-xs font-medium bg-white outline-none focus:border-blue w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-slate-500">WhatsApp Badge</label>
+                    <input
+                      type="text"
+                      value={formData["site_edit:contact:hours_whatsapp_badge"] || ""}
+                      onChange={(e) => handleChange("site_edit:contact:hours_whatsapp_badge", e.target.value)}
+                      className="p-2 border border-slate-200 rounded-lg text-xs font-medium bg-white outline-none focus:border-blue w-full"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Stats Bar */}
+            <h3 className="font-sora font-black text-navy text-sm border-b border-slate-100 pb-2 mt-8">
+              Public Page Stats Bar
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-3 rounded-xl bg-slate-50/50">
+                <label className="text-[10px] font-bold text-slate-500">Stat 1 Value</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:stat_1_val"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:stat_1_val", e.target.value)}
+                  className="p-2 border border-slate-200 rounded-xl text-xs font-semibold bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[9px] font-bold text-slate-400 mt-1">Stat 1 Label</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:stat_1_lbl"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:stat_1_lbl", e.target.value)}
+                  className="p-2 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-3 rounded-xl bg-slate-50/50">
+                <label className="text-[10px] font-bold text-slate-500">Stat 2 Value</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:stat_2_val"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:stat_2_val", e.target.value)}
+                  className="p-2 border border-slate-200 rounded-xl text-xs font-semibold bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[9px] font-bold text-slate-400 mt-1">Stat 2 Label</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:stat_2_lbl"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:stat_2_lbl", e.target.value)}
+                  className="p-2 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-3 rounded-xl bg-slate-50/50">
+                <label className="text-[10px] font-bold text-slate-500">Stat 3 Value</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:stat_3_val"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:stat_3_val", e.target.value)}
+                  className="p-2 border border-slate-200 rounded-xl text-xs font-semibold bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[9px] font-bold text-slate-400 mt-1">Stat 3 Label</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:stat_3_lbl"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:stat_3_lbl", e.target.value)}
+                  className="p-2 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-3 rounded-xl bg-slate-50/50">
+                <label className="text-[10px] font-bold text-slate-500">Stat 4 Value</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:stat_4_val"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:stat_4_val", e.target.value)}
+                  className="p-2 border border-slate-200 rounded-xl text-xs font-semibold bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[9px] font-bold text-slate-400 mt-1">Stat 4 Label</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:stat_4_lbl"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:stat_4_lbl", e.target.value)}
+                  className="p-2 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+              </div>
+            </div>
+
+            {/* Trust Guarantee Strip */}
+            <h3 className="font-sora font-black text-navy text-sm border-b border-slate-100 pb-2 mt-8">
+              Trust Strip & Guarantee
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50">
+                <label className="text-xs font-black text-blue">Guarantee Title</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:trust_title"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:trust_title", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[10px] font-bold text-slate-500 mt-2">Guarantee Description</label>
+                <textarea
+                  rows={3}
+                  value={formData["site_edit:contact:trust_desc"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:trust_desc", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue resize-none"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50">
+                <label className="text-xs font-black text-blue">Call To Action Button</label>
+                <label className="text-[10px] font-bold text-slate-500 mt-2">CTA Link Text</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:trust_cta_text"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:trust_cta_text", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                />
+                <label className="text-[10px] font-bold text-slate-500 mt-2">CTA Redirect URL</label>
+                <input
+                  type="text"
+                  value={formData["site_edit:contact:trust_cta_url"] || ""}
+                  onChange={(e) => handleChange("site_edit:contact:trust_cta_url", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
                 />
               </div>
             </div>

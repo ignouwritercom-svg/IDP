@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useUser } from "@clerk/nextjs";
+import { useUser } from "@/lib/clerk";
 import { ClerkUserButton } from "@/components/ClerkUserButton";
 import { Bell, ChevronRight, Home, Menu } from "lucide-react";
 import Link from "next/link";

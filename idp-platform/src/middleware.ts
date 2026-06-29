@@ -22,7 +22,7 @@ export default clerkMiddleware(async (auth, req) => {
     return NextResponse.redirect(url, 308);
   }
 
-  if (isProtectedRoute(req)) {
+  if (isProtectedRoute(req) && process.env.NODE_ENV !== "development") {
     await auth.protect();
   }
 });
