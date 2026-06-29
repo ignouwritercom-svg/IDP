@@ -22,9 +22,11 @@ export async function sendEmail(
     return;
   }
 
+  const recipients = to.split(',').map((email) => email.trim()).filter(Boolean);
+
   const { error } = await resend.emails.send({
     from: `Driving International Association <${FROM_EMAIL}>`,
-    to: [to],
+    to: recipients,
     subject: subject,
     html: html,
   });
@@ -563,4 +565,40 @@ export async function sendUserPermissionDecisionEmail(
     : 'Update on your IDP permission request';
   const html = userPermissionDecisionEmail(user, approved);
   await sendEmail(user.email, subject, html);
+}
+
+// ── 14. Admin Notification: New User Registered ───────────────────────
+export function adminNewUserRegistrationNotificationEmail(user: { name?: string | null; email: string; phone?: string | null; country?: string | null }): string {
+  const content = `
+    <h2 style="color:${BRAND_NAVY};font-size:22px;font-weight:900;margin:0 0 8px;">New User Registered 👥</h2>
+    <p style="color:#64748b;margin:0 0 24px;">A new user account has been registered on the platform.</p>
+    
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:24px;">
+      <tr><td style="padding:20px 24px;">
+        <table width="100%" cellpadding="6" cellspacing="0">
+          <tr><td style="color:${BRAND_NAVY};font-size:13px;font-weight:700;">User Details</td><td></td></tr>
+          <tr><td style="color:#64748b;font-size:13px;">Full Name</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${user.name || 'N/A'}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Email Address</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;"><a href="mailto:${user.email}" style="color:${BRAND_BLUE};">${user.email}</a></td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Phone</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${user.phone || 'N/A'}</td></tr>
+          <tr style="border-top:1px solid #e2e8f0;"><td style="color:#64748b;font-size:13px;">Country</td><td style="font-weight:700;color:#0a1628;text-align:right;font-size:13px;">${user.country || 'N/A'}</td></tr>
+        </table>
+      </td></tr>
+    </table>
+    
+    <div style="text-align:center;">${ctaButton(`${APP_URL}/admin`, 'View Users in Admin Panel →', BRAND_NAVY)}</div>
+  `;
+  return baseTemplate(content, 'New User Registered');
+}
+
+export async function sendAdminNewUserRegistrationNotificationEmail(
+  user: { name?: string | null; email: string; phone?: string | null; country?: string | null }
+): Promise<void> {
+  const adminEmail = process.env.ADMIN_EMAIL || 'info@drivinginternationalassociation.com';
+  const html = adminNewUserRegistrationNotificationEmail(user);
+  
+  await sendEmail(
+    adminEmail,
+    `[ADMIN Alert] New User Registered - ${user.name || user.email} 👤`,
+    html
+  );
 }

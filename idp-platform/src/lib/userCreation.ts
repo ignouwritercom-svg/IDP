@@ -1,6 +1,6 @@
 import { clerkClient } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
-import { sendEmail, userCredentialsEmail } from "@/lib/ses";
+import { sendEmail, userCredentialsEmail, sendAdminNewUserRegistrationNotificationEmail } from "@/lib/ses";
 
 // Generate a random 8-character password (excluding ambiguous characters)
 export function generateRandomPassword(): string {
@@ -124,6 +124,19 @@ export async function getOrCreateGuestUser(applicationData: {
     }
   } else {
     console.warn(`[userCreation] No password generated — credentials email skipped for ${email}`);
+  }
+
+  // 6. Notify admin about the new user registration
+  try {
+    await sendAdminNewUserRegistrationNotificationEmail({
+      name: fullName,
+      email,
+      phone,
+      country,
+    });
+    console.log(`[userCreation] Admin notified of new user registration: ${email}`);
+  } catch (adminEmailErr) {
+    console.error("[userCreation] Failed to send admin registration email:", adminEmailErr);
   }
 
   return { userId: dbUser.id, clerkId, generatedPassword: generatedPassword || null };

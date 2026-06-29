@@ -50,7 +50,8 @@ export async function requireRole(role: "ADMIN" | "PARTNER" | "USER") {
 
       if (!user) {
         const adminEmail = process.env.ADMIN_EMAIL || 'admin@drivinginternationalassociation.com';
-        const isSystemAdmin = email?.toLowerCase() === adminEmail.toLowerCase();
+        const adminEmails = adminEmail.split(',').map(e => e.trim().toLowerCase());
+        const isSystemAdmin = email ? adminEmails.includes(email.toLowerCase()) : false;
 
         user = await prisma.user.create({
           data: {
@@ -60,6 +61,19 @@ export async function requireRole(role: "ADMIN" | "PARTNER" | "USER") {
             role: isSystemAdmin ? 'ADMIN' : 'USER',
           },
         });
+
+        // Notify admin of new user registration
+        try {
+          const { sendAdminNewUserRegistrationNotificationEmail } = await import("./ses");
+          await sendAdminNewUserRegistrationNotificationEmail({
+            name: user.name,
+            email: user.email,
+            phone: user.phone,
+            country: user.country,
+          });
+        } catch (emailErr) {
+          console.error("[auth] Failed to send new user registration email to admin:", emailErr);
+        }
       }
     }
   }
@@ -67,7 +81,8 @@ export async function requireRole(role: "ADMIN" | "PARTNER" | "USER") {
   // Auto-promote if the email matches the admin email configuration
   if (user && user.role !== "ADMIN") {
     const adminEmail = process.env.ADMIN_EMAIL || 'admin@drivinginternationalassociation.com';
-    if (user.email.toLowerCase() === adminEmail.toLowerCase()) {
+    const adminEmails = adminEmail.split(',').map(e => e.trim().toLowerCase());
+    if (adminEmails.includes(user.email.toLowerCase())) {
       user = await prisma.user.update({
         where: { id: user.id },
         data: { role: 'ADMIN' },
@@ -119,7 +134,8 @@ export async function checkRoleApi(role: "ADMIN" | "PARTNER" | "USER"): Promise<
 
       if (!user) {
         const adminEmail = process.env.ADMIN_EMAIL || 'admin@drivinginternationalassociation.com';
-        const isSystemAdmin = email?.toLowerCase() === adminEmail.toLowerCase();
+        const adminEmails = adminEmail.split(',').map(e => e.trim().toLowerCase());
+        const isSystemAdmin = email ? adminEmails.includes(email.toLowerCase()) : false;
 
         user = await prisma.user.create({
           data: {
@@ -129,6 +145,19 @@ export async function checkRoleApi(role: "ADMIN" | "PARTNER" | "USER"): Promise<
             role: isSystemAdmin ? 'ADMIN' : 'USER',
           },
         });
+
+        // Notify admin of new user registration
+        try {
+          const { sendAdminNewUserRegistrationNotificationEmail } = await import("./ses");
+          await sendAdminNewUserRegistrationNotificationEmail({
+            name: user.name,
+            email: user.email,
+            phone: user.phone,
+            country: user.country,
+          });
+        } catch (emailErr) {
+          console.error("[auth api] Failed to send new user registration email to admin:", emailErr);
+        }
       }
     }
   }
@@ -136,7 +165,8 @@ export async function checkRoleApi(role: "ADMIN" | "PARTNER" | "USER"): Promise<
   // Auto-promote if the email matches the admin email configuration
   if (user && user.role !== "ADMIN") {
     const adminEmail = process.env.ADMIN_EMAIL || 'admin@drivinginternationalassociation.com';
-    if (user.email.toLowerCase() === adminEmail.toLowerCase()) {
+    const adminEmails = adminEmail.split(',').map(e => e.trim().toLowerCase());
+    if (adminEmails.includes(user.email.toLowerCase())) {
       user = await prisma.user.update({
         where: { id: user.id },
         data: { role: 'ADMIN' },
