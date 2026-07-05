@@ -1,9 +1,9 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY || "re_dummyKeyForBuildTime");
 
-const FROM_EMAIL = process.env.SES_FROM_EMAIL!;
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL!;
+const FROM_EMAIL = process.env.SES_FROM_EMAIL || 'info@drivinginternationalassociation.com';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 const BRAND_NAVY = '#001A66';
 const BRAND_BLUE = '#0033CC';
 const BRAND_GOLD = '#FFD700';
