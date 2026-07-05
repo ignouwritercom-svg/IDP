@@ -52,10 +52,24 @@ export async function getPresignedUploadUrl(
   );
 }
 
+export function getS3KeyFromUrl(urlOrKey: string): string {
+  if (urlOrKey.startsWith("http://") || urlOrKey.startsWith("https://")) {
+    try {
+      const url = new URL(urlOrKey);
+      // Remove leading slash if present
+      return decodeURIComponent(url.pathname.substring(1));
+    } catch (e) {
+      console.error("Failed to parse URL, using raw string", e);
+    }
+  }
+  return urlOrKey;
+}
+
 export async function getPresignedDownloadUrl(
-  key: string,
+  keyOrUrl: string,
   expiresIn = 60 * 60 * 24 * 7 // 7 days
 ): Promise<string> {
+  const key = getS3KeyFromUrl(keyOrUrl);
   return getSignedUrl(
     s3,
     new GetObjectCommand({

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { checkRoleApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ApplicationForPDF } from "@/types";
+import { getS3KeyFromUrl } from "@/lib/s3";
 
 export async function PUT(
   req: NextRequest,
@@ -56,6 +57,11 @@ export async function PUT(
       }
     }
 
+    const cleanUrlOrKey = (val: any) => {
+      if (typeof val !== "string") return val;
+      return getS3KeyFromUrl(val);
+    };
+
     // Update application details
     const updated = await prisma.application.update({
       where: { id },
@@ -76,9 +82,9 @@ export async function PUT(
         destinationCountry: destinationCountry !== undefined ? destinationCountry : application.destinationCountry,
         address: address !== undefined ? address : application.address,
         adminNotes: newAdminNotes,
-        profilePhotoUrl: profilePhotoUrl !== undefined ? profilePhotoUrl : application.profilePhotoUrl,
-        licenseUrl: licenseUrl !== undefined ? licenseUrl : application.licenseUrl,
-        passportUrl: passportUrl !== undefined ? passportUrl : application.passportUrl,
+        profilePhotoUrl: profilePhotoUrl !== undefined ? cleanUrlOrKey(profilePhotoUrl) : application.profilePhotoUrl,
+        licenseUrl: licenseUrl !== undefined ? cleanUrlOrKey(licenseUrl) : application.licenseUrl,
+        passportUrl: passportUrl !== undefined ? cleanUrlOrKey(passportUrl) : application.passportUrl,
       },
     });
 

@@ -84,6 +84,11 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     }
   }
 
+  const { getS3KeyFromUrl } = await import('@/lib/s3');
+  if (body.profilePhotoUrl) body.profilePhotoUrl = getS3KeyFromUrl(body.profilePhotoUrl);
+  if (body.licenseUrl) body.licenseUrl = getS3KeyFromUrl(body.licenseUrl);
+  if (body.passportUrl) body.passportUrl = getS3KeyFromUrl(body.passportUrl);
+
   const updatedApplication = await prisma.application.update({
     where: { id: id },
     data: body,

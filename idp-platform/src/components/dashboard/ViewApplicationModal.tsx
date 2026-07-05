@@ -61,6 +61,13 @@ export function ViewApplicationModal({ isOpen, onClose, application }: ViewAppli
     return type === "NFC_KIT" ? "NFC Smart Kit (Physical + Digital)" : "Digital IDP Only";
   };
 
+  const getMediaUrl = (urlOrKey: string | null) => {
+    if (!urlOrKey) return "";
+    if (urlOrKey.startsWith("http")) return urlOrKey;
+    const cfDomain = process.env.NEXT_PUBLIC_CLOUDFRONT_DOMAIN || "dxndggch6n61v.cloudfront.net";
+    return `https://${cfDomain}/${urlOrKey}`;
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop overlay */}
@@ -266,7 +273,7 @@ export function ViewApplicationModal({ isOpen, onClose, application }: ViewAppli
                   {application.profilePhotoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img 
-                      src={application.profilePhotoUrl} 
+                      src={getMediaUrl(application.profilePhotoUrl)} 
                       alt="Profile Photo" 
                       className="w-full h-full object-contain hover:scale-105 transition-transform" 
                     />
@@ -276,7 +283,7 @@ export function ViewApplicationModal({ isOpen, onClose, application }: ViewAppli
                 </div>
                 {application.profilePhotoUrl && (
                   <a 
-                    href={application.profilePhotoUrl} 
+                    href={getMediaUrl(application.profilePhotoUrl)} 
                     target="_blank" 
                     rel="noreferrer" 
                     className="mt-2 w-full py-2 bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
@@ -297,7 +304,7 @@ export function ViewApplicationModal({ isOpen, onClose, application }: ViewAppli
                   {application.licenseUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img 
-                      src={application.licenseUrl} 
+                      src={getMediaUrl(application.licenseUrl)} 
                       alt="License Front" 
                       className="w-full h-full object-contain hover:scale-105 transition-transform" 
                     />
@@ -307,7 +314,7 @@ export function ViewApplicationModal({ isOpen, onClose, application }: ViewAppli
                 </div>
                 {application.licenseUrl && (
                   <a 
-                    href={application.licenseUrl} 
+                    href={getMediaUrl(application.licenseUrl)} 
                     target="_blank" 
                     rel="noreferrer" 
                     className="mt-2 w-full py-2 bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
@@ -328,7 +335,7 @@ export function ViewApplicationModal({ isOpen, onClose, application }: ViewAppli
                   {application.passportUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img 
-                      src={application.passportUrl} 
+                      src={getMediaUrl(application.passportUrl)} 
                       alt="License Back" 
                       className="w-full h-full object-contain hover:scale-105 transition-transform" 
                     />
@@ -338,7 +345,7 @@ export function ViewApplicationModal({ isOpen, onClose, application }: ViewAppli
                 </div>
                 {application.passportUrl && (
                   <a 
-                    href={application.passportUrl} 
+                    href={getMediaUrl(application.passportUrl)} 
                     target="_blank" 
                     rel="noreferrer" 
                     className="mt-2 w-full py-2 bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
