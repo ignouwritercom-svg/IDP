@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { DM_Sans, Sora, Geist_Mono } from "next/font/google";
 import { GeoProvider } from "@/components/GeoProvider";
 import { OrganizationJsonLd } from "@/components/JsonLd";
+import Script from "next/script";
 import "./globals.css";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
+
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
+const IS_PROD = process.env.NODE_ENV === "production";
 
 const dmSans = DM_Sans({
   variable: "--font-dmsans",
@@ -106,8 +111,62 @@ export default async function RootLayout({
         {/* Preconnect/dns-prefetch to key third-party origins for faster resource loading */}
         <link rel="dns-prefetch" href="https://flagcdn.com" />
         <link rel="dns-prefetch" href="https://translate.google.com" />
+        {IS_PROD && (
+          <>
+            {/* Google Consent Mode v2 Default */}
+            <Script id="google-consent-mode" strategy="beforeInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('consent', 'default', {
+                  'ad_storage': 'denied',
+                  'ad_user_data': 'denied',
+                  'ad_personalization': 'denied',
+                  'analytics_storage': 'denied',
+                  'wait_for_update': 500
+                });
+              `}
+            </Script>
+
+            {/* Google Tag Manager */}
+            {GTM_ID && (
+              <Script id="gtm-core" strategy="afterInteractive">
+                {`
+                  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                  })(window,document,'script','dataLayer','${GTM_ID}');
+                `}
+              </Script>
+            )}
+
+            {/* Microsoft Clarity */}
+            {CLARITY_ID && (
+              <Script id="clarity-tracking" strategy="lazyOnload">
+                {`
+                  (function(c,l,a,r,i,t,y){
+                      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                  })(window,document,"clarity","script","${CLARITY_ID}");
+                `}
+              </Script>
+            )}
+          </>
+        )}
       </head>
       <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
+        {IS_PROD && GTM_ID && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+              height="0"
+              width="0"
+              style={{ display: 'none', visibility: 'hidden' }}
+            />
+          </noscript>
+        )}
         <OrganizationJsonLd />
         <CMSProvider initialData={initialCmsData}>
           <ClerkProvider>
