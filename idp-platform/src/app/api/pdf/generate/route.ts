@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
     const idpNumber = application.idpNumber || generateIDPNumber();
 
     // 5. Generate high-quality QR code returning Buffer
-    const qrBytes = await generateQRCode(application.id);
+    const qrBytes = await generateQRCode(application.id, req.nextUrl.origin);
 
     // Convert QR bytes back to base64 data URL for database storage compatibility
     const qrCodeDataUrl = `data:image/png;base64,${qrBytes.toString('base64')}`;

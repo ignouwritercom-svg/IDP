@@ -42,7 +42,7 @@ export async function POST(
       const { generateIDPNumber } = await import("@/lib/utils");
 
       const idpNumber = application.idpNumber || generateIDPNumber();
-      const qrBytes = await generateQRCode(application.id);
+      const qrBytes = await generateQRCode(application.id, req.nextUrl.origin);
       const qrCodeDataUrl = `data:image/png;base64,${qrBytes.toString('base64')}`;
 
       let profilePhotoBytes: Buffer | null = null;
