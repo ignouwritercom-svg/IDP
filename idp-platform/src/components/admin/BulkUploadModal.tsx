@@ -303,8 +303,8 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           else if (normalizedKey === "tags") item.tags = row[key];
           else if (normalizedKey === "status") item.status = row[key]?.toUpperCase() === "PUBLISHED" ? "PUBLISHED" : "DRAFT";
           else if (normalizedKey === "slug") item.slug = row[key];
-          else if (normalizedKey === "seo_title" || normalizedKey === "seotitle") item.seoTitle = row[key];
-          else if (normalizedKey === "seo_description" || normalizedKey === "seodescription") item.seoDescription = row[key];
+          else if (normalizedKey === "seo_title" || normalizedKey === "seotitle" || normalizedKey.startsWith("meta title") || normalizedKey === "meta_title" || normalizedKey === "metatitle") item.seoTitle = row[key];
+          else if (normalizedKey === "seo_description" || normalizedKey === "seodescription" || normalizedKey.startsWith("meta description") || normalizedKey === "meta_description" || normalizedKey === "metadescription") item.seoDescription = row[key];
           else if (normalizedKey === "featured_image" || normalizedKey === "featuredimageurl" || normalizedKey === "image") item.featuredImageUrl = row[key];
           else if (
             normalizedKey === "structured_data" ||
@@ -323,8 +323,8 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
           else if (normalizedKey === "status") item.status = row[key]?.toUpperCase() === "PUBLISHED" ? "PUBLISHED" : "DRAFT";
           else if (normalizedKey === "isactive" || normalizedKey === "active") item.isActive = row[key]?.toLowerCase() === "true" || row[key] === "1";
           else if (normalizedKey === "slug") item.slug = row[key];
-          else if (normalizedKey === "seo_title" || normalizedKey === "seotitle") item.seoTitle = row[key];
-          else if (normalizedKey === "seo_description" || normalizedKey === "seodescription") item.seoDescription = row[key];
+          else if (normalizedKey === "seo_title" || normalizedKey === "seotitle" || normalizedKey.startsWith("meta title") || normalizedKey === "meta_title" || normalizedKey === "metatitle") item.seoTitle = row[key];
+          else if (normalizedKey === "seo_description" || normalizedKey === "seodescription" || normalizedKey.startsWith("meta description") || normalizedKey === "meta_description" || normalizedKey === "metadescription") item.seoDescription = row[key];
           else if (normalizedKey === "og_image" || normalizedKey === "ogimage") item.ogImage = row[key];
           else if (normalizedKey === "canonical_url" || normalizedKey === "canonicalurl") item.canonicalUrl = row[key];
           else if (normalizedKey === "robots") item.robots = row[key];

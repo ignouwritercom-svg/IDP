@@ -6,6 +6,8 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import Image from "next/image";
 import { CustomStructuredData } from "@/components/JsonLd";
+import { auth } from "@clerk/nextjs/server";
+import { AlertTriangle } from "lucide-react";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
@@ -87,9 +89,25 @@ function renderTiptapJsonToHtml(jsonString: string): string {
 // ─── SEO Metadata ─────────────────────────────────────────────────────────
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+
+  // Validate if active viewer is system admin to allow metadata lookup for draft preview
+  let isAdmin = false;
+  if (process.env.NODE_ENV === "development") {
+    isAdmin = true;
+  } else {
+    const { userId } = await auth();
+    if (userId) {
+      const dbUser = await prisma.user.findUnique({
+        where: { clerkId: userId },
+        select: { role: true },
+      });
+      isAdmin = dbUser?.role === "ADMIN";
+    }
+  }
+
   const page = await prisma.page.findUnique({ where: { slug } });
 
-  if (!page || !page.isActive) return { title: "Page Not Found" };
+  if (!page || (!page.isActive && !isAdmin)) return { title: "Page Not Found" };
 
   const seoTitle = page.seoTitle || page.title;
   const seoDesc = page.seoDescription || `${page.title} — Driving International Association`;
@@ -148,10 +166,25 @@ export const dynamic = "force-dynamic";
 export default async function CmsPage({ params }: Props) {
   const { slug } = await params;
 
+  // Validate if active viewer is system admin
+  let isAdmin = false;
+  if (process.env.NODE_ENV === "development") {
+    isAdmin = true;
+  } else {
+    const { userId } = await auth();
+    if (userId) {
+      const dbUser = await prisma.user.findUnique({
+        where: { clerkId: userId },
+        select: { role: true },
+      });
+      isAdmin = dbUser?.role === "ADMIN";
+    }
+  }
+
   const page = await prisma.page.findUnique({ where: { slug } });
 
   // 404 for missing or unpublished pages
-  if (!page || !page.isActive) notFound();
+  if (!page || (!page.isActive && !isAdmin)) notFound();
 
   const parsedHtml = renderTiptapJsonToHtml(page.content);
 
@@ -183,6 +216,14 @@ export default async function CmsPage({ params }: Props) {
         />
       )}
       <Header />
+
+      {/* Admin Preview Mode Warning Bar */}
+      {!page.isActive && (
+        <div className="bg-amber-50 border-b border-amber-200 py-3 px-4 flex items-center justify-center gap-2 text-xs font-bold text-amber-800">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span>PREVIEW MODE: This is a Draft page. Public visitors will see a 404 page, but you are authorized to view it.</span>
+        </div>
+      )}
 
       {/* Hero Bar */}
       <div className="bg-gradient-to-r from-navy to-blue py-10 px-4 text-center">

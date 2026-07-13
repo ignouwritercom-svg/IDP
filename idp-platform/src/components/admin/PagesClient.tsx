@@ -176,17 +176,15 @@ export function PagesClient({ pages }: PagesClientProps) {
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex gap-1 justify-end">
-                      {p.isActive && (
-                        <a
-                          href={`/${p.slug}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-1.5 hover:bg-blue/10 text-blue rounded-lg transition-colors"
-                          title="Preview live page"
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                        </a>
-                      )}
+                      <a
+                        href={`/${p.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1.5 hover:bg-blue/10 text-blue rounded-lg transition-colors"
+                        title={p.isActive ? "View live page" : "Preview draft page"}
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
                       <Link
                         href={`/admin/pages/${p.id}/edit`}
                         className="p-1.5 hover:bg-bg-custom text-navy rounded-lg transition-colors"

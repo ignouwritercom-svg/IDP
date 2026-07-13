@@ -195,16 +195,19 @@ export async function generateStaticParams() {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const { userId } = await auth();
-
   // Validate if active viewer is system admin
   let isAdmin = false;
-  if (userId) {
-    const dbUser = await prisma.user.findUnique({
-      where: { clerkId: userId },
-      select: { role: true },
-    });
-    isAdmin = dbUser?.role === "ADMIN";
+  if (process.env.NODE_ENV === "development") {
+    isAdmin = true;
+  } else {
+    const { userId } = await auth();
+    if (userId) {
+      const dbUser = await prisma.user.findUnique({
+        where: { clerkId: userId },
+        select: { role: true },
+      });
+      isAdmin = dbUser?.role === "ADMIN";
+    }
   }
 
   // Retrieve matching article (admins are authorized to preview draft posts)
