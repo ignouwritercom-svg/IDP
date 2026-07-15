@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock, ExternalLink, Upload } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Clock, ExternalLink, Upload, Search } from "lucide-react";
 import Link from "next/link";
 import { BulkUploadModal } from "@/components/admin/BulkUploadModal";
 
@@ -14,6 +14,11 @@ interface PagesClientProps {
 export function PagesClient({ pages }: PagesClientProps) {
   const router = useRouter();
   const [bulkModalOpen, setBulkModalOpen] = useState(false);
+
+  // Search & Filter state
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const [categoryFilter, setCategoryFilter] = useState("ALL");
 
   // Page model uses isActive boolean, not a status string
   const handleToggleStatus = async (id: string, isActive: boolean) => {
@@ -48,6 +53,27 @@ export function PagesClient({ pages }: PagesClientProps) {
 
   const publishedCount = pages.filter((p) => p.isActive).length;
   const draftCount = pages.filter((p) => !p.isActive).length;
+
+  // Extract unique categories from pages data
+  const categories = Array.from(new Set(pages.map((p) => p.category || "General").filter(Boolean)));
+
+  // Filter logic
+  const filteredPages = pages.filter((p) => {
+    const matchesSearch =
+      p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      p.slug.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (p.seoTitle && p.seoTitle.toLowerCase().includes(searchTerm.toLowerCase()));
+
+    const matchesStatus =
+      statusFilter === "ALL" ||
+      (statusFilter === "PUBLISHED" && p.isActive) ||
+      (statusFilter === "DRAFT" && !p.isActive);
+
+    const matchesCategory =
+      categoryFilter === "ALL" || (p.category || "General") === categoryFilter;
+
+    return matchesSearch && matchesStatus && matchesCategory;
+  });
 
   return (
     <div className="space-y-6 max-w-5xl">
@@ -101,6 +127,66 @@ export function PagesClient({ pages }: PagesClientProps) {
         </div>
       </div>
 
+      {/* Filter panel */}
+      <div className="bg-white border border-border-custom rounded-3xl p-5 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div className="w-full md:w-72 relative">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
+          <input
+            type="text"
+            placeholder="Search pages by title, slug..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 border border-border-custom rounded-xl text-xs outline-none focus:border-blue bg-bg-custom/50 focus:bg-white transition-all font-bold"
+          />
+        </div>
+
+        <div className="flex flex-wrap w-full md:w-auto gap-2 justify-end items-center">
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="border border-border-custom bg-white rounded-xl px-3 py-2 text-xs font-bold text-navy outline-none focus:border-blue cursor-pointer"
+          >
+            <option value="ALL">All Statuses</option>
+            <option value="PUBLISHED">Published</option>
+            <option value="DRAFT">Draft</option>
+          </select>
+
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            className="border border-border-custom bg-white rounded-xl px-3 py-2 text-xs font-bold text-navy outline-none focus:border-blue cursor-pointer"
+          >
+            <option value="ALL">All Categories</option>
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+
+          {(searchTerm || statusFilter !== "ALL" || categoryFilter !== "ALL") && (
+            <button
+              onClick={() => {
+                setSearchTerm("");
+                setStatusFilter("ALL");
+                setCategoryFilter("ALL");
+              }}
+              className="flex items-center gap-1.5 px-3 py-2 border border-border-custom bg-white hover:bg-bg-custom text-navy rounded-xl text-xs font-bold transition-all cursor-pointer"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Info indicator */}
+      <div className="flex items-center justify-between text-xs px-2">
+        <span className="text-muted font-bold">
+          Showing <span className="text-navy font-black">{filteredPages.length}</span> of{" "}
+          <span className="text-navy font-black">{pages.length}</span> page{pages.length === 1 ? "" : "s"}
+        </span>
+      </div>
+
       {/* Table */}
       <div className="bg-white border border-border-custom rounded-3xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
@@ -116,7 +202,7 @@ export function PagesClient({ pages }: PagesClientProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-border-custom text-xs">
-              {pages.map((p) => (
+              {filteredPages.map((p) => (
                 <tr key={p.id} className="hover:bg-bg-custom/40 transition-colors">
                   <td className="px-6 py-4">
                     <div className="font-black text-navy text-sm">{p.title}</div>
@@ -141,7 +227,7 @@ export function PagesClient({ pages }: PagesClientProps) {
                       <span
                         className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded w-fit ${
                           p.robots?.includes("noindex")
-                            ? "bg-red-100 text-red-500"
+                             ? "bg-red-100 text-red-500"
                             : "bg-green-100 text-green-600"
                         }`}
                       >
@@ -203,11 +289,11 @@ export function PagesClient({ pages }: PagesClientProps) {
                   </td>
                 </tr>
               ))}
-              {pages.length === 0 && (
+              {filteredPages.length === 0 && (
                 <tr>
                   <td colSpan={6} className="text-center py-16 text-muted font-bold">
-                    <FileText className="w-10 h-10 mx-auto mb-3 opacity-30" />
-                    No pages created yet. Click "Create Page" to get started.
+                    <FileText className="w-10 h-10 mx-auto mb-3 opacity-30 animate-pulse" />
+                    No pages match your filter criteria.
                   </td>
                 </tr>
               )}
@@ -226,3 +312,4 @@ export function PagesClient({ pages }: PagesClientProps) {
     </div>
   );
 }
+

@@ -69,6 +69,8 @@ export async function POST(
         fullName: application.fullName,
         address: application.address || '',
         country: application.country,
+        countryOfBirth: application.countryOfBirth || application.country,
+        countryOfResidence: application.countryOfResidence || application.country,
         dob: application.dob || new Date(),
         gender: application.gender || 'MALE',
         licenseNumber: application.licenseNumber || '',

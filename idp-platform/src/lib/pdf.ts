@@ -160,7 +160,7 @@ export async function generateIDPCard(
   });
 
   // License-issuing country centered below the IDP number
-  const countryText = application.country.toUpperCase();
+  const countryText = (application.countryOfResidence || application.country).toUpperCase();
   const countryWidth = bold.widthOfTextAtSize(countryText, 20);
   const countryX = 670 - countryWidth / 2;
   back.drawText(countryText, {
