@@ -48,8 +48,8 @@ export async function POST(
           return NextResponse.json({ error: "Application is not in approved state" }, { status: 400 });
         }
         subject = "Your IDP is Ready — Download Now 🎉";
-        const bookletUrl = application.pdfBookletUrl ? await getPresignedDownloadUrl(application.pdfBookletUrl) : "";
-        const idCardUrl = application.pdfIdCardUrl ? await getPresignedDownloadUrl(application.pdfIdCardUrl) : "";
+        const bookletUrl = application.pdfBookletUrl ? `${process.env.NEXT_PUBLIC_APP_URL}/booklet/${application.id}` : "";
+        const idCardUrl = application.pdfIdCardUrl ? `${process.env.NEXT_PUBLIC_APP_URL}/card/${application.id}` : "";
         htmlContent = applicationApprovedEmail(
           { ...application, idpNumber: application.idpNumber || "PENDING" },
           bookletUrl,

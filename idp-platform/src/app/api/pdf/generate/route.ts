@@ -178,10 +178,8 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // 10. Fetch S3 download URLs for both documents (presigned with 7-day expiration)
-    const SEVEN_DAYS_SECONDS = 604800;
-    const bookletDownloadUrl = await getPresignedDownloadUrl(bookletKey, SEVEN_DAYS_SECONDS);
-    const idCardDownloadUrl = await getPresignedDownloadUrl(idCardKey, SEVEN_DAYS_SECONDS);
+    const bookletDownloadUrl = `${process.env.NEXT_PUBLIC_APP_URL}/booklet/${application.id}`;
+    const idCardDownloadUrl = `${process.env.NEXT_PUBLIC_APP_URL}/card/${application.id}`;
 
     // 11. Dispatch notification email (errors here should not fail the API response)
     try {

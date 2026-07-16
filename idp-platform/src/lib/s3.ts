@@ -84,6 +84,16 @@ export async function deleteObject(key: string): Promise<void> {
   await s3.send(new DeleteObjectCommand({ Bucket: BUCKET, Key: key }));
 }
 
+export async function getS3Object(keyOrUrl: string) {
+  const key = getS3KeyFromUrl(keyOrUrl);
+  return s3.send(
+    new GetObjectCommand({
+      Bucket: BUCKET,
+      Key: key,
+    })
+  );
+}
+
 export function getCloudFrontUrl(key: string): string {
   return `https://${CLOUDFRONT_DOMAIN}/${key}`;
 }

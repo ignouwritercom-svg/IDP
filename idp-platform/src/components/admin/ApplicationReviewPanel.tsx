@@ -123,7 +123,7 @@ export function ApplicationReviewPanel({
 
   const getMediaUrl = (urlOrKey: string | null) => {
     if (!urlOrKey) return "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=256";
-    if (urlOrKey.startsWith("http")) return urlOrKey;
+    if (urlOrKey.startsWith("http") || urlOrKey.startsWith("/")) return urlOrKey;
     // Map to CloudFront domain if it is just a key
     const cfDomain = process.env.NEXT_PUBLIC_CLOUDFRONT_DOMAIN || "d1234abcd5678.cloudfront.net";
     return `https://${cfDomain}/${urlOrKey}`;

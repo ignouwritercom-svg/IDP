@@ -1,6 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
-import { getPresignedDownloadUrl } from "@/lib/s3";
 import { Download, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
@@ -24,14 +23,12 @@ export default async function DownloadPage() {
 
   const apps = user?.applications ?? [];
 
-  // Generate fresh presigned URLs for each approved app
-  const appsWithUrls = await Promise.all(
-    apps.map(async (app) => {
-      const bookletUrl = app.pdfBookletUrl ? await getPresignedDownloadUrl(app.pdfBookletUrl) : null;
-      const idCardUrl = app.pdfIdCardUrl ? await getPresignedDownloadUrl(app.pdfIdCardUrl) : null;
-      return { ...app, bookletUrl, idCardUrl };
-    })
-  );
+  // Generate masked URLs for each approved app
+  const appsWithUrls = apps.map((app) => {
+    const bookletUrl = app.pdfBookletUrl ? `/booklet/${app.id}` : null;
+    const idCardUrl = app.pdfIdCardUrl ? `/card/${app.id}` : null;
+    return { ...app, bookletUrl, idCardUrl };
+  });
 
   return (
     <div className="max-w-3xl space-y-6">

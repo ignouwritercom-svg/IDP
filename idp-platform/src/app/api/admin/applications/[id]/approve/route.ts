@@ -132,8 +132,8 @@ export async function POST(
         },
       });
 
-      const bookletUrl = await getPresignedDownloadUrl(bookletKey, 604800);
-      const idCardUrl = await getPresignedDownloadUrl(idCardKey, 604800);
+      const bookletUrl = `${process.env.NEXT_PUBLIC_APP_URL}/booklet/${application.id}`;
+      const idCardUrl = `${process.env.NEXT_PUBLIC_APP_URL}/card/${application.id}`;
 
       try {
         await sendApplicationApprovedEmail(

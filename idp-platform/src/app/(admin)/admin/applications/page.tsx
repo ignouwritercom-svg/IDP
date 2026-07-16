@@ -107,19 +107,11 @@ export default async function AdminApplicationsPage({ searchParams }: PageProps)
           console.error("Failed to generate profile photo presigned URL:", e);
         }
       }
-      if (app.pdfBookletUrl && !app.pdfBookletUrl.startsWith("http")) {
-        try {
-          pdfBookletPresigned = await getPresignedDownloadUrl(app.pdfBookletUrl, 3600);
-        } catch (e) {
-          console.error("Failed to generate pdfBooklet presigned URL:", e);
-        }
+      if (app.pdfBookletUrl) {
+        pdfBookletPresigned = `/booklet/${app.id}`;
       }
-      if (app.pdfIdCardUrl && !app.pdfIdCardUrl.startsWith("http")) {
-        try {
-          pdfIdCardPresigned = await getPresignedDownloadUrl(app.pdfIdCardUrl, 3600);
-        } catch (e) {
-          console.error("Failed to generate pdfIdCard presigned URL:", e);
-        }
+      if (app.pdfIdCardUrl) {
+        pdfIdCardPresigned = `/card/${app.id}`;
       }
 
       const isDuplicate = app.payment?.providerPaymentId

@@ -63,7 +63,7 @@ export function ViewApplicationModal({ isOpen, onClose, application }: ViewAppli
 
   const getMediaUrl = (urlOrKey: string | null) => {
     if (!urlOrKey) return "";
-    if (urlOrKey.startsWith("http")) return urlOrKey;
+    if (urlOrKey.startsWith("http") || urlOrKey.startsWith("/")) return urlOrKey;
     const cfDomain = process.env.NEXT_PUBLIC_CLOUDFRONT_DOMAIN || "dxndggch6n61v.cloudfront.net";
     return `https://${cfDomain}/${urlOrKey}`;
   };
