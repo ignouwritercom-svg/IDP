@@ -20,6 +20,8 @@ import {
   Settings,
   MapPin,
   LayoutTemplate,
+  Lock,
+  Unlock,
 } from "lucide-react";
 
 const sidebarSections = [
@@ -72,7 +74,26 @@ const sidebarSections = [
   },
 ];
 
-export function AdminSidebar({ setSidebarOpen }: { setSidebarOpen?: (open: boolean) => void }) {
+const allowedPrefixes = [
+  "/admin/blogs",
+  "/admin/pages",
+  "/admin/faqs",
+  "/admin/destinations",
+  "/admin/site-edit",
+  "/admin/seo",
+];
+
+interface AdminSidebarProps {
+  setSidebarOpen?: (open: boolean) => void;
+  isUnlocked: boolean;
+  onUnlockClick?: () => void;
+}
+
+export function AdminSidebar({ 
+  setSidebarOpen, 
+  isUnlocked, 
+  onUnlockClick 
+}: AdminSidebarProps) {
   const pathname = usePathname();
 
   return (
@@ -102,18 +123,27 @@ export function AdminSidebar({ setSidebarOpen }: { setSidebarOpen?: (open: boole
             <div className="space-y-0.5">
               {section.links.map((link) => {
                 const active = pathname === link.href;
+                const isLocked = !isUnlocked && !allowedPrefixes.some(
+                  (prefix) => link.href === prefix || link.href.startsWith(prefix + "/")
+                );
+
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setSidebarOpen?.(false)}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs transition-all ${active
+                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl font-bold text-xs transition-all ${active
                         ? "bg-white/15 text-white shadow-sm shadow-white/5"
                         : "text-white/60 hover:bg-white/5 hover:text-white"
                       }`}
                   >
-                    <link.icon className="w-4 h-4 shrink-0" />
-                    {link.label}
+                    <div className="flex items-center gap-3">
+                      <link.icon className="w-4 h-4 shrink-0 text-white/60" />
+                      <span>{link.label}</span>
+                    </div>
+                    {isLocked && (
+                      <Lock className="w-3.5 h-3.5 shrink-0 text-white/30" />
+                    )}
                   </Link>
                 );
               })}
@@ -121,6 +151,30 @@ export function AdminSidebar({ setSidebarOpen }: { setSidebarOpen?: (open: boole
           </div>
         ))}
       </nav>
+
+      {/* Footer Lock Indicator */}
+      <div className="p-4 border-t border-white/10 shrink-0">
+        {isUnlocked ? (
+          <button
+            onClick={() => {
+              sessionStorage.removeItem("admin_unlocked");
+              window.location.reload();
+            }}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-green-500/10 hover:bg-green-500/20 text-green-400 border border-green-500/20 font-bold text-xs transition-all"
+          >
+            <Unlock className="w-4 h-4 shrink-0" />
+            Console Unlocked
+          </button>
+        ) : (
+          <button
+            onClick={onUnlockClick}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-gold/10 hover:bg-gold/20 text-gold border border-gold/20 font-bold text-xs transition-all animate-pulse"
+          >
+            <Lock className="w-4 h-4 shrink-0" />
+            Unlock Console
+          </button>
+        )}
+      </div>
     </aside>
   );
 }
