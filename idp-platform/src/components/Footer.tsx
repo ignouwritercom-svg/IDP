@@ -54,7 +54,7 @@ export function Footer() {
                 </h3>
               </div>
               <p className="text-white/70 text-xs leading-relaxed max-w-sm">
-                A private international association providing International Driving Permit (IDP) assistance and global driving documentation services. Recognised by car rental agencies and road authorities in 189+ countries worldwide.
+                An independent, private organization providing multilingual driving-document translation and travel documentation assistance.
               </p>
               <div>
                 <a

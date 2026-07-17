@@ -173,6 +173,7 @@ function Step1({
   setIssuingCountry,
   destinationCountry,
   setDestinationCountry,
+  usdPrices,
 }: {
   countries: any[];
   onNext: () => void;
@@ -180,6 +181,10 @@ function Step1({
   setIssuingCountry: (c: string) => void;
   destinationCountry: string;
   setDestinationCountry: (c: string) => void;
+  usdPrices: {
+    DIGITAL: { 1: number; 2: number; 3: number };
+    NFC_KIT: { 1: number; 2: number; 3: number };
+  };
 }) {
   const { productType, validity, setProduct, setValidity, discount, setAmounts, currency, setCoupon } = useCartStore();
   const [couponInput, setCouponInput] = useState("");
@@ -219,23 +224,7 @@ function Step1({
     }
   }, [countries]);
 
-  const { nativeCurrency, nativeSymbol, exchangeRates, country } = useGeoStore();
-
-  const [usdPrices, setUsdPrices] = useState({
-    DIGITAL: { 1: 21, 2: 26, 3: 32 },
-    NFC_KIT: { 1: 32, 2: 37, 3: 42 },
-  });
-
-  useEffect(() => {
-    fetch("/api/config/pricing")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.prices) {
-          setUsdPrices(data.prices);
-        }
-      })
-      .catch((err) => console.error("Error loading dynamic prices:", err));
-  }, []);
+  const { currency: geoCurrency, nativeCurrency, nativeSymbol, exchangeRates, country } = useGeoStore();
 
   const localCurrency = (nativeCurrency && nativeCurrency !== "USD") ? nativeCurrency : "INR";
   const localSymbol = localCurrency === "INR" ? "₹" : (nativeSymbol || localCurrency);
@@ -266,17 +255,45 @@ function Step1({
   const basePrice = getDynamicPrice(activeProduct, activeValidity, currency);
   const finalPrice = Math.max(0, basePrice - discount);
 
+  // Sync cart store amount whenever items / validity / discount / currency change
   useEffect(() => {
     setAmounts(basePrice, finalPrice, currency);
   }, [productType, validity, discount, currency, basePrice, finalPrice]);
+
+  // Synchronize cart store currency with geoStore's currency on mount or when geoCurrency changes
+  useEffect(() => {
+    if (geoCurrency && geoCurrency !== currency) {
+      const newBase = getDynamicPrice(activeProduct, activeValidity, geoCurrency);
+      const newFinal = Math.max(0, newBase - discount);
+      setAmounts(newBase, newFinal, geoCurrency);
+    }
+  }, [geoCurrency]);
 
   const handleCurrencyChange = (newCurrency: string) => {
     setCoupon(null, 0); // Reset coupon to avoid conflicts
     setCouponStatus("idle");
     setCouponMsg("");
     setCouponInput("");
+
+    // Determine symbol for newCurrency
+    let newSymbol = "$";
+    if (newCurrency === "USD") {
+      newSymbol = "$";
+    } else if (newCurrency === localCurrency) {
+      newSymbol = localSymbol;
+    } else if (newCurrency === "INR") {
+      newSymbol = "₹";
+    } else if (exchangeRates && exchangeRates[newCurrency]) {
+      newSymbol = newCurrency;
+    }
+
+    // Update geo store currency and symbol
+    useGeoStore.getState().setGeo({ currency: newCurrency, symbol: newSymbol });
+
+    // Update cart store currency and amounts
     const newBase = getDynamicPrice(activeProduct, activeValidity, newCurrency);
-    setAmounts(newBase, newBase, newCurrency);
+    const newFinal = Math.max(0, newBase - discount);
+    setAmounts(newBase, newFinal, newCurrency);
   };
 
   const applyCoupon = async () => {
@@ -1044,14 +1061,43 @@ function Step3({
   personalData,
   issuingCountry,
   destinationCountry,
+  usdPrices,
 }: {
   onNext: (applicationId: string) => void;
   onBack: () => void;
   personalData: PersonalForm;
   issuingCountry: string;
   destinationCountry: string;
+  usdPrices: {
+    DIGITAL: { 1: number; 2: number; 3: number };
+    NFC_KIT: { 1: number; 2: number; 3: number };
+  };
 }) {
   const { productType, validity, finalAmount, baseAmount, discount, couponCode, currency } = useCartStore();
+  const { exchangeRates } = useGeoStore();
+
+  const activeProduct = productType || "NFC_KIT";
+  const activeValidity = validity || 1;
+
+  const getDynamicPrice = (product: "DIGITAL" | "NFC_KIT", years: 1 | 2 | 3, curr: string) => {
+    const usdPrice = usdPrices[product][years];
+    if (curr === "USD") return usdPrice;
+    if (curr === "INR") {
+      if (product === "DIGITAL") {
+        if (years === 1) return Math.round(usdPrice * 95.19);
+        if (years === 2) return Math.round(usdPrice * 96.11);
+        if (years === 3) return Math.round(usdPrice * 93.71);
+      } else {
+        if (years === 1) return Math.round(usdPrice * 93.71);
+        if (years === 2) return Math.round(usdPrice * 94.56);
+        if (years === 3) return Math.round(usdPrice * 95.21);
+      }
+    }
+    if (exchangeRates && exchangeRates[curr]) {
+      return Math.ceil(usdPrice * exchangeRates[curr]);
+    }
+    return usdPrice;
+  };
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -1152,6 +1198,11 @@ function Step3({
     const container = document.getElementById("paypal-button-container");
     if (!container) return;
 
+    // Use dynamic PayPal currency and convert INR to USD since PayPal doesn't support domestic INR
+    const paypalCurrency = currency === "INR" ? "USD" : currency;
+    const usdBase = getDynamicPrice(activeProduct, activeValidity, "USD");
+    const paypalAmount = currency === "INR" ? Math.max(0, usdBase - discount) : finalAmount;
+
     const renderButtons = () => {
       const paypal = (window as any).paypal;
       if (!paypal) return;
@@ -1165,7 +1216,7 @@ function Step3({
             const res = await fetch("/api/payments/paypal/create", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ amount: finalAmount, currency: "USD" }),
+              body: JSON.stringify({ amount: paypalAmount, currency: paypalCurrency }),
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || "Failed to initialize PayPal");
@@ -1212,22 +1263,33 @@ function Step3({
       }).render("#paypal-button-container");
     };
 
-    if ((window as any).paypal) {
-      renderButtons();
-      return;
+    // Remove any existing script to allow reloading SDK with the new currency parameters
+    const oldScript = document.getElementById("paypal-sdk-script");
+    if (oldScript) {
+      oldScript.remove();
+    }
+    if (typeof window !== "undefined" && (window as any).paypal) {
+      delete (window as any).paypal;
     }
 
     const script = document.createElement("script");
     script.id = "paypal-sdk-script";
-    script.src = `https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AR_s4pGeZg3kLI0CVJt9M5T2yr_lRExkT4EdF9jEP2fGvgLwUl3gaVQ01Qz0Mx-X6nN2ACYjrp6Tw_9d"}&currency=USD`;
+    script.src = `https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AR_s4pGeZg3kLI0CVJt9M5T2yr_lRExkT4EdF9jEP2fGvgLwUl3gaVQ01Qz0Mx-X6nN2ACYjrp6Tw_9d"}&currency=${paypalCurrency}`;
     script.async = true;
     script.onload = renderButtons;
     document.body.appendChild(script);
 
     return () => {
       if (container) container.innerHTML = "";
+      const currentScript = document.getElementById("paypal-sdk-script");
+      if (currentScript) {
+        currentScript.remove();
+      }
+      if (typeof window !== "undefined" && (window as any).paypal) {
+        delete (window as any).paypal;
+      }
     };
-  }, [finalAmount]);
+  }, [finalAmount, currency, discount, activeProduct, activeValidity]);
 
   const applicantName = `${personalData.firstName} ${personalData.lastName || ""}`.trim();
 
@@ -1384,6 +1446,22 @@ export function ApplicationForm({
   const [countries, setCountries] = useState<any[]>([]);
   const [issuingCountry, setIssuingCountry] = useState("");
   const [destinationCountry, setDestinationCountry] = useState("");
+
+  const [usdPrices, setUsdPrices] = useState({
+    DIGITAL: { 1: 21, 2: 26, 3: 32 },
+    NFC_KIT: { 1: 32, 2: 37, 3: 42 },
+  });
+
+  useEffect(() => {
+    fetch("/api/config/pricing")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.prices) {
+          setUsdPrices(data.prices);
+        }
+      })
+      .catch((err) => console.error("Error loading dynamic prices:", err));
+  }, []);
   const [personalData, setPersonalData] = useState<PersonalForm | null>(null);
   
   const [isLoaded, setIsLoaded] = useState(false);
@@ -1629,6 +1707,7 @@ export function ApplicationForm({
             destinationCountry={destinationCountry}
             setDestinationCountry={setDestinationCountry}
             onNext={() => setStep(1)}
+            usdPrices={usdPrices}
           />
         )}
         {step === 1 && (
@@ -1646,6 +1725,7 @@ export function ApplicationForm({
             destinationCountry={destinationCountry}
             onNext={handlePaymentSuccess}
             onBack={() => setStep(1)}
+            usdPrices={usdPrices}
           />
         )}
       </div>

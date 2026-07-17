@@ -13,14 +13,16 @@ interface GeoState {
   nativeCurrency: string | null;
   nativeSymbol: string | null;
   exchangeRates: ExchangeRates | null;
+  fetchedAt: number | null;
   setGeo: (geo: {
     country?: string;
     countryName?: string;
     currency?: string;
     symbol?: string;
     language?: string;
-    nativeCurrency?: string;
-    nativeSymbol?: string;
+    nativeCurrency?: string | null;
+    nativeSymbol?: string | null;
+    fetchedAt?: number | null;
   }) => void;
   setRates: (rates: ExchangeRates) => void;
 }
@@ -36,32 +38,8 @@ export const useGeoStore = create<GeoState>()(
       nativeCurrency: null,
       nativeSymbol: null,
       exchangeRates: null,
-      setGeo: (geo) => set((state) => {
-        const nextState = { ...state, ...geo };
-        if (typeof window !== 'undefined') {
-          try {
-            const cached = localStorage.getItem('idp_geo');
-            const parsed = cached ? JSON.parse(cached) : {};
-            localStorage.setItem(
-              'idp_geo',
-              JSON.stringify({
-                ...parsed,
-                country_code: nextState.country,
-                country_name: nextState.countryName,
-                currency: nextState.currency,
-                symbol: nextState.symbol,
-                language: nextState.language,
-                nativeCurrency: nextState.nativeCurrency,
-                nativeSymbol: nextState.nativeSymbol,
-                fetchedAt: Date.now(),
-              })
-            );
-          } catch (e) {
-            // ignore errors
-          }
-        }
-        return nextState;
-      }),
+      fetchedAt: null,
+      setGeo: (geo) => set((state) => ({ ...state, ...geo })),
       setRates: (rates) => set({ exchangeRates: rates }),
     }),
     { name: 'idp-geo' }

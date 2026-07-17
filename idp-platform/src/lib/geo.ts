@@ -81,7 +81,52 @@ export function defaultGeo(): GeoData {
   };
 }
 
-export async function detectGeo(ip?: string): Promise<GeoData> {
+const COUNTRY_NAME_MAP: Record<string, string> = {
+  IN: 'India',
+  US: 'United States',
+  CA: 'Canada',
+  GB: 'United Kingdom',
+  AU: 'Australia',
+  NZ: 'New Zealand',
+  SG: 'Singapore',
+  MY: 'Malaysia',
+  TH: 'Thailand',
+  JP: 'Japan',
+  CN: 'China',
+  AE: 'United Arab Emirates',
+  SA: 'Saudi Arabia',
+  KW: 'Kuwait',
+  QA: 'Qatar',
+  BH: 'Bahrain',
+  OM: 'Oman',
+  ZA: 'South Africa',
+  DE: 'Germany',
+  FR: 'France',
+  IT: 'Italy',
+  ES: 'Spain',
+  NL: 'Netherlands',
+  BE: 'Belgium',
+  AT: 'Austria',
+  PT: 'Portugal',
+  IE: 'Ireland',
+};
+
+export async function detectGeo(ip?: string, headerCountry?: string | null): Promise<GeoData> {
+  // If we have a country code from the CDN headers, use it!
+  if (headerCountry && headerCountry !== 'XX' && headerCountry !== 'T1') {
+    const cleanCountry = headerCountry.toUpperCase();
+    const { code, symbol } = mapToCurrency(cleanCountry);
+    const countryName = COUNTRY_NAME_MAP[cleanCountry] || cleanCountry;
+    return {
+      country_code: cleanCountry,
+      country_name: countryName,
+      currency: code,
+      symbol,
+      language: mapToLanguage(cleanCountry),
+    };
+  }
+
+  // 1. Try ipapi.co
   try {
     const apiKey = process.env.NEXT_PUBLIC_GEO_API_KEY;
     const query = apiKey ? `?key=${apiKey}` : '';
@@ -89,18 +134,45 @@ export async function detectGeo(ip?: string): Promise<GeoData> {
       ? `https://ipapi.co/${ip}/json/${query}` 
       : `https://ipapi.co/json/${query}`;
     const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) return defaultGeo();
-    const data = await res.json();
-    if (data.error) return defaultGeo();
-    const { code, symbol } = mapToCurrency(data.country_code);
-    return {
-      country_code: data.country_code ?? 'US',
-      country_name: data.country_name ?? 'United States',
-      currency: code,
-      symbol,
-      language: mapToLanguage(data.country_code),
-    };
-  } catch {
-    return defaultGeo();
+    if (res.ok) {
+      const data = await res.json();
+      if (!data.error) {
+        const { code, symbol } = mapToCurrency(data.country_code);
+        return {
+          country_code: data.country_code ?? 'US',
+          country_name: data.country_name ?? 'United States',
+          currency: code,
+          symbol,
+          language: mapToLanguage(data.country_code),
+        };
+      }
+    }
+  } catch (e) {
+    console.error("ipapi.co failed, trying fallback:", e);
   }
+
+  // 2. Try ip-api.com as fallback
+  try {
+    const url = ip 
+      ? `http://ip-api.com/json/${ip}` 
+      : `http://ip-api.com/json/`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.status === 'success') {
+        const { code, symbol } = mapToCurrency(data.countryCode);
+        return {
+          country_code: data.countryCode ?? 'US',
+          country_name: data.country ?? 'United States',
+          currency: code,
+          symbol,
+          language: mapToLanguage(data.countryCode),
+        };
+      }
+    }
+  } catch (e) {
+    console.error("ip-api.com fallback failed:", e);
+  }
+
+  return defaultGeo();
 }

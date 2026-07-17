@@ -10,7 +10,9 @@ export async function GET(req: NextRequest) {
   const realIp = req.headers.get('x-real-ip');
   const ip = cfConnectingIp || trueClientIp || forwarded?.split(',')[0]?.trim() || realIp || undefined;
 
-  const geo = await detectGeo(ip);
+  const headerCountry = req.headers.get('x-vercel-ip-country') || req.headers.get('cf-ipcountry');
+
+  const geo = await detectGeo(ip, headerCountry);
 
   return NextResponse.json(geo, {
     headers: { 'Cache-Control': 'no-store' },

@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { useGeoStore } from '@/store/geoStore';
 import { FALLBACK_RATES } from '@/lib/currency';
 
-const GEO_CACHE_KEY = 'idp_geo_v2';
 const GEO_CACHE_TTL = 1 * 60 * 60 * 1000; // 1 hour
 
 export function useGeo() {
@@ -12,31 +11,15 @@ export function useGeo() {
 
   useEffect(() => {
     async function init() {
-      let cachedGeo: any = null;
-      // 1. Check localStorage cache for instant display
-      try {
-        const cached = localStorage.getItem(GEO_CACHE_KEY);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          cachedGeo = parsed;
-          setGeo({
-            country: parsed.country_code,
-            countryName: parsed.country_name,
-            currency: parsed.currency,
-            symbol: parsed.symbol,
-            language: parsed.language,
-            nativeCurrency: parsed.nativeCurrency || parsed.currency,
-            nativeSymbol: parsed.nativeSymbol || parsed.symbol,
-          });
-          fetchAndSetRates(parsed.currency, setRates);
-          
-          // If the cache is extremely fresh (less than 10s), skip background check
-          if (Date.now() - parsed.fetchedAt < 10000) {
-            return;
-          }
+      const state = useGeoStore.getState();
+      const cacheAge = state.fetchedAt ? Date.now() - state.fetchedAt : Infinity;
+
+      // 1. If cache is fresh, load rates if missing
+      if (cacheAge < GEO_CACHE_TTL && state.nativeCurrency) {
+        if (!state.exchangeRates) {
+          fetchAndSetRates(state.currency, setRates);
         }
-      } catch {
-        // Ignore localStorage errors
+        return;
       }
 
       // 2. Fetch fresh geo from our API in the background
@@ -45,8 +28,8 @@ export function useGeo() {
         if (res.ok) {
           const data = await res.json();
           
-          // If country code changed (e.g. VPN connected/disconnected), update store
-          if (!cachedGeo || cachedGeo.country_code !== data.country_code) {
+          // If location changed or hasn't been set yet
+          if (!state.nativeCurrency || state.nativeCurrency !== data.currency) {
             setGeo({
               country: data.country_code,
               countryName: data.country_name,
@@ -55,24 +38,22 @@ export function useGeo() {
               language: data.language,
               nativeCurrency: data.currency,
               nativeSymbol: data.symbol,
+              fetchedAt: Date.now(),
             });
             fetchAndSetRates(data.currency, setRates);
+          } else {
+            // Location is the same, just update timestamp to keep cache valid
+            setGeo({
+              fetchedAt: Date.now(),
+            });
+            fetchAndSetRates(state.currency, setRates);
           }
-          
-          // Update the cache timestamp and contents
-          localStorage.setItem(
-            GEO_CACHE_KEY,
-            JSON.stringify({ 
-              ...data, 
-              nativeCurrency: data.currency, 
-              nativeSymbol: data.symbol, 
-              fetchedAt: Date.now() 
-            })
-          );
+        } else {
+          throw new Error('Geo API request failed');
         }
-      } catch {
-        // Geo API failed — set fallback rates if no cache exists
-        if (!cachedGeo) {
+      } catch (err) {
+        console.error("Geo detection failed on initialization:", err);
+        if (!state.exchangeRates) {
           setRates(FALLBACK_RATES);
         }
       }
