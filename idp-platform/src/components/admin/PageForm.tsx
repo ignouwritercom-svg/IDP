@@ -37,7 +37,16 @@ function sanitizeSchema(value: string): string {
     .trim();
 }
 
-function SeoScoreIndicator({ title, description }: { title: string; description: string }) {
+function cleanSlug(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "") // remove non-alphanumeric, except spaces and hyphens
+    .replace(/[\s_]+/g, "-")  // replace spaces/underscores with hyphens
+    .replace(/-+/g, "-");     // remove duplicate hyphens
+}
+
+function SeoScoreIndicator({ title, description, slug }: { title: string; description: string; slug: string }) {
   const titleLen = title.length;
   const descLen = description.length;
   const titleOk = titleLen >= 30 && titleLen <= 60;
@@ -90,7 +99,7 @@ function SeoScoreIndicator({ title, description }: { title: string; description:
             {title || "Page Title"}
           </p>
           <p className="text-green-700 text-[10px] font-bold">
-            {APP_URL}/...
+            {APP_URL}/{slug || "..."}
           </p>
           <p className="text-[11px] text-gray-600 leading-relaxed line-clamp-2">
             {description || "Your meta description will appear here..."}
@@ -105,8 +114,9 @@ export function PageForm({ initialData }: PageFormProps) {
   const router = useRouter();
   const isEdit = !!initialData;
 
-  // Fix: read isActive boolean to determine status
   const [title, setTitle] = useState(initialData?.title || "");
+  const [slug, setSlug] = useState(initialData?.slug || "");
+  const [isManualSlug, setIsManualSlug] = useState(!!initialData);
   const [content, setContent] = useState(initialData?.content || "");
   const [category, setCategory] = useState(initialData?.category || "General");
   const [customCategory, setCustomCategory] = useState("");
@@ -115,7 +125,6 @@ export function PageForm({ initialData }: PageFormProps) {
   const [ogImage, setOgImage] = useState(initialData?.ogImage || "");
   const [canonicalUrl, setCanonicalUrl] = useState(initialData?.canonicalUrl || "");
   const [robots, setRobots] = useState(initialData?.robots || "index, follow");
-  // KEY FIX: Page model uses isActive boolean, not status string
   const [status, setStatus] = useState<"DRAFT" | "PUBLISHED">(
     initialData ? (initialData.isActive ? "PUBLISHED" : "DRAFT") : "DRAFT"
   );
@@ -197,6 +206,7 @@ export function PageForm({ initialData }: PageFormProps) {
         robots,
         status,
         featuredImageUrl,
+        slug,
       };
 
       const response = await fetch("/api/admin/pages", {
@@ -272,10 +282,36 @@ export function PageForm({ initialData }: PageFormProps) {
               type="text"
               required
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                setTitle(e.target.value);
+                if (!isEdit && !isManualSlug) {
+                  setSlug(cleanSlug(e.target.value));
+                }
+              }}
               placeholder="Terms and Conditions..."
               className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 outline-none focus:border-blue text-sm font-black"
             />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-muted">URL Slug (Permalink)</label>
+            <div className="flex items-center gap-2">
+              <span className="text-muted text-xs select-none">{APP_URL}/</span>
+              <input
+                type="text"
+                required
+                value={slug}
+                onChange={(e) => {
+                  setSlug(cleanSlug(e.target.value));
+                  setIsManualSlug(true);
+                }}
+                placeholder="terms-and-conditions"
+                className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 outline-none focus:border-blue font-mono text-xs font-bold"
+              />
+            </div>
+            <p className="text-[10px] text-muted">
+              The slug is the page URL identifier. Example: {APP_URL}/{slug || "your-slug"}
+            </p>
           </div>
 
           <div className="space-y-2">
@@ -438,7 +474,7 @@ export function PageForm({ initialData }: PageFormProps) {
               />
             </div>
 
-            <SeoScoreIndicator title={seoTitle || title} description={seoDescription} />
+            <SeoScoreIndicator title={seoTitle || title} description={seoDescription} slug={slug} />
           </div>
 
           {/* Open Graph */}
@@ -473,7 +509,7 @@ export function PageForm({ initialData }: PageFormProps) {
                 type="url"
                 value={canonicalUrl}
                 onChange={(e) => setCanonicalUrl(e.target.value)}
-                placeholder={`${APP_URL}/terms`}
+                placeholder={`${APP_URL}/${slug || "terms"}`}
                 className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold"
               />
               <p className="text-[10px] text-muted">Leave empty to auto-generate from page slug.</p>

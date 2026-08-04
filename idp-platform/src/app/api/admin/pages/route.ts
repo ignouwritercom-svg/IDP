@@ -58,13 +58,14 @@ export async function POST(req: NextRequest) {
       robots,
       status,
       featuredImageUrl,
+      slug: reqSlug,
     } = body;
 
     if (!title || !content) {
       return NextResponse.json({ error: "Title and content are required" }, { status: 400 });
     }
 
-    const baseSlug = slugify(title, { lower: true, strict: true });
+    const baseSlug = slugify(reqSlug || title, { lower: true, strict: true });
     let slug = baseSlug;
     let count = 1;
 
@@ -126,6 +127,7 @@ export async function PUT(req: NextRequest) {
       robots,
       status,
       featuredImageUrl,
+      slug: reqSlug,
     } = body;
 
     const existing = await prisma.page.findUnique({ where: { id } });
@@ -134,7 +136,15 @@ export async function PUT(req: NextRequest) {
     }
 
     let slug = existing.slug;
-    if (title && title !== existing.title) {
+    if (reqSlug && reqSlug !== existing.slug) {
+      const baseSlug = slugify(reqSlug, { lower: true, strict: true });
+      slug = baseSlug;
+      let count = 1;
+      while (await prisma.page.findUnique({ where: { slug, NOT: { id } } })) {
+        slug = `${baseSlug}-${count}`;
+        count++;
+      }
+    } else if (!reqSlug && title && title !== existing.title) {
       const baseSlug = slugify(title, { lower: true, strict: true });
       slug = baseSlug;
       let count = 1;

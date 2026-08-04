@@ -38,7 +38,16 @@ function sanitizeSchema(value: string): string {
     .trim();
 }
 
-function SeoScoreIndicator({ title, description }: { title: string; description: string }) {
+function cleanSlug(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "") // remove non-alphanumeric, except spaces and hyphens
+    .replace(/[\s_]+/g, "-")  // replace spaces/underscores with hyphens
+    .replace(/-+/g, "-");     // remove duplicate hyphens
+}
+
+function SeoScoreIndicator({ title, description, slug }: { title: string; description: string; slug: string }) {
   const titleLen = title.length;
   const descLen = description.length;
   const titleOk = titleLen >= 30 && titleLen <= 60;
@@ -91,7 +100,7 @@ function SeoScoreIndicator({ title, description }: { title: string; description:
             {title || "Blog Post Title"}
           </p>
           <p className="text-green-700 text-[10px] font-bold">
-            {APP_URL}/blog/...
+            {APP_URL}/blog/{slug || "..."}
           </p>
           <p className="text-[11px] text-gray-600 leading-relaxed line-clamp-2">
             {description || "Your meta description will appear here..."}
@@ -114,6 +123,8 @@ export function BlogForm({ initialData, existingCategories }: BlogFormProps) {
   ]));
 
   const [title, setTitle] = useState(initialData?.title || "");
+  const [slug, setSlug] = useState(initialData?.slug || "");
+  const [isManualSlug, setIsManualSlug] = useState(!!initialData);
   const [excerpt, setExcerpt] = useState(initialData?.excerpt || "");
   const [content, setContent] = useState(initialData?.content || "");
   const [featuredImageUrl, setFeaturedImageUrl] = useState(initialData?.featuredImageUrl || "");
@@ -193,6 +204,7 @@ export function BlogForm({ initialData, existingCategories }: BlogFormProps) {
         structuredData: sanitizeSchema(structuredData),
         robots,
         status,
+        slug,
       };
 
       const response = await fetch("/api/admin/blogs", {
@@ -266,10 +278,36 @@ export function BlogForm({ initialData, existingCategories }: BlogFormProps) {
               type="text"
               required
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                setTitle(e.target.value);
+                if (!isEdit && !isManualSlug) {
+                  setSlug(cleanSlug(e.target.value));
+                }
+              }}
               placeholder="How to Get an International Driving Permit in 2026..."
               className="w-full border border-border-custom bg-white rounded-xl px-4 py-3 outline-none focus:border-blue text-sm font-black"
             />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-muted">URL Slug (Permalink)</label>
+            <div className="flex items-center gap-2">
+              <span className="text-muted text-xs select-none">{APP_URL}/blog/</span>
+              <input
+                type="text"
+                required
+                value={slug}
+                onChange={(e) => {
+                  setSlug(cleanSlug(e.target.value));
+                  setIsManualSlug(true);
+                }}
+                placeholder="how-to-get-idp"
+                className="w-full border border-border-custom bg-white rounded-xl px-4 py-2.5 outline-none focus:border-blue font-mono text-xs font-bold"
+              />
+            </div>
+            <p className="text-[10px] text-muted">
+              The slug is the blog post URL identifier. Example: {APP_URL}/blog/{slug || "your-slug"}
+            </p>
           </div>
 
           <div className="space-y-2">
@@ -454,7 +492,7 @@ export function BlogForm({ initialData, existingCategories }: BlogFormProps) {
               />
             </div>
 
-            <SeoScoreIndicator title={seoTitle || title} description={seoDescription || excerpt} />
+            <SeoScoreIndicator title={seoTitle || title} description={seoDescription || excerpt} slug={slug} />
           </div>
 
           {/* Social / OG */}
@@ -489,7 +527,7 @@ export function BlogForm({ initialData, existingCategories }: BlogFormProps) {
                 type="url"
                 value={canonicalUrl}
                 onChange={(e) => setCanonicalUrl(e.target.value)}
-                placeholder={`${APP_URL}/blog/post-slug`}
+                placeholder={`${APP_URL}/blog/${slug || "post-slug"}`}
                 className="w-full border border-border-custom bg-bg-custom rounded-xl px-3 py-2.5 outline-none focus:border-blue font-bold"
               />
               <p className="text-[10px] text-muted">Leave empty to auto-generate from post slug.</p>
