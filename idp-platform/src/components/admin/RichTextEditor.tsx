@@ -22,11 +22,11 @@ import {
   X,
   Loader2,
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 interface RichTextEditorProps {
-  content: string; // Tiptap JSON string
-  onChange: (jsonString: string) => void;
+  content: string; // Tiptap JSON string or raw HTML
+  onChange: (value: string) => void;
 }
 
 export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
@@ -35,11 +35,28 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
   const [mediaList, setMediaList] = useState<any[]>([]);
   const [isLoadingMedia, setIsLoadingMedia] = useState(false);
 
-  let initialContent = {};
+  const [isHtmlMode, setIsHtmlMode] = useState(false);
+  const [htmlContent, setHtmlContent] = useState("");
+
+  const isHtmlModeRef = useRef(isHtmlMode);
+  useEffect(() => {
+    isHtmlModeRef.current = isHtmlMode;
+  }, [isHtmlMode]);
+
+  // On mount, check if content is raw HTML (not JSON)
+  useEffect(() => {
+    const isJson = content.trim().startsWith("{");
+    if (!isJson && content) {
+      setIsHtmlMode(true);
+      setHtmlContent(content);
+    }
+  }, []);
+
+  let initialContent: any = {};
   try {
     initialContent = content ? JSON.parse(content) : { type: "doc", content: [] };
   } catch (e) {
-    initialContent = { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: content }] }] };
+    initialContent = content || "";
   }
 
   const editor = useEditor({
@@ -50,9 +67,40 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
     ],
     content: initialContent,
     onUpdate: ({ editor }) => {
-      onChange(JSON.stringify(editor.getJSON()));
+      if (!isHtmlModeRef.current) {
+        onChange(JSON.stringify(editor.getJSON()));
+      }
     },
   });
+
+  const handleToggleMode = (toHtml: boolean) => {
+    if (!editor) return;
+    if (toHtml) {
+      // Switch from Visual to HTML
+      const currentHtml = editor.getHTML();
+      setHtmlContent(currentHtml);
+      onChange(currentHtml);
+      setIsHtmlMode(true);
+    } else {
+      // Switch from HTML to Visual
+      if (
+        htmlContent.includes("<style>") ||
+        htmlContent.includes("<script>") ||
+        htmlContent.includes("class=")
+      ) {
+        if (
+          !window.confirm(
+            "Warning: Switching to the Visual Editor may strip custom <style> tags or advanced CSS classes. Do you want to proceed?"
+          )
+        ) {
+          return;
+        }
+      }
+      editor.commands.setContent(htmlContent);
+      onChange(JSON.stringify(editor.getJSON()));
+      setIsHtmlMode(false);
+    }
+  };
 
   // Fetch Media assets when modal opens
   useEffect(() => {
@@ -142,123 +190,169 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
 
   return (
     <div className="border border-border-custom rounded-2xl overflow-hidden bg-white shadow-inner-custom relative">
-      {/* Toolbar */}
-      <div className="bg-bg-custom border-b border-border-custom p-3 flex flex-wrap gap-1.5 items-center">
+      {/* Editor Mode Tabs */}
+      <div className="flex border-b border-border-custom bg-bg-custom/50 px-3 pt-2 gap-2">
         <button
           type="button"
-          onClick={() => editor.chain().focus().toggleBold().run()}
-          className={`p-2 rounded-xl transition-all ${
-            editor.isActive("bold") ? "bg-navy text-white" : "text-muted hover:bg-white"
+          onClick={() => handleToggleMode(false)}
+          className={`px-4 py-2 text-xs font-black rounded-t-xl border-t border-x transition-all ${
+            !isHtmlMode
+              ? "bg-white border-border-custom text-navy"
+              : "border-transparent text-muted hover:text-navy"
           }`}
         >
-          <Bold className="w-4 h-4" />
+          Visual Editor
         </button>
         <button
           type="button"
-          onClick={() => editor.chain().focus().toggleItalic().run()}
-          className={`p-2 rounded-xl transition-all ${
-            editor.isActive("italic") ? "bg-navy text-white" : "text-muted hover:bg-white"
+          onClick={() => handleToggleMode(true)}
+          className={`px-4 py-2 text-xs font-black rounded-t-xl border-t border-x transition-all ${
+            isHtmlMode
+              ? "bg-white border-border-custom text-navy"
+              : "border-transparent text-muted hover:text-navy"
           }`}
         >
-          <Italic className="w-4 h-4" />
-        </button>
-        <div className="h-4 w-px bg-border-custom mx-1" />
-        <button
-          type="button"
-          onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-          className={`p-2 rounded-xl transition-all ${
-            editor.isActive("heading", { level: 1 }) ? "bg-navy text-white" : "text-muted hover:bg-white"
-          }`}
-        >
-          <Heading1 className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-          className={`p-2 rounded-xl transition-all ${
-            editor.isActive("heading", { level: 2 }) ? "bg-navy text-white" : "text-muted hover:bg-white"
-          }`}
-        >
-          <Heading2 className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-          className={`p-2 rounded-xl transition-all ${
-            editor.isActive("heading", { level: 3 }) ? "bg-navy text-white" : "text-muted hover:bg-white"
-          }`}
-        >
-          <Heading3 className="w-4 h-4" />
-        </button>
-        <div className="h-4 w-px bg-border-custom mx-1" />
-        <button
-          type="button"
-          onClick={() => editor.chain().focus().toggleBulletList().run()}
-          className={`p-2 rounded-xl transition-all ${
-            editor.isActive("bulletList") ? "bg-navy text-white" : "text-muted hover:bg-white"
-          }`}
-        >
-          <List className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          className={`p-2 rounded-xl transition-all ${
-            editor.isActive("orderedList") ? "bg-navy text-white" : "text-muted hover:bg-white"
-          }`}
-        >
-          <ListOrdered className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => editor.chain().focus().toggleBlockquote().run()}
-          className={`p-2 rounded-xl transition-all ${
-            editor.isActive("blockquote") ? "bg-navy text-white" : "text-muted hover:bg-white"
-          }`}
-        >
-          <Quote className="w-4 h-4" />
-        </button>
-        <div className="h-4 w-px bg-border-custom mx-1" />
-        <button
-          type="button"
-          onClick={addLink}
-          className={`p-2 rounded-xl transition-all ${
-            editor.isActive("link") ? "bg-navy text-white" : "text-muted hover:bg-white"
-          }`}
-        >
-          <LinkIcon className="w-4 h-4" />
-        </button>
-        
-        {/* S3 Integrated Media Selector Modal */}
-        <button
-          type="button"
-          onClick={() => setShowMediaModal(true)}
-          className="p-2 rounded-xl text-muted hover:bg-white transition-all"
-        >
-          <ImageIcon className="w-4 h-4" />
-        </button>
-
-        <div className="h-4 w-px bg-border-custom mx-1 ml-auto" />
-        <button
-          type="button"
-          onClick={() => editor.chain().focus().undo().run()}
-          className="p-2 rounded-xl text-muted hover:bg-white transition-all"
-        >
-          <Undo className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => editor.chain().focus().redo().run()}
-          className="p-2 rounded-xl text-muted hover:bg-white transition-all"
-        >
-          <Redo className="w-4 h-4" />
+          HTML Code Editor
         </button>
       </div>
 
-      {/* Content Area */}
-      <div className="p-4 min-h-[300px] prose prose-slate max-w-none focus:outline-none">
-        <EditorContent editor={editor} className="outline-none" />
-      </div>
+      {isHtmlMode ? (
+        <div className="p-4">
+          <textarea
+            value={htmlContent}
+            onChange={(e) => {
+              const val = e.target.value;
+              setHtmlContent(val);
+              onChange(val);
+            }}
+            placeholder="Paste your raw HTML and CSS styles here... e.g. <style>...</style> <div class='country-guide'>...</div>"
+            className="w-full min-h-[350px] border border-border-custom bg-bg-custom/30 rounded-xl p-4 outline-none focus:border-blue font-mono text-xs font-bold resize-y leading-relaxed text-navy"
+          />
+          <p className="text-[10px] text-muted mt-2">
+            ℹ️ You are in HTML mode. You can write custom inline <code>&lt;style&gt;</code> blocks and classes.
+          </p>
+        </div>
+      ) : (
+        <>
+          {/* Toolbar */}
+          <div className="bg-bg-custom border-b border-border-custom p-3 flex flex-wrap gap-1.5 items-center">
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().toggleBold().run()}
+              className={`p-2 rounded-xl transition-all ${
+                editor.isActive("bold") ? "bg-navy text-white" : "text-muted hover:bg-white"
+              }`}
+            >
+              <Bold className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().toggleItalic().run()}
+              className={`p-2 rounded-xl transition-all ${
+                editor.isActive("italic") ? "bg-navy text-white" : "text-muted hover:bg-white"
+              }`}
+            >
+              <Italic className="w-4 h-4" />
+            </button>
+            <div className="h-4 w-px bg-border-custom mx-1" />
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
+              className={`p-2 rounded-xl transition-all ${
+                editor.isActive("heading", { level: 1 }) ? "bg-navy text-white" : "text-muted hover:bg-white"
+              }`}
+            >
+              <Heading1 className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+              className={`p-2 rounded-xl transition-all ${
+                editor.isActive("heading", { level: 2 }) ? "bg-navy text-white" : "text-muted hover:bg-white"
+              }`}
+            >
+              <Heading2 className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+              className={`p-2 rounded-xl transition-all ${
+                editor.isActive("heading", { level: 3 }) ? "bg-navy text-white" : "text-muted hover:bg-white"
+              }`}
+            >
+              <Heading3 className="w-4 h-4" />
+            </button>
+            <div className="h-4 w-px bg-border-custom mx-1" />
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().toggleBulletList().run()}
+              className={`p-2 rounded-xl transition-all ${
+                editor.isActive("bulletList") ? "bg-navy text-white" : "text-muted hover:bg-white"
+              }`}
+            >
+              <List className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().toggleOrderedList().run()}
+              className={`p-2 rounded-xl transition-all ${
+                editor.isActive("orderedList") ? "bg-navy text-white" : "text-muted hover:bg-white"
+              }`}
+            >
+              <ListOrdered className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().toggleBlockquote().run()}
+              className={`p-2 rounded-xl transition-all ${
+                editor.isActive("blockquote") ? "bg-navy text-white" : "text-muted hover:bg-white"
+              }`}
+            >
+              <Quote className="w-4 h-4" />
+            </button>
+            <div className="h-4 w-px bg-border-custom mx-1" />
+            <button
+              type="button"
+              onClick={addLink}
+              className={`p-2 rounded-xl transition-all ${
+                editor.isActive("link") ? "bg-navy text-white" : "text-muted hover:bg-white"
+              }`}
+            >
+              <LinkIcon className="w-4 h-4" />
+            </button>
+            
+            {/* S3 Integrated Media Selector Modal */}
+            <button
+              type="button"
+              onClick={() => setShowMediaModal(true)}
+              className="p-2 rounded-xl text-muted hover:bg-white transition-all"
+            >
+              <ImageIcon className="w-4 h-4" />
+            </button>
+
+            <div className="h-4 w-px bg-border-custom mx-1 ml-auto" />
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().undo().run()}
+              className="p-2 rounded-xl text-muted hover:bg-white transition-all"
+            >
+              <Undo className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => editor.chain().focus().redo().run()}
+              className="p-2 rounded-xl text-muted hover:bg-white transition-all"
+            >
+              <Redo className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Content Area */}
+          <div className="p-4 min-h-[300px] prose prose-slate max-w-none focus:outline-none">
+            <EditorContent editor={editor} className="outline-none" />
+          </div>
+        </>
+      )}
 
       {/* Rich S3 Media Integration Modal */}
       {showMediaModal && (
