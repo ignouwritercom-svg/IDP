@@ -119,8 +119,9 @@ export function PaymentsClient({ payments }: PaymentsClientProps) {
             className="border border-border-custom bg-white rounded-xl px-3 py-2.5 text-xs font-bold text-navy outline-none focus:border-blue cursor-pointer"
           >
             <option value="">All Providers</option>
-            <option value="PAYPAL">PayPal</option>
+            <option value="STRIPE">Stripe</option>
             <option value="RAZORPAY">Razorpay</option>
+            <option value="PAYPAL">PayPal</option>
           </select>
 
           <select

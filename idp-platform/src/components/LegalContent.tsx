@@ -287,7 +287,7 @@ export function LegalContent({ initialTab = "refunds" }: LegalContentProps) {
             callouts: [
               {
                 type: "success",
-                text: "DIA does not store your card, UPI, or PayPal credentials. All payment data is processed securely through authorized PCI-DSS compliant payment gateways. We accept Credit Card, Debit Card, UPI, and PayPal. DIA has no access to your complete payment credentials."
+                text: "DIA does not store your card, UPI, or payment credentials. All payment data is processed securely through authorized PCI-DSS compliant payment gateways (Razorpay & Stripe USA). We accept Credit Card, Debit Card, UPI, Apple Pay, and Google Pay. DIA has no access to your complete payment credentials."
               }
             ]
           },

@@ -56,7 +56,7 @@ export function PricingMatrix() {
         <div className="flex justify-center items-center gap-4 flex-wrap pt-6 text-[11px] text-slate-400 font-medium">
           <span>🛡️ 100% Money-Back Guarantee</span>
           <span>·</span>
-          <span>🔒 Secure via Razorpay &amp; PayPal Payments</span>
+          <span>🔒 Secure via Razorpay &amp; Stripe Payments</span>
         </div>
 
         <div className="text-center pt-8">

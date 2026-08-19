@@ -10,6 +10,10 @@ import { useCartStore } from "@/store/cartStore";
 import { useGeoStore } from "@/store/geoStore";
 import { Check, ChevronRight, ShieldCheck, HelpCircle, ArrowRight, ArrowLeft, MapPin } from "lucide-react";
 import { SearchableCountrySelect } from "./SearchableCountrySelect";
+import { loadStripe } from "@stripe/stripe-js";
+import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "");
 
 // Pricing Configs
 const USD_PRICES = {
@@ -1054,6 +1058,102 @@ function Step2({
   );
 }
 
+function StripePaymentForm({
+  clientSecret,
+  finalAmount,
+  currency,
+  paymentLoading,
+  setPaymentLoading,
+  buildApplicationData,
+  onNext,
+  setError,
+}: {
+  clientSecret: string;
+  finalAmount: number;
+  currency: string;
+  paymentLoading: boolean;
+  setPaymentLoading: (loading: boolean) => void;
+  buildApplicationData: () => any;
+  onNext: (appId: string) => void;
+  setError: (err: string | null) => void;
+}) {
+  const stripe = useStripe();
+  const elements = useElements();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!stripe || !elements) return;
+
+    setPaymentLoading(true);
+    setError(null);
+
+    try {
+      const { error: submitError } = await elements.submit();
+      if (submitError) {
+        setError(submitError.message || "Payment submission failed");
+        setPaymentLoading(false);
+        return;
+      }
+
+      const result = await stripe.confirmPayment({
+        elements,
+        redirect: "if_required",
+      });
+
+      if (result.error) {
+        setError(result.error.message || "Stripe payment failed");
+        setPaymentLoading(false);
+      } else if (result.paymentIntent && result.paymentIntent.status === "succeeded") {
+        const confirmRes = await fetch("/api/payments/stripe/confirm", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paymentIntentId: result.paymentIntent.id,
+            applicationData: buildApplicationData(),
+          }),
+        });
+
+        const confirmData = await confirmRes.json();
+        if (!confirmRes.ok || !confirmData.success) {
+          throw new Error(confirmData.error || "Failed to confirm payment on server");
+        }
+
+        onNext(confirmData.applicationId);
+      } else {
+        setError("Payment status unconfirmed");
+        setPaymentLoading(false);
+      }
+    } catch (err: any) {
+      setError(err.message || "Payment processing failed");
+      setPaymentLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <PaymentElement options={{ layout: "tabs" }} />
+      <button
+        type="submit"
+        disabled={!stripe || paymentLoading}
+        className="w-full py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 text-white shadow-md cursor-pointer"
+        style={{ background: "linear-gradient(135deg, #635bff 0%, #4b45e4 100%)" }}
+      >
+        {paymentLoading ? (
+          <>
+            <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+            Processing Stripe Payment...
+          </>
+        ) : (
+          <>
+            <span>💳</span>
+            Pay {currency === "INR" ? "₹" : "$"}{finalAmount} via Stripe (USA Gateway)
+          </>
+        )}
+      </button>
+    </form>
+  );
+}
+
 // ── STEP 3: PAYMENT ────────────────────────────────────────────────────────
 function Step3({
   onNext,
@@ -1194,102 +1294,37 @@ function Step3({
     }
   };
 
+  const [stripeClientSecret, setStripeClientSecret] = useState<string | null>(null);
+
   useEffect(() => {
-    const container = document.getElementById("paypal-button-container");
-    if (!container) return;
-
-    // Use dynamic PayPal currency and convert INR to USD since PayPal doesn't support domestic INR
-    const paypalCurrency = currency === "INR" ? "USD" : currency;
+    let isMounted = true;
+    const stripeCurrency = currency === "INR" ? "USD" : currency;
     const usdBase = getDynamicPrice(activeProduct, activeValidity, "USD");
-    const paypalAmount = currency === "INR" ? Math.max(0, usdBase - discount) : finalAmount;
+    const stripeAmount = currency === "INR" ? Math.max(0.5, usdBase - discount) : finalAmount;
 
-    const renderButtons = () => {
-      const paypal = (window as any).paypal;
-      if (!paypal) return;
-
-      container.innerHTML = ""; // Clear placeholder
-
-      paypal.Buttons({
-        createOrder: async () => {
-          setError(null);
-          try {
-            const res = await fetch("/api/payments/paypal/create", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ amount: paypalAmount, currency: paypalCurrency }),
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error || "Failed to initialize PayPal");
-            return data.orderId;
-          } catch (err: any) {
-            setError(err.message || "Failed to start PayPal transaction");
-            throw err;
-          }
-        },
-        onApprove: async (data: any) => {
-          setPaymentLoading(true);
-          try {
-            const res = await fetch("/api/payments/paypal/capture", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                orderId: data.orderID,
-                applicationData: buildApplicationData(),
-              }),
-            });
-            const result = await res.json();
-            if (!res.ok) throw new Error(result.error || "PayPal payment capture failed");
-            if (result.success) {
-              onNext(result.applicationId);
-            } else {
-              setError("Payment confirmation failed");
-            }
-          } catch (err: any) {
-            setError(err.message || "Failed to confirm payment");
-          } finally {
-            setPaymentLoading(false);
-          }
-        },
-        onError: (err: any) => {
-          setError("PayPal transaction failed. Please try again.");
-          console.error(err);
-        },
-        style: {
-          layout: "vertical",
-          color: "gold",
-          shape: "rect",
-          label: "paypal",
-        },
-      }).render("#paypal-button-container");
-    };
-
-    // Remove any existing script to allow reloading SDK with the new currency parameters
-    const oldScript = document.getElementById("paypal-sdk-script");
-    if (oldScript) {
-      oldScript.remove();
-    }
-    if (typeof window !== "undefined" && (window as any).paypal) {
-      delete (window as any).paypal;
-    }
-
-    const script = document.createElement("script");
-    script.id = "paypal-sdk-script";
-    script.src = `https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AR_s4pGeZg3kLI0CVJt9M5T2yr_lRExkT4EdF9jEP2fGvgLwUl3gaVQ01Qz0Mx-X6nN2ACYjrp6Tw_9d"}&currency=${paypalCurrency}`;
-    script.async = true;
-    script.onload = renderButtons;
-    document.body.appendChild(script);
+    fetch("/api/payments/stripe/create-intent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        amount: stripeAmount,
+        currency: stripeCurrency,
+        email: personalData.email,
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (isMounted && data.clientSecret) {
+          setStripeClientSecret(data.clientSecret);
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to initialize Stripe PaymentIntent:", err);
+      });
 
     return () => {
-      if (container) container.innerHTML = "";
-      const currentScript = document.getElementById("paypal-sdk-script");
-      if (currentScript) {
-        currentScript.remove();
-      }
-      if (typeof window !== "undefined" && (window as any).paypal) {
-        delete (window as any).paypal;
-      }
+      isMounted = false;
     };
-  }, [finalAmount, currency, discount, activeProduct, activeValidity]);
+  }, [finalAmount, currency, discount, activeProduct, activeValidity, personalData.email]);
 
   const applicantName = `${personalData.firstName} ${personalData.lastName || ""}`.trim();
 
@@ -1341,8 +1376,8 @@ function Step3({
 
       {error && <p className="text-red-500 text-xs font-bold bg-red-50 border border-red-200 rounded-xl p-3">{error}</p>}
 
-      {/* Pay buttons — always show both Razorpay & PayPal */}
-      <div className="space-y-3 pt-2">
+      {/* Pay buttons — Razorpay & Stripe */}
+      <div className="space-y-4 pt-2">
 
         {/* UPI / Cards label */}
         <p className="text-[10px] font-black text-muted text-center uppercase tracking-widest">Choose Payment Method</p>
@@ -1350,11 +1385,10 @@ function Step3({
         {/* ── Razorpay ── */}
         <div className="border border-border-custom rounded-2xl p-4 space-y-3 bg-white">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-black text-navy uppercase tracking-wider">💳 Card / UPI / Net Banking</span>
+            <span className="text-[10px] font-black text-navy uppercase tracking-wider">💳 UPI / Net Banking / India Cards</span>
             <div className="flex gap-1 ml-auto text-[9px] font-bold text-slate-400">
-              <span className="bg-slate-100 px-1.5 py-0.5 rounded">Visa</span>
-              <span className="bg-slate-100 px-1.5 py-0.5 rounded">MC</span>
               <span className="bg-slate-100 px-1.5 py-0.5 rounded">UPI</span>
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded">GPay</span>
               <span className="bg-slate-100 px-1.5 py-0.5 rounded">NetBanking</span>
             </div>
           </div>
@@ -1391,17 +1425,35 @@ function Step3({
           <div className="flex-1 h-px bg-slate-200" />
         </div>
 
-        {/* ── PayPal ── */}
+        {/* ── Stripe USA Gateway ── */}
         <div className="border border-border-custom rounded-2xl p-4 space-y-3 bg-white">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-black text-navy uppercase tracking-wider">🌐 PayPal / International Card</span>
-          </div>
-          <div id="paypal-button-container" className={`w-full min-h-[50px] transition-all duration-300 ${paymentLoading ? "pointer-events-none opacity-50" : ""}`}>
-            <div className="animate-pulse bg-slate-100 rounded-xl h-12 flex items-center justify-center text-[10px] font-bold text-muted">
-              Loading PayPal...
+            <span className="text-[10px] font-black text-navy uppercase tracking-wider">🌐 Stripe USA / International Credit & Debit Card</span>
+            <div className="flex gap-1 ml-auto text-[9px] font-bold text-slate-400">
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded">Visa</span>
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded">MasterCard</span>
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded">Amex</span>
             </div>
           </div>
-          <p className="text-[9px] text-center text-muted">Secured by PayPal · Buyer Protection included</p>
+          {stripeClientSecret ? (
+            <Elements stripe={stripePromise} options={{ clientSecret: stripeClientSecret, appearance: { theme: 'stripe' } }}>
+              <StripePaymentForm
+                clientSecret={stripeClientSecret}
+                finalAmount={finalAmount}
+                currency={currency}
+                paymentLoading={paymentLoading}
+                setPaymentLoading={setPaymentLoading}
+                buildApplicationData={buildApplicationData}
+                onNext={onNext}
+                setError={setError}
+              />
+            </Elements>
+          ) : (
+            <div className="animate-pulse bg-slate-100 rounded-xl h-14 flex items-center justify-center text-[10px] font-bold text-muted">
+              Initializing Stripe USA Gateway...
+            </div>
+          )}
+          <p className="text-[9px] text-center text-muted">Secured by Stripe USA · 256-Bit Encrypted</p>
         </div>
 
       </div>

@@ -27,7 +27,7 @@ export function PreFooterCta() {
           <span>·</span>
           <span>✅ 256-bit Encrypted</span>
           <span>·</span>
-          <span>💳 Razorpay &amp; PayPal</span>
+          <span>💳 Razorpay &amp; Stripe USA</span>
           <span>·</span>
           <span>🛡️ 100% Money-Back</span>
           <span>·</span>
