@@ -1,8 +1,8 @@
 import Stripe from 'stripe';
 
-const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
+const stripeSecretKey = process.env.STRIPE_SECRET_KEY || 'sk_live_dummy_key_for_build';
 
-if (!stripeSecretKey) {
+if (!process.env.STRIPE_SECRET_KEY) {
   console.warn('⚠️ STRIPE_SECRET_KEY is not defined in environment variables.');
 }
 
