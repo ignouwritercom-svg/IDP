@@ -1131,7 +1131,15 @@ function StripePaymentForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <PaymentElement options={{ layout: "tabs" }} />
+      <PaymentElement
+        options={{
+          layout: "tabs",
+          wallets: {
+            applePay: "auto",
+            googlePay: "auto",
+          },
+        }}
+      />
       <button
         type="submit"
         disabled={!stripe || paymentLoading}
@@ -1146,7 +1154,7 @@ function StripePaymentForm({
         ) : (
           <>
             <span>💳</span>
-            Pay {currency === "INR" ? "₹" : "$"}{finalAmount} via Stripe (USA Gateway)
+            Pay {currency === "INR" ? "₹" : "$"}{finalAmount} via Stripe (Apple Pay / Card)
           </>
         )}
       </button>
@@ -1427,9 +1435,11 @@ function Step3({
 
         {/* ── Stripe USA Gateway ── */}
         <div className="border border-border-custom rounded-2xl p-4 space-y-3 bg-white">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-black text-navy uppercase tracking-wider">🌐 Stripe USA / International Credit & Debit Card</span>
-            <div className="flex gap-1 ml-auto text-[9px] font-bold text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span className="text-[10px] font-black text-navy uppercase tracking-wider">🌐 Stripe USA — Apple Pay / Credit & Debit Cards</span>
+            <div className="flex flex-wrap gap-1 text-[9px] font-bold text-slate-500">
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded font-black text-navy">🍎 Apple Pay</span>
+              <span className="bg-slate-100 px-1.5 py-0.5 rounded font-black text-navy">G Pay</span>
               <span className="bg-slate-100 px-1.5 py-0.5 rounded">Visa</span>
               <span className="bg-slate-100 px-1.5 py-0.5 rounded">MasterCard</span>
               <span className="bg-slate-100 px-1.5 py-0.5 rounded">Amex</span>
