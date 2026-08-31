@@ -22,11 +22,91 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
   const { refetch } = useCMS();
   const [activeTab, setActiveTab] = useState<"home" | "contact" | "legal">("home");
   const [formData, setFormData] = useState<Record<string, string>>({
-    // Home Defaults
+    // Home Section Toggles
+    "site_edit:home:show_hero": initialSettings["site_edit:home:show_hero"] ?? "true",
+    "site_edit:home:show_partners": initialSettings["site_edit:home:show_partners"] ?? "true",
+    "site_edit:home:show_stats": initialSettings["site_edit:home:show_stats"] ?? "true",
+    "site_edit:home:show_whatis": initialSettings["site_edit:home:show_whatis"] ?? "true",
+    "site_edit:home:show_steps": initialSettings["site_edit:home:show_steps"] ?? "true",
+    "site_edit:home:show_formats": initialSettings["site_edit:home:show_formats"] ?? "true",
+    "site_edit:home:show_whyus": initialSettings["site_edit:home:show_whyus"] ?? "true",
+    "site_edit:home:show_pricing": initialSettings["site_edit:home:show_pricing"] ?? "true",
+    "site_edit:home:show_country": initialSettings["site_edit:home:show_country"] ?? "true",
+    "site_edit:home:show_testimonials": initialSettings["site_edit:home:show_testimonials"] ?? "true",
+    "site_edit:home:show_faqs": initialSettings["site_edit:home:show_faqs"] ?? "true",
+    "site_edit:home:show_prefooter": initialSettings["site_edit:home:show_prefooter"] ?? "true",
+
+    // Hero Section
     "site_edit:home:hero_eyebrow": initialSettings["site_edit:home:hero_eyebrow"] || "Recognised in 189+ Countries · All Major Car Rental Agencies Accepted",
     "site_edit:home:hero_title": initialSettings["site_edit:home:hero_title"] || "Get Your International Driving Permit in Minutes",
     "site_edit:home:hero_subtitle": initialSettings["site_edit:home:hero_subtitle"] || "Driving International Association provides a globally recognised International Driving Permit (IDP) — the essential multilingual travel document you need to drive abroad and rent vehicles at international car rental counters worldwide.",
     "site_edit:home:hero_btn_primary": initialSettings["site_edit:home:hero_btn_primary"] || "Apply for IDP Online →",
+    "site_edit:home:hero_btn_secondary": initialSettings["site_edit:home:hero_btn_secondary"] || "What is an IDP?",
+    "site_edit:home:hero_btn_partner": initialSettings["site_edit:home:hero_btn_partner"] || "Apply as Partner 🤝",
+    "site_edit:home:trust_badge_1": initialSettings["site_edit:home:trust_badge_1"] || "✓ Instant Digital Delivery",
+    "site_edit:home:trust_badge_2": initialSettings["site_edit:home:trust_badge_2"] || "🛡️ 100% Money-Back Guarantee",
+    "site_edit:home:trust_badge_3": initialSettings["site_edit:home:trust_badge_3"] || "🔒 Secure Application",
+    "site_edit:home:trust_badge_4": initialSettings["site_edit:home:trust_badge_4"] || "💬 24/7 WhatsApp Support",
+    "site_edit:home:hero_warning_text": initialSettings["site_edit:home:hero_warning_text"] || "The IDP is a supplementary translation document and must be carried alongside your valid domestic driving license at all times.",
+
+    // Rental Partners Band
+    "site_edit:home:partners_header": initialSettings["site_edit:home:partners_header"] || "INTERNATIONAL DRIVING PERMIT ACCEPTED AT ALL MAJOR CAR RENTAL COMPANIES WORLDWIDE",
+    "site_edit:home:partner_1": initialSettings["site_edit:home:partner_1"] || "Enterprise",
+    "site_edit:home:partner_2": initialSettings["site_edit:home:partner_2"] || "HERTZ",
+    "site_edit:home:partner_3": initialSettings["site_edit:home:partner_3"] || "Avis",
+    "site_edit:home:partner_4": initialSettings["site_edit:home:partner_4"] || "Budget",
+    "site_edit:home:partner_5": initialSettings["site_edit:home:partner_5"] || "SIXT",
+    "site_edit:home:partner_6": initialSettings["site_edit:home:partner_6"] || "Europcar",
+
+    // Core Statistics Banner
+    "site_edit:home:stat_1_num": initialSettings["site_edit:home:stat_1_num"] || "189+",
+    "site_edit:home:stat_1_label": initialSettings["site_edit:home:stat_1_label"] || "Countries Recognised",
+    "site_edit:home:stat_2_num": initialSettings["site_edit:home:stat_2_num"] || "50K+",
+    "site_edit:home:stat_2_label": initialSettings["site_edit:home:stat_2_label"] || "IDP Applications Processed",
+    "site_edit:home:stat_3_num": initialSettings["site_edit:home:stat_3_num"] || "8min",
+    "site_edit:home:stat_3_label": initialSettings["site_edit:home:stat_3_label"] || "Average Application Time",
+    "site_edit:home:stat_4_num": initialSettings["site_edit:home:stat_4_num"] || "3yr",
+    "site_edit:home:stat_4_label": initialSettings["site_edit:home:stat_4_label"] || "Maximum IDP Validity",
+
+    // What is an IDP
+    "site_edit:home:whatis_title1": initialSettings["site_edit:home:whatis_title1"] || "What is an ",
+    "site_edit:home:whatis_title2": initialSettings["site_edit:home:whatis_title2"] || "International Driving Permit (IDP)?",
+    "site_edit:home:whatis_p1": initialSettings["site_edit:home:whatis_p1"] || "An International Driving Permit (IDP) is a standardised multilingual translation document that presents the information from your existing domestic driving authorisation in multiple languages. When you travel abroad, car rental companies and road authorities can understand your entitlement to drive without needing to read your home country's script or language.",
+    "site_edit:home:whatis_p2": initialSettings["site_edit:home:whatis_p2"] || "The IDP does not replace your domestic driving authorisation. Both documents must be carried together at all times when driving abroad. Together, they allow you to legally drive and rent vehicles in 189+ countries worldwide.",
+    "site_edit:home:whatis_card1_title": initialSettings["site_edit:home:whatis_card1_title"] || "Why Rental Agencies Need It:",
+    "site_edit:home:whatis_card1_desc": initialSettings["site_edit:home:whatis_card1_desc"] || "All major international car rental companies — including Hertz, Avis, Enterprise, SIXT and Budget — require an IDP for foreign drivers. Without one, your rental may be refused at the counter even with a confirmed booking.",
+    "site_edit:home:whatis_card2_title": initialSettings["site_edit:home:whatis_card2_title"] || "Where It's Recognised:",
+    "site_edit:home:whatis_card2_desc": initialSettings["site_edit:home:whatis_card2_desc"] || "Our IDP is recognised by rental agencies and road authorities in 189+ countries including UAE, Thailand, USA, UK, Germany, Australia, Malaysia, Indonesia, and across Europe and Southeast Asia.",
+    "site_edit:home:whatis_card3_title": initialSettings["site_edit:home:whatis_card3_title"] || "How Fast You Receive It:",
+    "site_edit:home:whatis_card3_desc": initialSettings["site_edit:home:whatis_card3_desc"] || "Your Digital IDP arrives by email within 2–4 hours. The physical NFC Smart Kit digital copy is sent instantly, with the physical booklet and card dispatched within 7–15 working days by courier.",
+    "site_edit:home:whatis_card4_title": initialSettings["site_edit:home:whatis_card4_title"] || "Guaranteed or Refunded:",
+    "site_edit:home:whatis_card4_desc": initialSettings["site_edit:home:whatis_card4_desc"] || "We offer a 100% money-back guarantee. If your International Driving Permit is not accepted at any car rental agency or road authority anywhere in the world, you may be eligible for a refund. Please review our Terms & Conditions and Refund Policy carefully, or contact our support team for assistance regarding your refund request..",
+
+    // 3-Step Process
+    "site_edit:home:steps_eyebrow": initialSettings["site_edit:home:steps_eyebrow"] || "SIMPLE 3-STEP PROCESS",
+    "site_edit:home:steps_title": initialSettings["site_edit:home:steps_title"] || "How to Get Your International Driving Permit",
+    "site_edit:home:steps_subtitle": initialSettings["site_edit:home:steps_subtitle"] || "Complete your IDP application entirely online — from anywhere in the world. No tedious office visits required.",
+    "site_edit:home:step1_title": initialSettings["site_edit:home:step1_title"] || "Apply Online",
+    "site_edit:home:step1_desc": initialSettings["site_edit:home:step1_desc"] || "Fill out our simplified, 3-minute application form with your basic details and select your desired validity (1, 2, or 3 years).",
+    "site_edit:home:step2_title": initialSettings["site_edit:home:step2_title"] || "Upload Documents",
+    "site_edit:home:step2_desc": initialSettings["site_edit:home:step2_desc"] || "Quickly upload a clear photo of your valid domestic driver's license (front & back) and a passport-style headshot.",
+    "site_edit:home:step3_title": initialSettings["site_edit:home:step3_title"] || "Receive & Drive",
+    "site_edit:home:step3_desc": initialSettings["site_edit:home:step3_desc"] || "Get your digital IDP booklet via email within 2 hours. Your physical printed booklet and high-tech smart card are shipped the same day.",
+
+    // Format Options
+    "site_edit:home:format_eyebrow": initialSettings["site_edit:home:format_eyebrow"] || "IDP FORMAT OPTIONS",
+    "site_edit:home:format_title": initialSettings["site_edit:home:format_title"] || "Choose Your International Driving Permit Format",
+    "site_edit:home:format_subtitle": initialSettings["site_edit:home:format_subtitle"] || "Select the documentation plan that best fits your travel needs. Stretched validity available.",
+    "site_edit:home:format_opt1_badge": initialSettings["site_edit:home:format_opt1_badge"] || "⭐ RECOMMENDED FOR BALI, THAILAND, UAE",
+    "site_edit:home:format_opt1_title": initialSettings["site_edit:home:format_opt1_title"] || "NFC Smart Kit",
+    "site_edit:home:format_opt1_sub": initialSettings["site_edit:home:format_opt1_sub"] || "Physical Booklet + NFC Card + Digital IDP",
+    "site_edit:home:format_opt1_btn": initialSettings["site_edit:home:format_opt1_btn"] || "Apply for NFC Smart Kit →",
+    "site_edit:home:format_opt2_title": initialSettings["site_edit:home:format_opt2_title"] || "Digital IDP Only",
+    "site_edit:home:format_opt2_sub": initialSettings["site_edit:home:format_opt2_sub"] || "PDF Booklet + English Identity Card",
+    "site_edit:home:format_opt2_btn": initialSettings["site_edit:home:format_opt2_btn"] || "Apply for Digital IDP →",
+
+    // Why Choose Us
+    "site_edit:home:why_eyebrow": initialSettings["site_edit:home:why_eyebrow"] || "WHY CHOOSE US",
     "site_edit:home:why_heading": initialSettings["site_edit:home:why_heading"] || "Why Travellers Trust Driving International Association",
     "site_edit:home:why_subtitle": initialSettings["site_edit:home:why_subtitle"] || "We specialise exclusively in International Driving Permits — delivering the fastest, most reliable IDP assistance services for travelers globally.",
     "site_edit:home:benefit_1_title": initialSettings["site_edit:home:benefit_1_title"] || "Fast IDP Delivery",
@@ -35,6 +115,48 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
     "site_edit:home:benefit_2_desc": initialSettings["site_edit:home:benefit_2_desc"] || "Fully compliant with the 1949 and 1968 international road traffic conventions, ensuring wide acceptance across all major destinations.",
     "site_edit:home:benefit_3_title": initialSettings["site_edit:home:benefit_3_title"] || "NFC & QR Verification",
     "site_edit:home:benefit_3_desc": initialSettings["site_edit:home:benefit_3_desc"] || "Every physical smart card includes a live NFC chip and secure QR code, enabling instant translation and verification by road authorities.",
+    "site_edit:home:benefit_4_title": initialSettings["site_edit:home:benefit_4_title"] || "100% Money-Back Guarantee",
+    "site_edit:home:benefit_4_desc": initialSettings["site_edit:home:benefit_4_desc"] || "We stand behind our service. If your permit is refused at an international car rental counter, we issue a full refund immediately.",
+    "site_edit:home:benefit_5_title": initialSettings["site_edit:home:benefit_5_title"] || "24/7 WhatsApp Support",
+    "site_edit:home:benefit_5_desc": initialSettings["site_edit:home:benefit_5_desc"] || "Our global customer support team is available day and night to assist you with application queries, updates, and general guidance.",
+    "site_edit:home:benefit_6_title": initialSettings["site_edit:home:benefit_6_title"] || "Secure & Encrypted",
+    "site_edit:home:benefit_6_desc": initialSettings["site_edit:home:benefit_6_desc"] || "Your data security is our top priority. We use bank-grade 256-bit encryption to protect your personal details and document uploads.",
+
+    // Pricing Matrix
+    "site_edit:home:pricing_eyebrow": initialSettings["site_edit:home:pricing_eyebrow"] || "NO HIDDEN FEES",
+    "site_edit:home:pricing_title": initialSettings["site_edit:home:pricing_title"] || "Simple, Transparent IDP Pricing",
+    "site_edit:home:pricing_subtitle": initialSettings["site_edit:home:pricing_subtitle"] || "One-time payment. No hidden subscription charges. 100% money-back guarantee included.",
+    "site_edit:home:pricing_btn": initialSettings["site_edit:home:pricing_btn"] || "Apply for Your IDP Now →",
+
+    // Country Guide
+    "site_edit:home:country_eyebrow": initialSettings["site_edit:home:country_eyebrow"] || "DESTINATION GUIDE",
+    "site_edit:home:country_title": initialSettings["site_edit:home:country_title"] || "Where Your IDP is Recognised",
+    "site_edit:home:country_subtitle": initialSettings["site_edit:home:country_subtitle"] || "Your International Driving Permit is recognised in over 189 countries. Here are the most popular travel destinations for DIA permit holders.",
+    "site_edit:home:country_btn": initialSettings["site_edit:home:country_btn"] || "View All 189+ Countries",
+
+    // Testimonials
+    "site_edit:home:testi_eyebrow": initialSettings["site_edit:home:testi_eyebrow"] || "TESTIMONIALS",
+    "site_edit:home:testi_title": initialSettings["site_edit:home:testi_title"] || "What Travellers Say About Our IDP",
+    "site_edit:home:testi_subtitle": initialSettings["site_edit:home:testi_subtitle"] || "Real reviews from smart travellers driving legally abroad with DIA credentials.",
+    "site_edit:home:testi_1_name": initialSettings["site_edit:home:testi_1_name"] || "Sarah Jenkins",
+    "site_edit:home:testi_1_dest": initialSettings["site_edit:home:testi_1_dest"] || "Travelled to Thailand",
+    "site_edit:home:testi_1_text": initialSettings["site_edit:home:testi_1_text"] || "I was super stressed about renting a scooter in Phuket after hearing about police checkpoints. I applied on DIA and got my digital permit in under 45 minutes! The WhatsApp support was incredibly quick to answer my questions.",
+    "site_edit:home:testi_2_name": initialSettings["site_edit:home:testi_2_name"] || "Marcus Alvarez",
+    "site_edit:home:testi_2_dest": initialSettings["site_edit:home:testi_2_dest"] || "Travelled to Spain & Italy",
+    "site_edit:home:testi_2_text": initialSettings["site_edit:home:testi_2_text"] || "The Hertz desk in Madrid insisted on seeing an IDP. I didn't have one, but I applied right at the terminal on my phone. Received the digital PDF in an hour, showed it to the agent, and walked out with the keys. Lifesavers!",
+    "site_edit:home:testi_3_name": initialSettings["site_edit:home:testi_3_name"] || "Dr. Aditya Sharma",
+    "site_edit:home:testi_3_dest": initialSettings["site_edit:home:testi_3_dest"] || "Travelled to UAE / Dubai",
+    "site_edit:home:testi_3_text": initialSettings["site_edit:home:testi_3_text"] || "I ordered the physical NFC Smart Kit for my road trip around the Emirates. The smart card has a very premium build, and scanning the QR code immediately displays my verified details. Excellent, professional service.",
+
+    // FAQs Header
+    "site_edit:home:faq_eyebrow": initialSettings["site_edit:home:faq_eyebrow"] || "GOT QUESTIONS?",
+    "site_edit:home:faq_title": initialSettings["site_edit:home:faq_title"] || "International Driving Permit FAQs",
+    "site_edit:home:faq_subtitle": initialSettings["site_edit:home:faq_subtitle"] || "Find answers to the most common queries regarding IDP validity, rental counter rules, and local regulations.",
+
+    // Pre-Footer CTA Banner
+    "site_edit:home:cta_title": initialSettings["site_edit:home:cta_title"] || "Get Your International Driving Permit Today",
+    "site_edit:home:cta_subtitle": initialSettings["site_edit:home:cta_subtitle"] || "Join over 50,000+ smart travellers who have chosen Driving International Association for their global driving documentation. Apply online in 8 minutes.",
+    "site_edit:home:cta_btn": initialSettings["site_edit:home:cta_btn"] || "Apply for IDP Online →",
 
     // Contact Defaults
     "site_edit:contact:hero_eyebrow": initialSettings["site_edit:contact:hero_eyebrow"] || "24/7 Global Support — We're Always Here",
@@ -218,119 +340,753 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
       {/* Forms Container */}
       <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-6">
         {activeTab === "home" && (
-          <div className="space-y-6">
-            <h3 className="font-sora font-black text-navy text-sm border-b border-slate-100 pb-2">
-              Hero Section Content
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-bold text-slate-500">Hero Eyebrow (Badge)</label>
-                <input
-                  type="text"
-                  value={formData["site_edit:home:hero_eyebrow"]}
-                  onChange={(e) => handleChange("site_edit:home:hero_eyebrow", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue"
-                />
+          <div className="space-y-8">
+            <div className="bg-blue/5 border border-blue/20 rounded-2xl p-4 text-xs text-navy font-medium">
+              <strong className="font-sora font-black block text-sm mb-0.5">Full Home Page Template Editor</strong>
+              Configure all text, titles, subtitles, card fields, and section show/hide visibility toggles across the entire home page.
+            </div>
+
+            {/* 1. Hero Banner */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">1. Hero Banner Section</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_hero"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_hero", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
               </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-bold text-slate-500">Hero Button Label</label>
-                <input
-                  type="text"
-                  value={formData["site_edit:home:hero_btn_primary"] || ""}
-                  onChange={(e) => handleChange("site_edit:home:hero_btn_primary", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue"
-                />
-              </div>
-              <div className="flex flex-col gap-1.5 md:col-span-2">
-                <label className="text-xs font-bold text-slate-500">Hero Title</label>
-                <input
-                  type="text"
-                  value={formData["site_edit:home:hero_title"]}
-                  onChange={(e) => handleChange("site_edit:home:hero_title", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue"
-                />
-              </div>
-              <div className="flex flex-col gap-1.5 md:col-span-2">
-                <label className="text-xs font-bold text-slate-500">Hero Subtitle</label>
-                <textarea
-                  rows={3}
-                  value={formData["site_edit:home:hero_subtitle"]}
-                  onChange={(e) => handleChange("site_edit:home:hero_subtitle", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue resize-none"
-                />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Hero Eyebrow (Badge)</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:hero_eyebrow"]}
+                    onChange={(e) => handleChange("site_edit:home:hero_eyebrow", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Hero Main Title</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:hero_title"]}
+                    onChange={(e) => handleChange("site_edit:home:hero_title", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Hero Subtitle</label>
+                  <textarea
+                    rows={3}
+                    value={formData["site_edit:home:hero_subtitle"]}
+                    onChange={(e) => handleChange("site_edit:home:hero_subtitle", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white resize-none"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Primary Button Label</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:hero_btn_primary"] || ""}
+                    onChange={(e) => handleChange("site_edit:home:hero_btn_primary", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Secondary Button Label</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:hero_btn_secondary"] || ""}
+                    onChange={(e) => handleChange("site_edit:home:hero_btn_secondary", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Partner Button Label</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:hero_btn_partner"] || ""}
+                    onChange={(e) => handleChange("site_edit:home:hero_btn_partner", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+
+                {/* Trust Badges */}
+                {[1, 2, 3, 4].map((num) => (
+                  <div key={num} className="flex flex-col gap-1">
+                    <label className="text-[11px] font-bold text-slate-400">Trust Badge {num}</label>
+                    <input
+                      type="text"
+                      value={formData[`site_edit:home:trust_badge_${num}`] || ""}
+                      onChange={(e) => handleChange(`site_edit:home:trust_badge_${num}`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
+                    />
+                  </div>
+                ))}
+
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Warning Banner Text</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:hero_warning_text"] || ""}
+                    onChange={(e) => handleChange("site_edit:home:hero_warning_text", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
               </div>
             </div>
 
-            <h3 className="font-sora font-black text-navy text-sm border-b border-slate-100 pb-2 mt-8">
-              Why Choose Us Section
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1.5 md:col-span-2">
-                <label className="text-xs font-bold text-slate-500">Section Heading</label>
+            {/* 2. Rental Partners Band */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">2. Rental Partners Logo Band</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_partners"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_partners", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-bold text-slate-500">Partners Header Text</label>
                 <input
                   type="text"
-                  value={formData["site_edit:home:why_heading"] || ""}
-                  onChange={(e) => handleChange("site_edit:home:why_heading", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue"
-                />
-                <label className="text-xs font-bold text-slate-500 mt-2">Section Subtitle</label>
-                <textarea
-                  rows={2}
-                  value={formData["site_edit:home:why_subtitle"] || ""}
-                  onChange={(e) => handleChange("site_edit:home:why_subtitle", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue resize-none"
+                  value={formData["site_edit:home:partners_header"]}
+                  onChange={(e) => handleChange("site_edit:home:partners_header", e.target.value)}
+                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
                 />
               </div>
-              {/* Benefit 1 */}
-              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50">
-                <label className="text-xs font-black text-blue">Benefit 1 Title</label>
-                <input
-                  type="text"
-                  value={formData["site_edit:home:benefit_1_title"]}
-                  onChange={(e) => handleChange("site_edit:home:benefit_1_title", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
-                />
-                <label className="text-[10px] font-bold text-slate-500 mt-2">Benefit 1 Description</label>
-                <textarea
-                  rows={3}
-                  value={formData["site_edit:home:benefit_1_desc"]}
-                  onChange={(e) => handleChange("site_edit:home:benefit_1_desc", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue resize-none"
-                />
+
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {[1, 2, 3, 4, 5, 6].map((num) => (
+                  <div key={num} className="flex flex-col gap-1">
+                    <label className="text-[10px] font-bold text-slate-400">Partner {num} Name</label>
+                    <input
+                      type="text"
+                      value={formData[`site_edit:home:partner_${num}`] || ""}
+                      onChange={(e) => handleChange(`site_edit:home:partner_${num}`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold bg-white outline-none focus:border-blue"
+                    />
+                  </div>
+                ))}
               </div>
-              {/* Benefit 2 */}
-              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50">
-                <label className="text-xs font-black text-blue">Benefit 2 Title</label>
-                <input
-                  type="text"
-                  value={formData["site_edit:home:benefit_2_title"]}
-                  onChange={(e) => handleChange("site_edit:home:benefit_2_title", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
-                />
-                <label className="text-[10px] font-bold text-slate-500 mt-2">Benefit 2 Description</label>
-                <textarea
-                  rows={3}
-                  value={formData["site_edit:home:benefit_2_desc"]}
-                  onChange={(e) => handleChange("site_edit:home:benefit_2_desc", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue resize-none"
-                />
+            </div>
+
+            {/* 3. Core Statistics Banner */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">3. Core Statistics Banner</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_stats"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_stats", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
               </div>
-              {/* Benefit 3 */}
-              <div className="flex flex-col gap-1.5 border border-slate-100 p-4 rounded-2xl bg-slate-50/50 md:col-span-2">
-                <label className="text-xs font-black text-blue">Benefit 3 Title</label>
-                <input
-                  type="text"
-                  value={formData["site_edit:home:benefit_3_title"]}
-                  onChange={(e) => handleChange("site_edit:home:benefit_3_title", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue"
-                />
-                <label className="text-[10px] font-bold text-slate-500 mt-2">Benefit 3 Description</label>
-                <textarea
-                  rows={3}
-                  value={formData["site_edit:home:benefit_3_desc"]}
-                  onChange={(e) => handleChange("site_edit:home:benefit_3_desc", e.target.value)}
-                  className="p-3 border border-slate-200 rounded-xl text-xs font-medium bg-white outline-none focus:border-blue resize-none"
-                />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[1, 2, 3, 4].map((num) => (
+                  <div key={num} className="border border-slate-200 p-3 rounded-xl bg-white space-y-2">
+                    <label className="text-[10px] font-black text-blue uppercase">Stat {num}</label>
+                    <input
+                      type="text"
+                      placeholder="Number (e.g. 189+)"
+                      value={formData[`site_edit:home:stat_${num}_num`]}
+                      onChange={(e) => handleChange(`site_edit:home:stat_${num}_num`, e.target.value)}
+                      className="p-2 border border-slate-200 rounded-lg text-xs font-bold w-full outline-none focus:border-blue"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Label (e.g. Countries)"
+                      value={formData[`site_edit:home:stat_${num}_label`]}
+                      onChange={(e) => handleChange(`site_edit:home:stat_${num}_label`, e.target.value)}
+                      className="p-2 border border-slate-200 rounded-lg text-xs font-medium w-full outline-none focus:border-blue"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 4. What is an IDP Section */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">4. &quot;What is an IDP?&quot; Section</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_whatis"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_whatis", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Title Part 1</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:whatis_title1"]}
+                    onChange={(e) => handleChange("site_edit:home:whatis_title1", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Title Part 2</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:whatis_title2"]}
+                    onChange={(e) => handleChange("site_edit:home:whatis_title2", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Paragraph 1</label>
+                  <textarea
+                    rows={3}
+                    value={formData["site_edit:home:whatis_p1"]}
+                    onChange={(e) => handleChange("site_edit:home:whatis_p1", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white resize-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Paragraph 2</label>
+                  <textarea
+                    rows={3}
+                    value={formData["site_edit:home:whatis_p2"]}
+                    onChange={(e) => handleChange("site_edit:home:whatis_p2", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white resize-none"
+                  />
+                </div>
+
+                {[1, 2, 3, 4].map((num) => (
+                  <div key={num} className="border border-slate-200 p-4 rounded-xl bg-white space-y-2">
+                    <label className="text-xs font-black text-blue">Card {num} Details</label>
+                    <input
+                      type="text"
+                      placeholder="Card Title"
+                      value={formData[`site_edit:home:whatis_card${num}_title`]}
+                      onChange={(e) => handleChange(`site_edit:home:whatis_card${num}_title`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold w-full outline-none focus:border-blue"
+                    />
+                    <textarea
+                      rows={3}
+                      placeholder="Card Description"
+                      value={formData[`site_edit:home:whatis_card${num}_desc`]}
+                      onChange={(e) => handleChange(`site_edit:home:whatis_card${num}_desc`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-medium w-full outline-none focus:border-blue resize-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 5. 3-Step Process */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">5. 3-Step Process Section</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_steps"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_steps", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Eyebrow</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:steps_eyebrow"]}
+                    onChange={(e) => handleChange("site_edit:home:steps_eyebrow", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Section Title</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:steps_title"]}
+                    onChange={(e) => handleChange("site_edit:home:steps_title", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Section Subtitle</label>
+                  <textarea
+                    rows={2}
+                    value={formData["site_edit:home:steps_subtitle"]}
+                    onChange={(e) => handleChange("site_edit:home:steps_subtitle", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white resize-none"
+                  />
+                </div>
+
+                {[1, 2, 3].map((num) => (
+                  <div key={num} className="border border-slate-200 p-4 rounded-xl bg-white space-y-2">
+                    <label className="text-xs font-black text-blue">Step {num} Content</label>
+                    <input
+                      type="text"
+                      placeholder="Step Title"
+                      value={formData[`site_edit:home:step${num}_title`]}
+                      onChange={(e) => handleChange(`site_edit:home:step${num}_title`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold w-full outline-none focus:border-blue"
+                    />
+                    <textarea
+                      rows={3}
+                      placeholder="Step Description"
+                      value={formData[`site_edit:home:step${num}_desc`]}
+                      onChange={(e) => handleChange(`site_edit:home:step${num}_desc`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-medium w-full outline-none focus:border-blue resize-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 6. IDP Format Options */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">6. IDP Format Options Section</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_formats"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_formats", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Eyebrow</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:format_eyebrow"]}
+                    onChange={(e) => handleChange("site_edit:home:format_eyebrow", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Section Title</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:format_title"]}
+                    onChange={(e) => handleChange("site_edit:home:format_title", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Section Subtitle</label>
+                  <textarea
+                    rows={2}
+                    value={formData["site_edit:home:format_subtitle"]}
+                    onChange={(e) => handleChange("site_edit:home:format_subtitle", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white resize-none"
+                  />
+                </div>
+
+                <div className="border border-slate-200 p-4 rounded-xl bg-white space-y-2">
+                  <label className="text-xs font-black text-blue">Option 1: NFC Smart Kit</label>
+                  <input
+                    type="text"
+                    placeholder="Badge (e.g. ⭐ RECOMMENDED)"
+                    value={formData["site_edit:home:format_opt1_badge"]}
+                    onChange={(e) => handleChange("site_edit:home:format_opt1_badge", e.target.value)}
+                    className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold w-full outline-none focus:border-blue"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Option Title"
+                    value={formData["site_edit:home:format_opt1_title"]}
+                    onChange={(e) => handleChange("site_edit:home:format_opt1_title", e.target.value)}
+                    className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold w-full outline-none focus:border-blue"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Button Label"
+                    value={formData["site_edit:home:format_opt1_btn"]}
+                    onChange={(e) => handleChange("site_edit:home:format_opt1_btn", e.target.value)}
+                    className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold w-full outline-none focus:border-blue"
+                  />
+                </div>
+
+                <div className="border border-slate-200 p-4 rounded-xl bg-white space-y-2">
+                  <label className="text-xs font-black text-blue">Option 2: Digital IDP Only</label>
+                  <input
+                    type="text"
+                    placeholder="Option Title"
+                    value={formData["site_edit:home:format_opt2_title"]}
+                    onChange={(e) => handleChange("site_edit:home:format_opt2_title", e.target.value)}
+                    className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold w-full outline-none focus:border-blue"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Option Subtitle"
+                    value={formData["site_edit:home:format_opt2_sub"]}
+                    onChange={(e) => handleChange("site_edit:home:format_opt2_sub", e.target.value)}
+                    className="p-2.5 border border-slate-200 rounded-lg text-xs font-medium w-full outline-none focus:border-blue"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Button Label"
+                    value={formData["site_edit:home:format_opt2_btn"]}
+                    onChange={(e) => handleChange("site_edit:home:format_opt2_btn", e.target.value)}
+                    className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold w-full outline-none focus:border-blue"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 7. Why Choose Us */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">7. Why Choose Us Section</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_whyus"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_whyus", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Eyebrow</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:why_eyebrow"]}
+                    onChange={(e) => handleChange("site_edit:home:why_eyebrow", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Section Heading</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:why_heading"] || ""}
+                    onChange={(e) => handleChange("site_edit:home:why_heading", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Section Subtitle</label>
+                  <textarea
+                    rows={2}
+                    value={formData["site_edit:home:why_subtitle"] || ""}
+                    onChange={(e) => handleChange("site_edit:home:why_subtitle", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white resize-none"
+                  />
+                </div>
+
+                {[1, 2, 3, 4, 5, 6].map((num) => (
+                  <div key={num} className="flex flex-col gap-1.5 border border-slate-200 p-4 rounded-xl bg-white">
+                    <label className="text-xs font-black text-blue">Benefit {num}</label>
+                    <input
+                      type="text"
+                      placeholder="Title"
+                      value={formData[`site_edit:home:benefit_${num}_title`]}
+                      onChange={(e) => handleChange(`site_edit:home:benefit_${num}_title`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold outline-none focus:border-blue"
+                    />
+                    <textarea
+                      rows={2}
+                      placeholder="Description"
+                      value={formData[`site_edit:home:benefit_${num}_desc`]}
+                      onChange={(e) => handleChange(`site_edit:home:benefit_${num}_desc`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-medium outline-none focus:border-blue resize-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 8. Pricing Matrix */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">8. Pricing Matrix Section</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_pricing"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_pricing", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Eyebrow</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:pricing_eyebrow"]}
+                    onChange={(e) => handleChange("site_edit:home:pricing_eyebrow", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Section Title</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:pricing_title"]}
+                    onChange={(e) => handleChange("site_edit:home:pricing_title", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Section Subtitle</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:pricing_subtitle"]}
+                    onChange={(e) => handleChange("site_edit:home:pricing_subtitle", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">CTA Button Label</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:pricing_btn"]}
+                    onChange={(e) => handleChange("site_edit:home:pricing_btn", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 9. Destination Guide */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">9. Destination Guide Section</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_country"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_country", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Eyebrow</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:country_eyebrow"]}
+                    onChange={(e) => handleChange("site_edit:home:country_eyebrow", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Section Title</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:country_title"]}
+                    onChange={(e) => handleChange("site_edit:home:country_title", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Section Subtitle</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:country_subtitle"]}
+                    onChange={(e) => handleChange("site_edit:home:country_subtitle", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Bottom Link Button Text</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:country_btn"]}
+                    onChange={(e) => handleChange("site_edit:home:country_btn", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 10. Testimonials */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">10. Testimonials Section</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_testimonials"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_testimonials", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Eyebrow</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:testi_eyebrow"]}
+                    onChange={(e) => handleChange("site_edit:home:testi_eyebrow", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Section Title</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:testi_title"]}
+                    onChange={(e) => handleChange("site_edit:home:testi_title", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+
+                {[1, 2, 3].map((num) => (
+                  <div key={num} className="border border-slate-200 p-4 rounded-xl bg-white space-y-2">
+                    <label className="text-xs font-black text-blue">Testimonial {num}</label>
+                    <input
+                      type="text"
+                      placeholder="Author Name"
+                      value={formData[`site_edit:home:testi_${num}_name`]}
+                      onChange={(e) => handleChange(`site_edit:home:testi_${num}_name`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-bold w-full outline-none focus:border-blue"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Location / Destination"
+                      value={formData[`site_edit:home:testi_${num}_dest`]}
+                      onChange={(e) => handleChange(`site_edit:home:testi_${num}_dest`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-medium w-full outline-none focus:border-blue"
+                    />
+                    <textarea
+                      rows={3}
+                      placeholder="Review Text"
+                      value={formData[`site_edit:home:testi_${num}_text`]}
+                      onChange={(e) => handleChange(`site_edit:home:testi_${num}_text`, e.target.value)}
+                      className="p-2.5 border border-slate-200 rounded-lg text-xs font-medium w-full outline-none focus:border-blue resize-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 11. FAQs Header */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">11. FAQs Header Section</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_faqs"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_faqs", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Eyebrow</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:faq_eyebrow"]}
+                    onChange={(e) => handleChange("site_edit:home:faq_eyebrow", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">Section Title</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:faq_title"]}
+                    onChange={(e) => handleChange("site_edit:home:faq_title", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Section Subtitle</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:faq_subtitle"]}
+                    onChange={(e) => handleChange("site_edit:home:faq_subtitle", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 12. Pre-Footer CTA */}
+            <div className="border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/40">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-sora font-black text-navy text-sm">12. Pre-Footer CTA Banner</h3>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData["site_edit:home:show_prefooter"] !== "false"}
+                    onChange={(e) => handleChange("site_edit:home:show_prefooter", e.target.checked ? "true" : "false")}
+                    className="w-4 h-4 accent-blue rounded"
+                  />
+                  Show Section
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">CTA Title</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:cta_title"]}
+                    onChange={(e) => handleChange("site_edit:home:cta_title", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">CTA Subtitle</label>
+                  <textarea
+                    rows={2}
+                    value={formData["site_edit:home:cta_subtitle"]}
+                    onChange={(e) => handleChange("site_edit:home:cta_subtitle", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white resize-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-500">CTA Button Label</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:cta_btn"]}
+                    onChange={(e) => handleChange("site_edit:home:cta_btn", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                  />
+                </div>
               </div>
             </div>
           </div>

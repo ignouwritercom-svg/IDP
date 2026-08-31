@@ -2,32 +2,41 @@
 
 import React from "react";
 import { Star } from "lucide-react";
+import { useCMS } from "@/components/CMSProvider";
 
 export function Testimonials() {
+  const { getCmsText } = useCMS();
+
   const testimonials = [
     {
-      name: "Sarah Jenkins",
-      dest: "Travelled to Thailand",
-      text: "I was super stressed about renting a scooter in Phuket after hearing about police checkpoints. I applied on DIA and got my digital permit in under 45 minutes! The WhatsApp support was incredibly quick to answer my questions."
+      name: getCmsText("site_edit:home:testi_1_name", "Sarah Jenkins"),
+      dest: getCmsText("site_edit:home:testi_1_dest", "Travelled to Thailand"),
+      text: getCmsText("site_edit:home:testi_1_text", "I was super stressed about renting a scooter in Phuket after hearing about police checkpoints. I applied on DIA and got my digital permit in under 45 minutes! The WhatsApp support was incredibly quick to answer my questions.")
     },
     {
-      name: "Marcus Alvarez",
-      dest: "Travelled to Spain & Italy",
-      text: "The Hertz desk in Madrid insisted on seeing an IDP. I didn't have one, but I applied right at the terminal on my phone. Received the digital PDF in an hour, showed it to the agent, and walked out with the keys. Lifesavers!"
+      name: getCmsText("site_edit:home:testi_2_name", "Marcus Alvarez"),
+      dest: getCmsText("site_edit:home:testi_2_dest", "Travelled to Spain & Italy"),
+      text: getCmsText("site_edit:home:testi_2_text", "The Hertz desk in Madrid insisted on seeing an IDP. I didn't have one, but I applied right at the terminal on my phone. Received the digital PDF in an hour, showed it to the agent, and walked out with the keys. Lifesavers!")
     },
     {
-      name: "Dr. Aditya Sharma",
-      dest: "Travelled to UAE / Dubai",
-      text: "I ordered the physical NFC Smart Kit for my road trip around the Emirates. The smart card has a very premium build, and scanning the QR code immediately displays my verified details. Excellent, professional service."
+      name: getCmsText("site_edit:home:testi_3_name", "Dr. Aditya Sharma"),
+      dest: getCmsText("site_edit:home:testi_3_dest", "Travelled to UAE / Dubai"),
+      text: getCmsText("site_edit:home:testi_3_text", "I ordered the physical NFC Smart Kit for my road trip around the Emirates. The smart card has a very premium build, and scanning the QR code immediately displays my verified details. Excellent, professional service.")
     }
   ];
 
   return (
     <section className="py-20 px-4 max-w-6xl mx-auto w-full">
       <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-        <span className="eyebrow-pill">TESTIMONIALS</span>
-        <h2 className="font-sora text-3xl font-black text-navy">What Travellers Say About Our IDP</h2>
-        <p className="text-slate-500 text-sm">Real reviews from smart travellers driving legally abroad with DIA credentials.</p>
+        <span className="eyebrow-pill">
+          {getCmsText("site_edit:home:testi_eyebrow", "TESTIMONIALS")}
+        </span>
+        <h2 className="font-sora text-3xl font-black text-navy">
+          {getCmsText("site_edit:home:testi_title", "What Travellers Say About Our IDP")}
+        </h2>
+        <p className="text-slate-500 text-sm">
+          {getCmsText("site_edit:home:testi_subtitle", "Real reviews from smart travellers driving legally abroad with DIA credentials.")}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

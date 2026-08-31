@@ -3,15 +3,24 @@
 import React from "react";
 import Link from "next/link";
 import { PriceDisplay } from "@/components/PriceDisplay";
+import { useCMS } from "@/components/CMSProvider";
 
 export function PricingMatrix() {
+  const { getCmsText } = useCMS();
+
   return (
     <section className="py-20 px-4 w-full">
       <div className="max-w-5xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <span className="eyebrow-pill">NO HIDDEN FEES</span>
-          <h2 className="font-sora text-3xl font-black text-navy">Simple, Transparent IDP Pricing</h2>
-          <p className="text-slate-500 text-xs md:text-sm">One-time payment. No hidden subscription charges. 100% money-back guarantee included.</p>
+          <span className="eyebrow-pill">
+            {getCmsText("site_edit:home:pricing_eyebrow", "NO HIDDEN FEES")}
+          </span>
+          <h2 className="font-sora text-3xl font-black text-navy">
+            {getCmsText("site_edit:home:pricing_title", "Simple, Transparent IDP Pricing")}
+          </h2>
+          <p className="text-slate-500 text-xs md:text-sm">
+            {getCmsText("site_edit:home:pricing_subtitle", "One-time payment. No hidden subscription charges. 100% money-back guarantee included.")}
+          </p>
         </div>
 
         {/* Pricing Table */}
@@ -64,7 +73,7 @@ export function PricingMatrix() {
             href="/apply"
             className="bg-green hover:bg-green-600 text-slate-950 font-black text-sm md:text-base py-4.5 px-10 rounded-full transition-all duration-200 custom-shadow-glow hover:scale-[1.01] inline-block cursor-pointer"
           >
-            Apply for Your IDP Now →
+            {getCmsText("site_edit:home:pricing_btn", "Apply for Your IDP Now →")}
           </Link>
         </div>
       </div>

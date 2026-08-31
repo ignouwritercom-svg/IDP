@@ -4,8 +4,11 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { useCMS } from "@/components/CMSProvider";
 
 export function CountryGuide() {
+  const { getCmsText } = useCMS();
+
   const popularCountries = [
     { code: "TH", name: "Thailand", slug: "idp-thailand" },
     { code: "ID", name: "Indonesia", slug: "idp-indonesia" },
@@ -21,10 +24,14 @@ export function CountryGuide() {
     <section className="py-20 px-4 bg-slate-50 border-y border-slate-200/50 w-full">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-4">
-          <span className="eyebrow-pill">DESTINATION GUIDE</span>
-          <h2 className="font-sora text-3xl font-black text-navy">Where Your IDP is Recognised</h2>
+          <span className="eyebrow-pill">
+            {getCmsText("site_edit:home:country_eyebrow", "DESTINATION GUIDE")}
+          </span>
+          <h2 className="font-sora text-3xl font-black text-navy">
+            {getCmsText("site_edit:home:country_title", "Where Your IDP is Recognised")}
+          </h2>
           <p className="text-slate-500 text-sm leading-relaxed">
-            Your International Driving Permit is recognised in over 189 countries. Here are the most popular travel destinations for DIA permit holders.
+            {getCmsText("site_edit:home:country_subtitle", "Your International Driving Permit is recognised in over 189 countries. Here are the most popular travel destinations for DIA permit holders.")}
           </p>
         </div>
 
@@ -52,7 +59,7 @@ export function CountryGuide() {
 
         <div className="text-center pt-10">
           <Link href="/idp" className="text-blue font-extrabold text-sm hover:underline inline-flex items-center gap-1">
-            View All 189+ Countries <ArrowRight className="w-4 h-4" />
+            {getCmsText("site_edit:home:country_btn", "View All 189+ Countries")} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

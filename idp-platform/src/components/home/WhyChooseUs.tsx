@@ -21,16 +21,16 @@ export function WhyChooseUs() {
       desc: getCmsText("site_edit:home:benefit_3_desc", "Every physical smart card includes a live NFC chip and secure QR code, enabling instant translation and verification by road authorities.")
     },
     {
-      title: "100% Money-Back Guarantee",
-      desc: "We stand behind our service. If your permit is refused at an international car rental counter, we issue a full refund immediately."
+      title: getCmsText("site_edit:home:benefit_4_title", "100% Money-Back Guarantee"),
+      desc: getCmsText("site_edit:home:benefit_4_desc", "We stand behind our service. If your permit is refused at an international car rental counter, we issue a full refund immediately.")
     },
     {
-      title: "24/7 WhatsApp Support",
-      desc: "Our global customer support team is available day and night to assist you with application queries, updates, and general guidance."
+      title: getCmsText("site_edit:home:benefit_5_title", "24/7 WhatsApp Support"),
+      desc: getCmsText("site_edit:home:benefit_5_desc", "Our global customer support team is available day and night to assist you with application queries, updates, and general guidance.")
     },
     {
-      title: "Secure & Encrypted",
-      desc: "Your data security is our top priority. We use bank-grade 256-bit encryption to protect your personal details and document uploads."
+      title: getCmsText("site_edit:home:benefit_6_title", "Secure & Encrypted"),
+      desc: getCmsText("site_edit:home:benefit_6_desc", "Your data security is our top priority. We use bank-grade 256-bit encryption to protect your personal details and document uploads.")
     }
   ];
 
@@ -38,7 +38,9 @@ export function WhyChooseUs() {
     <section className="py-20 px-4 bg-slate-50 border-y border-slate-200/50">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="eyebrow-pill">WHY CHOOSE US</span>
+          <span className="eyebrow-pill">
+            {getCmsText("site_edit:home:why_eyebrow", "WHY CHOOSE US")}
+          </span>
           <h2 className="font-sora text-3xl md:text-4xl font-black text-navy leading-tight">
             {getCmsText("site_edit:home:why_heading", "Why Travellers Trust Driving International Association")}
           </h2>
