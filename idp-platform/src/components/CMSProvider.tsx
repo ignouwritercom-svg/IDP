@@ -24,7 +24,7 @@ export function CMSProvider({
   const fetchCmsData = async () => {
     try {
       setLoading(true);
-      const res = await fetch("/api/cms");
+      const res = await fetch("/api/cms", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         setCmsData(data);
@@ -37,9 +37,10 @@ export function CMSProvider({
   };
 
   useEffect(() => {
-    if (Object.keys(initialData).length === 0) {
-      fetchCmsData();
+    if (initialData && Object.keys(initialData).length > 0) {
+      setCmsData((prev) => ({ ...prev, ...initialData }));
     }
+    fetchCmsData();
   }, [initialData]);
 
   const getCmsText = (key: string, defaultValue: string): string => {

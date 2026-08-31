@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, lazy, Suspense } from "react";
+import React, { useState, lazy, Suspense, useMemo } from "react";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useCMS } from "@/components/CMSProvider";
@@ -56,6 +56,17 @@ export function HomeClient() {
   const { t } = useTranslation();
   const { getCmsText } = useCMS();
   const [isPartnerOpen, setIsPartnerOpen] = useState(false);
+
+  // Custom Sections
+  const customSectionsRaw = getCmsText("site_edit:home:custom_sections", "[]");
+  const customSections = useMemo(() => {
+    try {
+      const parsed = JSON.parse(customSectionsRaw);
+      return Array.isArray(parsed) ? parsed.filter((sec: any) => sec && sec.enabled !== false) : [];
+    } catch {
+      return [];
+    }
+  }, [customSectionsRaw]);
 
   // Section Toggles
   const showHero = getCmsText("site_edit:home:show_hero", "true") !== "false";
@@ -280,6 +291,67 @@ export function HomeClient() {
 
       {/* SECTION 11: traveler Testimonials */}
       {showTestimonials && <Testimonials />}
+
+      {/* SECTION 11.5: Custom Dynamic Sections */}
+      {customSections.length > 0 &&
+        customSections.map((sec: any, idx: number) => {
+          const themeClass =
+            sec.theme === "dark"
+              ? "dark-bg-pattern text-white py-20 px-4"
+              : sec.theme === "blue"
+              ? "bg-[#0033cc] text-white py-20 px-4"
+              : sec.theme === "gray"
+              ? "bg-white border-y border-slate-200 py-20 px-4 text-navy"
+              : "bg-slate-50 border-y border-slate-200/50 py-20 px-4 text-navy";
+
+          const titleColor =
+            sec.theme === "dark" || sec.theme === "blue" ? "text-white" : "text-navy";
+          const subtitleColor =
+            sec.theme === "dark" || sec.theme === "blue" ? "text-white/80" : "text-slate-500";
+          const bodyColor =
+            sec.theme === "dark" || sec.theme === "blue" ? "text-white/90" : "text-slate-600";
+
+          return (
+            <section key={sec.id || idx} className={`${themeClass} w-full relative overflow-hidden`}>
+              <div className="max-w-5xl mx-auto text-center space-y-6">
+                {sec.eyebrow && (
+                  <span className="eyebrow-pill inline-block">
+                    {sec.eyebrow}
+                  </span>
+                )}
+
+                {sec.title && (
+                  <h2 className={`font-sora text-3xl md:text-4xl font-black ${titleColor} max-w-3xl mx-auto leading-tight`}>
+                    {sec.title}
+                  </h2>
+                )}
+
+                {sec.subtitle && (
+                  <p className={`text-sm md:text-base ${subtitleColor} max-w-2xl mx-auto leading-relaxed`}>
+                    {sec.subtitle}
+                  </p>
+                )}
+
+                {sec.content && (
+                  <div className={`text-xs md:text-sm ${bodyColor} max-w-3xl mx-auto leading-relaxed whitespace-pre-line bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-6`}>
+                    {sec.content}
+                  </div>
+                )}
+
+                {sec.btnText && (
+                  <div className="pt-4">
+                    <Link
+                      href={sec.btnUrl || "/apply"}
+                      className="bg-green hover:bg-green-600 text-slate-950 font-black text-sm md:text-base py-4 px-9 rounded-full transition-all duration-200 custom-shadow-glow hover:scale-[1.02] inline-block cursor-pointer"
+                    >
+                      {sec.btnText}
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })}
 
       {/* SECTION 12: Accordion FAQs */}
       {showFaqs && (

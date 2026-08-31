@@ -6,6 +6,9 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { WebPageJsonLd, CustomStructuredData } from "@/components/JsonLd";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata(): Promise<Metadata> {
   return getSeoMetadata("home");
 }

@@ -11,7 +11,24 @@ import {
   PhoneCall,
   ShieldAlert,
   Edit3,
+  Plus,
+  Trash2,
+  ArrowUp,
+  ArrowDown,
+  Layers,
 } from "lucide-react";
+
+export interface CustomSection {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  content: string;
+  btnText: string;
+  btnUrl: string;
+  theme: "blue" | "dark" | "light" | "gray";
+  enabled: boolean;
+}
 
 interface SiteEditClientProps {
   initialSettings: Record<string, string>;
@@ -215,6 +232,62 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+
+  const [customSections, setCustomSections] = useState<CustomSection[]>(() => {
+    try {
+      const raw = initialSettings["site_edit:home:custom_sections"] || "[]";
+      return JSON.parse(raw);
+    } catch {
+      return [];
+    }
+  });
+
+  const handleCustomSectionsChange = (updated: CustomSection[]) => {
+    setCustomSections(updated);
+    setFormData((prev) => ({
+      ...prev,
+      "site_edit:home:custom_sections": JSON.stringify(updated),
+    }));
+    setSuccess(false);
+    setError("");
+  };
+
+  const addCustomSection = () => {
+    const newSec: CustomSection = {
+      id: "sec_" + Date.now(),
+      eyebrow: "NEW FEATURE",
+      title: "New Custom Section Title",
+      subtitle: "Custom subtitle describing this section and its purpose.",
+      content: "Add detailed body text, explanations, or service information for your new section here.",
+      btnText: "Apply Now →",
+      btnUrl: "/apply",
+      theme: "light",
+      enabled: true,
+    };
+    handleCustomSectionsChange([...customSections, newSec]);
+  };
+
+  const updateSectionField = (id: string, field: keyof CustomSection, val: any) => {
+    const updated = customSections.map((sec) =>
+      sec.id === id ? { ...sec, [field]: val } : sec
+    );
+    handleCustomSectionsChange(updated);
+  };
+
+  const removeCustomSection = (id: string) => {
+    const updated = customSections.filter((sec) => sec.id !== id);
+    handleCustomSectionsChange(updated);
+  };
+
+  const moveCustomSection = (index: number, direction: "up" | "down") => {
+    const targetIdx = direction === "up" ? index - 1 : index + 1;
+    if (targetIdx < 0 || targetIdx >= customSections.length) return;
+    const updated = [...customSections];
+    const temp = updated[index];
+    updated[index] = updated[targetIdx];
+    updated[targetIdx] = temp;
+    handleCustomSectionsChange(updated);
+  };
 
   const handleChange = (key: string, val: string) => {
     setFormData((prev) => ({
@@ -1088,6 +1161,182 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
                   />
                 </div>
               </div>
+            </div>
+
+            {/* 13. Custom Dynamic Sections */}
+            <div className="border-2 border-blue/30 rounded-2xl p-6 space-y-6 bg-blue/5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-blue/20 pb-4">
+                <div>
+                  <h3 className="font-sora font-black text-navy text-base flex items-center gap-2">
+                    <Layers className="w-5 h-5 text-blue" />
+                    13. Custom Dynamic Sections
+                  </h3>
+                  <p className="text-slate-500 text-xs mt-0.5">
+                    Add new custom sections to your home page dynamically. You can create as many new sections as you need.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={addCustomSection}
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 bg-blue text-white text-xs font-black rounded-xl hover:bg-blue-600 transition-all shadow-sm shrink-0 cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  + Add New Section
+                </button>
+              </div>
+
+              {customSections.length === 0 ? (
+                <div className="text-center py-8 bg-white/60 rounded-xl border border-dashed border-slate-300">
+                  <p className="text-xs text-slate-500 font-medium">No custom sections added yet.</p>
+                  <button
+                    type="button"
+                    onClick={addCustomSection}
+                    className="mt-3 text-xs font-bold text-blue hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Click here to add your first custom section
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  {customSections.map((sec, idx) => (
+                    <div
+                      key={sec.id}
+                      className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 relative"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div className="flex items-center gap-3">
+                          <span className="w-6 h-6 rounded-full bg-blue/10 text-blue font-sora text-xs font-black flex items-center justify-center">
+                            {idx + 1}
+                          </span>
+                          <span className="font-sora font-bold text-xs text-navy">
+                            {sec.title || `Custom Section ${idx + 1}`}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <label className="flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer mr-2">
+                            <input
+                              type="checkbox"
+                              checked={sec.enabled !== false}
+                              onChange={(e) => updateSectionField(sec.id, "enabled", e.target.checked)}
+                              className="w-4 h-4 accent-blue rounded"
+                            />
+                            Active
+                          </label>
+
+                          <button
+                            type="button"
+                            disabled={idx === 0}
+                            onClick={() => moveCustomSection(idx, "up")}
+                            className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                            title="Move Up"
+                          >
+                            <ArrowUp className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={idx === customSections.length - 1}
+                            onClick={() => moveCustomSection(idx, "down")}
+                            className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                            title="Move Down"
+                          >
+                            <ArrowDown className="w-3.5 h-3.5" />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => removeCustomSection(sec.id)}
+                            className="p-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer"
+                            title="Delete Section"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[11px] font-bold text-slate-500">Eyebrow / Badge Text</label>
+                          <input
+                            type="text"
+                            value={sec.eyebrow}
+                            onChange={(e) => updateSectionField(sec.id, "eyebrow", e.target.value)}
+                            className="p-2.5 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue"
+                            placeholder="e.g. SPECIAL OFFER"
+                          />
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[11px] font-bold text-slate-500">Color Theme Style</label>
+                          <select
+                            value={sec.theme || "light"}
+                            onChange={(e) => updateSectionField(sec.id, "theme", e.target.value)}
+                            className="p-2.5 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-blue bg-white"
+                          >
+                            <option value="light">Clean Light Gray Background</option>
+                            <option value="dark">Sleek Navy Dark Pattern</option>
+                            <option value="blue">Royal Blue Card Block</option>
+                            <option value="gray">Pure White Minimal Card</option>
+                          </select>
+                        </div>
+
+                        <div className="flex flex-col gap-1.5 md:col-span-2">
+                          <label className="text-[11px] font-bold text-slate-500">Section Title</label>
+                          <input
+                            type="text"
+                            value={sec.title}
+                            onChange={(e) => updateSectionField(sec.id, "title", e.target.value)}
+                            className="p-2.5 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-blue"
+                            placeholder="e.g. Express Urgent Processing Guarantee"
+                          />
+                        </div>
+
+                        <div className="flex flex-col gap-1.5 md:col-span-2">
+                          <label className="text-[11px] font-bold text-slate-500">Section Subtitle</label>
+                          <input
+                            type="text"
+                            value={sec.subtitle}
+                            onChange={(e) => updateSectionField(sec.id, "subtitle", e.target.value)}
+                            className="p-2.5 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue"
+                            placeholder="e.g. Need your document immediately for a last-minute flight? We prioritize express approvals."
+                          />
+                        </div>
+
+                        <div className="flex flex-col gap-1.5 md:col-span-2">
+                          <label className="text-[11px] font-bold text-slate-500">Main Content / Description</label>
+                          <textarea
+                            rows={3}
+                            value={sec.content}
+                            onChange={(e) => updateSectionField(sec.id, "content", e.target.value)}
+                            className="p-2.5 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue resize-none"
+                            placeholder="Write the full message, bullet points, or details for this custom section..."
+                          />
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[11px] font-bold text-slate-500">Button Text</label>
+                          <input
+                            type="text"
+                            value={sec.btnText}
+                            onChange={(e) => updateSectionField(sec.id, "btnText", e.target.value)}
+                            className="p-2.5 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-blue"
+                            placeholder="e.g. Apply Now →"
+                          />
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[11px] font-bold text-slate-500">Button Link URL</label>
+                          <input
+                            type="text"
+                            value={sec.btnUrl}
+                            onChange={(e) => updateSectionField(sec.id, "btnUrl", e.target.value)}
+                            className="p-2.5 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue"
+                            placeholder="e.g. /apply or https://..."
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}

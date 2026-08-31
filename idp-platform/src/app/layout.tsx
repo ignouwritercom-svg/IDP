@@ -5,6 +5,9 @@ import { OrganizationJsonLd } from "@/components/JsonLd";
 import Script from "next/script";
 import "./globals.css";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
