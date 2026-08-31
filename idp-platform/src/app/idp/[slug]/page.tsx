@@ -1,6 +1,7 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
+import { getTravelGuideSlugForCountry } from '@/lib/countryGuideRedirect';
 import { DestinationPageTemplate } from '@/components/destination/DestinationPageTemplate';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -97,6 +98,12 @@ export default async function DestinationPageRoute({ params }: Props) {
   });
 
   if (!page) notFound();
+
+  // Redirect to matching Know More Travel Guide if it exists for this country/slug
+  const travelGuideSlug = await getTravelGuideSlugForCountry(page.country || page.cityName || slug);
+  if (travelGuideSlug) {
+    redirect(`/${travelGuideSlug}`);
+  }
 
   // Parse JSON-stored internal links
   let linkSlugs: string[] = [];

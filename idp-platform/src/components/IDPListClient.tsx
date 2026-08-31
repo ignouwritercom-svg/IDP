@@ -15,13 +15,14 @@ interface DestPage {
 
 interface IDPListClientProps {
   initialPages: DestPage[];
+  travelGuideMap?: Record<string, string>;
 }
 
 function idpHref(slug: string) {
   return `/idp/${slug}`;
 }
 
-export function IDPListClient({ initialPages }: IDPListClientProps) {
+export function IDPListClient({ initialPages, travelGuideMap = {} }: IDPListClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
 
@@ -97,6 +98,9 @@ export function IDPListClient({ initialPages }: IDPListClientProps) {
         const hubPage = countryPages.find((p) => p.pageType === 'HUB');
         const cityPages = countryPages.filter((p) => p.pageType === 'CITY');
 
+        const travelGuideSlug = travelGuideMap[country.toLowerCase()];
+        const hubHref = travelGuideSlug ? `/${travelGuideSlug}` : (hubPage ? idpHref(hubPage.slug) : "#");
+
         return (
           <section key={country} className="idp-country-section">
             <div className="idp-country-section__inner">
@@ -104,7 +108,7 @@ export function IDPListClient({ initialPages }: IDPListClientProps) {
 
               {/* Hub Page Card */}
               {hubPage && (
-                <Link href={idpHref(hubPage.slug)} className="idp-hub-card" id={`hub-${hubPage.slug}`}>
+                <Link href={hubHref} className="idp-hub-card" id={`hub-${hubPage.slug}`}>
                   <div className="idp-hub-card__left">
                     <span className="idp-hub-card__badge">🏛️ Country Guide</span>
                     <h3 className="idp-hub-card__name">{hubPage.cityName.replace(/\s*[Hh]ub\s*$/, "")}</h3>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
+import { getAllCountryTravelGuideMap } from '@/lib/countryGuideRedirect';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { IDPListClient } from '@/components/IDPListClient';
@@ -35,6 +36,7 @@ interface DestPage {
 
 export default async function IDPListingPage() {
   let pages: DestPage[] = [];
+  let travelGuideMap: Record<string, string> = {};
   try {
     pages = await prisma.destinationPage.findMany({
       where: { isActive: true },
@@ -48,6 +50,7 @@ export default async function IDPListingPage() {
         pageType: true,
       },
     });
+    travelGuideMap = await getAllCountryTravelGuideMap();
   } catch { /* DB not ready at build */ }
 
   return (
@@ -97,7 +100,7 @@ export default async function IDPListingPage() {
         </div>
 
         {/* Country Sections with Interactive Search */}
-        <IDPListClient initialPages={pages} />
+        <IDPListClient initialPages={pages} travelGuideMap={travelGuideMap} />
 
         {/* Bottom CTA */}
         <section className="idp-list-cta">
