@@ -316,8 +316,15 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
       });
 
       if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error || "Failed to save settings");
+        let errorMsg = `Server returned status ${res.status}`;
+        try {
+          const data = await res.json();
+          errorMsg = data.error || errorMsg;
+        } catch {
+          const rawText = await res.text();
+          errorMsg = `Server error (${res.status}): ${rawText.slice(0, 100)}`;
+        }
+        throw new Error(errorMsg);
       }
 
       setSuccess(true);

@@ -15,33 +15,42 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const isAdmin = await checkRoleApi("ADMIN");
-  if (!isAdmin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
   try {
-    const body = await req.json(); // Array of { key: string, value: string }
+    const isAdmin = await checkRoleApi("ADMIN");
+    if (!isAdmin) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const body = await req.json();
     if (!Array.isArray(body)) {
       return NextResponse.json({ error: "Body must be an array of settings key-value entries" }, { status: 400 });
     }
 
-    const tx = body.map((item: { key: string; value: string }) =>
-      prisma.setting.upsert({
-        where: { key: item.key },
-        update: { value: item.value },
-        create: { key: item.key, value: item.value },
-      })
+    const validItems = body.filter(
+      (item) => item && typeof item.key === "string" && item.key.trim() !== ""
     );
 
-    await prisma.$transaction(tx);
+    // Upsert items sequentially in database
+    for (const item of validItems) {
+      const valStr = item.value === undefined || item.value === null ? "" : String(item.value);
+      await prisma.setting.upsert({
+        where: { key: item.key },
+        update: { value: valStr },
+        create: { key: item.key, value: valStr },
+      });
+    }
 
     // Revalidate public page caches
-    revalidatePath("/contact");
-    revalidatePath("/");
-    revalidatePath("/", "layout");
+    try {
+      revalidatePath("/");
+      revalidatePath("/contact");
+    } catch (revErr) {
+      console.warn("Revalidation warning:", revErr);
+    }
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    console.error("Settings transaction update failed:", error);
+    console.error("Settings update failed:", error);
     return NextResponse.json({ error: error.message || "Failed to update settings" }, { status: 500 });
   }
 }
