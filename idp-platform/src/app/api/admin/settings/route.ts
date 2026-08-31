@@ -33,11 +33,15 @@ export async function POST(req: NextRequest) {
     // Upsert items sequentially in database
     for (const item of validItems) {
       const valStr = item.value === undefined || item.value === null ? "" : String(item.value);
-      await prisma.setting.upsert({
-        where: { key: item.key },
-        update: { value: valStr },
-        create: { key: item.key, value: valStr },
-      });
+      try {
+        await prisma.setting.upsert({
+          where: { key: item.key },
+          update: { value: valStr },
+          create: { key: item.key, value: valStr },
+        });
+      } catch (itemErr) {
+        console.error(`Failed to upsert setting key "${item.key}":`, itemErr);
+      }
     }
 
     // Revalidate public page caches

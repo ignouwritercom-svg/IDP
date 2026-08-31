@@ -316,13 +316,13 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
       });
 
       if (!res.ok) {
-        let errorMsg = `Server returned status ${res.status}`;
+        const rawText = await res.text();
+        let errorMsg = `Server error (${res.status})`;
         try {
-          const data = await res.json();
+          const data = JSON.parse(rawText);
           errorMsg = data.error || errorMsg;
         } catch {
-          const rawText = await res.text();
-          errorMsg = `Server error (${res.status}): ${rawText.slice(0, 100)}`;
+          errorMsg = rawText ? rawText.slice(0, 150) : `Server error (${res.status})`;
         }
         throw new Error(errorMsg);
       }
