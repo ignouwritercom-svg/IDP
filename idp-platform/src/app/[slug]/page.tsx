@@ -8,12 +8,29 @@ import Image from "next/image";
 import { CustomStructuredData } from "@/components/JsonLd";
 import { auth } from "@clerk/nextjs/server";
 import { AlertTriangle } from "lucide-react";
+import { ApplyCTACard } from "@/components/destination/ApplyCTACard";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+function getDestinationName(title: string): string {
+  const match = title.match(/^([A-Za-z\s]+?)\s+(?:Complete|International|Driving|IDP|Guide|202\d|:|-|—)/i);
+  if (match && match[1] && match[1].trim().length > 2) {
+    return match[1].trim();
+  }
+  return (
+    title
+      .replace(/&amp;/g, "&")
+      .replace(/Complete Driving & IDP Guide: Everything You Need Before You Get Behind the Wheel/gi, "")
+      .replace(/International Driving Permit & Complete Driving Guide 202\d/gi, "")
+      .replace(/Driving & IDP Guide 202\d: Essential Information for Necessary Travel/gi, "")
+      .replace(/Guide: Everything You Need Before You Get Behind the Wheel/gi, "")
+      .trim() || "Destination"
+  );
 }
 
 // ─── Tiptap JSON → clean HTML ─────────────────────────────────────────────
@@ -90,7 +107,6 @@ function renderTiptapJsonToHtml(jsonString: string): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  // Validate if active viewer is system admin to allow metadata lookup for draft preview
   let isAdmin = false;
   if (process.env.NODE_ENV === "development") {
     isAdmin = true;
@@ -166,7 +182,6 @@ export const dynamic = "force-dynamic";
 export default async function CmsPage({ params }: Props) {
   const { slug } = await params;
 
-  // Validate if active viewer is system admin
   let isAdmin = false;
   if (process.env.NODE_ENV === "development") {
     isAdmin = true;
@@ -187,6 +202,18 @@ export default async function CmsPage({ params }: Props) {
   if (!page || (!page.isActive && !isAdmin)) notFound();
 
   const parsedHtml = renderTiptapJsonToHtml(page.content);
+  const destinationName = getDestinationName(page.title);
+
+  let requiresPhysical = false;
+  try {
+    const countryRecord = await prisma.country.findFirst({
+      where: { name: { equals: destinationName, mode: "insensitive" } },
+      select: { requiresPhysical: true },
+    });
+    if (countryRecord) {
+      requiresPhysical = countryRecord.requiresPhysical;
+    }
+  } catch { /* empty */ }
 
   const webPageJsonLd = {
     "@context": "https://schema.org",
@@ -243,7 +270,7 @@ export default async function CmsPage({ params }: Props) {
 
       {/* Cover Image */}
       {page.featuredImageUrl && (
-        <div className="max-w-4xl mx-auto px-4 mt-10">
+        <div className="max-w-6xl mx-auto px-4 mt-10">
           <div className="relative aspect-[21/9] w-full rounded-2xl overflow-hidden shadow-md border border-border-custom bg-bg-custom">
             <Image
               src={page.featuredImageUrl}
@@ -257,13 +284,36 @@ export default async function CmsPage({ params }: Props) {
         </div>
       )}
 
-      {/* Content */}
-      <article className="py-12 md:py-16 px-4 max-w-4xl mx-auto w-full">
-        <div
-          className="rich-text-content leading-relaxed text-text-custom"
-          dangerouslySetInnerHTML={{ __html: parsedHtml }}
-        />
-      </article>
+      {/* Content Layout with Main Article & Sticky Sidebar CTA */}
+      <section className="py-12 md:py-16 px-4 max-w-6xl mx-auto w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* LEFT: Article Content + End of Travel Guide CTA */}
+          <article className="lg:col-span-7 xl:col-span-8 min-w-0">
+            <div
+              className="rich-text-content leading-relaxed text-text-custom"
+              dangerouslySetInnerHTML={{ __html: parsedHtml }}
+            />
+
+            {/* CTA at the End of Each Travel Guide */}
+            <div className="mt-12 pt-10 border-t border-slate-200">
+              <ApplyCTACard
+                cityName={destinationName}
+                country={destinationName}
+                requiresPhysical={requiresPhysical}
+              />
+            </div>
+          </article>
+
+          {/* RIGHT: Sticky Sidebar CTA */}
+          <aside className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 w-full">
+            <ApplyCTACard
+              cityName={destinationName}
+              country={destinationName}
+              requiresPhysical={requiresPhysical}
+            />
+          </aside>
+        </div>
+      </section>
 
       <Footer />
     </main>
