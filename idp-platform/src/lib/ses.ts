@@ -9,6 +9,16 @@ const BRAND_BLUE = '#0033CC';
 const BRAND_GOLD = '#FFD700';
 const BRAND_GREEN = '#22c55e';
 
+function stripHtmlToText(html: string): string {
+  return html
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export async function sendEmail(
   to: string,
   subject: string,
@@ -23,12 +33,15 @@ export async function sendEmail(
   }
 
   const recipients = to.split(',').map((email) => email.trim()).filter(Boolean);
+  const plainText = stripHtmlToText(html);
 
   const { error } = await resend.emails.send({
     from: `Driving International Association <${FROM_EMAIL}>`,
     to: recipients,
+    replyTo: FROM_EMAIL,
     subject: subject,
     html: html,
+    text: plainText,
   });
 
   if (error) {
