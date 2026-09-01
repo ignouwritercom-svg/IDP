@@ -53,4 +53,32 @@ export async function getApiErrorMessage(response: Response): Promise<string> {
   return `Server error (${status})`;
 }
 
+const AUTHOR_NAMES = [
+  "Marcus Vance",      // USA
+  "Hiroshi Tanaka",    // Japan
+  "Chen Wei",          // China
+  "Arben Hoxha",       // Albania
+  "Dmitri Sokolov",    // Russia
+  "Lukas Weber",       // Germany
+  "Julien Laurent",    // France
+  "Matteo Rossi",      // Italy
+  "Carlos Benitez",    // Spain
+  "Thiago Silva",      // Brazil
+  "Oliver Sterling",   // Australia
+  "Alistair Finch",    // UK
+  "Henrik Lindqvist",  // Sweden
+  "Liam MacLeod",      // Canada
+];
+
+export function getBlogAuthor(seed?: string): string {
+  if (!seed) return AUTHOR_NAMES[0];
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = seed.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const index = Math.abs(hash) % AUTHOR_NAMES.length;
+  return AUTHOR_NAMES[index];
+}
+
+
 

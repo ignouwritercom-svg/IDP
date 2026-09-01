@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
 import Script from "next/script";
 import { CustomStructuredData } from "@/components/JsonLd";
+import { getBlogAuthor } from "@/lib/utils";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
@@ -263,6 +264,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const publishDate = post.publishedAt || post.createdAt;
   const tagsList = post.tags ? post.tags.split(",").map((t) => t.trim()) : [];
+  const authorName = getBlogAuthor(post.slug);
 
   // Build Article JSON-LD structured data
   const articleJsonLd = {
@@ -274,8 +276,8 @@ export default async function BlogPostPage({ params }: Props) {
     datePublished: (post.publishedAt || post.createdAt).toISOString(),
     dateModified: post.updatedAt.toISOString(),
     author: {
-      "@type": "Organization",
-      name: "DIA Editorial Board",
+      "@type": "Person",
+      name: authorName,
       url: APP_URL,
     },
     publisher: {
@@ -352,7 +354,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="w-8 h-8 rounded-full bg-blue/10 flex items-center justify-center text-blue">
                 <User className="w-4 h-4" />
               </div>
-              <span>By DIA Editorial Board</span>
+              <span>By {authorName}</span>
             </div>
 
             <span className="flex items-center gap-1.5">

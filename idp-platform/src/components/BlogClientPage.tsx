@@ -3,8 +3,9 @@
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, Clock, ArrowRight, BookOpen, Search, X, Sparkles } from "lucide-react";
+import { Calendar, Clock, ArrowRight, BookOpen, Search, X, Sparkles, User } from "lucide-react";
 import { format } from "date-fns";
+import { getBlogAuthor } from "@/lib/utils";
 
 interface BlogPost {
   id: string;
@@ -186,7 +187,11 @@ export function BlogClientPage({ initialBlogs }: BlogClientPageProps) {
               </div>
 
               <div className="p-8 md:p-12 flex flex-col justify-center space-y-4">
-                <div className="flex items-center gap-4 text-xs font-bold text-muted">
+                <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-muted">
+                  <span className="flex items-center gap-1 text-blue font-black">
+                    <User className="w-3.5 h-3.5" />
+                    By {getBlogAuthor(featuredPost.slug)}
+                  </span>
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" />
                     {format(new Date(featuredPost.publishedAt || featuredPost.createdAt), "dd MMM yyyy")}
@@ -263,7 +268,11 @@ function BlogCard({ post }: { post: BlogPost }) {
 
       <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-2">
-          <div className="flex items-center gap-3 text-[10px] font-bold text-muted uppercase">
+          <div className="flex flex-wrap items-center gap-3 text-[10px] font-bold text-muted uppercase">
+            <span className="flex items-center gap-1 text-blue font-black">
+              <User className="w-3 h-3" />
+              By {getBlogAuthor(post.slug)}
+            </span>
             <span className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
               {format(new Date(post.publishedAt || post.createdAt), "dd MMM yyyy")}
