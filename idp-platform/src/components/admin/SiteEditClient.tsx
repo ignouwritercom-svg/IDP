@@ -305,10 +305,14 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
       setError("");
       setSuccess(false);
 
-      const payload = Object.entries(formData).map(([key, value]) => ({
-        key,
-        value,
-      }));
+      const payload = Object.entries(formData)
+        .filter(([key, value]) => initialSettings[key] !== value)
+        .map(([key, value]) => ({ key, value }));
+
+      if (payload.length === 0) {
+        setSuccess(true);
+        return;
+      }
 
       const res = await fetch("/api/admin/settings", {
         method: "POST",

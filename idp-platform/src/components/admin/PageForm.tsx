@@ -17,6 +17,7 @@ import {
   Upload,
 } from "lucide-react";
 import Link from "next/link";
+import { getApiErrorMessage } from "@/lib/utils";
 
 interface PageFormProps {
   initialData?: any;
@@ -215,8 +216,10 @@ export function PageForm({ initialData }: PageFormProps) {
         body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
-      if (!response.ok) throw new Error(data?.error || "Failed to save page");
+      if (!response.ok) {
+        const errorMsg = await getApiErrorMessage(response);
+        throw new Error(errorMsg);
+      }
 
       setSavedOk(true);
       setTimeout(() => {
