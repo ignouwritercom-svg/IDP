@@ -30,17 +30,33 @@ export async function POST(req: NextRequest) {
       (item) => item && typeof item.key === "string" && item.key.trim() !== ""
     );
 
-    // Upsert items sequentially in database
-    for (const item of validItems) {
-      const valStr = item.value === undefined || item.value === null ? "" : String(item.value);
+    // Upsert items using high-performance transaction batch
+    if (validItems.length > 0) {
       try {
-        await prisma.setting.upsert({
-          where: { key: item.key },
-          update: { value: valStr },
-          create: { key: item.key, value: valStr },
-        });
-      } catch (itemErr) {
-        console.error(`Failed to upsert setting key "${item.key}":`, itemErr);
+        await prisma.$transaction(
+          validItems.map((item) => {
+            const valStr = item.value === undefined || item.value === null ? "" : String(item.value);
+            return prisma.setting.upsert({
+              where: { key: item.key },
+              update: { value: valStr },
+              create: { key: item.key, value: valStr },
+            });
+          })
+        );
+      } catch (txErr) {
+        console.warn("Batch transaction failed, falling back to sequential upserts:", txErr);
+        for (const item of validItems) {
+          const valStr = item.value === undefined || item.value === null ? "" : String(item.value);
+          try {
+            await prisma.setting.upsert({
+              where: { key: item.key },
+              update: { value: valStr },
+              create: { key: item.key, value: valStr },
+            });
+          } catch (itemErr) {
+            console.error(`Failed to upsert setting key "${item.key}":`, itemErr);
+          }
+        }
       }
     }
 

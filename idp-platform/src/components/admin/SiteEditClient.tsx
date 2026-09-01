@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCMS } from "@/components/CMSProvider";
+import { getApiErrorMessage } from "@/lib/utils";
 import {
   Save,
   Loader2,
@@ -316,14 +317,7 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
       });
 
       if (!res.ok) {
-        const rawText = await res.text();
-        let errorMsg = `Server error (${res.status})`;
-        try {
-          const data = JSON.parse(rawText);
-          errorMsg = data.error || errorMsg;
-        } catch {
-          errorMsg = rawText ? rawText.slice(0, 150) : `Server error (${res.status})`;
-        }
+        const errorMsg = await getApiErrorMessage(res);
         throw new Error(errorMsg);
       }
 

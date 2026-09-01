@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Settings, Save, Loader2, Check, ShieldCheck, Mail, DollarSign } from "lucide-react";
 
+import { getApiErrorMessage } from "@/lib/utils";
+
 interface SettingsClientProps {
   settings: any[];
 }
@@ -46,7 +48,10 @@ export function SettingsClient({ settings }: SettingsClientProps) {
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) throw new Error("Failed to save settings");
+      if (!response.ok) {
+        const errorMsg = await getApiErrorMessage(response);
+        throw new Error(errorMsg);
+      }
 
       setIsSaved(true);
       setTimeout(() => setIsSaved(false), 2000);
