@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Globe,
   Plus,
@@ -11,14 +11,15 @@ import {
   ExternalLink,
   Code,
   Sliders,
-  Eye,
   AlertTriangle,
   RefreshCw,
   Copy,
-  Layers,
-  Search,
   CheckCircle,
   XCircle,
+  FileCode,
+  Wand2,
+  Undo2,
+  Info,
 } from "lucide-react";
 import { getApiErrorMessage } from "@/lib/utils";
 
@@ -28,6 +29,49 @@ export interface CustomSitemapEntry {
   changeFrequency: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority: number;
   enabled: boolean;
+}
+
+function formatSitemapXml(xml: string): string {
+  try {
+    const reg = /(>)(<)(\/*)/g;
+    const formatted = xml.replace(reg, "$1\r\n$2$3");
+    let pad = 0;
+    const lines = formatted.split("\r\n");
+    const result: string[] = [];
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+
+      if (line.match(/^<\/\w/)) {
+        if (pad > 0) pad -= 1;
+      }
+
+      const padding = "  ".repeat(pad);
+      result.push(padding + line);
+
+      if (line.match(/^<\w[^>]*[^\/]>$/) && !line.startsWith("<?") && !line.includes("</")) {
+        pad += 1;
+      }
+    }
+    return result.join("\n");
+  } catch {
+    return xml;
+  }
+}
+
+function validateXml(xml: string): { valid: boolean; error?: string } {
+  if (!xml.trim()) return { valid: false, error: "XML output is empty" };
+  if (!xml.includes("<urlset")) return { valid: false, error: "Missing root <urlset> tag" };
+
+  const openUrls = (xml.match(/<url>/g) || []).length;
+  const closeUrls = (xml.match(/<\/url>/g) || []).length;
+
+  if (openUrls !== closeUrls) {
+    return { valid: false, error: `Unmatched <url> tags: ${openUrls} opened, ${closeUrls} closed` };
+  }
+
+  return { valid: true };
 }
 
 export function SitemapClient() {
@@ -47,10 +91,18 @@ export function SitemapClient() {
   const [includePages, setIncludePages] = useState(true);
   const [includeDestinations, setIncludeDestinations] = useState(true);
 
-  // Live XML preview state
+  // Raw XML & Override State
+  const [useRawOverride, setUseRawOverride] = useState(false);
+  const [rawXmlOverride, setRawXmlOverride] = useState("");
+
+  // Live XML preview state & editor
   const [xmlContent, setXmlContent] = useState("");
   const [xmlLoading, setXmlLoading] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Editor Ref for Scroll Sync
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const lineNumbersRef = useRef<HTMLDivElement>(null);
 
   // Form input for new entry
   const [newUrl, setNewUrl] = useState("");
@@ -74,6 +126,8 @@ export function SitemapClient() {
       setIncludeBlogs(data.includeBlogs !== "false");
       setIncludePages(data.includePages !== "false");
       setIncludeDestinations(data.includeDestinations !== "false");
+      setUseRawOverride(Boolean(data.useRawOverride));
+      setRawXmlOverride(data.rawXmlOverride || "");
     } catch (err: any) {
       console.error("Failed to load sitemap settings:", err);
       setError(err.message || "Failed to load sitemap settings");
@@ -89,6 +143,9 @@ export function SitemapClient() {
       if (res.ok) {
         const text = await res.text();
         setXmlContent(text);
+        if (!rawXmlOverride) {
+          setRawXmlOverride(text);
+        }
       }
     } catch (err) {
       console.error("Failed to fetch live XML:", err);
@@ -151,6 +208,8 @@ export function SitemapClient() {
       setError("");
       setSuccess(false);
 
+      const payloadRawXml = useRawOverride ? xmlContent : rawXmlOverride;
+
       const res = await fetch("/api/admin/sitemap", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -161,6 +220,8 @@ export function SitemapClient() {
           includeBlogs,
           includePages,
           includeDestinations,
+          useRawOverride,
+          rawXmlOverride: payloadRawXml,
         }),
       });
 
@@ -170,7 +231,7 @@ export function SitemapClient() {
       }
 
       setSuccess(true);
-      setTimeout(() => setSuccess(false), 3000);
+      setTimeout(() => setSuccess(false), 3500);
       if (activeTab === "preview") {
         await fetchLiveXml();
       }
@@ -187,6 +248,36 @@ export function SitemapClient() {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  const handleFormatXml = () => {
+    const formatted = formatSitemapXml(xmlContent);
+    setXmlContent(formatted);
+    if (useRawOverride) {
+      setRawXmlOverride(formatted);
+    }
+  };
+
+  const handleResetToGeneratedXml = async () => {
+    setUseRawOverride(false);
+    await fetchLiveXml();
+  };
+
+  const handleEditorChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const val = e.target.value;
+    setXmlContent(val);
+    if (useRawOverride) {
+      setRawXmlOverride(val);
+    }
+  };
+
+  const handleScrollSync = (e: React.UIEvent<HTMLTextAreaElement>) => {
+    if (lineNumbersRef.current) {
+      lineNumbersRef.current.scrollTop = e.currentTarget.scrollTop;
+    }
+  };
+
+  const linesCount = Math.max(1, (xmlContent.match(/\n/g) || []).length + 1);
+  const xmlStatus = validateXml(xmlContent);
 
   if (loading) {
     return (
@@ -207,7 +298,7 @@ export function SitemapClient() {
             Dynamic Sitemap Manager
           </h1>
           <p className="text-slate-500 text-xs mt-1">
-            Manage, customize, and edit your live sitemap.xml entries, disallow paths, and sync with search engines.
+            Manage, customize, and edit your live sitemap.xml entries, raw XML code, disallow paths, and sync with search engines.
           </p>
         </div>
 
@@ -287,8 +378,8 @@ export function SitemapClient() {
               : "text-slate-500 hover:text-navy hover:bg-white/50"
           }`}
         >
-          <Code className="w-4 h-4" />
-          Live XML Code Preview
+          <FileCode className="w-4 h-4" />
+          Live XML Code Editor & Preview
         </button>
       </div>
 
@@ -562,18 +653,52 @@ export function SitemapClient() {
         </div>
       )}
 
-      {/* TAB 3: Live XML Preview */}
+      {/* TAB 3: Live XML Code Editor & Preview */}
       {activeTab === "preview" && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-2">
-              <Code className="w-5 h-5 text-blue" />
-              <h3 className="font-sora font-black text-navy text-sm">
-                Live Generated sitemap.xml Code Output
-              </h3>
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-5">
+          {/* Top Header & Settings */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2.5">
+                <FileCode className="w-5 h-5 text-blue" />
+                <h3 className="font-sora font-black text-navy text-sm">
+                  Live Interactive sitemap.xml Code Editor
+                </h3>
+                {useRawOverride ? (
+                  <span className="px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-300 rounded-full text-[10px] font-black uppercase flex items-center gap-1">
+                    <AlertTriangle className="w-3 h-3 text-amber-600" /> Custom Raw XML Active
+                  </span>
+                ) : (
+                  <span className="px-2.5 py-0.5 bg-blue-50 text-blue border border-blue-200 rounded-full text-[10px] font-black uppercase flex items-center gap-1">
+                    <CheckCircle className="w-3 h-3 text-blue" /> Dynamic Auto-Mode
+                  </span>
+                )}
+              </div>
+              <p className="text-slate-500 text-xs">
+                You can directly edit, paste, or format the sitemap XML code below.
+              </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            {/* Action Bar */}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleFormatXml}
+                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold rounded-xl transition-all flex items-center gap-1.5"
+                title="Format & indent XML code"
+              >
+                <Wand2 className="w-3.5 h-3.5 text-blue" /> Format XML
+              </button>
+
+              <button
+                type="button"
+                onClick={handleResetToGeneratedXml}
+                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5"
+                title="Revert to auto-generated dynamic sitemap"
+              >
+                <Undo2 className="w-3.5 h-3.5 text-slate-500" /> Reset to Dynamic
+              </button>
+
               <button
                 type="button"
                 onClick={fetchLiveXml}
@@ -581,31 +706,100 @@ export function SitemapClient() {
                 className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold rounded-xl transition-all flex items-center gap-1.5"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${xmlLoading ? "animate-spin" : ""}`} />
-                Refresh XML
+                Refresh
               </button>
 
               <button
                 type="button"
                 onClick={handleCopyXml}
                 disabled={!xmlContent}
-                className="px-3 py-1.5 bg-blue text-white text-xs font-bold rounded-xl hover:bg-blue-600 transition-all flex items-center gap-1.5"
+                className="px-3 py-1.5 bg-blue text-white text-xs font-bold rounded-xl hover:bg-blue-600 transition-all flex items-center gap-1.5 shadow-sm shadow-blue/10"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? "Copied XML!" : "Copy XML"}
+                {copied ? "Copied!" : "Copy XML"}
               </button>
             </div>
           </div>
 
+          {/* Mode Switch Card */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-amber-50/80 border border-amber-200/70 rounded-2xl gap-3">
+            <div className="flex items-start gap-3">
+              <input
+                type="checkbox"
+                id="raw_override_toggle"
+                checked={useRawOverride}
+                onChange={(e) => {
+                  setUseRawOverride(e.target.checked);
+                  if (e.target.checked && xmlContent) {
+                    setRawXmlOverride(xmlContent);
+                  }
+                }}
+                className="mt-1 w-4 h-4 accent-amber-600 rounded cursor-pointer"
+              />
+              <div>
+                <label htmlFor="raw_override_toggle" className="text-xs font-bold text-amber-950 cursor-pointer flex items-center gap-1.5">
+                  Publish Custom Raw XML Override to live `/sitemap.xml`
+                </label>
+                <p className="text-[11px] text-amber-800 mt-0.5">
+                  When enabled, any edits you make in this editor will be served directly to search engines on `/sitemap.xml`.
+                </p>
+              </div>
+            </div>
+
+            <div className="shrink-0 flex items-center gap-2">
+              {xmlStatus.valid ? (
+                <span className="px-3 py-1 bg-green-100 text-green-700 font-bold text-[11px] rounded-xl flex items-center gap-1 border border-green-300">
+                  <CheckCircle className="w-3.5 h-3.5" /> Valid XML
+                </span>
+              ) : (
+                <span className="px-3 py-1 bg-red-100 text-red-700 font-bold text-[11px] rounded-xl flex items-center gap-1 border border-red-300">
+                  <AlertTriangle className="w-3.5 h-3.5" /> {xmlStatus.error}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* CODE EDITOR WINDOW */}
           {xmlLoading ? (
-            <div className="py-16 text-center text-slate-400 text-xs font-bold flex flex-col items-center justify-center space-y-2">
+            <div className="py-20 text-center text-slate-400 text-xs font-bold flex flex-col items-center justify-center space-y-2 bg-slate-900 rounded-2xl">
               <Loader2 className="w-6 h-6 animate-spin text-blue" />
               <span>Fetching live sitemap.xml output...</span>
             </div>
           ) : (
-            <pre className="p-4 bg-slate-900 text-green-400 rounded-2xl text-[11px] font-mono leading-relaxed overflow-x-auto max-h-[500px] overflow-y-auto">
-              {xmlContent || "No XML output returned."}
-            </pre>
+            <div className="relative rounded-2xl bg-slate-950 border border-slate-800 shadow-2xl overflow-hidden flex font-mono text-[12px] leading-relaxed">
+              {/* Line Numbers Sidebar */}
+              <div
+                ref={lineNumbersRef}
+                className="w-12 bg-slate-900/90 text-slate-600 text-right pr-3 py-4 select-none border-r border-slate-800 overflow-hidden font-bold text-[11px]"
+              >
+                {Array.from({ length: linesCount }, (_, i) => (
+                  <div key={i + 1}>{i + 1}</div>
+                ))}
+              </div>
+
+              {/* Editable Textarea */}
+              <textarea
+                ref={textareaRef}
+                value={xmlContent}
+                onChange={handleEditorChange}
+                onScroll={handleScrollSync}
+                spellCheck={false}
+                placeholder="Paste or write your custom sitemap XML here..."
+                className="flex-1 bg-transparent text-emerald-400 caret-white p-4 h-[520px] outline-none resize-none font-mono text-[12px] leading-relaxed tracking-wide overflow-y-auto overflow-x-auto whitespace-pre"
+              />
+            </div>
           )}
+
+          {/* Editor Footer Summary */}
+          <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 pt-1 px-1 font-bold gap-2">
+            <div className="flex items-center gap-2">
+              <Info className="w-4 h-4 text-blue" />
+              <span>Lines: {linesCount} | Characters: {xmlContent.length.toLocaleString()}</span>
+            </div>
+            <p className="text-[11px] text-slate-400">
+              Click <strong className="text-navy">Save & Sync Sitemap</strong> at top right to save and publish your changes.
+            </p>
+          </div>
         </div>
       )}
     </div>

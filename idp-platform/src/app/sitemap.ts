@@ -6,6 +6,50 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://drivinginternational
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
+  // Check if raw XML override is enabled
+  try {
+    const overrideSettings = await prisma.setting.findMany({
+      where: {
+        key: {
+          in: ['sitemap_use_raw_override', 'sitemap_raw_xml_override'],
+        },
+      },
+    });
+
+    const overrideMap: Record<string, string> = {};
+    overrideSettings.forEach((s) => {
+      overrideMap[s.key] = s.value;
+    });
+
+    if (overrideMap['sitemap_use_raw_override'] === 'true' && overrideMap['sitemap_raw_xml_override']) {
+      const rawXml = overrideMap['sitemap_raw_xml_override'];
+      const parsedEntries: MetadataRoute.Sitemap = [];
+      const urlRegex = /<url>([\s\S]*?)<\/url>/gi;
+      let match;
+      while ((match = urlRegex.exec(rawXml)) !== null) {
+        const block = match[1];
+        const locMatch = block.match(/<loc>(.*?)<\/loc>/i);
+        const lastmodMatch = block.match(/<lastmod>(.*?)<\/lastmod>/i);
+        const changefreqMatch = block.match(/<changefreq>(.*?)<\/changefreq>/i);
+        const priorityMatch = block.match(/<priority>(.*?)<\/priority>/i);
+
+        if (locMatch && locMatch[1]) {
+          parsedEntries.push({
+            url: locMatch[1].trim(),
+            lastModified: lastmodMatch && lastmodMatch[1] ? new Date(lastmodMatch[1].trim()) : now,
+            changeFrequency: (changefreqMatch?.[1]?.trim() as any) || 'monthly',
+            priority: priorityMatch && priorityMatch[1] ? parseFloat(priorityMatch[1].trim()) : 0.7,
+          });
+        }
+      }
+      if (parsedEntries.length > 0) {
+        return parsedEntries;
+      }
+    }
+  } catch (err) {
+    console.warn('Error reading raw sitemap override, falling back to dynamic generation:', err);
+  }
+
   // Load Admin Sitemap Settings from Database
   let customEntries: Array<{
     url: string;
