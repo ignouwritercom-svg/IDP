@@ -12,7 +12,9 @@ const allowedPrefixes = [
   "/admin/faqs",
   "/admin/destinations",
   "/admin/site-edit",
+  "/admin/redirects",
   "/admin/seo",
+  "/admin/sitemap",
 ];
 
 export function AdminLayoutShell({
