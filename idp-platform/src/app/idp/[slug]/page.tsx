@@ -1,7 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
-import { getTravelGuideSlugForCountry } from '@/lib/countryGuideRedirect';
+import { getTravelGuideRedirectUrlForCountry } from '@/lib/countryGuideRedirect';
 import { DestinationPageTemplate } from '@/components/destination/DestinationPageTemplate';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -99,10 +99,10 @@ export default async function DestinationPageRoute({ params }: Props) {
 
   if (!page) notFound();
 
-  // Redirect to matching Know More Travel Guide if it exists for this country/slug
-  const travelGuideSlug = await getTravelGuideSlugForCountry(page.country || page.cityName || slug);
-  if (travelGuideSlug) {
-    redirect(`/${travelGuideSlug}`);
+  // Redirect to manual target or matching Know More Travel Guide if it exists for this country/slug
+  const redirectUrl = await getTravelGuideRedirectUrlForCountry(slug, page.country || page.cityName);
+  if (redirectUrl) {
+    redirect(redirectUrl);
   }
 
   // Parse JSON-stored internal links

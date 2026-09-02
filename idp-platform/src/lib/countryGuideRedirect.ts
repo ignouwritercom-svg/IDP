@@ -22,7 +22,7 @@ export async function getTravelGuideSlugForCountry(countryNameOrSlug: string): P
     if (!guides.length) return null;
 
     const raw = countryNameOrSlug.trim().toLowerCase();
-    
+
     // Normalize country name / slug (e.g. "albania-international-driving-permit" -> "albania")
     const countryBaseName = raw
       .replace(/-international-driving-permit$/i, "")
@@ -54,7 +54,7 @@ export async function getTravelGuideSlugForCountry(countryNameOrSlug: string): P
     if (!match) {
       match = guides.find((g) => {
         const titleLower = g.title.toLowerCase();
-        const regex = new RegExp(`\\b${countryBaseName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, "i");
+        const regex = new RegExp(`\\b${countryBaseName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
         return regex.test(titleLower);
       });
     }
@@ -100,4 +100,54 @@ export async function getAllCountryTravelGuideMap(): Promise<Record<string, stri
     console.error("Error building country travel guide map:", error);
   }
   return map;
+}
+
+/**
+ * Returns the final redirect URL for a country, checking manual override settings first,
+ * then falling back to auto-matched Travel Guides.
+ */
+export async function getTravelGuideRedirectUrlForCountry(
+  countrySlug: string,
+  countryName?: string
+): Promise<string | null> {
+  if (!countrySlug && !countryName) return null;
+
+  const slugKey = countrySlug ? countrySlug.trim().toLowerCase() : "";
+  const nameKey = countryName ? countryName.trim().toLowerCase() : "";
+
+  // 1. Check DB for custom manual redirects mapping
+  try {
+    const setting = await prisma.setting.findUnique({
+      where: { key: "country_redirects_map" },
+    });
+
+    if (setting && setting.value) {
+      const redirectsMap: Record<string, string> = JSON.parse(setting.value);
+      const customTarget =
+        redirectsMap[slugKey] || (nameKey ? redirectsMap[nameKey] : undefined);
+
+      if (customTarget && customTarget.trim()) {
+        const target = customTarget.trim();
+        // If explicitly set to "default", "none", or self country URL -> do not redirect
+        if (
+          target.toLowerCase() === "none" ||
+          target.toLowerCase() === "default" ||
+          target.toLowerCase() === `/countries/${slugKey}`
+        ) {
+          return null;
+        }
+        return target.startsWith("/") || target.startsWith("http") ? target : `/${target}`;
+      }
+    }
+  } catch (err) {
+    console.error("Error reading country_redirects_map:", err);
+  }
+
+  // 2. Fallback to auto-detected travel guide
+  const autoSlug = await getTravelGuideSlugForCountry(countryName || countrySlug);
+  if (autoSlug) {
+    return `/${autoSlug}`;
+  }
+
+  return null;
 }

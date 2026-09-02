@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
-import { getTravelGuideSlugForCountry } from "@/lib/countryGuideRedirect";
+import { getTravelGuideRedirectUrlForCountry } from "@/lib/countryGuideRedirect";
 import { ChevronRight, ShieldAlert, FileWarning, AlertTriangle, ArrowLeft } from "lucide-react";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,10 +25,10 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
     notFound();
   }
 
-  // Redirect to matching Know More Travel Guide if it exists
-  const travelGuideSlug = await getTravelGuideSlugForCountry(country.name || slug);
-  if (travelGuideSlug) {
-    redirect(`/${travelGuideSlug}`);
+  // Redirect to manual redirect target or matching Know More Travel Guide if it exists
+  const redirectUrl = await getTravelGuideRedirectUrlForCountry(slug, country.name);
+  if (redirectUrl) {
+    redirect(redirectUrl);
   }
 
   const isNotAccepted = country.status === "NOT_ACCEPTED";
