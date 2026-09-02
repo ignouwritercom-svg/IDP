@@ -22,6 +22,7 @@ import {
   LayoutTemplate,
   Lock,
   Unlock,
+  ArrowRightLeft,
 } from "lucide-react";
 
 const sidebarSections = [
@@ -53,6 +54,7 @@ const sidebarSections = [
       { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
       { href: "/admin/destinations", label: "Destinations", icon: MapPin },
       { href: "/admin/site-edit", label: "Site Edit", icon: LayoutTemplate },
+      { href: "/admin/redirects", label: "Redirects", icon: ArrowRightLeft },
     ],
   },
   {
@@ -81,6 +83,7 @@ const allowedPrefixes = [
   "/admin/faqs",
   "/admin/destinations",
   "/admin/site-edit",
+  "/admin/redirects",
   "/admin/seo",
   "/admin/sitemap",
 ];
