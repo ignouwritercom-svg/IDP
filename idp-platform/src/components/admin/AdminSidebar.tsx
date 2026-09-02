@@ -68,6 +68,7 @@ const sidebarSections = [
       { href: "/admin/coupons", label: "Coupons", icon: Tag },
       { href: "/admin/translations", label: "Translations", icon: Languages },
       { href: "/admin/seo", label: "SEO", icon: Search },
+      { href: "/admin/sitemap", label: "Sitemap", icon: Globe },
       { href: "/admin/media", label: "Media Library", icon: Image },
       { href: "/admin/settings", label: "Settings", icon: Settings },
     ],
@@ -81,6 +82,7 @@ const allowedPrefixes = [
   "/admin/destinations",
   "/admin/site-edit",
   "/admin/seo",
+  "/admin/sitemap",
 ];
 
 interface AdminSidebarProps {
