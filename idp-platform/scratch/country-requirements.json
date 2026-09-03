@@ -3114,5 +3114,243 @@
     "website_message": "Zimbabwe is a contracting party to an international road traffic convention. Your DIA International Driving Permit is fully recognized here in both printed and digital formats. Choose from 1, 2, or 3 year validity — we recommend the 3-year plan for the best value.",
     "dual_convention_line": "Dual-Convention Coverage: United Nations Geneva 1949 + Vienna 1968 — one permit, recognized worldwide.",
     "show_chat": false
+  },
+  "Belize": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Belize",
+    "website_message": "An International Driving Permit is required for foreign drivers in Belize.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Colombia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Recommended for Colombia",
+    "website_message": "IDP strongly recommended for driving in Colombia.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Faroe Islands": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Recommended for Faroe Islands",
+    "website_message": "IDP recommended along with your national driving license.",
+    "convention": "1968 Vienna Convention",
+    "show_chat": false
+  },
+  "French Polynesia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Recommended for French Polynesia",
+    "website_message": "IDP recommended for driving in Tahiti and Moorea.",
+    "convention": "1968 Vienna Convention",
+    "show_chat": false
+  },
+  "Gambia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Gambia",
+    "website_message": "IDP required for driving in Gambia.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Kosovo": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Recommended for Kosovo",
+    "website_message": "IDP recommended for foreign license holders.",
+    "convention": "1968 Vienna Convention",
+    "show_chat": false
+  },
+  "Macau": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Macau",
+    "website_message": "IDP required for foreign license holders in Macau.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Mauritania": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Mauritania",
+    "website_message": "IDP required for driving in Mauritania.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Mauritius": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Mauritius",
+    "website_message": "IDP required for car rental in Mauritius.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Mozambique": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Mozambique",
+    "website_message": "IDP required for driving in Mozambique.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Nepal": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Nepal",
+    "website_message": "IDP required for foreign drivers in Nepal.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Suriname": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Suriname",
+    "website_message": "IDP required for driving in Suriname.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Tanzania": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Tanzania",
+    "website_message": "IDP required for driving in Tanzania.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
+  },
+  "Zambia": {
+    "idp_valid": true,
+    "category": "STANDARD",
+    "validity_years": [
+      1,
+      2,
+      3
+    ],
+    "format": "Physical + Digital",
+    "physical_accepted": true,
+    "digital_accepted": true,
+    "alert_color": "green",
+    "website_title": "IDP Required for Zambia",
+    "website_message": "IDP required for driving in Zambia.",
+    "convention": "1949 Geneva Convention",
+    "show_chat": false
   }
 }

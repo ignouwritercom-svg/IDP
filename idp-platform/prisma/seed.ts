@@ -88,7 +88,16 @@ const CD = [
   {id:'australia',f:'🇦🇺',n:'Australia',conv:'G',phys:false,side:'L',v3:true,city:50,hw:110,cont:'Oceania',st:'ok',img:'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=400&q=80',note:'IDP required for non-English licenses. Drives on the left. Great Ocean Road world-class.'},
   {id:'new-zealand',f:'🇳🇿',n:'New Zealand',conv:'G',phys:false,side:'L',v3:true,city:50,hw:100,cont:'Oceania',st:'ok',img:'https://images.unsplash.com/photo-1469521669194-babb45599def?w=400&q=80',note:'IDP required for non-English foreign licenses. Drives on the left.'},
   {id:'fiji',f:'🇫🇯',n:'Fiji',conv:'G',phys:false,side:'L',v3:true,city:50,hw:80,cont:'Oceania',st:'ok',img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&q=80',note:'IDP required. Drives on the left. Coral Coast drive popular.'},
-  {id:'papua-ng',f:'🇵🇬',n:'Papua New Guinea',conv:'G',phys:false,side:'L',v3:true,city:50,hw:80,cont:'Oceania',st:'ok',img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&q=80',note:'IDP required. Drives on the left. Roads challenging outside cities.'}
+  {id:'papua-ng',f:'🇵🇬',n:'Papua New Guinea',conv:'G',phys:false,side:'L',v3:true,city:50,hw:80,cont:'Oceania',st:'ok',img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&q=80',note:'IDP required. Drives on the left. Roads challenging outside cities.'},
+  {id:'belize',f:'🇧🇿',n:'Belize',conv:'G',phys:false,side:'R',v3:true,city:50,hw:90,cont:'Americas',st:'ok',img:'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80',note:'IDP required for foreign drivers in Belize.'},
+  {id:'faroe-islands',f:'🇫🇴',n:'Faroe Islands',conv:'V',phys:false,side:'R',v3:true,city:50,hw:80,cont:'Europe',st:'ok',img:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400&q=80',note:'IDP recommended along with your national driving license.'},
+  {id:'french-polynesia',f:'🇵🇫',n:'French Polynesia',conv:'V',phys:false,side:'R',v3:true,city:50,hw:80,cont:'Oceania',st:'ok',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80',note:'IDP recommended for driving in Tahiti and Moorea.'},
+  {id:'gambia',f:'🇬🇲',n:'Gambia',conv:'G',phys:false,side:'R',v3:true,city:50,hw:80,cont:'Africa',st:'ok',img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&q=80',note:'IDP required for driving in Gambia.'},
+  {id:'kosovo',f:'🇽🇰',n:'Kosovo',conv:'V',phys:false,side:'R',v3:true,city:50,hw:80,cont:'Europe',st:'ok',img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&q=80',note:'IDP recommended for foreign license holders.'},
+  {id:'macau',f:'🇲🇴',n:'Macau',conv:'G',phys:false,side:'L',v3:true,city:50,hw:80,cont:'Asia',st:'ok',img:'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=400&q=80',note:'IDP required for foreign license holders in Macau.'},
+  {id:'mauritania',f:'🇲🇷',n:'Mauritania',conv:'G',phys:false,side:'R',v3:true,city:50,hw:80,cont:'Africa',st:'ok',img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&q=80',note:'IDP required for driving in Mauritania.'},
+  {id:'nepal',f:'🇳🇵',n:'Nepal',conv:'G',phys:false,side:'L',v3:true,city:50,hw:80,cont:'Asia',st:'ok',img:'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&q=80',note:'IDP required for foreign drivers in Nepal.'},
+  {id:'suriname',f:'🇸🇷',n:'Suriname',conv:'G',phys:false,side:'L',v3:true,city:50,hw:80,cont:'Americas',st:'ok',img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&q=80',note:'IDP required for driving in Suriname.'}
 ];
 
 async function main() {
@@ -120,19 +129,21 @@ async function main() {
     const customFlags: Record<string, string> = {
       "afghanistan": "🇦🇫", "andorra": "🇦🇩", "antigua and barbuda": "🇦🇬", "armenia": "🇦🇲",
       "azerbaijan": "🇦🇿", "bahamas": "🇧🇸", "bahrain": "🇧🇭", "bangladesh": "🇧🇩",
-      "barbados": "🇧🇧", "belarus": "🇧🇾", "benin": "🇧🇯", "bhutan": "🇧🇹",
+      "barbados": "🇧🇧", "belarus": "🇧🇾", "belize": "🇧🇿", "benin": "🇧🇯", "bhutan": "🇧🇹",
       "bolivia": "🇧🇴", "bosnia and herzegovina": "🇧🇦", "botswana": "🇧🇼",
       "brunei darussalam": "🇧🇳", "bulgaria": "🇧🇬", "burkina faso": "🇧🇫", "burundi": "🇧🇮",
       "cabo verde": "🇨🇻", "central african republic": "🇨🇫", "chad": "🇹🇩",
       "comoros": "🇰🇲", "congo": "🇨🇬", "democratic republic of the congo": "🇨🇩",
       "djibouti": "🇩🇯", "dominican republic": "🇩🇴", "ecuador": "🇪🇨", "el salvador": "🇸🇻",
-      "equatorial guinea": "🇬🇶", "eritrea": "🇪🇷", "eswatini": "🇸🇿", "gabon": "🇬🇦",
-      "guinea": "🇬🇳", "guinea-bissau": "🇬🇼", "hong kong": "🇭🇰", "kiribati": "🇰🇮",
-      "libya": "🇱🇾", "maldives": "🇲🇻", "marshall islands": "🇲🇭", "micronesia": "🇫🇲",
-      "nauru": "🇳🇷", "nicaragua": "🇳🇮", "north korea": "🇰🇵", "palau": "🇵🇼",
-      "panama": "🇵🇦", "samoa": "🇼🇸", "sao tome and principe": "🇸🇹", "solomon islands": "🇸🇧",
-      "somalia": "🇸🇴", "south sudan": "🇸🇸", "sudan": "🇸🇩", "timor-leste": "🇹🇱",
-      "tonga": "🇹🇴", "tuvalu": "🇹🇻", "vanuatu": "🇻🇺", "yemen": "🇾🇪"
+      "equatorial guinea": "🇬🇶", "eritrea": "🇪🇷", "eswatini": "🇸🇿", "faroe islands": "🇫🇴",
+      "french polynesia": "🇵🇫", "gabon": "🇬🇦", "gambia": "🇬🇲", "guinea": "🇬🇳",
+      "guinea-bissau": "🇬🇼", "hong kong": "🇭🇰", "kiribati": "🇰🇮", "kosovo": "🇽🇰",
+      "libya": "🇱🇾", "macau": "🇲🇴", "maldives": "🇲🇻", "marshall islands": "🇲🇭", "mauritania": "🇲🇷",
+      "micronesia": "🇫🇲", "nauru": "🇳🇷", "nepal": "🇳🇵", "nicaragua": "🇳🇮", "north korea": "🇰🇵",
+      "palau": "🇵🇼", "panama": "🇵🇦", "samoa": "🇼🇸", "sao tome and principe": "🇸🇹",
+      "solomon islands": "🇸🇧", "somalia": "🇸🇴", "south sudan": "🇸🇸", "sudan": "🇸🇩",
+      "suriname": "🇸🇷", "timor-leste": "🇹🇱", "tonga": "🇹🇴", "tuvalu": "🇹🇻",
+      "vanuatu": "🇻🇺", "yemen": "🇾🇪"
     };
     const lower = name.toLowerCase().trim();
     if (customFlags[lower]) return customFlags[lower];
