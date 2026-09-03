@@ -5,6 +5,7 @@ import {
   Globe,
   Plus,
   Trash2,
+  Edit2,
   Save,
   Loader2,
   Check,
@@ -20,6 +21,7 @@ import {
   Wand2,
   Undo2,
   Info,
+  X,
 } from "lucide-react";
 import { getApiErrorMessage } from "@/lib/utils";
 
@@ -109,6 +111,28 @@ export function SitemapClient() {
   const [newPriority, setNewPriority] = useState<number>(0.8);
   const [newFreq, setNewFreq] = useState<CustomSitemapEntry["changeFrequency"]>("monthly");
 
+  // Inline entry editing state
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editUrl, setEditUrl] = useState("");
+  const [editPriority, setEditPriority] = useState<number>(0.8);
+  const [editFreq, setEditFreq] = useState<CustomSitemapEntry["changeFrequency"]>("monthly");
+
+  const fetchLiveXml = async () => {
+    try {
+      setXmlLoading(true);
+      const res = await fetch("/sitemap.xml", { cache: "no-store" });
+      if (res.ok) {
+        const text = await res.text();
+        setXmlContent((prev) => prev || text);
+        setRawXmlOverride((prev) => prev || text);
+      }
+    } catch (err) {
+      console.error("Failed to fetch live XML:", err);
+    } finally {
+      setXmlLoading(false);
+    }
+  };
+
   // Load existing sitemap configuration
   const loadData = async () => {
     try {
@@ -127,7 +151,12 @@ export function SitemapClient() {
       setIncludePages(data.includePages !== "false");
       setIncludeDestinations(data.includeDestinations !== "false");
       setUseRawOverride(Boolean(data.useRawOverride));
-      setRawXmlOverride(data.rawXmlOverride || "");
+
+      const raw = data.rawXmlOverride || "";
+      setRawXmlOverride(raw);
+      if (raw) setXmlContent(raw);
+
+      await fetchLiveXml();
     } catch (err: any) {
       console.error("Failed to load sitemap settings:", err);
       setError(err.message || "Failed to load sitemap settings");
@@ -136,30 +165,12 @@ export function SitemapClient() {
     }
   };
 
-  const fetchLiveXml = async () => {
-    try {
-      setXmlLoading(true);
-      const res = await fetch("/sitemap.xml", { cache: "no-store" });
-      if (res.ok) {
-        const text = await res.text();
-        setXmlContent(text);
-        if (!rawXmlOverride) {
-          setRawXmlOverride(text);
-        }
-      }
-    } catch (err) {
-      console.error("Failed to fetch live XML:", err);
-    } finally {
-      setXmlLoading(false);
-    }
-  };
-
   useEffect(() => {
     loadData();
   }, []);
 
   useEffect(() => {
-    if (activeTab === "preview") {
+    if (activeTab === "preview" && !xmlContent) {
       fetchLiveXml();
     }
   }, [activeTab]);
@@ -179,8 +190,37 @@ export function SitemapClient() {
     setNewFreq("monthly");
   };
 
+  const handleStartEdit = (entry: CustomSitemapEntry) => {
+    setEditingId(entry.id);
+    setEditUrl(entry.url);
+    setEditPriority(entry.priority);
+    setEditFreq(entry.changeFrequency);
+  };
+
+  const handleSaveEdit = (id: string) => {
+    if (!editUrl.trim()) return;
+    setCustomEntries((prev) =>
+      prev.map((e) =>
+        e.id === id
+          ? {
+              ...e,
+              url: editUrl.trim(),
+              priority: Number(editPriority) || 0.7,
+              changeFrequency: editFreq,
+            }
+          : e
+      )
+    );
+    setEditingId(null);
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+  };
+
   const handleRemoveEntry = (id: string) => {
     setCustomEntries((prev) => prev.filter((e) => e.id !== id));
+    if (editingId === id) setEditingId(null);
   };
 
   const handleToggleEntry = (id: string) => {
@@ -208,7 +248,9 @@ export function SitemapClient() {
       setError("");
       setSuccess(false);
 
-      const payloadRawXml = useRawOverride ? xmlContent : rawXmlOverride;
+      const payloadRawXml = useRawOverride
+        ? (xmlContent || rawXmlOverride)
+        : (rawXmlOverride || xmlContent);
 
       const res = await fetch("/api/admin/sitemap", {
         method: "POST",
@@ -232,9 +274,7 @@ export function SitemapClient() {
 
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3500);
-      if (activeTab === "preview") {
-        await fetchLiveXml();
-      }
+      await fetchLiveXml();
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Failed to save sitemap settings");
@@ -478,40 +518,118 @@ export function SitemapClient() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {customEntries.map((entry) => (
-                      <tr key={entry.id} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="py-3 px-3">
-                          <button
-                            type="button"
-                            onClick={() => handleToggleEntry(entry.id)}
-                            className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase ${
-                              entry.enabled
-                                ? "bg-green-100 text-green-700"
-                                : "bg-slate-100 text-slate-400"
-                            }`}
-                          >
-                            {entry.enabled ? "Active" : "Disabled"}
-                          </button>
-                        </td>
-                        <td className="py-3 px-3 text-navy font-mono text-[11px] truncate max-w-xs">
-                          {entry.url}
-                        </td>
-                        <td className="py-3 px-3 text-slate-600">{entry.priority}</td>
-                        <td className="py-3 px-3 text-slate-600 capitalize">
-                          {entry.changeFrequency}
-                        </td>
-                        <td className="py-3 px-3 text-right">
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveEntry(entry.id)}
-                            className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
-                            title="Remove URL"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
+                    {customEntries.map((entry) => {
+                      const isEditing = editingId === entry.id;
+                      return (
+                        <tr key={entry.id} className="hover:bg-slate-50/80 transition-colors">
+                          <td className="py-3 px-3">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleEntry(entry.id)}
+                              className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase ${
+                                entry.enabled
+                                  ? "bg-green-100 text-green-700"
+                                  : "bg-slate-100 text-slate-400"
+                              }`}
+                            >
+                              {entry.enabled ? "Active" : "Disabled"}
+                            </button>
+                          </td>
+
+                          {isEditing ? (
+                            <>
+                              <td className="py-2 px-3">
+                                <input
+                                  type="text"
+                                  value={editUrl}
+                                  onChange={(e) => setEditUrl(e.target.value)}
+                                  className="w-full border border-blue bg-white rounded-lg px-2 py-1 text-xs font-bold text-navy outline-none"
+                                />
+                              </td>
+                              <td className="py-2 px-3">
+                                <select
+                                  value={editPriority}
+                                  onChange={(e) => setEditPriority(Number(e.target.value))}
+                                  className="border border-blue bg-white rounded-lg px-2 py-1 text-xs font-bold text-navy outline-none"
+                                >
+                                  <option value={1.0}>1.0</option>
+                                  <option value={0.9}>0.9</option>
+                                  <option value={0.8}>0.8</option>
+                                  <option value={0.7}>0.7</option>
+                                  <option value={0.5}>0.5</option>
+                                  <option value={0.3}>0.3</option>
+                                </select>
+                              </td>
+                              <td className="py-2 px-3">
+                                <select
+                                  value={editFreq}
+                                  onChange={(e) => setEditFreq(e.target.value as any)}
+                                  className="border border-blue bg-white rounded-lg px-2 py-1 text-xs font-bold text-navy outline-none capitalize"
+                                >
+                                  <option value="always">always</option>
+                                  <option value="hourly">hourly</option>
+                                  <option value="daily">daily</option>
+                                  <option value="weekly">weekly</option>
+                                  <option value="monthly">monthly</option>
+                                  <option value="yearly">yearly</option>
+                                  <option value="never">never</option>
+                                </select>
+                              </td>
+                              <td className="py-2 px-3 text-right">
+                                <div className="flex items-center justify-end gap-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleSaveEdit(entry.id)}
+                                    className="p-1.5 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                                    title="Save Changes"
+                                  >
+                                    <Check className="w-4 h-4" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={handleCancelEdit}
+                                    className="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg transition-colors"
+                                    title="Cancel"
+                                  >
+                                    <X className="w-4 h-4" />
+                                  </button>
+                                </div>
+                              </td>
+                            </>
+                          ) : (
+                            <>
+                              <td className="py-3 px-3 text-navy font-mono text-[11px] truncate max-w-xs">
+                                {entry.url}
+                              </td>
+                              <td className="py-3 px-3 text-slate-600">{entry.priority}</td>
+                              <td className="py-3 px-3 text-slate-600 capitalize">
+                                {entry.changeFrequency}
+                              </td>
+                              <td className="py-3 px-3 text-right">
+                                <div className="flex items-center justify-end gap-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleStartEdit(entry)}
+                                    className="p-1.5 text-blue hover:bg-blue-50 rounded-lg transition-colors"
+                                    title="Edit Entry"
+                                  >
+                                    <Edit2 className="w-4 h-4" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRemoveEntry(entry.id)}
+                                    className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                                    title="Remove URL"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                </div>
+                              </td>
+                            </>
+                          )}
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

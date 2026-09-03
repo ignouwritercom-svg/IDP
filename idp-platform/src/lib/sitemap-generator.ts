@@ -65,9 +65,23 @@ export async function generateDynamicSitemapXml(): Promise<string> {
     /* DB fallback */
   }
 
-  const excludedSet = new Set(
-    excludedUrls.map((u) => u.trim().toLowerCase().replace(/\/$/, ""))
-  );
+  const excludedSet = new Set<string>();
+  excludedUrls.forEach((u) => {
+    const clean = u.trim().toLowerCase().replace(/\/$/, "");
+    if (!clean) return;
+    excludedSet.add(clean);
+    if (!clean.startsWith("http://") && !clean.startsWith("https://")) {
+      const pathWithSlash = clean.startsWith("/") ? clean : `/${clean}`;
+      excludedSet.add(pathWithSlash);
+      const fullUrl = `${APP_URL}${pathWithSlash}`.toLowerCase().replace(/\/$/, "");
+      excludedSet.add(fullUrl);
+    } else {
+      try {
+        const parsed = new URL(clean);
+        excludedSet.add(parsed.pathname.toLowerCase().replace(/\/$/, "") || "/");
+      } catch {}
+    }
+  });
 
   // Core Static pages
   const staticPages = [
@@ -203,7 +217,14 @@ export async function generateDynamicSitemapXml(): Promise<string> {
 
   for (const entry of allEntries) {
     const normalized = entry.url.trim().toLowerCase().replace(/\/$/, "");
-    if (excludedSet.has(normalized)) continue;
+    let pathname = "";
+    try {
+      pathname = new URL(entry.url).pathname.toLowerCase().replace(/\/$/, "") || "/";
+    } catch {
+      pathname = normalized;
+    }
+
+    if (excludedSet.has(normalized) || excludedSet.has(pathname)) continue;
     if (seenUrls.has(normalized)) continue;
     seenUrls.add(normalized);
     finalSitemap.push(entry);

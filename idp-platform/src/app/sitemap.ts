@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://drivinginternationalassociation.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -34,9 +37,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const priorityMatch = block.match(/<priority>(.*?)<\/priority>/i);
 
         if (locMatch && locMatch[1]) {
+          let parsedDate = now;
+          if (lastmodMatch && lastmodMatch[1]) {
+            const candidate = new Date(lastmodMatch[1].trim());
+            if (!isNaN(candidate.getTime())) {
+              parsedDate = candidate;
+            }
+          }
           parsedEntries.push({
             url: locMatch[1].trim(),
-            lastModified: lastmodMatch && lastmodMatch[1] ? new Date(lastmodMatch[1].trim()) : now,
+            lastModified: parsedDate,
             changeFrequency: (changefreqMatch?.[1]?.trim() as any) || 'monthly',
             priority: priorityMatch && priorityMatch[1] ? parseFloat(priorityMatch[1].trim()) : 0.7,
           });
@@ -110,9 +120,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     /* DB fallback during build */
   }
 
-  const excludedSet = new Set(
-    excludedUrls.map((u) => u.trim().toLowerCase().replace(/\/$/, ''))
-  );
+  const excludedSet = new Set<string>();
+  excludedUrls.forEach((u) => {
+    const clean = u.trim().toLowerCase().replace(/\/$/, '');
+    if (!clean) return;
+    excludedSet.add(clean);
+    if (!clean.startsWith('http://') && !clean.startsWith('https://')) {
+      const pathWithSlash = clean.startsWith('/') ? clean : `/${clean}`;
+      excludedSet.add(pathWithSlash);
+      const fullUrl = `${APP_URL}${pathWithSlash}`.toLowerCase().replace(/\/$/, '');
+      excludedSet.add(fullUrl);
+    } else {
+      try {
+        const parsed = new URL(clean);
+        excludedSet.add(parsed.pathname.toLowerCase().replace(/\/$/, '') || '/');
+      } catch {}
+    }
+  });
 
   // Core Static pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -248,7 +272,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const entry of allEntries) {
     const normalized = entry.url.trim().toLowerCase().replace(/\/$/, '');
-    if (excludedSet.has(normalized)) continue;
+    let pathname = '';
+    try {
+      pathname = new URL(entry.url).pathname.toLowerCase().replace(/\/$/, '') || '/';
+    } catch {
+      pathname = normalized;
+    }
+
+    if (excludedSet.has(normalized) || excludedSet.has(pathname)) continue;
     if (seenUrls.has(normalized)) continue;
     seenUrls.add(normalized);
     finalSitemap.push(entry);
