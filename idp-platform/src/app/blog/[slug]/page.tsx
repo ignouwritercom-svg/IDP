@@ -11,6 +11,7 @@ import { auth } from "@clerk/nextjs/server";
 import Script from "next/script";
 import { CustomStructuredData } from "@/components/JsonLd";
 import { getBlogAuthor } from "@/lib/utils";
+import { AuthorBox } from "@/components/blog/AuthorBox";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
@@ -407,6 +408,9 @@ export default async function BlogPostPage({ params }: Props) {
             ))}
           </div>
         )}
+
+        {/* About the Author Box */}
+        <AuthorBox />
 
         {/* Back Link */}
         <div className="mt-12 pt-6 border-t border-border-custom">
