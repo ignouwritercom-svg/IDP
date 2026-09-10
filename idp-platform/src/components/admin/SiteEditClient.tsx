@@ -156,15 +156,13 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
     "site_edit:home:testi_eyebrow": initialSettings["site_edit:home:testi_eyebrow"] || "TESTIMONIALS",
     "site_edit:home:testi_title": initialSettings["site_edit:home:testi_title"] || "What Travellers Say About Our IDP",
     "site_edit:home:testi_subtitle": initialSettings["site_edit:home:testi_subtitle"] || "Real reviews from smart travellers driving legally abroad with DIA credentials.",
+    "site_edit:home:testi_google_link": initialSettings["site_edit:home:testi_google_link"] || "https://g.page/r/CcKIkRHxvbGiEAE/review",
     "site_edit:home:testi_1_name": initialSettings["site_edit:home:testi_1_name"] || "Sarah Jenkins",
     "site_edit:home:testi_1_dest": initialSettings["site_edit:home:testi_1_dest"] || "Travelled to Thailand",
     "site_edit:home:testi_1_text": initialSettings["site_edit:home:testi_1_text"] || "I was super stressed about renting a scooter in Phuket after hearing about police checkpoints. I applied on DIA and got my digital permit in under 45 minutes! The WhatsApp support was incredibly quick to answer my questions.",
     "site_edit:home:testi_2_name": initialSettings["site_edit:home:testi_2_name"] || "Marcus Alvarez",
     "site_edit:home:testi_2_dest": initialSettings["site_edit:home:testi_2_dest"] || "Travelled to Spain & Italy",
     "site_edit:home:testi_2_text": initialSettings["site_edit:home:testi_2_text"] || "The Hertz desk in Madrid insisted on seeing an IDP. I didn't have one, but I applied right at the terminal on my phone. Received the digital PDF in an hour, showed it to the agent, and walked out with the keys. Lifesavers!",
-    "site_edit:home:testi_3_name": initialSettings["site_edit:home:testi_3_name"] || "Dr. Aditya Sharma",
-    "site_edit:home:testi_3_dest": initialSettings["site_edit:home:testi_3_dest"] || "Travelled to UAE / Dubai",
-    "site_edit:home:testi_3_text": initialSettings["site_edit:home:testi_3_text"] || "I ordered the physical NFC Smart Kit for my road trip around the Emirates. The smart card has a very premium build, and scanning the QR code immediately displays my verified details. Excellent, professional service.",
 
     // FAQs Header
     "site_edit:home:faq_eyebrow": initialSettings["site_edit:home:faq_eyebrow"] || "GOT QUESTIONS?",
@@ -1046,8 +1044,18 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
                     className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
                   />
                 </div>
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label className="text-xs font-bold text-slate-500">Google Review URL</label>
+                  <input
+                    type="text"
+                    value={formData["site_edit:home:testi_google_link"]}
+                    onChange={(e) => handleChange("site_edit:home:testi_google_link", e.target.value)}
+                    className="p-3 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-blue bg-white"
+                    placeholder="https://g.page/r/.../review"
+                  />
+                </div>
 
-                {[1, 2, 3].map((num) => (
+                {[1, 2].map((num) => (
                   <div key={num} className="border border-slate-200 p-4 rounded-xl bg-white space-y-2">
                     <label className="text-xs font-black text-blue">Testimonial {num}</label>
                     <input
