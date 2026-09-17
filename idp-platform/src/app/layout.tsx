@@ -10,7 +10,7 @@ export const revalidate = 0;
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MKGSBD37";
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18268535877";
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
 const IS_PROD = process.env.NODE_ENV === "production";
