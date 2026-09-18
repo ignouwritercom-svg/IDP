@@ -111,10 +111,7 @@ export default async function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${sora.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        {/* Preconnect/dns-prefetch to key third-party origins for faster resource loading */}
-        <link rel="dns-prefetch" href="https://flagcdn.com" />
-        <link rel="dns-prefetch" href="https://translate.google.com" />
+      <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
         {IS_PROD && (
           <>
             {/* Google Consent Mode v2 Default */}
@@ -153,15 +150,25 @@ export default async function RootLayout({
 
             {/* Google Tag Manager */}
             {GTM_ID && (
-              <Script id="gtm-core" strategy="afterInteractive">
-                {`
-                  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-                  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-                  })(window,document,'script','dataLayer','${GTM_ID}');
-                `}
-              </Script>
+              <>
+                <Script id="gtm-core" strategy="afterInteractive">
+                  {`
+                    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                    })(window,document,'script','dataLayer','${GTM_ID}');
+                  `}
+                </Script>
+                <noscript>
+                  <iframe
+                    src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+                    height="0"
+                    width="0"
+                    style={{ display: 'none', visibility: 'hidden' }}
+                  />
+                </noscript>
+              </>
             )}
 
             {/* Microsoft Clarity */}
@@ -177,18 +184,6 @@ export default async function RootLayout({
               </Script>
             )}
           </>
-        )}
-      </head>
-      <body className="min-h-full flex flex-col font-sans bg-bg-custom text-text-custom">
-        {IS_PROD && GTM_ID && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-              height="0"
-              width="0"
-              style={{ display: 'none', visibility: 'hidden' }}
-            />
-          </noscript>
         )}
         <OrganizationJsonLd />
         <CMSProvider initialData={initialCmsData}>
