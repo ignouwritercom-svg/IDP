@@ -5,8 +5,15 @@ import { Header } from "@/components/Header";
 import { format } from "date-fns";
 import { Award, DollarSign, Clock, CheckCircle, Gift, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Partner Dashboard — Driving International Association",
+  description: "View your referral commissions, manage partner coupons, and track your earnings as a Driving International Association partner.",
+  robots: { index: false, follow: false },
+};
 
 export default async function PartnerDashboard() {
   const { userId } = await auth();

@@ -104,26 +104,24 @@ function renderTiptapJsonToHtml(jsonString: string): string {
 }
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────
+// NOTE: No auth() here intentionally — metadata is always public.
+// Admin preview check is done in the page render only.
+// Keeping auth() out of generateMetadata allows Next.js to resolve metadata
+// before flushing <head>, preventing title/canonical from appearing outside <head>.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  let isAdmin = false;
-  if (process.env.NODE_ENV === "development") {
-    isAdmin = true;
-  } else {
-    const { userId } = await auth();
-    if (userId) {
-      const dbUser = await prisma.user.findUnique({
-        where: { clerkId: userId },
-        select: { role: true },
-      });
-      isAdmin = dbUser?.role === "ADMIN";
-    }
-  }
-
   const page = await prisma.page.findUnique({ where: { slug } });
 
-  if (!page || (!page.isActive && !isAdmin)) return { title: "Page Not Found" };
+  if (!page) return { title: "Page Not Found", robots: { index: false, follow: false } };
+
+  // Draft pages get noindex metadata (admin can still see the page via page render)
+  if (!page.isActive) {
+    return {
+      title: page.seoTitle || page.title,
+      robots: { index: false, follow: false },
+    };
+  }
 
   const seoTitle = page.seoTitle || page.title;
   const seoDesc = page.seoDescription || `${page.title} — Driving International Association`;
@@ -176,7 +174,10 @@ export async function generateStaticParams() {
 }
 
 export const revalidate = 60;
-export const dynamic = "force-dynamic";
+// NOTE: Removed force-dynamic — it conflicts with generateStaticParams/revalidate
+// and caused metadata to be flushed via RSC stream (after </head>) instead of
+// being included in the initial <head>, which Screaming Frog reports as tags
+// outside <head>. ISR with revalidate=60 handles freshness correctly.
 
 // ─── Page Renderer ─────────────────────────────────────────────────────────
 export default async function CmsPage({ params }: Props) {

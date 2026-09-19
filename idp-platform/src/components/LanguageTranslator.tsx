@@ -157,7 +157,7 @@ export function LanguageTranslator() {
   return (
     <>
       <div id="google_translate_element" style={{ display: "none" }} />
-      <style jsx global>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .skiptranslate { display: none !important; }
         body { top: 0px !important; position: static !important; }
         body.translated-ltr, body.translated-rtl {
@@ -172,7 +172,7 @@ export function LanguageTranslator() {
           border: none !important;
           box-shadow: none !important;
         }
-      `}</style>
+      ` }} />
     </>
   );
 }
