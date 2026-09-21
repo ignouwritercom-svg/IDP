@@ -14,7 +14,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const seo = await prisma.seoMeta.findUnique({ where: { pageKey: "home" } });
+  let seo = null;
+  try {
+    seo = await prisma.seoMeta.findUnique({ where: { pageKey: "home" } });
+  } catch (err) {
+    console.error("Home page DB error:", err);
+  }
   const name = seo?.title || DEFAULT_METADATA.home.title;
   const description = seo?.description || DEFAULT_METADATA.home.description;
 

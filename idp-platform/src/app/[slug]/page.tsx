@@ -111,7 +111,12 @@ function renderTiptapJsonToHtml(jsonString: string): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  const page = await prisma.page.findUnique({ where: { slug } });
+  let page = null;
+  try {
+    page = await prisma.page.findUnique({ where: { slug } });
+  } catch (err) {
+    console.error(`Failed to fetch metadata for slug ${slug}:`, err);
+  }
 
   if (!page) return { title: "Page Not Found", robots: { index: false, follow: false } };
 
@@ -187,17 +192,26 @@ export default async function CmsPage({ params }: Props) {
   if (process.env.NODE_ENV === "development") {
     isAdmin = true;
   } else {
-    const { userId } = await auth();
-    if (userId) {
-      const dbUser = await prisma.user.findUnique({
-        where: { clerkId: userId },
-        select: { role: true },
-      });
-      isAdmin = dbUser?.role === "ADMIN";
+    try {
+      const { userId } = await auth();
+      if (userId) {
+        const dbUser = await prisma.user.findUnique({
+          where: { clerkId: userId },
+          select: { role: true },
+        });
+        isAdmin = dbUser?.role === "ADMIN";
+      }
+    } catch (err) {
+      console.error("Clerk auth check error:", err);
     }
   }
 
-  const page = await prisma.page.findUnique({ where: { slug } });
+  let page = null;
+  try {
+    page = await prisma.page.findUnique({ where: { slug } });
+  } catch (err) {
+    console.error(`Failed to fetch page content for slug ${slug}:`, err);
+  }
 
   // 404 for missing or unpublished pages
   if (!page || (!page.isActive && !isAdmin)) notFound();
