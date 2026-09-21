@@ -115,7 +115,7 @@ export default async function IDPListingPage() {
       </main>
       <Footer />
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         /* Hero */
         .idp-list-hero {
           background: linear-gradient(135deg, #001A66 0%, #0033CC 55%, #1a56e0 100%);
@@ -361,7 +361,7 @@ export default async function IDPListingPage() {
           .idp-list-stat { border-right: none; padding: 0 16px; }
           .idp-hub-card { flex-direction: column; align-items: flex-start; }
         }
-      `}</style>
+      ` }} />
     </>
   );
 }

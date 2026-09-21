@@ -19,7 +19,7 @@ export default function DestinationNotFound() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .dest-404 {
           min-height: 60vh;
           display: flex;
@@ -59,7 +59,7 @@ export default function DestinationNotFound() {
         .dest-404__btn:hover { background: #e2e8f0; }
         .dest-404__btn--primary { background: #0033CC; color: white; }
         .dest-404__btn--primary:hover { background: #001A66; }
-      `}</style>
+      ` }} />
     </div>
   );
 }

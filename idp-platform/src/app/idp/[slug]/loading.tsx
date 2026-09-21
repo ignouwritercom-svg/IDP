@@ -33,7 +33,7 @@ export default function DestinationLoading() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .dest-skeleton { background: #f2f4f8; min-height: 100vh; }
         @keyframes shimmer {
           0% { background-position: -200% 0; }
@@ -107,7 +107,7 @@ export default function DestinationLoading() {
         @media (max-width: 900px) {
           .skel-content { grid-template-columns: 1fr; }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }

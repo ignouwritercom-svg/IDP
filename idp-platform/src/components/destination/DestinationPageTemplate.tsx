@@ -198,7 +198,7 @@ export function DestinationPageTemplate({ page, relatedPages, hubPage, countryDa
         </div>
       </section>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         /* ── Hero ── */
         .dest-hero {
           background: linear-gradient(135deg, #001A66 0%, #0033CC 55%, #1a56e0 100%);
@@ -468,7 +468,7 @@ export function DestinationPageTemplate({ page, relatedPages, hubPage, countryDa
           color: rgba(255,255,255,0.65);
           letter-spacing: 0.04em;
         }
-      `}</style>
+      ` }} />
     </main>
   );
 }

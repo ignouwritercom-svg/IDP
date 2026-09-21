@@ -151,7 +151,7 @@ export function IDPListClient({ initialPages, travelGuideMap = {} }: IDPListClie
         </div>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .search-container {
           max-width: 550px;
           width: 100%;
@@ -242,7 +242,7 @@ export function IDPListClient({ initialPages, travelGuideMap = {} }: IDPListClie
           color: #64748b;
           font-family: var(--font-dmsans);
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }

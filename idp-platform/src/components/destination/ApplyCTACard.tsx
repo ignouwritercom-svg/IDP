@@ -90,7 +90,7 @@ export function ApplyCTACard({ cityName, country, requiresPhysical }: ApplyCTACa
         <span className="wa-arrow">→</span>
       </a>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .cta-cards { display: flex; flex-direction: column; gap: 16px; }
 
         /* Apply Card */
@@ -269,7 +269,7 @@ export function ApplyCTACard({ cityName, country, requiresPhysical }: ApplyCTACa
           display: block;
         }
         .wa-arrow { margin-left: auto; font-size: 18px; opacity: 0.7; }
-      `}</style>
+      ` }} />
     </div>
   );
 }

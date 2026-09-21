@@ -57,7 +57,7 @@ export function RelatedDestinations({ pageType, country, region, relatedPages, h
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .rd-section {
           background: #f8faff;
           border-top: 1px solid #e2e8f0;
@@ -142,7 +142,7 @@ export function RelatedDestinations({ pageType, country, region, relatedPages, h
           margin-top: auto;
           padding-top: 8px;
         }
-      `}</style>
+      ` }} />
     </section>
   );
 }

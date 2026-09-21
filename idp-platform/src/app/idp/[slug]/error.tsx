@@ -15,7 +15,7 @@ export default function DestinationError({ error, reset }: { error: Error; reset
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .dest-error {
           min-height: 60vh;
           display: flex;
@@ -56,7 +56,7 @@ export default function DestinationError({ error, reset }: { error: Error; reset
         .dest-error__btn:hover { background: #e2e8f0; }
         .dest-error__btn--primary { background: #0033CC; color: white; }
         .dest-error__btn--primary:hover { background: #001A66; }
-      `}</style>
+      ` }} />
     </div>
   );
 }

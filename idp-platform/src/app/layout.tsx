@@ -5,9 +5,6 @@ import { OrganizationJsonLd } from "@/components/JsonLd";
 import Script from "next/script";
 import "./globals.css";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MKGSBD37";
@@ -76,36 +73,11 @@ export const metadata: Metadata = {
 
 import { LanguageTranslator } from "@/components/LanguageTranslator";
 import { CMSProvider } from "@/components/CMSProvider";
-import { prisma } from "@/lib/prisma";
 import { ClerkProvider } from "@/lib/clerk";
 
-async function getCMSData() {
-  try {
-    const settings = await prisma.setting.findMany({
-      where: {
-        key: {
-          startsWith: "site_edit:",
-        },
-      },
-    });
-
-    const cmsData: Record<string, string> = {};
-    settings.forEach((s) => {
-      cmsData[s.key] = s.value;
-    });
-
-    return cmsData;
-  } catch (e) {
-    console.error("Failed to fetch CMS settings on server:", e);
-    return {};
-  }
-}
-
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const initialCmsData = await getCMSData();
-
   return (
     <html
       lang="en"
@@ -186,7 +158,7 @@ export default async function RootLayout({
           </>
         )}
         <OrganizationJsonLd />
-        <CMSProvider initialData={initialCmsData}>
+        <CMSProvider>
           <ClerkProvider>
             <GeoProvider>
               {children}

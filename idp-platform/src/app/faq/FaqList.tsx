@@ -181,7 +181,7 @@ export default function FaqList({ faqs }: FaqListProps) {
       </div>
 
       {/* Styled markup injector for accordion answers */}
-      <style jsx global>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .faq-answer-markup strong {
           color: #001A66;
           font-weight: 800;
@@ -215,7 +215,7 @@ export default function FaqList({ faqs }: FaqListProps) {
           color: #7B5800;
           font-weight: 600;
         }
-      `}</style>
+      ` }} />
 
       {/* Still have questions CTA */}
       <div className="mt-16 bg-[#001A66] rounded-3xl p-8 md:p-10 text-center text-white shadow-xl relative overflow-hidden">

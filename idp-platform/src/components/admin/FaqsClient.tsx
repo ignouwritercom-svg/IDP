@@ -274,7 +274,7 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
       </div>
 
       {/* CSS styling injection for previewing rich text answers */}
-      <style jsx global>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .faq-admin-answer-markup strong {
           color: #001A66;
           font-weight: 800;
@@ -306,7 +306,7 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
           font-size: 11px;
           color: #7B5800;
         }
-      `}</style>
+      ` }} />
 
       {/* Editor Modal overlay */}
       {isOpen && (

@@ -47,7 +47,7 @@ export function QuickFactsBar({ drivingSide, requiresPhysical, maxValidity, conv
         ))}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .qfb-wrapper {
           background: linear-gradient(135deg, rgba(0,26,102,0.06) 0%, rgba(0,51,204,0.08) 100%);
           border-top: 1px solid rgba(0,51,204,0.12);
@@ -100,7 +100,7 @@ export function QuickFactsBar({ drivingSide, requiresPhysical, maxValidity, conv
         @media (max-width: 640px) {
           .qfb-pill { min-width: calc(50% - 6px); flex: none; }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }

@@ -30,7 +30,7 @@ export function InternalLinks({ pageType, country, cityName, relatedPages, hubPa
           ))}
         </div>
 
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           .il-label {
             font-family: var(--font-sora);
             font-size: 11px;
@@ -67,7 +67,7 @@ export function InternalLinks({ pageType, country, cityName, relatedPages, hubPa
             transform: translateY(-1px);
           }
           .il-arrow { font-size: 14px; }
-        `}</style>
+        ` }} />
       </nav>
     );
   }
@@ -96,7 +96,7 @@ export function InternalLinks({ pageType, country, cityName, relatedPages, hubPa
         </>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .il-hub-back {
           display: inline-flex;
           align-items: center;
@@ -144,7 +144,7 @@ export function InternalLinks({ pageType, country, cityName, relatedPages, hubPa
           transform: translateY(-1px);
         }
         .il-arrow { font-size: 14px; }
-      `}</style>
+      ` }} />
     </nav>
   );
 }
