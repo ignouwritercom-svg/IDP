@@ -25,11 +25,14 @@ export const metadata: Metadata = {
 
 export default async function AuthorProfilePage() {
   // Fetch published blog posts
-  const posts = await prisma.blog.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: { publishedAt: "desc" },
-    take: 9
-  });
+  let posts: any[] = [];
+  try {
+    posts = await prisma.blog.findMany({
+      where: { status: "PUBLISHED" },
+      orderBy: { publishedAt: "desc" },
+      take: 9
+    });
+  } catch { /* DB offline fallback */ }
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-navy font-sans antialiased">

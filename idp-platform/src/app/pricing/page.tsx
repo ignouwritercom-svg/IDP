@@ -9,7 +9,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PricingPage() {
-  const seo = await prisma.seoMeta.findUnique({ where: { pageKey: "pricing" } });
+  let seo = null;
+  try {
+    seo = await prisma.seoMeta.findUnique({ where: { pageKey: "pricing" } });
+  } catch { /* DB offline or missing env fallback */ }
   const name = seo?.title || DEFAULT_METADATA.pricing.title;
   const description = seo?.description || DEFAULT_METADATA.pricing.description;
 

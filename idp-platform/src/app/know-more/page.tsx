@@ -24,16 +24,19 @@ export const metadata: Metadata = {
 };
 
 export default async function KnowMorePage() {
-  const pages = await prisma.$queryRaw<
-    { id: string; title: string; slug: string; category: string; updatedAt: Date }[]
-  >`
-    SELECT id, title, slug,
-           COALESCE(category, 'General') AS category,
-           "updatedAt"
-    FROM "Page"
-    WHERE "isActive" = true
-    ORDER BY category ASC, title ASC
-  `;
+  let pages: { id: string; title: string; slug: string; category: string; updatedAt: Date }[] = [];
+  try {
+    pages = await prisma.$queryRaw<
+      { id: string; title: string; slug: string; category: string; updatedAt: Date }[]
+    >`
+      SELECT id, title, slug,
+             COALESCE(category, 'General') AS category,
+             "updatedAt"
+      FROM "Page"
+      WHERE "isActive" = true
+      ORDER BY category ASC, title ASC
+    `;
+  } catch { /* DB offline fallback */ }
 
   // Get distinct categories count
   const cats = Array.from(new Set(pages.map(p => p.category || "General")));

@@ -11,12 +11,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FAQPage() {
-  const faqs = await prisma.fAQ.findMany({
-    where: { isActive: true },
-    orderBy: { order: "asc" },
-  });
-
-  const seo = await prisma.seoMeta.findUnique({ where: { pageKey: "faqs" } });
+  let faqs: any[] = [];
+  let seo: any = null;
+  try {
+    faqs = await prisma.fAQ.findMany({
+      where: { isActive: true },
+      orderBy: { order: "asc" },
+    });
+    seo = await prisma.seoMeta.findUnique({ where: { pageKey: "faqs" } });
+  } catch { /* DB offline or missing env fallback */ }
 
   const name = seo?.title || DEFAULT_METADATA.faqs.title;
   const description = seo?.description || DEFAULT_METADATA.faqs.description;

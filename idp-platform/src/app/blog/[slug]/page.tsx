@@ -137,7 +137,10 @@ function escapeHtml(unsafe: string): string {
 // Dynamic SEO metadata generation — full OG + Twitter + canonical + robots
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await prisma.blog.findUnique({ where: { slug } });
+  let post = null;
+  try {
+    post = await prisma.blog.findUnique({ where: { slug } });
+  } catch { /* DB offline fallback */ }
 
   if (!post) return { title: "Article Not Found" };
 
@@ -202,23 +205,28 @@ export default async function BlogPostPage({ params }: Props) {
   if (process.env.NODE_ENV === "development") {
     isAdmin = true;
   } else {
-    const { userId } = await auth();
-    if (userId) {
-      const dbUser = await prisma.user.findUnique({
-        where: { clerkId: userId },
-        select: { role: true },
-      });
-      isAdmin = dbUser?.role === "ADMIN";
-    }
+    try {
+      const { userId } = await auth();
+      if (userId) {
+        const dbUser = await prisma.user.findUnique({
+          where: { clerkId: userId },
+          select: { role: true },
+        });
+        isAdmin = dbUser?.role === "ADMIN";
+      }
+    } catch { /* Auth error fallback */ }
   }
 
   // Retrieve matching article (admins are authorized to preview draft posts)
-  const post = await prisma.blog.findFirst({
-    where: {
-      slug,
-      status: isAdmin ? undefined : "PUBLISHED",
-    },
-  });
+  let post = null;
+  try {
+    post = await prisma.blog.findFirst({
+      where: {
+        slug,
+        status: isAdmin ? undefined : "PUBLISHED",
+      },
+    });
+  } catch { /* DB offline fallback */ }
 
   if (!post) {
     notFound();
@@ -227,19 +235,22 @@ export default async function BlogPostPage({ params }: Props) {
   const parsedHtml = renderTiptapJsonToHtml(post.content);
 
   // Retrieve related articles (same category or recent, excluding current)
-  const relatedPosts = await prisma.blog.findMany({
-    where: {
-      status: "PUBLISHED",
-      NOT: {
-        id: post.id,
+  let relatedPosts: any[] = [];
+  try {
+    relatedPosts = await prisma.blog.findMany({
+      where: {
+        status: "PUBLISHED",
+        NOT: {
+          id: post.id,
+        },
+        category: post.category || undefined,
       },
-      category: post.category || undefined,
-    },
-    take: 3,
-    orderBy: {
-      publishedAt: "desc",
-    },
-  });
+      take: 3,
+      orderBy: {
+        publishedAt: "desc",
+      },
+    });
+  } catch { /* DB offline fallback */ }
 
   // If we don't have 3 related posts of the same category, fetch recent ones
   let finalRelated = [...relatedPosts];

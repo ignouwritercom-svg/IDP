@@ -11,7 +11,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RefundsPage() {
-  const seo = await prisma.seoMeta.findUnique({ where: { pageKey: "refunds" } });
+  let seo = null;
+  try {
+    seo = await prisma.seoMeta.findUnique({ where: { pageKey: "refunds" } });
+  } catch { /* DB offline or missing env fallback */ }
   const name = seo?.title || DEFAULT_METADATA.refunds.title;
   const description = seo?.description || DEFAULT_METADATA.refunds.description;
 

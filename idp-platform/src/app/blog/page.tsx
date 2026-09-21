@@ -43,14 +43,17 @@ export const metadata = {
 
 export default async function BlogFeedPage() {
   // Query all published blogs
-  const blogs = await prisma.blog.findMany({
-    where: {
-      status: "PUBLISHED",
-    },
-    orderBy: {
-      publishedAt: "desc",
-    },
-  });
+  let blogs: any[] = [];
+  try {
+    blogs = await prisma.blog.findMany({
+      where: {
+        status: "PUBLISHED",
+      },
+      orderBy: {
+        publishedAt: "desc",
+      },
+    });
+  } catch { /* DB offline fallback */ }
 
   const featuredPost = blogs[0];
   const remainingPosts = blogs.slice(1);

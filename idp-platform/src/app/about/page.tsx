@@ -27,7 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const seo = await prisma.seoMeta.findUnique({ where: { pageKey: "about" } });
+  let seo = null;
+  try {
+    seo = await prisma.seoMeta.findUnique({ where: { pageKey: "about" } });
+  } catch { /* DB offline or missing env fallback */ }
   const stats = [
     { num: "189+", label: "Countries Recognised", icon: <Globe className="w-5 h-5 text-blue" /> },
     { num: "50K+", label: "IDPs Issued", icon: <Award className="w-5 h-5 text-blue" /> },

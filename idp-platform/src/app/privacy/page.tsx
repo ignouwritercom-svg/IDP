@@ -11,7 +11,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PrivacyPage() {
-  const seo = await prisma.seoMeta.findUnique({ where: { pageKey: "privacy" } });
+  let seo = null;
+  try {
+    seo = await prisma.seoMeta.findUnique({ where: { pageKey: "privacy" } });
+  } catch { /* DB offline or missing env fallback */ }
   const name = seo?.title || DEFAULT_METADATA.privacy.title;
   const description = seo?.description || DEFAULT_METADATA.privacy.description;
 
