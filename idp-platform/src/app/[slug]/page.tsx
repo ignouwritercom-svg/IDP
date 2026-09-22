@@ -168,7 +168,14 @@ export async function generateStaticParams() {
       where: { isActive: true },
       select: { slug: true },
     });
-    const isCloudBuild = process.env.NETLIFY === 'true' || process.env.VERCEL === 'true';
+    // Vercel sets VERCEL="1" (not "true") in its build environment — the old
+    // check here never matched on an actual Vercel build, so only the first
+    // 5 pages were ever statically pre-rendered in production. Every other
+    // "complete guide" page had to be rendered on-demand at request time,
+    // which is fine on its own (Next.js ISR falls back to that automatically)
+    // but meant far more pages were hitting the database per request than
+    // intended.
+    const isCloudBuild = process.env.NETLIFY === 'true' || !!process.env.VERCEL;
     if (!isCloudBuild) {
       return pages.slice(0, 5).map((p) => ({ slug: p.slug }));
     }
