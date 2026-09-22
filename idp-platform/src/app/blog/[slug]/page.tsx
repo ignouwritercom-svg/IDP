@@ -188,7 +188,10 @@ export async function generateStaticParams() {
       where: { status: "PUBLISHED" },
       select: { slug: true },
     });
-    const isCloudBuild = process.env.NETLIFY === 'true' || process.env.VERCEL === 'true';
+    // Vercel sets VERCEL="1" (not "true") — same bug as [slug]/page.tsx and
+    // idp/[slug]/page.tsx, which silently capped this to 5 pre-rendered
+    // posts in production.
+    const isCloudBuild = process.env.NETLIFY === 'true' || !!process.env.VERCEL;
     if (!isCloudBuild) {
       return posts.slice(0, 5).map((p) => ({ slug: p.slug }));
     }
@@ -200,33 +203,44 @@ export async function generateStaticParams() {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  // Validate if active viewer is system admin
-  let isAdmin = false;
-  if (process.env.NODE_ENV === "development") {
-    isAdmin = true;
-  } else {
-    try {
-      const { userId } = await auth();
-      if (userId) {
-        const dbUser = await prisma.user.findUnique({
-          where: { clerkId: userId },
-          select: { role: true },
-        });
-        isAdmin = dbUser?.role === "ADMIN";
-      }
-    } catch { /* Auth error fallback */ }
-  }
 
-  // Retrieve matching article (admins are authorized to preview draft posts)
+  // IMPORTANT: try the published post first, with NO call to auth() at all.
+  // Calling auth() (or any dynamic API reading headers/cookies) unconditionally
+  // here used to force Next.js to render every blog post dynamically on every
+  // request, bypassing generateStaticParams/ISR entirely - which is why
+  // canonical/title/robots/meta-description were streamed in after </head>
+  // instead of being in the static <head> that crawlers actually see. Real
+  // visitors (the overwhelming majority of requests, and the only ones that
+  // matter for SEO) never touch auth(), so this path stays fully static.
   let post = null;
   try {
-    post = await prisma.blog.findFirst({
-      where: {
-        slug,
-        status: isAdmin ? undefined : "PUBLISHED",
-      },
-    });
+    post = await prisma.blog.findFirst({ where: { slug, status: "PUBLISHED" } });
   } catch { /* DB offline fallback */ }
+
+  // Only fall back to the dynamic admin-preview-a-draft path when no
+  // published post matched.
+  if (!post) {
+    let isAdmin = false;
+    if (process.env.NODE_ENV === "development") {
+      isAdmin = true;
+    } else {
+      try {
+        const { userId } = await auth();
+        if (userId) {
+          const dbUser = await prisma.user.findUnique({
+            where: { clerkId: userId },
+            select: { role: true },
+          });
+          isAdmin = dbUser?.role === "ADMIN";
+        }
+      } catch { /* Auth error fallback */ }
+    }
+    if (isAdmin) {
+      try {
+        post = await prisma.blog.findFirst({ where: { slug } });
+      } catch { /* DB offline fallback */ }
+    }
+  }
 
   if (!post) {
     notFound();

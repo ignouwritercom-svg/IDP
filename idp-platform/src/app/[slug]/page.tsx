@@ -195,24 +195,6 @@ export const revalidate = 60;
 export default async function CmsPage({ params }: Props) {
   const { slug } = await params;
 
-  let isAdmin = false;
-  if (process.env.NODE_ENV === "development") {
-    isAdmin = true;
-  } else {
-    try {
-      const { userId } = await auth();
-      if (userId) {
-        const dbUser = await prisma.user.findUnique({
-          where: { clerkId: userId },
-          select: { role: true },
-        });
-        isAdmin = dbUser?.role === "ADMIN";
-      }
-    } catch (err) {
-      console.error("Clerk auth check error:", err);
-    }
-  }
-
   let page = null;
   try {
     page = await prisma.page.findUnique({ where: { slug } });
@@ -220,8 +202,41 @@ export default async function CmsPage({ params }: Props) {
     console.error(`Failed to fetch page content for slug ${slug}:`, err);
   }
 
-  // 404 for missing or unpublished pages
-  if (!page || (!page.isActive && !isAdmin)) notFound();
+  if (!page) notFound();
+
+  // IMPORTANT: the Clerk auth() check below only runs for DRAFT pages now,
+  // not on every request. Calling auth() (or any dynamic API that reads
+  // headers/cookies) unconditionally here was forcing Next.js to render
+  // this ENTIRE route dynamically on every request, for every slug -
+  // bypassing generateStaticParams/ISR completely regardless of how it was
+  // configured. That's what caused metadata (title/canonical/robots) to be
+  // streamed in after </head> instead of being in the static <head>: Next
+  // only inlines metadata into the initial HTML <head> for a page it can
+  // render statically/via ISR. Published pages (the overwhelming majority,
+  // and the only ones that matter for SEO) no longer touch auth() at all,
+  // so they can be fully static again. Only the rare admin-preview-a-draft
+  // case still needs the dynamic, per-request admin check.
+  if (!page.isActive) {
+    let isAdmin = false;
+    if (process.env.NODE_ENV === "development") {
+      isAdmin = true;
+    } else {
+      try {
+        const { userId } = await auth();
+        if (userId) {
+          const dbUser = await prisma.user.findUnique({
+            where: { clerkId: userId },
+            select: { role: true },
+          });
+          isAdmin = dbUser?.role === "ADMIN";
+        }
+      } catch (err) {
+        console.error("Clerk auth check error:", err);
+      }
+    }
+    // 404 for unpublished pages unless the viewer is an admin previewing it
+    if (!isAdmin) notFound();
+  }
 
   const parsedHtml = renderTiptapJsonToHtml(page.content);
   const destinationName = getDestinationName(page.title);
