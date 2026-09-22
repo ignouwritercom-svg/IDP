@@ -7,54 +7,75 @@ export default async function AdminDashboardOverview() {
   const todayStart = new Date();
   todayStart.setHours(0, 0, 0, 0);
 
-  const [
-    totalApps,
-    pendingReview,
-    revenueTodayPayments,
-    shippedToday,
-    recentApps,
-    pendingRequestsRaw,
-    pendingPartnerRequestsRaw,
-  ] = await Promise.all([
-    prisma.application.count(),
-    prisma.application.count({ where: { status: { in: ["UNDER_REVIEW", "PENDING"] } } }),
-    prisma.payment.findMany({
-      where: {
-        status: "COMPLETED",
-        createdAt: { gte: todayStart },
-      },
-      select: {
-        amount: true,
-        currency: true,
-      },
-    }),
-    prisma.shipment.count({
-      where: {
-        dispatchedAt: { gte: todayStart },
-      },
-    }),
-    prisma.application.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 10,
-      include: { payment: true },
-    }),
-    prisma.user.findMany({
-      where: { multipleIdpStatus: "REQUESTED" },
-      orderBy: { updatedAt: "desc" },
-      include: {
-        _count: {
-          select: { applications: true },
-        },
-      },
-    }),
-    prisma.partnerRequest.findMany({
-      where: { status: "PENDING" },
-      orderBy: { createdAt: "desc" },
-    }),
-  ]);
+  let totalApps = 0;
+  let pendingReview = 0;
+  let revenueTodayPayments: { amount: number; currency: string }[] = [];
+  let shippedToday = 0;
+  let recentApps: Awaited<ReturnType<typeof prisma.application.findMany<{ include: { payment: true } }>>> = [];
+  let pendingRequestsRaw: Awaited<ReturnType<typeof prisma.user.findMany<{ include: { _count: { select: { applications: true } } } }>>> = [];
+  let pendingPartnerRequestsRaw: Awaited<ReturnType<typeof prisma.partnerRequest.findMany>> = [];
 
-  const { fetchRates } = await import("@/lib/currency");
-  const rates = await fetchRates();
+  // Each of these dashboard queries is independent; if one fails (a schema
+  // mismatch, a missing table, a transient DB blip) we don't want it taking
+  // down the entire admin dashboard with an uncaught error. We fail safe
+  // per-query with sane empty defaults and log the real error server-side.
+  try {
+    [
+      totalApps,
+      pendingReview,
+      revenueTodayPayments,
+      shippedToday,
+      recentApps,
+      pendingRequestsRaw,
+      pendingPartnerRequestsRaw,
+    ] = await Promise.all([
+      prisma.application.count(),
+      prisma.application.count({ where: { status: { in: ["UNDER_REVIEW", "PENDING"] } } }),
+      prisma.payment.findMany({
+        where: {
+          status: "COMPLETED",
+          createdAt: { gte: todayStart },
+        },
+        select: {
+          amount: true,
+          currency: true,
+        },
+      }),
+      prisma.shipment.count({
+        where: {
+          dispatchedAt: { gte: todayStart },
+        },
+      }),
+      prisma.application.findMany({
+        orderBy: { createdAt: "desc" },
+        take: 10,
+        include: { payment: true },
+      }),
+      prisma.user.findMany({
+        where: { multipleIdpStatus: "REQUESTED" },
+        orderBy: { updatedAt: "desc" },
+        include: {
+          _count: {
+            select: { applications: true },
+          },
+        },
+      }),
+      prisma.partnerRequest.findMany({
+        where: { status: "PENDING" },
+        orderBy: { createdAt: "desc" },
+      }),
+    ]);
+  } catch (err) {
+    console.error("[AdminDashboardOverview] Failed to load dashboard metrics:", err);
+  }
+
+  let rates: Record<string, number> = {};
+  try {
+    const { fetchRates } = await import("@/lib/currency");
+    rates = await fetchRates();
+  } catch (err) {
+    console.error("[AdminDashboardOverview] Failed to fetch exchange rates:", err);
+  }
 
   const revenueToday = revenueTodayPayments.reduce((sum, pay) => {
     const rate = rates[pay.currency.toUpperCase()] || 1;

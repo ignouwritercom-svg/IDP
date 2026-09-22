@@ -8,9 +8,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireRole("ADMIN");
 
   // Fetch pending review applications count for notification badge
-  const pendingCount = await prisma.application.count({
-    where: { status: "UNDER_REVIEW" },
-  });
+  let pendingCount = 0;
+  try {
+    pendingCount = await prisma.application.count({
+      where: { status: "UNDER_REVIEW" },
+    });
+  } catch (err) {
+    console.error("[AdminLayout] Failed to fetch pending count:", err);
+  }
 
   return (
     <AdminLayoutShell pendingCount={pendingCount}>
