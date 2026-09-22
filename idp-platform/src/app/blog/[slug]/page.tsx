@@ -252,26 +252,32 @@ export default async function BlogPostPage({ params }: Props) {
     });
   } catch { /* DB offline fallback */ }
 
-  // If we don't have 3 related posts of the same category, fetch recent ones
+  // If we don't have 3 related posts of the same category, fetch recent ones.
+  // Guarded like the relatedPosts fetch above: this route is statically
+  // pre-rendered for every blog slug (see generateStaticParams), so an
+  // unguarded throw here fails the entire production build, not just this
+  // page, whenever the DB is briefly unreachable mid-build.
   let finalRelated = [...relatedPosts];
   if (finalRelated.length < 3) {
-    const extraNeeded = 3 - finalRelated.length;
-    const extraPosts = await prisma.blog.findMany({
-      where: {
-        status: "PUBLISHED",
-        NOT: {
-          id: post.id,
+    try {
+      const extraNeeded = 3 - finalRelated.length;
+      const extraPosts = await prisma.blog.findMany({
+        where: {
+          status: "PUBLISHED",
+          NOT: {
+            id: post.id,
+          },
+          id: {
+            notIn: finalRelated.map((p) => p.id),
+          },
         },
-        id: {
-          notIn: finalRelated.map((p) => p.id),
+        take: extraNeeded,
+        orderBy: {
+          publishedAt: "desc",
         },
-      },
-      take: extraNeeded,
-      orderBy: {
-        publishedAt: "desc",
-      },
-    });
-    finalRelated = [...finalRelated, ...extraPosts];
+      });
+      finalRelated = [...finalRelated, ...extraPosts];
+    } catch { /* DB offline fallback */ }
   }
 
   const publishDate = post.publishedAt || post.createdAt;
