@@ -38,6 +38,16 @@ export const DEFAULT_METADATA: Record<string, { title: string; description: stri
   },
 };
 
+/** Map an SEO pageKey to its actual live URL path (most keys match; a few, like "faqs", live at a different path). */
+const PAGE_PATH_MAP: Record<string, string> = {
+  home: '',
+  faqs: 'faq',
+};
+
+function getPagePath(pageKey: string): string {
+  return PAGE_PATH_MAP[pageKey] ?? pageKey;
+}
+
 export async function getSeoMetadata(pageKey: string): Promise<Metadata> {
   const defaults = DEFAULT_METADATA[pageKey] || DEFAULT_METADATA.home;
   
@@ -52,7 +62,7 @@ export async function getSeoMetadata(pageKey: string): Promise<Metadata> {
       const ogTitle = seo.ogTitle || title;
       const ogDescription = seo.ogDescription || description;
       const ogImg = seo.ogImage || `${APP_URL}/og-home.jpg`;
-      const canonical = seo.canonicalUrl || `${APP_URL}/${pageKey === "home" ? "" : pageKey}`;
+      const canonical = seo.canonicalUrl || `${APP_URL}/${getPagePath(pageKey)}`;
 
       return {
         title: {
@@ -83,7 +93,7 @@ export async function getSeoMetadata(pageKey: string): Promise<Metadata> {
   }
 
   // Fallback metadata
-  const canonical = `${APP_URL}/${pageKey === "home" ? "" : pageKey}`;
+  const canonical = `${APP_URL}/${getPagePath(pageKey)}`;
   return {
     title: {
       absolute: defaults.title,

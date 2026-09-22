@@ -6,5 +6,7 @@ export default async function AdminFaqsPage() {
     orderBy: { order: "asc" },
   });
 
-  return <FaqsClient faqs={faqs} />;
+  const seoMeta = await prisma.seoMeta.findUnique({ where: { pageKey: "faqs" } });
+
+  return <FaqsClient faqs={faqs} seoMeta={seoMeta} />;
 }

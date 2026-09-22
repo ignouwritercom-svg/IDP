@@ -2,11 +2,17 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Edit, Trash2, ArrowUp, ArrowDown, HelpCircle, Save, X, Loader2, Search } from "lucide-react";
+import { Plus, Edit, Trash2, ArrowUp, ArrowDown, HelpCircle, Save, X, Loader2, Search, Globe, Check, ChevronDown } from "lucide-react";
 
 interface FaqsClientProps {
   faqs: any[];
+  seoMeta?: any;
 }
+
+const DEFAULT_FAQ_SEO = {
+  title: "International Driving Permit FAQs — All Your IDP Questions Answered",
+  description: "Complete FAQ guide for International Driving Permit (IDP). 20 expert answers covering Dubai, USA, Thailand, application process, pricing, documents, and more.",
+};
 
 const CATEGORY_MAP: Record<string, { label: string; bg: string; text: string }> = {
   basics: { label: "IDP Basics", bg: "bg-[#E8EEFF]", text: "text-[#0033CC]" },
@@ -16,12 +22,51 @@ const CATEGORY_MAP: Record<string, { label: string; bg: string; text: string }> 
   policy: { label: "Refund & Policy", bg: "bg-[#FFEBEE]", text: "text-[#CC0000]" },
 };
 
-export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
+export function FaqsClient({ faqs: initialFaqs, seoMeta }: FaqsClientProps) {
   const router = useRouter();
   const [faqs, setFaqs] = useState(initialFaqs);
   const [searchQuery, setSearchQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [editingFaq, setEditingFaq] = useState<any | null>(null);
+
+  // Page-level SEO (title / description / canonical URL) for /faq, editable right here
+  // so it doesn't require a trip to the separate SEO settings screen.
+  const [isSeoOpen, setIsSeoOpen] = useState(false);
+  const [seoTitle, setSeoTitle] = useState(seoMeta?.title || DEFAULT_FAQ_SEO.title);
+  const [seoDescription, setSeoDescription] = useState(seoMeta?.description || DEFAULT_FAQ_SEO.description);
+  const [seoCanonicalUrl, setSeoCanonicalUrl] = useState(seoMeta?.canonicalUrl || "");
+  const [isSeoSaving, setIsSeoSaving] = useState(false);
+  const [isSeoSaved, setIsSeoSaved] = useState(false);
+
+  const handleSeoSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSeoSaving(true);
+    try {
+      const response = await fetch("/api/admin/seo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pageKey: "faqs",
+          title: seoTitle,
+          description: seoDescription,
+          canonicalUrl: seoCanonicalUrl || null,
+          ogTitle: seoMeta?.ogTitle || null,
+          ogDescription: seoMeta?.ogDescription || null,
+          ogImage: seoMeta?.ogImage || null,
+          twitterCard: seoMeta?.twitterCard || null,
+          structuredData: seoMeta?.structuredData || null,
+        }),
+      });
+      if (!response.ok) throw new Error("Failed to save SEO settings");
+      setIsSeoSaved(true);
+      setTimeout(() => setIsSeoSaved(false), 2000);
+      router.refresh();
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setIsSeoSaving(false);
+    }
+  };
 
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
@@ -185,6 +230,83 @@ export function FaqsClient({ faqs: initialFaqs }: FaqsClientProps) {
         >
           <Plus className="w-4 h-4" /> Add FAQ
         </button>
+      </div>
+
+      {/* Page SEO — title, description, canonical URL for the public /faq page */}
+      <div className="bg-white border border-border-custom rounded-3xl overflow-hidden shadow-sm">
+        <button
+          type="button"
+          onClick={() => setIsSeoOpen((v) => !v)}
+          className="w-full flex items-center justify-between p-4 text-left cursor-pointer"
+        >
+          <div className="flex items-center gap-2">
+            <Globe className="w-4 h-4 text-blue" />
+            <div>
+              <h3 className="font-sora font-black text-navy text-sm">SEO for /faq page</h3>
+              <p className="text-muted text-[10px] font-normal">Meta title, description &amp; canonical link for this page.</p>
+            </div>
+          </div>
+          <ChevronDown className={`w-4 h-4 text-muted transition-transform ${isSeoOpen ? "rotate-180" : ""}`} />
+        </button>
+
+        {isSeoOpen && (
+          <form onSubmit={handleSeoSave} className="p-5 border-t border-border-custom space-y-4">
+            <div className="space-y-2">
+              <label className="text-muted">Meta Title</label>
+              <input
+                type="text"
+                required
+                value={seoTitle}
+                onChange={(e) => setSeoTitle(e.target.value)}
+                className="w-full border border-border-custom bg-bg-custom rounded-xl px-4 py-2.5 outline-none focus:border-blue font-bold"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-muted">Meta Description</label>
+              <textarea
+                rows={3}
+                required
+                value={seoDescription}
+                onChange={(e) => setSeoDescription(e.target.value)}
+                className="w-full border border-border-custom bg-bg-custom rounded-xl p-3 outline-none focus:border-blue font-bold resize-none"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-muted">Canonical URL (Optional)</label>
+              <input
+                type="text"
+                value={seoCanonicalUrl}
+                onChange={(e) => setSeoCanonicalUrl(e.target.value)}
+                placeholder="e.g. https://drivinginternationalassociation.com/faq"
+                className="w-full border border-border-custom bg-bg-custom rounded-xl px-4 py-2.5 outline-none focus:border-blue font-bold"
+              />
+              <p className="text-[10px] text-slate-400 font-medium">
+                Leave blank to use the default (https://drivinginternationalassociation.com/faq). Set this only if the FAQ content is duplicated elsewhere and you want search engines to index a different URL as the source of truth.
+              </p>
+            </div>
+
+            <div className="flex justify-end pt-1">
+              <button
+                type="submit"
+                disabled={isSeoSaving}
+                className={`btn-primary py-2.5 px-6 font-black flex items-center gap-1.5 ${
+                  isSeoSaved ? "bg-green-500 hover:bg-green-600 border-green-500" : ""
+                }`}
+              >
+                {isSeoSaving ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : isSeoSaved ? (
+                  <Check className="w-4 h-4" />
+                ) : (
+                  <Save className="w-4 h-4" />
+                )}
+                {isSeoSaved ? "Saved" : "Save SEO Settings"}
+              </button>
+            </div>
+          </form>
+        )}
       </div>
 
       {/* Search Filter */}
