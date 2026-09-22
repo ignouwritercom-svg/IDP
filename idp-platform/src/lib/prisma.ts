@@ -5,22 +5,29 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrismaClient() {
-  // During build (NEXT_PHASE=phase-production-build) or serverless,
-  // limit connections to 1 to avoid exhausting the DB pool.
   const isBuild = process.env.NEXT_PHASE === 'phase-production-build';
   const connectionLimit = isBuild ? 1 : 5;
+  const baseUrl = process.env.DATABASE_URL;
 
-  // Append/override connection_limit in the DATABASE_URL
-  const baseUrl = process.env.DATABASE_URL ?? '';
-  const url = new URL(baseUrl);
-  url.searchParams.set('connection_limit', String(connectionLimit));
-  url.searchParams.set('pool_timeout', '30');
+  // Build the datasource URL only when DATABASE_URL is available.
+  // On Vercel, env vars come from the dashboard (not .env) so this may
+  // be undefined during module initialisation in some contexts.
+  let datasources: { db: { url: string } } | undefined;
+
+  if (baseUrl) {
+    try {
+      const url = new URL(baseUrl);
+      url.searchParams.set('connection_limit', String(connectionLimit));
+      url.searchParams.set('pool_timeout', '30');
+      datasources = { db: { url: url.toString() } };
+    } catch {
+      // Malformed DATABASE_URL – let Prisma fall back to the env var as-is
+    }
+  }
 
   return new PrismaClient({
     log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
-    datasources: {
-      db: { url: url.toString() },
-    },
+    ...(datasources ? { datasources } : {}),
   });
 }
 
