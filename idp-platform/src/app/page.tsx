@@ -6,8 +6,17 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { WebPageJsonLd, CustomStructuredData } from "@/components/JsonLd";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// IMPORTANT: this used to be force-dynamic with revalidate=0, which forced
+// the HOMEPAGE - the single most important page on the site - to render
+// fully dynamically on every request, bypassing static/ISR caching
+// entirely. That's the same failure mode already fixed in [slug]/page.tsx,
+// blog/[slug]/page.tsx, idp/[slug]/page.tsx and countries/[slug]/page.tsx:
+// a dynamically-rendered page streams its metadata in after </head>
+// instead of including it in the static <head>, which is exactly what
+// Screaming Frog was flagging. ISR with a revalidate window still keeps the
+// page reasonably fresh after admin edits without paying that cost on
+// every single request.
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return getSeoMetadata("home");

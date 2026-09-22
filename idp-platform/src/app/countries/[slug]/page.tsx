@@ -7,28 +7,79 @@ import { prisma } from "@/lib/prisma";
 import { getTravelGuideRedirectUrlForCountry } from "@/lib/countryGuideRedirect";
 import { ChevronRight, ShieldAlert, FileWarning, AlertTriangle, ArrowLeft } from "lucide-react";
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
+
+// IMPORTANT: this route previously had no generateStaticParams and no
+// revalidate export at all, which meant Next.js rendered every /countries/*
+// page fully dynamically on every single request (same observable symptom
+// as the auth()-forced-dynamic bug fixed in [slug]/page.tsx and
+// blog/[slug]/page.tsx: cache-control: private, no-cache / x-vercel-cache:
+// MISS, and SEO metadata streamed in after </head> instead of being in the
+// static <head>). Adding generateStaticParams + revalidate below makes this
+// route static/ISR-cached like the other content routes.
+export async function generateStaticParams() {
+  try {
+    const countries = await prisma.country.findMany({ select: { slug: true } });
+    // Vercel sets VERCEL="1" (not "true") - same bug fixed elsewhere.
+    const isCloudBuild = process.env.NETLIFY === 'true' || !!process.env.VERCEL;
+    if (!isCloudBuild) {
+      return countries.slice(0, 5).map((c) => ({ slug: c.slug }));
+    }
+    return countries.map((c) => ({ slug: c.slug }));
+  } catch {
+    return [];
+  }
+}
+
+export const revalidate = 86400; // 24 hours ISR
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const country = await prisma.country.findUnique({ where: { slug } });
+  let country = null;
+  try {
+    country = await prisma.country.findUnique({ where: { slug } });
+  } catch (err) {
+    console.error(`Failed to fetch country metadata for slug ${slug}:`, err);
+  }
   if (!country) return { title: 'Not Found' };
   return {
     title: country.seoTitle || `International Driving Permit for ${country.name}`,
     description: country.seoDescription || `Apply for an International Driving Permit in ${country.name}.`,
+    alternates: {
+      canonical: `${APP_URL}/countries/${country.slug}`,
+    },
   };
 }
 
 export default async function CountryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const country = await prisma.country.findUnique({ where: { slug } });
-  
+  // IMPORTANT: this Prisma call is guarded because this page is statically
+  // pre-rendered at build time (see generateStaticParams above) - an
+  // unguarded throw here would fail the entire production build, not just
+  // this page, the same failure mode fixed in idp/[slug]/page.tsx and
+  // blog/[slug]/page.tsx earlier.
+  let country = null;
+  try {
+    country = await prisma.country.findUnique({ where: { slug } });
+  } catch (err) {
+    console.error(`Failed to fetch country for slug ${slug}:`, err);
+  }
+
   if (!country) {
     notFound();
   }
 
   // Redirect to manual redirect target or matching Know More Travel Guide if it exists
-  const redirectUrl = await getTravelGuideRedirectUrlForCountry(slug, country.name);
-  if (redirectUrl) {
-    redirect(redirectUrl);
+  try {
+    const redirectUrl = await getTravelGuideRedirectUrlForCountry(slug, country.name);
+    if (redirectUrl) {
+      redirect(redirectUrl);
+    }
+  } catch (err) {
+    if (err && typeof err === 'object' && 'digest' in err && String((err as { digest?: unknown }).digest).startsWith('NEXT_REDIRECT')) {
+      throw err;
+    }
+    console.error(`Failed to resolve travel guide redirect for country slug ${slug}:`, err);
   }
 
   const isNotAccepted = country.status === "NOT_ACCEPTED";

@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// ISR: sitemap regenerates at most once per hour instead of hitting the DB
+// (4+ Prisma queries) on every single crawler request.
+export const revalidate = 3600;
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://drivinginternationalassociation.com';
 
