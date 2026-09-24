@@ -1,9 +1,15 @@
 import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
 
-// ISR: sitemap regenerates at most once per hour instead of hitting the DB
-// (4+ Prisma queries) on every single crawler request.
-export const revalidate = 3600;
+// ISR: sitemap regenerates at most once a minute instead of hitting the DB
+// (4+ Prisma queries) on every single crawler request. Kept short (rather than,
+// say, an hour) because the admin Sitemap Manager calls revalidatePath("/sitemap.xml")
+// on save to push edits out immediately - but on-demand revalidation of Next.js's
+// special metadata route files (sitemap.ts/robots.ts) isn't always reliable across
+// Next/Vercel versions, so this short window is the guaranteed worst case: an admin
+// edit shows up in well under a minute even if that on-demand revalidation silently
+// no-ops, instead of sitting stale for up to an hour.
+export const revalidate = 60;
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://drivinginternationalassociation.com';
 
