@@ -117,14 +117,19 @@ export function SitemapClient() {
   const [editPriority, setEditPriority] = useState<number>(0.8);
   const [editFreq, setEditFreq] = useState<CustomSitemapEntry["changeFrequency"]>("monthly");
 
-  const fetchLiveXml = async () => {
+  // force=false only fills the editor the first time it is empty (used on initial load,
+  // so it never clobbers a raw-XML override the admin already saved). force=true always
+  // overwrites with the freshly-fetched XML, which is what "Refresh", "Reset to Dynamic",
+  // and the post-Save reload need — otherwise, once the editor has any content, this
+  // function became a permanent no-op and the preview could never actually refresh.
+  const fetchLiveXml = async (force = false) => {
     try {
       setXmlLoading(true);
       const res = await fetch("/sitemap.xml", { cache: "no-store" });
       if (res.ok) {
         const text = await res.text();
-        setXmlContent((prev) => prev || text);
-        setRawXmlOverride((prev) => prev || text);
+        setXmlContent((prev) => (force || !prev ? text : prev));
+        setRawXmlOverride((prev) => (force || !prev ? text : prev));
       }
     } catch (err) {
       console.error("Failed to fetch live XML:", err);
@@ -274,7 +279,7 @@ export function SitemapClient() {
 
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3500);
-      await fetchLiveXml();
+      await fetchLiveXml(true);
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Failed to save sitemap settings");
@@ -299,7 +304,7 @@ export function SitemapClient() {
 
   const handleResetToGeneratedXml = async () => {
     setUseRawOverride(false);
-    await fetchLiveXml();
+    await fetchLiveXml(true);
   };
 
   const handleEditorChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -819,7 +824,7 @@ export function SitemapClient() {
 
               <button
                 type="button"
-                onClick={fetchLiveXml}
+                onClick={() => fetchLiveXml(true)}
                 disabled={xmlLoading}
                 className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold rounded-xl transition-all flex items-center gap-1.5"
               >
