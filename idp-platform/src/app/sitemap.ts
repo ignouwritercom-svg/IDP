@@ -1,38 +1,85 @@
 import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
 
-// ISR: sitemap regenerates at most once a minute instead of hitting the DB
-// (4+ Prisma queries) on every single crawler request. Kept short (rather than,
-// say, an hour) because the admin Sitemap Manager calls revalidatePath("/sitemap.xml")
-// on save to push edits out immediately - but on-demand revalidation of Next.js's
-// special metadata route files (sitemap.ts/robots.ts) isn't always reliable across
-// Next/Vercel versions, so this short window is the guaranteed worst case: an admin
-// edit shows up in well under a minute even if that on-demand revalidation silently
-// no-ops, instead of sitting stale for up to an hour.
-export const revalidate = 60;
+// ISR: sitemap regenerates at most once every 5 minutes instead of hitting the DB
+// (6 Prisma queries) on every single crawler request. The admin Sitemap Manager
+// also calls revalidatePath("/sitemap.xml") on save to push edits out sooner than
+// that - but on-demand revalidation of Next.js's special metadata route files
+// (sitemap.ts/robots.ts) isn't always reliable across Next/Vercel versions, so
+// this window is the guaranteed worst case, not the expected case.
+//
+// This was 3600 (1hr), then dropped to 60 (1min) to make admin edits show up
+// faster. That backfired: this app has no connection pooler in front of RDS
+// and each Prisma client is capped to a single DB connection (see
+// src/lib/prisma.ts), so regenerating every 60s under real traffic caused this
+// route's queries to lose the race for that one connection often enough that
+// whole sections (most visibly every /idp/* destination page) would silently
+// vanish from the live sitemap for that cycle - see withRetry() below, which
+// is the other half of this fix. 5 minutes is a middle ground: still ~12x
+// more responsive than the original 1hr, without regenerating so often that
+// it meaningfully adds to the connection contention.
+export const revalidate = 300;
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://drivinginternationalassociation.com';
+
+/**
+ * This app connects straight to RDS with no pooler (no RDS Proxy / PgBouncer)
+ * in front of it, and each PrismaClient instance is capped to a single
+ * connection to keep the total connection count across serverless instances
+ * under control (see src/lib/prisma.ts). That makes any individual query here
+ * vulnerable to a short pool-timeout under concurrent traffic. Previously
+ * that was swallowed silently (empty catch => that whole content section
+ * just disappeared from the sitemap with no trace in the logs). This retries
+ * once before giving up, and always logs the final failure so a real outage
+ * shows up in Vercel logs instead of just quietly shrinking the sitemap.
+ */
+async function withRetry<T>(fn: () => Promise<T>, label: string, retries = 2): Promise<T | null> {
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (attempt === retries) {
+        console.error(`sitemap.ts: ${label} failed after ${retries} attempt(s):`, err);
+        return null;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 300 * attempt));
+    }
+  }
+  return null;
+}
+
+const SITEMAP_SETTING_KEYS = [
+  'sitemap_use_raw_override',
+  'sitemap_raw_xml_override',
+  'sitemap_custom_entries',
+  'sitemap_excluded_urls',
+  'sitemap_include_countries',
+  'sitemap_include_blogs',
+  'sitemap_include_pages',
+  'sitemap_include_destinations',
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
-  // Check if raw XML override is enabled
-  try {
-    const overrideSettings = await prisma.setting.findMany({
-      where: {
-        key: {
-          in: ['sitemap_use_raw_override', 'sitemap_raw_xml_override'],
-        },
-      },
-    });
+  // One round-trip for every sitemap-related admin setting (this used to be two
+  // separate queries - one to check the raw-override flag, one for everything
+  // else - which was an extra, avoidable connection acquisition on a client
+  // that only has one to give out).
+  const settingsRows = await withRetry(
+    () => prisma.setting.findMany({ where: { key: { in: SITEMAP_SETTING_KEYS } } }),
+    'setting.findMany (sitemap config)'
+  );
 
-    const overrideMap: Record<string, string> = {};
-    overrideSettings.forEach((s) => {
-      overrideMap[s.key] = s.value;
-    });
+  const settingsMap: Record<string, string> = {};
+  (settingsRows || []).forEach((s) => {
+    settingsMap[s.key] = s.value;
+  });
 
-    if (overrideMap['sitemap_use_raw_override'] === 'true' && overrideMap['sitemap_raw_xml_override']) {
-      const rawXml = overrideMap['sitemap_raw_xml_override'];
+  // Raw XML override short-circuit
+  if (settingsMap['sitemap_use_raw_override'] === 'true' && settingsMap['sitemap_raw_xml_override']) {
+    try {
+      const rawXml = settingsMap['sitemap_raw_xml_override'];
       const parsedEntries: MetadataRoute.Sitemap = [];
       const urlRegex = /<url>([\s\S]*?)<\/url>/gi;
       let match;
@@ -62,12 +109,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (parsedEntries.length > 0) {
         return parsedEntries;
       }
+    } catch (err) {
+      console.warn('Error parsing raw sitemap override, falling back to dynamic generation:', err);
     }
-  } catch (err) {
-    console.warn('Error reading raw sitemap override, falling back to dynamic generation:', err);
   }
 
-  // Load Admin Sitemap Settings from Database
+  // Load Admin Sitemap Settings
   let customEntries: Array<{
     url: string;
     lastModified?: string | Date;
@@ -76,56 +123,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     enabled?: boolean;
   }> = [];
 
-  let excludedUrls: string[] = [];
-  let includeCountries = true;
-  let includeBlogs = true;
-  let includePages = true;
-  let includeDestinations = true;
-
-  try {
-    const settings = await prisma.setting.findMany({
-      where: {
-        key: {
-          in: [
-            'sitemap_custom_entries',
-            'sitemap_excluded_urls',
-            'sitemap_include_countries',
-            'sitemap_include_blogs',
-            'sitemap_include_pages',
-            'sitemap_include_destinations',
-          ],
-        },
-      },
-    });
-
-    const settingsMap: Record<string, string> = {};
-    settings.forEach((s) => {
-      settingsMap[s.key] = s.value;
-    });
-
-    if (settingsMap['sitemap_custom_entries']) {
-      try {
-        customEntries = JSON.parse(settingsMap['sitemap_custom_entries']);
-      } catch {
-        customEntries = [];
-      }
+  if (settingsMap['sitemap_custom_entries']) {
+    try {
+      customEntries = JSON.parse(settingsMap['sitemap_custom_entries']);
+    } catch {
+      customEntries = [];
     }
-
-    if (settingsMap['sitemap_excluded_urls']) {
-      try {
-        excludedUrls = JSON.parse(settingsMap['sitemap_excluded_urls']);
-      } catch {
-        excludedUrls = [];
-      }
-    }
-
-    if (settingsMap['sitemap_include_countries'] === 'false') includeCountries = false;
-    if (settingsMap['sitemap_include_blogs'] === 'false') includeBlogs = false;
-    if (settingsMap['sitemap_include_pages'] === 'false') includePages = false;
-    if (settingsMap['sitemap_include_destinations'] === 'false') includeDestinations = false;
-  } catch {
-    /* DB fallback during build */
   }
+
+  let excludedUrls: string[] = [];
+  if (settingsMap['sitemap_excluded_urls']) {
+    try {
+      excludedUrls = JSON.parse(settingsMap['sitemap_excluded_urls']);
+    } catch {
+      excludedUrls = [];
+    }
+  }
+
+  const includeCountries = settingsMap['sitemap_include_countries'] !== 'false';
+  const includeBlogs = settingsMap['sitemap_include_blogs'] !== 'false';
+  const includePages = settingsMap['sitemap_include_pages'] !== 'false';
+  const includeDestinations = settingsMap['sitemap_include_destinations'] !== 'false';
 
   const excludedSet = new Set<string>();
   excludedUrls.forEach((u) => {
@@ -166,49 +184,49 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Country pages
   let countryPages: MetadataRoute.Sitemap = [];
   if (includeCountries) {
-    try {
-      const countries = await prisma.country.findMany({
-        where: { isActive: true },
-        select: { slug: true, updatedAt: true },
-      });
+    const countries = await withRetry(
+      () => prisma.country.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
+      'country.findMany'
+    );
+    if (countries) {
       countryPages = countries.map((c) => ({
         url: `${APP_URL}/countries/${c.slug}`,
         lastModified: c.updatedAt,
         changeFrequency: 'monthly' as const,
         priority: 0.8,
       }));
-    } catch {
-      /* DB fallback */
     }
   }
 
   // Blog posts (published only)
   let blogPages: MetadataRoute.Sitemap = [];
   if (includeBlogs) {
-    try {
-      const blogs = await prisma.blog.findMany({
-        where: { status: 'PUBLISHED', publishedAt: { not: null } },
-        select: { slug: true, updatedAt: true },
-      });
+    const blogs = await withRetry(
+      () =>
+        prisma.blog.findMany({
+          where: { status: 'PUBLISHED', publishedAt: { not: null } },
+          select: { slug: true, updatedAt: true },
+        }),
+      'blog.findMany'
+    );
+    if (blogs) {
       blogPages = blogs.map((b) => ({
         url: `${APP_URL}/blog/${b.slug}`,
         lastModified: b.updatedAt,
         changeFrequency: 'monthly' as const,
         priority: 0.6,
       }));
-    } catch {
-      /* DB fallback */
     }
   }
 
   // CMS Pages (active/published only)
   let cmsPages: MetadataRoute.Sitemap = [];
   if (includePages) {
-    try {
-      const pages = await prisma.page.findMany({
-        where: { isActive: true },
-        select: { slug: true, updatedAt: true },
-      });
+    const pages = await withRetry(
+      () => prisma.page.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
+      'page.findMany'
+    );
+    if (pages) {
       const staticSlugs = new Set(['terms', 'privacy', 'refunds', 'about', 'contact', 'faq', 'pricing']);
       cmsPages = pages
         .filter((p) => !staticSlugs.has(p.slug))
@@ -218,8 +236,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           changeFrequency: 'monthly' as const,
           priority: 0.5,
         }));
-    } catch {
-      /* DB fallback */
     }
   }
 
@@ -229,11 +245,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     destinationPages = [
       { url: `${APP_URL}/idp`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     ];
-    try {
-      const destinations = await prisma.destinationPage.findMany({
-        where: { isActive: true },
-        select: { slug: true, updatedAt: true, pageType: true },
-      });
+    const destinations = await withRetry(
+      () =>
+        prisma.destinationPage.findMany({
+          where: { isActive: true },
+          select: { slug: true, updatedAt: true, pageType: true },
+        }),
+      'destinationPage.findMany'
+    );
+    if (destinations) {
       destinationPages = [
         ...destinationPages,
         ...destinations.map((d) => ({
@@ -243,8 +263,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: d.pageType === 'HUB' ? 0.9 : 0.8,
         })),
       ];
-    } catch {
-      /* DB fallback */
     }
   }
 
