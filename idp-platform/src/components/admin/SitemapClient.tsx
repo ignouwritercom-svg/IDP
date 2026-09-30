@@ -102,6 +102,14 @@ export function SitemapClient() {
   const [xmlLoading, setXmlLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  // Per-section counts + errors from the last preview fetch, so an empty
+  // section (e.g. destinations) is visibly distinguishable from a section
+  // that is just disabled or genuinely has nothing in it.
+  const [diagnostics, setDiagnostics] = useState<{
+    totalUrls: number;
+    sections: Record<string, { count: number; enabled: boolean; error: string | null }>;
+  } | null>(null);
+
   // Editor Ref for Scroll Sync
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const lineNumbersRef = useRef<HTMLDivElement>(null);
@@ -125,11 +133,26 @@ export function SitemapClient() {
   const fetchLiveXml = async (force = false) => {
     try {
       setXmlLoading(true);
-      const res = await fetch("/sitemap.xml", { cache: "no-store" });
+      // Hits an admin-only, always-fresh endpoint (force-dynamic, no cache) that
+      // runs the exact same generation logic as the public /sitemap.xml route -
+      // NOT /sitemap.xml itself. That route is ISR-cached for up to 5 minutes for
+      // crawler efficiency, and on-demand revalidation of it isn't reliable, so
+      // reading it here meant this preview could show stale data regardless of
+      // what was actually just saved. This endpoint has no such cache in the way.
+      const res = await fetch("/api/admin/sitemap/preview", { cache: "no-store" });
       if (res.ok) {
         const text = await res.text();
         setXmlContent((prev) => (force || !prev ? text : prev));
         setRawXmlOverride((prev) => (force || !prev ? text : prev));
+
+        const diagHeader = res.headers.get("X-Sitemap-Diagnostics");
+        if (diagHeader) {
+          try {
+            setDiagnostics(JSON.parse(diagHeader));
+          } catch {
+            setDiagnostics(null);
+          }
+        }
       }
     } catch (err) {
       console.error("Failed to fetch live XML:", err);
@@ -881,6 +904,35 @@ export function SitemapClient() {
               )}
             </div>
           </div>
+
+          {/* Per-section diagnostics from the last preview fetch - makes a query
+              that failed (e.g. destinations) visibly different from a section
+              that is just empty or disabled, instead of both looking the same. */}
+          {diagnostics && !useRawOverride && (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              {Object.entries(diagnostics.sections).map(([key, section]) => (
+                <div
+                  key={key}
+                  className={`rounded-xl border p-2.5 text-[11px] font-bold ${
+                    section.error
+                      ? "bg-red-50 border-red-200 text-red-700"
+                      : !section.enabled
+                      ? "bg-slate-50 border-slate-200 text-slate-400"
+                      : "bg-green-50 border-green-200 text-green-700"
+                  }`}
+                  title={section.error || undefined}
+                >
+                  <div className="capitalize">{key}</div>
+                  <div className="text-sm font-black">{section.count} URL{section.count === 1 ? "" : "s"}</div>
+                  {section.error ? (
+                    <div className="text-[10px] font-medium mt-0.5 line-clamp-2">Query failed: {section.error}</div>
+                  ) : !section.enabled ? (
+                    <div className="text-[10px] font-medium mt-0.5">Disabled</div>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* CODE EDITOR WINDOW */}
           {xmlLoading ? (
