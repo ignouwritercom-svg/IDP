@@ -3,6 +3,7 @@ import { checkRoleApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import slugify from "slugify";
 import { auth } from "@clerk/nextjs/server";
+import { revalidatePath } from "next/cache";
 
 export async function POST(req: NextRequest) {
   const isAdmin = await checkRoleApi("ADMIN");
@@ -74,6 +75,9 @@ export async function POST(req: NextRequest) {
       results.push(upserted);
     }
 
+    // Revalidate sitemap once after all upserts
+    revalidatePath("/blog");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ success: true, count: results.length, data: results });
   } catch (error: any) {
     console.error("Blog bulk creation failed:", error);

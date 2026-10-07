@@ -27,8 +27,9 @@ export async function POST(req: Request) {
     const body = await req.json();
     const page = await prisma.destinationPage.create({ data: body });
     
-    // Revalidate the new destination page path immediately
+    // Revalidate the new destination page path and sitemap immediately
     revalidatePath(`/idp/${page.slug}`);
+    revalidatePath("/sitemap.xml");
     
     return NextResponse.json(page, { status: 201 });
   } catch (e) {

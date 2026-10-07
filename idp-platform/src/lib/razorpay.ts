@@ -16,13 +16,15 @@ export function getRazorpay(): Razorpay {
 export async function createOrder(
   amount: number,
   currency: string,
-  receipt: string
+  receipt: string,
+  notes?: Record<string, string>
 ) {
   // amount must be in paise for INR, cents for USD
   const order = await getRazorpay().orders.create({
     amount: Math.round(amount * 100),
     currency,
     receipt,
+    notes,
   });
   return order;
 }

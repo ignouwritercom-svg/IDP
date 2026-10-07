@@ -1252,10 +1252,17 @@ function Step3({
     setPaymentLoading(true);
     setError(null);
     try {
+      const appData = buildApplicationData();
       const createRes = await fetch("/api/payments/razorpay/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productType, validity, currency, discountAmount: discount }),
+        body: JSON.stringify({
+          productType,
+          validity,
+          currency,
+          discountAmount: discount,
+          applicationData: appData,
+        }),
       });
       if (!createRes.ok) {
         const errorData = await createRes.json().catch(() => ({}));
@@ -1276,7 +1283,7 @@ function Step3({
             const verifyRes = await fetch("/api/payments/razorpay/verify", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ ...response, applicationData: buildApplicationData() }),
+              body: JSON.stringify({ ...response, applicationData: appData }),
             });
             const result = await verifyRes.json();
             if (result.success) {

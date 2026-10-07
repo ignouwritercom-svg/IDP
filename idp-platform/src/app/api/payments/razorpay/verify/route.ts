@@ -51,12 +51,21 @@ export async function POST(req: NextRequest) {
   if (!isValid) return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400 });
 
   // Idempotency check: prevent duplicate application creation for the same payment
-  const existingPayment = await prisma.payment.findFirst({
-    where: { providerPaymentId: razorpay_payment_id },
-    select: { applicationId: true },
+  let existingPayment = await prisma.payment.findFirst({
+    where: {
+      OR: [
+        { providerPaymentId: razorpay_payment_id },
+        { providerOrderId: razorpay_order_id },
+      ],
+    },
+    include: { application: true },
   });
 
-  if (existingPayment) {
+  let application: any;
+  let plainPassword: string | null = null;
+  let userIdToLink = '';
+
+  if (existingPayment && existingPayment.status === 'COMPLETED' && existingPayment.application.status !== 'PENDING_PAYMENT') {
     console.log(`Payment ${razorpay_payment_id} already processed. Returning existing application: ${existingPayment.applicationId}`);
     return NextResponse.json({
       success: true,
@@ -65,75 +74,111 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // Get or create user record
-  let userIdToLink = '';
-  let plainPassword: string | null = null;
-  if (userId) {
-    let user = await prisma.user.findUnique({ where: { clerkId: userId } });
-    if (!user) {
-      user = await prisma.user.create({
-        data: {
-          clerkId: userId,
-          email: applicationData.email,
-          name: applicationData.fullName,
-          phone: applicationData.phone,
-          country: applicationData.country,
-        },
-      });
-    }
-    userIdToLink = user.id;
-    plainPassword = user.plainPassword;
-  } else {
-    const guestUser = await getOrCreateGuestUser({
-      email: applicationData.email,
-      fullName: applicationData.fullName,
-      phone: applicationData.phone,
-      country: applicationData.country,
+  if (existingPayment) {
+    // Complete the existing draft application and payment
+    application = await prisma.application.update({
+      where: { id: existingPayment.applicationId },
+      data: {
+        status: 'PENDING',
+        fullName: applicationData.fullName,
+        phone: applicationData.phone,
+        dob: applicationData.dob ? new Date(applicationData.dob) : null,
+        country: applicationData.country,
+        address: applicationData.address,
+        destinationCountry: applicationData.destinationCountry,
+        licenseNumber: applicationData.licenseNumber,
+        licenseIssueDate: applicationData.licenseIssueDate ? new Date(applicationData.licenseIssueDate) : null,
+        licenseExpiryDate: applicationData.licenseExpiryDate ? new Date(applicationData.licenseExpiryDate) : null,
+        gender: applicationData.gender,
+        countryOfBirth: applicationData.countryOfBirth,
+        countryOfResidence: applicationData.countryOfResidence,
+        licenseClass: applicationData.licenseClass,
+        parentName: applicationData.parentName,
+        adminNotes: applicationData.adminNotes,
+      },
+      include: { user: true },
     });
-    userIdToLink = guestUser.userId;
-    plainPassword = guestUser.generatedPassword || null;
-  }
 
-  // Create application
-  const application = await prisma.application.create({
-    data: {
-      userId: userIdToLink,
-      productType: applicationData.productType,
-      validity: applicationData.validity,
-      status: 'PENDING',
-      fullName: applicationData.fullName,
-      email: applicationData.email,
-      phone: applicationData.phone,
-      dob: applicationData.dob ? new Date(applicationData.dob) : null,
-      country: applicationData.country,
-      address: applicationData.address,
-      destinationCountry: applicationData.destinationCountry,
-      licenseNumber: applicationData.licenseNumber,
-      licenseIssueDate: applicationData.licenseIssueDate ? new Date(applicationData.licenseIssueDate) : null,
-      licenseExpiryDate: applicationData.licenseExpiryDate ? new Date(applicationData.licenseExpiryDate) : null,
-      gender: applicationData.gender,
-      countryOfBirth: applicationData.countryOfBirth,
-      countryOfResidence: applicationData.countryOfResidence,
-      licenseClass: applicationData.licenseClass,
-      parentName: applicationData.parentName,
-      currency: applicationData.currency,
-      baseAmount: applicationData.baseAmount,
-      finalAmount: applicationData.finalAmount,
-      couponCode: applicationData.couponCode,
-      discountAmount: applicationData.discountAmount,
-      adminNotes: applicationData.adminNotes,
-      payment: {
-        create: {
-          provider: 'RAZORPAY',
-          amount: applicationData.finalAmount,
-          currency: applicationData.currency,
-          status: 'COMPLETED',
-          providerPaymentId: razorpay_payment_id,
-          providerOrderId: razorpay_order_id,
+    await prisma.payment.update({
+      where: { id: existingPayment.id },
+      data: {
+        status: 'COMPLETED',
+        providerPaymentId: razorpay_payment_id,
+        providerOrderId: razorpay_order_id,
+      },
+    });
+
+    userIdToLink = application.userId;
+    plainPassword = application.user?.plainPassword || null;
+  } else {
+    // Get or create user record
+    if (userId) {
+      let user = await prisma.user.findUnique({ where: { clerkId: userId } });
+      if (!user) {
+        user = await prisma.user.create({
+          data: {
+            clerkId: userId,
+            email: applicationData.email,
+            name: applicationData.fullName,
+            phone: applicationData.phone,
+            country: applicationData.country,
+          },
+        });
+      }
+      userIdToLink = user.id;
+      plainPassword = user.plainPassword;
+    } else {
+      const guestUser = await getOrCreateGuestUser({
+        email: applicationData.email,
+        fullName: applicationData.fullName,
+        phone: applicationData.phone,
+        country: applicationData.country,
+      });
+      userIdToLink = guestUser.userId;
+      plainPassword = guestUser.generatedPassword || null;
+    }
+
+    // Create application
+    application = await prisma.application.create({
+      data: {
+        userId: userIdToLink,
+        productType: applicationData.productType,
+        validity: applicationData.validity,
+        status: 'PENDING',
+        fullName: applicationData.fullName,
+        email: applicationData.email,
+        phone: applicationData.phone,
+        dob: applicationData.dob ? new Date(applicationData.dob) : null,
+        country: applicationData.country,
+        address: applicationData.address,
+        destinationCountry: applicationData.destinationCountry,
+        licenseNumber: applicationData.licenseNumber,
+        licenseIssueDate: applicationData.licenseIssueDate ? new Date(applicationData.licenseIssueDate) : null,
+        licenseExpiryDate: applicationData.licenseExpiryDate ? new Date(applicationData.licenseExpiryDate) : null,
+        gender: applicationData.gender,
+        countryOfBirth: applicationData.countryOfBirth,
+        countryOfResidence: applicationData.countryOfResidence,
+        licenseClass: applicationData.licenseClass,
+        parentName: applicationData.parentName,
+        currency: applicationData.currency,
+        baseAmount: applicationData.baseAmount,
+        finalAmount: applicationData.finalAmount,
+        couponCode: applicationData.couponCode,
+        discountAmount: applicationData.discountAmount,
+        adminNotes: applicationData.adminNotes,
+        payment: {
+          create: {
+            provider: 'RAZORPAY',
+            amount: applicationData.finalAmount,
+            currency: applicationData.currency,
+            status: 'COMPLETED',
+            providerPaymentId: razorpay_payment_id,
+            providerOrderId: razorpay_order_id,
+          },
         },
       },
-    },
-  });
+    });
+  }
 
   // Reset multipleIdpStatus to "NONE" if role is USER so they must request permission for the next one
   const userObj = await prisma.user.findUnique({ where: { id: userIdToLink } });

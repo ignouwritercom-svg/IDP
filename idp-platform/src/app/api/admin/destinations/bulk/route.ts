@@ -83,6 +83,8 @@ export async function POST(req: Request) {
       results.push(upserted);
     }
 
+    // Revalidate sitemap once after all upserts
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ success: true, count: results.length, data: results });
   } catch (e: any) {
     console.error(e);

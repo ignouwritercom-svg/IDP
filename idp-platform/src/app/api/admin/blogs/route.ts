@@ -111,6 +111,7 @@ export async function POST(req: NextRequest) {
 
     revalidatePath(`/blog/${blog.slug}`);
     revalidatePath("/blog");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(blog);
   } catch (error: any) {
@@ -206,6 +207,7 @@ export async function PUT(req: NextRequest) {
     revalidatePath(`/blog/${existing.slug}`);
     revalidatePath(`/blog/${updated.slug}`);
     revalidatePath("/blog");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(updated);
   } catch (error: any) {
@@ -220,7 +222,14 @@ export async function DELETE(req: NextRequest) {
 
   try {
     const { id } = await req.json();
+    // Fetch slug before deleting so we can revalidate the old path
+    const existing = await prisma.blog.findUnique({ where: { id }, select: { slug: true } });
     await prisma.blog.delete({ where: { id } });
+    if (existing?.slug) {
+      revalidatePath(`/blog/${existing.slug}`);
+    }
+    revalidatePath("/blog");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ success: true });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });

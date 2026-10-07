@@ -97,9 +97,10 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Revalidate the live page immediately
+    // Revalidate the live page and sitemap immediately
     revalidatePath(`/${page.slug}`);
     revalidatePath("/");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(page);
   } catch (error: any) {
@@ -182,10 +183,11 @@ export async function PUT(req: NextRequest) {
       },
     });
 
-    // Revalidate both old slug (if title changed) and new slug
+    // Revalidate both old slug (if title changed) and new slug, plus sitemap
     revalidatePath(`/${existing.slug}`);
     revalidatePath(`/${updated.slug}`);
     revalidatePath("/");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(updated);
   } catch (error: any) {
@@ -200,7 +202,14 @@ export async function DELETE(req: NextRequest) {
 
   try {
     const { id } = await req.json();
+    // Fetch slug before deleting so we can revalidate the old path
+    const existing = await prisma.page.findUnique({ where: { id }, select: { slug: true } });
     await prisma.page.delete({ where: { id } });
+    if (existing?.slug) {
+      revalidatePath(`/${existing.slug}`);
+    }
+    revalidatePath("/");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ success: true });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });

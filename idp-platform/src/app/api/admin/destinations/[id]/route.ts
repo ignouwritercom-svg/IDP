@@ -22,8 +22,9 @@ export async function PATCH(req: Request, { params }: Props) {
 
     const updated = await prisma.destinationPage.update({ where: { id }, data });
 
-    // Revalidate live destination page immediately
+    // Revalidate live destination page and sitemap immediately
     revalidatePath(`/idp/${updated.slug}`);
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(updated);
   } catch (e) {
@@ -38,7 +39,13 @@ export async function DELETE(_req: Request, { params }: Props) {
     if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const { id } = await params;
+    // Fetch slug before deleting so we can revalidate the old path
+    const existing = await prisma.destinationPage.findUnique({ where: { id }, select: { slug: true } });
     await prisma.destinationPage.delete({ where: { id } });
+    if (existing?.slug) {
+      revalidatePath(`/idp/${existing.slug}`);
+    }
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error(e);
