@@ -70,6 +70,22 @@ export async function POST(req: NextRequest) {
       rawXmlOverride,
     } = body;
 
+    const rawEnabled = useRawOverride === true || useRawOverride === "true";
+    const rawXml = typeof rawXmlOverride === "string" ? rawXmlOverride : "";
+
+    // Refuse to publish a raw override that wouldn't produce a usable sitemap.
+    // (Previously a broken/empty override was saved silently and the generator
+    // quietly fell back to something else, which looked like "my save did nothing".)
+    if (rawEnabled) {
+      const locCount = (rawXml.match(/<loc>[\s\S]*?<\/loc>/gi) || []).length;
+      if (!/<urlset[\s>]/i.test(rawXml) || locCount === 0) {
+        return NextResponse.json(
+          { error: "Raw XML override must contain a <urlset> with at least one <url><loc>. Nothing was saved." },
+          { status: 400 }
+        );
+      }
+    }
+
     const payload = [
       { key: "sitemap_custom_entries", value: JSON.stringify(customEntries || []) },
       { key: "sitemap_excluded_urls", value: JSON.stringify(excludedUrls || []) },
@@ -77,8 +93,11 @@ export async function POST(req: NextRequest) {
       { key: "sitemap_include_blogs", value: String(includeBlogs ?? "true") },
       { key: "sitemap_include_pages", value: String(includePages ?? "true") },
       { key: "sitemap_include_destinations", value: String(includeDestinations ?? "true") },
-      { key: "sitemap_use_raw_override", value: String(useRawOverride ?? "false") },
-      { key: "sitemap_raw_xml_override", value: String(rawXmlOverride ?? "") },
+      { key: "sitemap_use_raw_override", value: rawEnabled ? "true" : "false" },
+      // Only keep XML text while the override is actually enabled. Dynamic mode
+      // must not leave a stale snapshot lying around that a stray checkbox tick
+      // could re-publish later.
+      { key: "sitemap_raw_xml_override", value: rawEnabled ? rawXml : "" },
     ];
 
     await Promise.all(

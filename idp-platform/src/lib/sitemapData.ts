@@ -49,9 +49,30 @@ export interface SitemapSection {
   error: string | null;
 }
 
+export interface SitemapDraftSettings {
+  customEntries?: any[];
+  excludedUrls?: string[];
+  includeCountries?: boolean;
+  includeBlogs?: boolean;
+  includePages?: boolean;
+  includeDestinations?: boolean;
+}
+
+export interface BuildSitemapOptions {
+  /** Use these (unsaved) admin settings instead of the saved ones - for live preview while editing. */
+  draft?: SitemapDraftSettings;
+  /** Skip the saved raw-XML override and show what dynamic generation produces. */
+  ignoreRawOverride?: boolean;
+}
+
 export interface SitemapBuildResult {
   entries: MetadataRoute.Sitemap;
+  /** True when this result came from the saved raw-XML override instead of dynamic generation. */
   usedRawOverride: boolean;
+  /** True when a raw-XML override is saved + enabled on the server (what the live site serves), regardless of ignoreRawOverride. */
+  savedRawOverrideActive: boolean;
+  /** Set when the settings query itself failed, so admin settings may not have been applied. */
+  settingsError: string | null;
   sections: {
     static: SitemapSection;
     countries: SitemapSection;
@@ -74,7 +95,7 @@ function emptySection(enabled: boolean): SitemapSection {
  * from the exact same logic the public sitemap uses, just without the ISR
  * cache sitting in between.
  */
-export async function buildSitemap(): Promise<SitemapBuildResult> {
+export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<SitemapBuildResult> {
   const now = new Date();
 
   const settingsResult = await withRetry(
@@ -87,8 +108,16 @@ export async function buildSitemap(): Promise<SitemapBuildResult> {
     settingsMap[s.key] = s.value;
   });
 
-  // Raw XML override short-circuit
-  if (settingsMap['sitemap_use_raw_override'] === 'true' && settingsMap['sitemap_raw_xml_override']) {
+  const settingsError = settingsResult.error;
+  const draft = options.draft;
+
+  // A raw override is only "live" if it is enabled AND actually contains at least one <url><loc>.
+  const savedRawOverrideActive =
+    settingsMap['sitemap_use_raw_override'] === 'true' &&
+    /<url>[\s\S]*?<loc>/i.test(settingsMap['sitemap_raw_xml_override'] || '');
+
+  // Raw XML override short-circuit (skipped for dynamic previews)
+  if (!options.ignoreRawOverride && savedRawOverrideActive) {
     try {
       const rawXml = settingsMap['sitemap_raw_xml_override'];
       const parsedEntries: MetadataRoute.Sitemap = [];
@@ -121,6 +150,8 @@ export async function buildSitemap(): Promise<SitemapBuildResult> {
         return {
           entries: parsedEntries,
           usedRawOverride: true,
+          savedRawOverrideActive: true,
+          settingsError,
           sections: {
             static: emptySection(false),
             countries: emptySection(false),
@@ -162,10 +193,13 @@ export async function buildSitemap(): Promise<SitemapBuildResult> {
     }
   }
 
-  const includeCountries = settingsMap['sitemap_include_countries'] !== 'false';
-  const includeBlogs = settingsMap['sitemap_include_blogs'] !== 'false';
-  const includePages = settingsMap['sitemap_include_pages'] !== 'false';
-  const includeDestinations = settingsMap['sitemap_include_destinations'] !== 'false';
+  if (draft?.customEntries) customEntries = draft.customEntries as typeof customEntries;
+  if (draft?.excludedUrls) excludedUrls = draft.excludedUrls;
+
+  const includeCountries = draft?.includeCountries ?? settingsMap['sitemap_include_countries'] !== 'false';
+  const includeBlogs = draft?.includeBlogs ?? settingsMap['sitemap_include_blogs'] !== 'false';
+  const includePages = draft?.includePages ?? settingsMap['sitemap_include_pages'] !== 'false';
+  const includeDestinations = draft?.includeDestinations ?? settingsMap['sitemap_include_destinations'] !== 'false';
 
   const excludedSet = new Set<string>();
   excludedUrls.forEach((u) => {
@@ -351,6 +385,8 @@ export async function buildSitemap(): Promise<SitemapBuildResult> {
   return {
     entries: finalSitemap,
     usedRawOverride: false,
+    savedRawOverrideActive,
+    settingsError,
     sections: {
       static: staticSection,
       countries: countriesSection,

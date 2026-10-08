@@ -94,8 +94,11 @@ export function SitemapClient() {
   const [includeDestinations, setIncludeDestinations] = useState(true);
 
   // Raw XML & Override State
+  // useRawOverride = the checkbox as currently set in this editor (a draft until saved).
+  // serverRawActive = what the live site is really serving right now, per the saved settings.
   const [useRawOverride, setUseRawOverride] = useState(false);
-  const [rawXmlOverride, setRawXmlOverride] = useState("");
+  const [serverRawActive, setServerRawActive] = useState(false);
+  const [serverRawCount, setServerRawCount] = useState(0);
 
   // Live XML preview state & editor
   const [xmlContent, setXmlContent] = useState("");
@@ -107,8 +110,21 @@ export function SitemapClient() {
   // that is just disabled or genuinely has nothing in it.
   const [diagnostics, setDiagnostics] = useState<{
     totalUrls: number;
+    settingsError?: string | null;
     sections: Record<string, { count: number; enabled: boolean; error: string | null }>;
   } | null>(null);
+  const [previewError, setPreviewError] = useState("");
+  const [dynamicXml, setDynamicXml] = useState("");
+  const [livePublic, setLivePublic] = useState<{
+    urls: number;
+    generatedAt: string | null;
+    expected: number | null;
+  } | null>(null);
+  const [checkingLive, setCheckingLive] = useState(false);
+  // True once the admin hand-edits the XML textarea, so auto-refreshes don't clobber their edits.
+  const editorDirty = useRef(false);
+  // Guards against out-of-order preview responses overwriting newer ones.
+  const previewSeq = useRef(0);
 
   // Editor Ref for Scroll Sync
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -125,39 +141,96 @@ export function SitemapClient() {
   const [editPriority, setEditPriority] = useState<number>(0.8);
   const [editFreq, setEditFreq] = useState<CustomSitemapEntry["changeFrequency"]>("monthly");
 
-  // force=false only fills the editor the first time it is empty (used on initial load,
-  // so it never clobbers a raw-XML override the admin already saved). force=true always
-  // overwrites with the freshly-fetched XML, which is what "Refresh", "Reset to Dynamic",
-  // and the post-Save reload need — otherwise, once the editor has any content, this
-  // function became a permanent no-op and the preview could never actually refresh.
-  const fetchLiveXml = async (force = false) => {
+  type DraftPayload = {
+    customEntries: CustomSitemapEntry[];
+    excludedUrls: string[];
+    includeCountries: boolean;
+    includeBlogs: boolean;
+    includePages: boolean;
+    includeDestinations: boolean;
+  };
+
+  const buildDraftPayload = (): DraftPayload => ({
+    customEntries,
+    excludedUrls,
+    includeCountries,
+    includeBlogs,
+    includePages,
+    includeDestinations,
+  });
+
+  // Asks the server what DYNAMIC generation produces for the given settings (by
+  // default, the unsaved settings currently on screen). This never returns the
+  // saved raw-XML override and is never cached, so "Refresh" / "Reset to Dynamic"
+  // can't come back showing a frozen snapshot, and edits show up before saving.
+  // Returns the number of URLs, or null on failure.
+  const fetchDynamicPreview = async (
+    applyToEditor: boolean,
+    draft: DraftPayload = buildDraftPayload()
+  ): Promise<number | null> => {
+    const seq = ++previewSeq.current;
     try {
       setXmlLoading(true);
-      // Hits an admin-only, always-fresh endpoint (force-dynamic, no cache) that
-      // runs the exact same generation logic as the public /sitemap.xml route -
-      // NOT /sitemap.xml itself. That route is ISR-cached for up to 5 minutes for
-      // crawler efficiency, and on-demand revalidation of it isn't reliable, so
-      // reading it here meant this preview could show stale data regardless of
-      // what was actually just saved. This endpoint has no such cache in the way.
-      const res = await fetch("/api/admin/sitemap/preview", { cache: "no-store" });
-      if (res.ok) {
-        const text = await res.text();
-        setXmlContent((prev) => (force || !prev ? text : prev));
-        setRawXmlOverride((prev) => (force || !prev ? text : prev));
+      setPreviewError("");
+      const res = await fetch("/api/admin/sitemap/preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(draft),
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        throw new Error(await getApiErrorMessage(res));
+      }
+      const text = await res.text();
+      if (seq !== previewSeq.current) return null; // a newer request superseded this one
 
-        const diagHeader = res.headers.get("X-Sitemap-Diagnostics");
-        if (diagHeader) {
-          try {
-            setDiagnostics(JSON.parse(diagHeader));
-          } catch {
-            setDiagnostics(null);
-          }
+      setDynamicXml(text);
+      if (applyToEditor) {
+        editorDirty.current = false;
+        setXmlContent(text);
+      }
+
+      let total = (text.match(/<loc>/g) || []).length;
+      const diagHeader = res.headers.get("X-Sitemap-Diagnostics");
+      if (diagHeader) {
+        try {
+          const parsed = JSON.parse(diagHeader);
+          setDiagnostics(parsed);
+          total = parsed.totalUrls ?? total;
+        } catch {
+          setDiagnostics(null);
         }
       }
-    } catch (err) {
-      console.error("Failed to fetch live XML:", err);
+      return total;
+    } catch (err: any) {
+      console.error("Failed to build sitemap preview:", err);
+      if (seq === previewSeq.current) {
+        setPreviewError(err?.message || "Failed to build sitemap preview");
+      }
+      return null;
     } finally {
-      setXmlLoading(false);
+      if (seq === previewSeq.current) setXmlLoading(false);
+    }
+  };
+
+  // Reads the PUBLIC /sitemap.xml exactly as search engines get it, so the admin can
+  // see whether a save has actually reached the live file (it is cached for a few minutes).
+  const checkLivePublic = async (expected: number | null = null) => {
+    try {
+      setCheckingLive(true);
+      const res = await fetch("/sitemap.xml", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      setLivePublic({
+        urls: (text.match(/<loc>/g) || []).length,
+        generatedAt: res.headers.get("last-modified"),
+        expected,
+      });
+    } catch (err) {
+      console.error("Failed to check live sitemap.xml:", err);
+      setLivePublic(null);
+    } finally {
+      setCheckingLive(false);
     }
   };
 
@@ -166,25 +239,41 @@ export function SitemapClient() {
     try {
       setLoading(true);
       setError("");
-      const res = await fetch("/api/admin/sitemap");
+      const res = await fetch("/api/admin/sitemap", { cache: "no-store" });
       if (!res.ok) {
         const msg = await getApiErrorMessage(res);
         throw new Error(msg);
       }
       const data = await res.json();
-      setCustomEntries(data.customEntries || []);
-      setExcludedUrls(data.excludedUrls || []);
-      setIncludeCountries(data.includeCountries !== "false");
-      setIncludeBlogs(data.includeBlogs !== "false");
-      setIncludePages(data.includePages !== "false");
-      setIncludeDestinations(data.includeDestinations !== "false");
-      setUseRawOverride(Boolean(data.useRawOverride));
+      const loaded: DraftPayload = {
+        customEntries: data.customEntries || [],
+        excludedUrls: data.excludedUrls || [],
+        includeCountries: data.includeCountries !== "false",
+        includeBlogs: data.includeBlogs !== "false",
+        includePages: data.includePages !== "false",
+        includeDestinations: data.includeDestinations !== "false",
+      };
+      setCustomEntries(loaded.customEntries);
+      setExcludedUrls(loaded.excludedUrls);
+      setIncludeCountries(loaded.includeCountries);
+      setIncludeBlogs(loaded.includeBlogs);
+      setIncludePages(loaded.includePages);
+      setIncludeDestinations(loaded.includeDestinations);
 
-      const raw = data.rawXmlOverride || "";
-      setRawXmlOverride(raw);
-      if (raw) setXmlContent(raw);
+      // The override is only really live if it is enabled AND holds at least one <loc>
+      // (the server ignores an empty/broken override and falls back to dynamic).
+      const savedRaw: string = data.rawXmlOverride || "";
+      const rawLive = Boolean(data.useRawOverride) && /<loc>/i.test(savedRaw);
+      setUseRawOverride(rawLive);
+      setServerRawActive(rawLive);
+      setServerRawCount((savedRaw.match(/<loc>/g) || []).length);
+      if (rawLive) {
+        editorDirty.current = false;
+        setXmlContent(savedRaw);
+      }
 
-      await fetchLiveXml();
+      await fetchDynamicPreview(!rawLive, loaded);
+      void checkLivePublic();
     } catch (err: any) {
       console.error("Failed to load sitemap settings:", err);
       setError(err.message || "Failed to load sitemap settings");
@@ -197,11 +286,16 @@ export function SitemapClient() {
     loadData();
   }, []);
 
+  // Keep the dynamic preview in step with the settings as they are edited, and
+  // rebuild it whenever the Live XML tab is opened. Unsaved edits show up here
+  // right away; hand-edited editor text is never overwritten automatically.
   useEffect(() => {
-    if (activeTab === "preview" && !xmlContent) {
-      fetchLiveXml();
-    }
-  }, [activeTab]);
+    if (loading || activeTab !== "preview") return;
+    const timer = setTimeout(() => {
+      fetchDynamicPreview(!useRawOverride && !editorDirty.current);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [activeTab, customEntries, excludedUrls, includeCountries, includeBlogs, includePages, includeDestinations]);
 
   const handleAddCustomEntry = () => {
     if (!newUrl.trim()) return;
@@ -270,15 +364,28 @@ export function SitemapClient() {
     setExcludedUrls((prev) => prev.filter((u) => u !== urlToRemove));
   };
 
-  const handleSave = async () => {
+  const handleSave = async (overrides?: { useRawOverride?: boolean }) => {
+    const rawMode = overrides?.useRawOverride ?? useRawOverride;
     try {
       setSaving(true);
       setError("");
       setSuccess(false);
 
-      const payloadRawXml = useRawOverride
-        ? (xmlContent || rawXmlOverride)
-        : (rawXmlOverride || xmlContent);
+      if (rawMode) {
+        const status = validateXml(xmlContent);
+        if (!status.valid) {
+          throw new Error(`Cannot publish the raw XML override: ${status.error}`);
+        }
+        const rawCount = (xmlContent.match(/<loc>/g) || []).length;
+        const dynCount = diagnostics?.totalUrls ?? 0;
+        if (dynCount > 0 && rawCount < dynCount * 0.9) {
+          const proceed = window.confirm(
+            `Your raw XML has ${rawCount} URLs, but automatic generation currently finds ${dynCount}.\n\n` +
+              `Publishing the raw XML will hide ${dynCount - rawCount} URLs from search engines, and new pages, posts and destinations will NOT be added automatically.\n\nPublish it anyway?`
+          );
+          if (!proceed) return;
+        }
+      }
 
       const res = await fetch("/api/admin/sitemap", {
         method: "POST",
@@ -290,8 +397,8 @@ export function SitemapClient() {
           includeBlogs,
           includePages,
           includeDestinations,
-          useRawOverride,
-          rawXmlOverride: payloadRawXml,
+          useRawOverride: rawMode,
+          rawXmlOverride: rawMode ? xmlContent : "",
         }),
       });
 
@@ -300,9 +407,17 @@ export function SitemapClient() {
         throw new Error(msg);
       }
 
+      const rawCount = (xmlContent.match(/<loc>/g) || []).length;
+      setUseRawOverride(rawMode);
+      setServerRawActive(rawMode);
+      setServerRawCount(rawMode ? rawCount : 0);
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3500);
-      await fetchLiveXml(true);
+
+      const dynamicTotal = await fetchDynamicPreview(!rawMode);
+      // Give the revalidation a moment, then look at what the public URL really serves.
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      await checkLivePublic(rawMode ? rawCount : dynamicTotal);
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Failed to save sitemap settings");
@@ -318,24 +433,17 @@ export function SitemapClient() {
   };
 
   const handleFormatXml = () => {
-    const formatted = formatSitemapXml(xmlContent);
-    setXmlContent(formatted);
-    if (useRawOverride) {
-      setRawXmlOverride(formatted);
-    }
+    setXmlContent(formatSitemapXml(xmlContent));
   };
 
   const handleResetToGeneratedXml = async () => {
     setUseRawOverride(false);
-    await fetchLiveXml(true);
+    await fetchDynamicPreview(true);
   };
 
   const handleEditorChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const val = e.target.value;
-    setXmlContent(val);
-    if (useRawOverride) {
-      setRawXmlOverride(val);
-    }
+    editorDirty.current = true;
+    setXmlContent(e.target.value);
   };
 
   const handleScrollSync = (e: React.UIEvent<HTMLTextAreaElement>) => {
@@ -382,7 +490,7 @@ export function SitemapClient() {
           </a>
 
           <button
-            onClick={handleSave}
+            onClick={() => handleSave()}
             disabled={saving}
             className="flex items-center gap-2 px-5 py-2.5 bg-blue text-white text-xs font-bold rounded-xl hover:bg-blue-600 disabled:bg-slate-300 transition-all shadow-md shadow-blue/10"
           >
@@ -408,7 +516,36 @@ export function SitemapClient() {
       {success && (
         <div className="p-4 bg-green-50 border border-green-200 text-green-700 text-xs rounded-xl font-semibold flex items-center gap-2">
           <CheckCircle className="w-4 h-4 text-green-500 shrink-0" />
-          <span>Sitemap configurations saved! Live sitemap.xml has been revalidated and updated.</span>
+          <span>Sitemap settings saved and revalidation requested. The status line on the Live XML tab shows what /sitemap.xml serves right now.</span>
+        </div>
+      )}
+
+      {/* Raw override is the #1 reason the sitemap "doesn't update": make it impossible to miss. */}
+      {serverRawActive && (
+        <div className="p-4 bg-red-50 border-2 border-red-300 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+            <div className="text-xs text-red-900 space-y-1">
+              <p className="font-black text-sm">Raw XML override is LIVE - your sitemap is a frozen snapshot</p>
+              <p>
+                The public /sitemap.xml is serving a hand-saved XML file ({serverRawCount} URLs). While this is on, every
+                setting on these tabs (custom URLs, exclusions, auto-indexing toggles) and every new page, post or
+                destination is ignored and will not appear in the sitemap.
+                {diagnostics && !diagnostics.settingsError
+                  ? ` Automatic generation would currently produce ${diagnostics.totalUrls} URLs.`
+                  : ""}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleSave({ useRawOverride: false })}
+            disabled={saving}
+            className="shrink-0 px-4 py-2.5 bg-red-600 text-white text-xs font-bold rounded-xl hover:bg-red-700 disabled:bg-slate-300 transition-all flex items-center gap-2"
+          >
+            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Undo2 className="w-4 h-4" />}
+            Switch back to Dynamic & Save
+          </button>
         </div>
       )}
 
@@ -821,7 +958,7 @@ export function SitemapClient() {
                 )}
               </div>
               <p className="text-slate-500 text-xs">
-                You can directly edit, paste, or format the sitemap XML code below.
+                Dynamic mode shows what is generated from your settings, updating as you edit them. Tick the override below only to publish hand-written XML.
               </p>
             </div>
 
@@ -847,7 +984,10 @@ export function SitemapClient() {
 
               <button
                 type="button"
-                onClick={() => fetchLiveXml(true)}
+                onClick={() => {
+                  fetchDynamicPreview(!useRawOverride);
+                  checkLivePublic(livePublic?.expected ?? null);
+                }}
                 disabled={xmlLoading}
                 className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold rounded-xl transition-all flex items-center gap-1.5"
               >
@@ -875,9 +1015,17 @@ export function SitemapClient() {
                 id="raw_override_toggle"
                 checked={useRawOverride}
                 onChange={(e) => {
-                  setUseRawOverride(e.target.checked);
-                  if (e.target.checked && xmlContent) {
-                    setRawXmlOverride(xmlContent);
+                  if (e.target.checked) {
+                    const ok = window.confirm(
+                      "Publish hand-written XML?\n\nWhile this is on, the sitemap is frozen to the XML in this editor: your toggles, custom URLs and exclusions are ignored, and new pages, posts and destinations are NOT added automatically.\n\nOnly continue if you really need full manual control."
+                    );
+                    if (!ok) return;
+                    setUseRawOverride(true);
+                  } else {
+                    setUseRawOverride(false);
+                    editorDirty.current = false;
+                    if (dynamicXml) setXmlContent(dynamicXml);
+                    fetchDynamicPreview(true);
                   }
                 }}
                 className="mt-1 w-4 h-4 accent-amber-600 rounded cursor-pointer"
@@ -887,7 +1035,7 @@ export function SitemapClient() {
                   Publish Custom Raw XML Override to live `/sitemap.xml`
                 </label>
                 <p className="text-[11px] text-amber-800 mt-0.5">
-                  When enabled, any edits you make in this editor will be served directly to search engines on `/sitemap.xml`.
+                  Leave OFF for normal use (new pages and posts then appear automatically). When ON, the XML in this editor is served as-is and nothing is added automatically.
                 </p>
               </div>
             </div>
@@ -908,7 +1056,56 @@ export function SitemapClient() {
           {/* Per-section diagnostics from the last preview fetch - makes a query
               that failed (e.g. destinations) visibly different from a section
               that is just empty or disabled, instead of both looking the same. */}
-          {diagnostics && !useRawOverride && (
+          {previewError && (
+            <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-semibold flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-red-500 shrink-0" />
+              <span>Could not build the preview: {previewError}</span>
+            </div>
+          )}
+          {diagnostics?.settingsError && (
+            <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-semibold flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-red-500 shrink-0" />
+              <span>
+                Could not read the saved sitemap settings from the database ({diagnostics.settingsError}). The preview may be ignoring your
+                saved toggles, custom URLs and exclusions.
+              </span>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] font-bold">
+            {livePublic ? (
+              <span
+                className={
+                  livePublic.expected != null && livePublic.urls !== livePublic.expected
+                    ? "text-amber-700"
+                    : "text-green-700"
+                }
+              >
+                Public /sitemap.xml serves {livePublic.urls} URLs
+                {livePublic.generatedAt ? ` (generated ${new Date(livePublic.generatedAt).toLocaleString()})` : ""}
+                {livePublic.expected != null && livePublic.urls !== livePublic.expected
+                  ? ` - expected ${livePublic.expected}. It is cached and catches up within about 5 minutes; use Re-check.`
+                  : ""}
+              </span>
+            ) : (
+              <span className="text-slate-400">Public /sitemap.xml status not checked yet</span>
+            )}
+            <button
+              type="button"
+              onClick={() => checkLivePublic(livePublic?.expected ?? null)}
+              disabled={checkingLive}
+              className="text-blue underline disabled:text-slate-400"
+            >
+              {checkingLive ? "Checking..." : "Re-check"}
+            </button>
+          </div>
+
+          {diagnostics && (
+            <p className="px-1 text-[11px] font-bold text-slate-500">
+              Automatic generation from the current settings finds {diagnostics.totalUrls} URLs:
+            </p>
+          )}
+          {diagnostics && (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
               {Object.entries(diagnostics.sections).map(([key, section]) => (
                 <div
