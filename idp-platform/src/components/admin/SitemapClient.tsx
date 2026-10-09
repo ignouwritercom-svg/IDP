@@ -1084,7 +1084,7 @@ export function SitemapClient() {
                 Public /sitemap.xml serves {livePublic.urls} URLs
                 {livePublic.generatedAt ? ` (generated ${new Date(livePublic.generatedAt).toLocaleString()})` : ""}
                 {livePublic.expected != null && livePublic.urls !== livePublic.expected
-                  ? ` - expected ${livePublic.expected}. It is cached and catches up within about 5 minutes; use Re-check.`
+                  ? ` - expected ${livePublic.expected}. It is cached for about a minute; use Re-check.`
                   : ""}
               </span>
             ) : (

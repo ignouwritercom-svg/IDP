@@ -397,3 +397,38 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
     },
   };
 }
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function toIsoString(date: Date | string | undefined): string {
+  if (!date) return new Date().toISOString();
+  const d = date instanceof Date ? date : new Date(date);
+  return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+}
+
+/** Serialises sitemap entries to sitemap.xml text. Shared by the public route and the admin preview. */
+export function sitemapEntriesToXml(entries: MetadataRoute.Sitemap): string {
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    entries
+      .map(
+        (e) =>
+          `<url>\n` +
+          `<loc>${escapeXml(e.url)}</loc>\n` +
+          `<lastmod>${toIsoString(e.lastModified as any)}</lastmod>\n` +
+          `<changefreq>${e.changeFrequency || 'monthly'}</changefreq>\n` +
+          `<priority>${e.priority ?? 0.7}</priority>\n` +
+          `</url>`
+      )
+      .join('\n') +
+    `\n</urlset>\n`
+  );
+}

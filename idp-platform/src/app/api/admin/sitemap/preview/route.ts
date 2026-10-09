@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRoleApi } from "@/lib/auth";
-import { buildSitemap, type SitemapBuildResult, type SitemapDraftSettings } from "@/lib/sitemapData";
+import {
+  buildSitemap,
+  sitemapEntriesToXml,
+  type SitemapBuildResult,
+  type SitemapDraftSettings,
+} from "@/lib/sitemapData";
 
 // Always fresh - never cached. This exists specifically so the admin Sitemap
 // Manager's preview reflects the admin's settings without waiting on the public
@@ -9,37 +14,8 @@ import { buildSitemap, type SitemapBuildResult, type SitemapDraftSettings } from
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
-
-function toIsoString(date: Date | string | undefined): string {
-  if (!date) return new Date().toISOString();
-  const d = date instanceof Date ? date : new Date(date);
-  return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
-}
-
 function toXmlResponse(result: SitemapBuildResult) {
-  const body =
-    `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    result.entries
-      .map(
-        (e) =>
-          `<url>\n` +
-          `<loc>${escapeXml(e.url)}</loc>\n` +
-          `<lastmod>${toIsoString(e.lastModified as any)}</lastmod>\n` +
-          `<changefreq>${e.changeFrequency || "monthly"}</changefreq>\n` +
-          `<priority>${e.priority ?? 0.7}</priority>\n` +
-          `</url>`
-      )
-      .join("\n") +
-    `\n</urlset>\n`;
+  const body = sitemapEntriesToXml(result.entries);
 
   // Diagnostics travel as a header (not inline in the XML, which has to stay
   // valid sitemap XML) so the admin UI can show, per section, how many URLs it
