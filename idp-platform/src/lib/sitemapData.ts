@@ -263,7 +263,7 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
     const result = await withRetry(
       () =>
         prisma.blog.findMany({
-          where: { status: 'PUBLISHED', publishedAt: { not: null } },
+          where: { status: 'PUBLISHED' }, // same rule the public /blog pages use
           select: { slug: true, updatedAt: true },
         }),
       'blog.findMany'

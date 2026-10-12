@@ -182,6 +182,7 @@ export async function PUT(req: NextRequest) {
 
     const newStatus = status || existing.status;
     const wasPublished = existing.status !== "PUBLISHED" && newStatus === "PUBLISHED";
+    const isUnpublished = existing.status === "PUBLISHED" && newStatus !== "PUBLISHED";
 
     const updated = await prisma.blog.update({
       where: { id },
@@ -200,7 +201,14 @@ export async function PUT(req: NextRequest) {
         structuredData: structuredData !== undefined ? structuredData || null : existing.structuredData,
         robots: robots || existing.robots || "index, follow",
         status: newStatus,
-        publishedAt: wasPublished ? new Date() : existing.publishedAt,
+        publishedAt:
+          newStatus === "PUBLISHED"
+            ? wasPublished || !existing.publishedAt
+              ? new Date()
+              : existing.publishedAt
+            : isUnpublished
+            ? null
+            : existing.publishedAt,
       },
     });
 
