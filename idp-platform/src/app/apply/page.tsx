@@ -6,6 +6,9 @@ import { prisma } from "@/lib/prisma";
 export const metadata = {
   title: "Apply for IDP — Driving International Association",
   description: "Apply for your International Driving Permit online. Takes 5 minutes.",
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com"}/apply`,
+  },
 };
 
 export default async function ApplyPage() {
