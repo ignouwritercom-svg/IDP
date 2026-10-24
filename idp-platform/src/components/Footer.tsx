@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useGeoStore } from "@/store/geoStore";
 import { getCurrencySymbol } from "@/lib/currency";
 import { Coins } from "lucide-react";
+import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import dynamic from "next/dynamic";
 
 const PartnerModal = dynamic(() => import("@/components/PartnerModal").then((m) => m.PartnerModal), {
@@ -249,18 +250,8 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Floating 24/7 Support WhatsApp button */}
-      <div className="fixed bottom-6 right-6 z-50 whatsapp-float">
-        <a
-          href="https://wa.me/66934531077"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 bg-[#22c55e] hover:bg-[#16a34a] text-white font-sora font-black text-xs md:text-sm px-5 py-3.5 rounded-full transition-all duration-200 shadow-xl shadow-green-500/20 hover:scale-105"
-        >
-          <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-          24/7 Support
-        </a>
-      </div>
+      {/* Floating WhatsApp CTA */}
+      <FloatingWhatsApp />
 
       {isPartnerOpen && (
         <PartnerModal isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />
