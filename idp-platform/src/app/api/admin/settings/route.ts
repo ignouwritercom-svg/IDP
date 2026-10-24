@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRoleApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function GET(req: NextRequest) {
   const isAdmin = await checkRoleApi("ADMIN");
@@ -50,6 +50,7 @@ export async function POST(req: NextRequest) {
 
     // Revalidate public page caches
     try {
+      revalidateTag("cms", { expire: 0 });
       revalidatePath("/");
       revalidatePath("/contact");
     } catch (revErr) {

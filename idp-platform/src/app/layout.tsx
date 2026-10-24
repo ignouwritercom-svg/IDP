@@ -74,10 +74,12 @@ export const metadata: Metadata = {
 import { LanguageTranslator } from "@/components/LanguageTranslator";
 import { CMSProvider } from "@/components/CMSProvider";
 import { ClerkProvider } from "@/lib/clerk";
+import { getCmsDataSafe } from "@/lib/cmsData";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const cmsInitialData = await getCmsDataSafe();
   return (
     <html
       lang="en"
@@ -158,7 +160,7 @@ export default function RootLayout({
           </>
         )}
         <OrganizationJsonLd />
-        <CMSProvider>
+        <CMSProvider initialData={cmsInitialData}>
           <ClerkProvider>
             <GeoProvider>
               {children}
