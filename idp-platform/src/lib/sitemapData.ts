@@ -39,7 +39,6 @@ const SITEMAP_SETTING_KEYS = [
   'sitemap_include_countries',
   'sitemap_include_blogs',
   'sitemap_include_pages',
-  'sitemap_include_destinations',
 ];
 
 export interface SitemapSection {
@@ -55,7 +54,6 @@ export interface SitemapDraftSettings {
   includeCountries?: boolean;
   includeBlogs?: boolean;
   includePages?: boolean;
-  includeDestinations?: boolean;
 }
 
 export interface BuildSitemapOptions {
@@ -78,7 +76,6 @@ export interface SitemapBuildResult {
     countries: SitemapSection;
     blogs: SitemapSection;
     pages: SitemapSection;
-    destinations: SitemapSection;
     custom: SitemapSection;
   };
 }
@@ -157,7 +154,6 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
             countries: emptySection(false),
             blogs: emptySection(false),
             pages: emptySection(false),
-            destinations: emptySection(false),
             custom: { entries: parsedEntries, count: parsedEntries.length, enabled: true, error: null },
           },
         };
@@ -199,7 +195,6 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
   const includeCountries = draft?.includeCountries ?? settingsMap['sitemap_include_countries'] !== 'false';
   const includeBlogs = draft?.includeBlogs ?? settingsMap['sitemap_include_blogs'] !== 'false';
   const includePages = draft?.includePages ?? settingsMap['sitemap_include_pages'] !== 'false';
-  const includeDestinations = draft?.includeDestinations ?? settingsMap['sitemap_include_destinations'] !== 'false';
 
   const excludedSet = new Set<string>();
   excludedUrls.forEach((u) => {
@@ -226,6 +221,7 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
     { url: `${APP_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${APP_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${APP_URL}/pricing`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${APP_URL}/country-guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${APP_URL}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${APP_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${APP_URL}/apply`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
@@ -301,36 +297,6 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
     }
   }
 
-  // Destination / IDP pages
-  const destinationsSection: SitemapSection = emptySection(includeDestinations);
-  if (includeDestinations) {
-    const hubEntry: MetadataRoute.Sitemap[number] = {
-      url: `${APP_URL}/idp`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    };
-    const result = await withRetry(
-      () =>
-        prisma.destinationPage.findMany({
-          where: { isActive: true },
-          select: { slug: true, updatedAt: true, pageType: true },
-        }),
-      'destinationPage.findMany'
-    );
-    destinationsSection.error = result.error;
-    destinationsSection.entries = [
-      hubEntry,
-      ...(result.data || []).map((d) => ({
-        url: `${APP_URL}/idp/${d.slug}`,
-        lastModified: d.updatedAt,
-        changeFrequency: 'monthly' as const,
-        priority: d.pageType === 'HUB' ? 0.9 : 0.8,
-      })),
-    ];
-    destinationsSection.count = destinationsSection.entries.length;
-  }
-
   // Parse Admin Custom Entries
   const activeCustomEntries: MetadataRoute.Sitemap = customEntries
     .filter((entry) => entry.enabled !== false && entry.url)
@@ -358,7 +324,6 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
     ...countriesSection.entries,
     ...blogsSection.entries,
     ...pagesSection.entries,
-    ...destinationsSection.entries,
     ...customSection.entries,
   ];
 
@@ -391,7 +356,6 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
       countries: countriesSection,
       blogs: blogsSection,
       pages: pagesSection,
-      destinations: destinationsSection,
       custom: customSection,
     },
   };

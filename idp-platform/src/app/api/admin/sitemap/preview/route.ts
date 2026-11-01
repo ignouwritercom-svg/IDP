@@ -53,7 +53,7 @@ function sanitizeDraft(raw: any): SitemapDraftSettings {
   if (Array.isArray(raw.excludedUrls)) {
     draft.excludedUrls = raw.excludedUrls.filter((u: any) => typeof u === "string");
   }
-  for (const key of ["includeCountries", "includeBlogs", "includePages", "includeDestinations"] as const) {
+  for (const key of ["includeCountries", "includeBlogs", "includePages"] as const) {
     if (typeof raw[key] === "boolean") draft[key] = raw[key];
   }
   return draft;

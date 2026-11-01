@@ -116,7 +116,7 @@ export function HeaderClient() {
     { name: t("nav.about") || "About", href: "/about" },
     { name: t("nav.apply") || "Apply now", href: "/apply-now" },
     { name: t("nav.pricing") || "Plans & Pricing", href: "/pricing" },
-    { name: t("nav.countries") || "IDP Countries", href: "/idp" },
+    { name: t("nav.countryGuides") || "Country Guides", href: "/country-guides" },
     { name: t("nav.faq") || "FAQs", href: "/faq" },
     { name: t("nav.contact") || "Contact", href: "/contact" },
     { name: t("nav.blog") || "Blogs", href: "/blog" }

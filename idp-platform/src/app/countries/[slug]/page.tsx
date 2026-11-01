@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry } from "@/lib/dbRetry";
 import { getTravelGuideRedirectUrlForCountry } from "@/lib/countryGuideRedirect";
 import { ChevronRight, ShieldAlert, FileWarning, AlertTriangle, ArrowLeft } from "lucide-react";
 
@@ -35,13 +36,9 @@ export const revalidate = 86400; // 24 hours ISR
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  let country = null;
-  try {
-    country = await prisma.country.findUnique({ where: { slug } });
-  } catch (err) {
-    console.error(`Failed to fetch country metadata for slug ${slug}:`, err);
-  }
-  if (!country) return { title: 'Not Found' };
+  // A DB failure must throw (never look like "not found") so ISR does not cache a false 404.
+  const country = await withDbRetry(() => prisma.country.findUnique({ where: { slug } }), `country metadata ${slug}`);
+  if (!country) return { title: 'Not Found', robots: { index: false, follow: false } };
   return {
     title: country.seoTitle || `International Driving Permit for ${country.name}`,
     description: country.seoDescription || `Apply for an International Driving Permit in ${country.name}.`,
@@ -58,12 +55,8 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   // unguarded throw here would fail the entire production build, not just
   // this page, the same failure mode fixed in idp/[slug]/page.tsx and
   // blog/[slug]/page.tsx earlier.
-  let country = null;
-  try {
-    country = await prisma.country.findUnique({ where: { slug } });
-  } catch (err) {
-    console.error(`Failed to fetch country for slug ${slug}:`, err);
-  }
+  // A DB failure must throw (never look like "not found") so ISR does not cache a false 404.
+  const country = await withDbRetry(() => prisma.country.findUnique({ where: { slug } }), `country ${slug}`);
 
   if (!country) {
     notFound();

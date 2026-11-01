@@ -10,7 +10,6 @@ const allowedPrefixes = [
   "/admin/blogs",
   "/admin/pages",
   "/admin/faqs",
-  "/admin/destinations",
   "/admin/site-edit",
   "/admin/redirects",
   "/admin/seo",

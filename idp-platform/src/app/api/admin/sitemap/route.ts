@@ -19,7 +19,6 @@ export async function GET(req: NextRequest) {
             "sitemap_include_countries",
             "sitemap_include_blogs",
             "sitemap_include_pages",
-            "sitemap_include_destinations",
             "sitemap_use_raw_override",
             "sitemap_raw_xml_override",
           ],
@@ -38,7 +37,6 @@ export async function GET(req: NextRequest) {
       includeCountries: settingsMap["sitemap_include_countries"] ?? "true",
       includeBlogs: settingsMap["sitemap_include_blogs"] ?? "true",
       includePages: settingsMap["sitemap_include_pages"] ?? "true",
-      includeDestinations: settingsMap["sitemap_include_destinations"] ?? "true",
       useRawOverride: settingsMap["sitemap_use_raw_override"] === "true",
       rawXmlOverride: settingsMap["sitemap_raw_xml_override"] || "",
     });
@@ -65,7 +63,6 @@ export async function POST(req: NextRequest) {
       includeCountries,
       includeBlogs,
       includePages,
-      includeDestinations,
       useRawOverride,
       rawXmlOverride,
     } = body;
@@ -92,7 +89,6 @@ export async function POST(req: NextRequest) {
       { key: "sitemap_include_countries", value: String(includeCountries ?? "true") },
       { key: "sitemap_include_blogs", value: String(includeBlogs ?? "true") },
       { key: "sitemap_include_pages", value: String(includePages ?? "true") },
-      { key: "sitemap_include_destinations", value: String(includeDestinations ?? "true") },
       { key: "sitemap_use_raw_override", value: rawEnabled ? "true" : "false" },
       // Only keep XML text while the override is actually enabled. Dynamic mode
       // must not leave a stale snapshot lying around that a stray checkbox tick

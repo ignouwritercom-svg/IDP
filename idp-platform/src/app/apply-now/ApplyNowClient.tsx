@@ -125,14 +125,14 @@ export function ApplyNowClient() {
   ];
 
   const destinations = [
-    { code: "TH", name: "Thailand", slug: "idp-thailand", flag: "🇹🇭" },
-    { code: "ID", name: "Indonesia", slug: "idp-indonesia", flag: "🇮🇩" },
-    { code: "MY", name: "Malaysia", slug: "idp-malaysia", flag: "🇲🇾" },
-    { code: "SG", name: "Singapore", slug: "idp-singapore", flag: "🇸🇬" },
-    { code: "VN", name: "Vietnam", slug: "idp-vietnam", flag: "🇻🇳" },
-    { code: "PH", name: "Philippines", slug: "idp-philippines", flag: "🇵🇭" },
-    { code: "KH", name: "Cambodia", slug: "idp-cambodia", flag: "🇰🇭" },
-    { code: "BN", name: "Brunei", slug: "idp-brunei", flag: "🇧🇳" }
+    { code: "TH", name: "Thailand", slug: "idp-thailand-complete-guide", flag: "🇹🇭" },
+    { code: "ID", name: "Indonesia", slug: "idp-indonesia-complete-guide", flag: "🇮🇩" },
+    { code: "MY", name: "Malaysia", slug: "idp-malaysia-complete-guide", flag: "🇲🇾" },
+    { code: "SG", name: "Singapore", slug: "idp-singapore-complete-guide", flag: "🇸🇬" },
+    { code: "VN", name: "Vietnam", slug: "idp-vietnam-complete-guide", flag: "🇻🇳" },
+    { code: "PH", name: "Philippines", slug: "idp-philippines-complete-guide", flag: "🇵🇭" },
+    { code: "KH", name: "Cambodia", slug: "idp-cambodia-complete-guide", flag: "🇰🇭" },
+    { code: "BN", name: "Brunei", slug: "idp-brunei-complete-guide", flag: "🇧🇳" }
   ];
 
   return (
@@ -530,16 +530,16 @@ export function ApplyNowClient() {
       {/* Destinations Grid */}
       <section className="py-20 px-4 max-w-6xl mx-auto w-full">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <span className="eyebrow-pill">POPULAR DESTINATIONS</span>
+          <span className="eyebrow-pill">COUNTRY GUIDES</span>
           <h2 className="font-sora text-3xl font-black text-navy">An IDP is Required in 150+ Countries</h2>
-          <p className="text-slate-500 text-sm">Click any country to view full IDP rules, requirements and driving tips</p>
+          <p className="text-slate-500 text-sm">Open a country guide to view full IDP rules, requirements and driving tips</p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
           {destinations.map((d, idx) => (
             <Link
               key={idx}
-              href={`/idp/${d.slug}`}
+              href={`/${d.slug}`}
               className="bg-white border border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-blue/50 hover:shadow-md transition-all cursor-pointer group"
             >
               <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center transition-transform group-hover:scale-110 duration-200 border border-slate-200/60 shadow-sm bg-white shrink-0 relative">
@@ -558,8 +558,8 @@ export function ApplyNowClient() {
         </div>
 
         <div className="text-center pt-10">
-          <Link href="/idp" className="text-blue font-extrabold text-sm hover:underline inline-flex items-center gap-1">
-            View All 189+ Countries <ArrowRight className="w-4 h-4" />
+          <Link href="/country-guides" className="text-blue font-extrabold text-sm hover:underline inline-flex items-center gap-1">
+            View All Country Guides <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

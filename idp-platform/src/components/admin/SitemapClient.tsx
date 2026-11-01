@@ -91,7 +91,6 @@ export function SitemapClient() {
   const [includeCountries, setIncludeCountries] = useState(true);
   const [includeBlogs, setIncludeBlogs] = useState(true);
   const [includePages, setIncludePages] = useState(true);
-  const [includeDestinations, setIncludeDestinations] = useState(true);
 
   // Raw XML & Override State
   // useRawOverride = the checkbox as currently set in this editor (a draft until saved).
@@ -106,7 +105,7 @@ export function SitemapClient() {
   const [copied, setCopied] = useState(false);
 
   // Per-section counts + errors from the last preview fetch, so an empty
-  // section (e.g. destinations) is visibly distinguishable from a section
+  // section (e.g. blogs) is visibly distinguishable from a section
   // that is just disabled or genuinely has nothing in it.
   const [diagnostics, setDiagnostics] = useState<{
     totalUrls: number;
@@ -147,7 +146,6 @@ export function SitemapClient() {
     includeCountries: boolean;
     includeBlogs: boolean;
     includePages: boolean;
-    includeDestinations: boolean;
   };
 
   const buildDraftPayload = (): DraftPayload => ({
@@ -156,7 +154,6 @@ export function SitemapClient() {
     includeCountries,
     includeBlogs,
     includePages,
-    includeDestinations,
   });
 
   // Asks the server what DYNAMIC generation produces for the given settings (by
@@ -251,14 +248,12 @@ export function SitemapClient() {
         includeCountries: data.includeCountries !== "false",
         includeBlogs: data.includeBlogs !== "false",
         includePages: data.includePages !== "false",
-        includeDestinations: data.includeDestinations !== "false",
       };
       setCustomEntries(loaded.customEntries);
       setExcludedUrls(loaded.excludedUrls);
       setIncludeCountries(loaded.includeCountries);
       setIncludeBlogs(loaded.includeBlogs);
       setIncludePages(loaded.includePages);
-      setIncludeDestinations(loaded.includeDestinations);
 
       // The override is only really live if it is enabled AND holds at least one <loc>
       // (the server ignores an empty/broken override and falls back to dynamic).
@@ -295,7 +290,7 @@ export function SitemapClient() {
       fetchDynamicPreview(!useRawOverride && !editorDirty.current);
     }, 500);
     return () => clearTimeout(timer);
-  }, [activeTab, customEntries, excludedUrls, includeCountries, includeBlogs, includePages, includeDestinations]);
+  }, [activeTab, customEntries, excludedUrls, includeCountries, includeBlogs, includePages]);
 
   const handleAddCustomEntry = () => {
     if (!newUrl.trim()) return;
@@ -381,7 +376,7 @@ export function SitemapClient() {
         if (dynCount > 0 && rawCount < dynCount * 0.9) {
           const proceed = window.confirm(
             `Your raw XML has ${rawCount} URLs, but automatic generation currently finds ${dynCount}.\n\n` +
-              `Publishing the raw XML will hide ${dynCount - rawCount} URLs from search engines, and new pages, posts and destinations will NOT be added automatically.\n\nPublish it anyway?`
+              `Publishing the raw XML will hide ${dynCount - rawCount} URLs from search engines, and new pages and posts will NOT be added automatically.\n\nPublish it anyway?`
           );
           if (!proceed) return;
         }
@@ -396,7 +391,6 @@ export function SitemapClient() {
           includeCountries,
           includeBlogs,
           includePages,
-          includeDestinations,
           useRawOverride: rawMode,
           rawXmlOverride: rawMode ? xmlContent : "",
         }),
@@ -914,24 +908,6 @@ export function SitemapClient() {
                 </p>
               </div>
             </div>
-
-            <div className="flex items-start gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200/60">
-              <input
-                type="checkbox"
-                id="inc_dest"
-                checked={includeDestinations}
-                onChange={(e) => setIncludeDestinations(e.target.checked)}
-                className="mt-1 w-4 h-4 accent-blue rounded"
-              />
-              <div>
-                <label htmlFor="inc_dest" className="text-xs font-bold text-navy cursor-pointer">
-                  Include IDP City & Hub Pages (`/idp/*`)
-                </label>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  Automatically index SEO Hub and City destination landing pages.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       )}
@@ -1017,7 +993,7 @@ export function SitemapClient() {
                 onChange={(e) => {
                   if (e.target.checked) {
                     const ok = window.confirm(
-                      "Publish hand-written XML?\n\nWhile this is on, the sitemap is frozen to the XML in this editor: your toggles, custom URLs and exclusions are ignored, and new pages, posts and destinations are NOT added automatically.\n\nOnly continue if you really need full manual control."
+                      "Publish hand-written XML?\n\nWhile this is on, the sitemap is frozen to the XML in this editor: your toggles, custom URLs and exclusions are ignored, and new pages and posts are NOT added automatically.\n\nOnly continue if you really need full manual control."
                     );
                     if (!ok) return;
                     setUseRawOverride(true);
@@ -1054,7 +1030,7 @@ export function SitemapClient() {
           </div>
 
           {/* Per-section diagnostics from the last preview fetch - makes a query
-              that failed (e.g. destinations) visibly different from a section
+              that failed (e.g. blogs) visibly different from a section
               that is just empty or disabled, instead of both looking the same. */}
           {previewError && (
             <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-semibold flex items-center gap-2">

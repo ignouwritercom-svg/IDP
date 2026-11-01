@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry } from "@/lib/dbRetry";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Script from "next/script";
@@ -8,7 +9,7 @@ import Image from "next/image";
 import { CustomStructuredData } from "@/components/JsonLd";
 import { auth } from "@clerk/nextjs/server";
 import { AlertTriangle } from "lucide-react";
-import { ApplyCTACard } from "@/components/destination/ApplyCTACard";
+import { ApplyCTACard } from "@/components/ApplyCTACard";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
@@ -111,12 +112,8 @@ function renderTiptapJsonToHtml(jsonString: string): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  let page = null;
-  try {
-    page = await prisma.page.findUnique({ where: { slug } });
-  } catch (err) {
-    console.error(`Failed to fetch metadata for slug ${slug}:`, err);
-  }
+  // A DB failure must throw (never look like "page not found") so ISR does not cache a false 404/noindex.
+  const page = await withDbRetry(() => prisma.page.findUnique({ where: { slug } }), `page metadata ${slug}`);
 
   if (!page) return { title: "Page Not Found", robots: { index: false, follow: false } };
 
@@ -195,12 +192,8 @@ export const revalidate = 60;
 export default async function CmsPage({ params }: Props) {
   const { slug } = await params;
 
-  let page = null;
-  try {
-    page = await prisma.page.findUnique({ where: { slug } });
-  } catch (err) {
-    console.error(`Failed to fetch page content for slug ${slug}:`, err);
-  }
+  // A DB failure must throw (never look like "page not found") so ISR does not cache a false 404.
+  const page = await withDbRetry(() => prisma.page.findUnique({ where: { slug } }), `page ${slug}`);
 
   if (!page) notFound();
 

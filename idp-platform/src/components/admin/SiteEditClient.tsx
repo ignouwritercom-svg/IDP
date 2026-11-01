@@ -147,10 +147,10 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
     "site_edit:home:pricing_btn": initialSettings["site_edit:home:pricing_btn"] || "Apply for Your IDP Now →",
 
     // Country Guide
-    "site_edit:home:country_eyebrow": initialSettings["site_edit:home:country_eyebrow"] || "DESTINATION GUIDE",
+    "site_edit:home:country_eyebrow": initialSettings["site_edit:home:country_eyebrow"] || "COUNTRY GUIDES",
     "site_edit:home:country_title": initialSettings["site_edit:home:country_title"] || "Where Your IDP is Recognised",
-    "site_edit:home:country_subtitle": initialSettings["site_edit:home:country_subtitle"] || "Your International Driving Permit is recognised in over 189 countries. Here are the most popular travel destinations for DIA permit holders.",
-    "site_edit:home:country_btn": initialSettings["site_edit:home:country_btn"] || "View All 189+ Countries",
+    "site_edit:home:country_subtitle": initialSettings["site_edit:home:country_subtitle"] || "Your International Driving Permit is recognised in over 189 countries. Open a country guide for its IDP requirements and driving rules.",
+    "site_edit:home:country_btn": initialSettings["site_edit:home:country_btn"] || "View All Country Guides",
 
     // Testimonials
     "site_edit:home:testi_eyebrow": initialSettings["site_edit:home:testi_eyebrow"] || "TESTIMONIALS",

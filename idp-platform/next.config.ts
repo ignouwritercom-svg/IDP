@@ -1,5 +1,30 @@
 import type { NextConfig } from 'next';
 
+/**
+ * The old "destination pages" feature (/idp and /idp/<slug>) was removed. Google still has
+ * those URLs indexed, so they are permanently redirected instead of returning 404:
+ *   /idp/idp-<country>   -> /idp-<country>-complete-guide   (the matching country guide)
+ *   everything else /idp -> /country-guides                  (the new hub)
+ * Slugs below are the country guides that existed when the redirect was written.
+ */
+const GUIDE_COUNTRIES = [
+  'canada', 'germany', 'south-korea', 'france', 'philippines', 'vietnam', 'uae', 'malaysia',
+  'indonesia', 'new-zealand', 'japan', 'india', 'singapore', 'mexico', 'spain', 'italy', 'brazil',
+  'netherlands', 'turkey', 'ireland', 'saudi-arabia', 'switzerland', 'czech-republic', 'portugal',
+  'poland', 'austria', 'greece', 'south-africa', 'egypt', 'croatia', 'qatar', 'belarus',
+  'cambodia', 'dominican-republic', 'taiwan', 'macau', 'colombia', 'argentina', 'sri-lanka',
+  'norway', 'ukraine', 'peru', 'chile', 'albania', 'usa', 'hong-kong', 'laos', 'iceland',
+  'timor-leste', 'brunei', 'myanmar', 'north-korea', 'thailand', 'belgium', 'romania', 'china',
+  'finland', 'denmark', 'sweden', 'bosnia-and-herzegovina', 'serbia', 'bulgaria', 'slovakia',
+  'hungary', 'slovenia', 'venezuela', 'armenia', 'australia', 'uk', 'cyprus', 'malta',
+  'north-macedonia', 'montenegro', 'latvia', 'estonia', 'bangladesh', 'morocco', 'san-marino',
+  'monaco', 'kuwait', 'jordan', 'israel', 'panama', 'costa-rica', 'oman', 'lithuania', 'ecuador',
+  'bahrain', 'kosovo', 'tunisia', 'moldova', 'liechtenstein', 'andorra', 'luxembourg',
+  'vatican-city', 'russia', 'georgia', 'kyrgyzstan', 'kazakhstan', 'azerbaijan', 'mongolia',
+  'turkmenistan', 'tajikistan', 'syria', 'lebanon', 'iraq', 'nepal', 'pakistan', 'yemen',
+  'palestine', 'iran', 'uzbekistan', 'faroe-islands',
+];
+
 const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
@@ -13,6 +38,17 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: '*.s3.ap-south-1.amazonaws.com' },
       { protocol: 'https', hostname: 'flagcdn.com' },
     ],
+  },
+  async redirects() {
+    return [
+      ...GUIDE_COUNTRIES.map((c) => ({
+        source: `/idp/idp-${c}`,
+        destination: `/idp-${c}-complete-guide`,
+        permanent: true,
+      })),
+      { source: '/idp', destination: '/country-guides', permanent: true },
+      { source: '/idp/:path*', destination: '/country-guides', permanent: true },
+    ];
   },
   async headers() {
     return [

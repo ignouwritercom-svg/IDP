@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
+import { withDbRetry } from "@/lib/dbRetry";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -137,12 +138,10 @@ function escapeHtml(unsafe: string): string {
 // Dynamic SEO metadata generation — full OG + Twitter + canonical + robots
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  let post = null;
-  try {
-    post = await prisma.blog.findUnique({ where: { slug } });
-  } catch { /* DB offline fallback */ }
+  // A DB failure must throw (never look like "not found") so ISR does not cache a false 404.
+  const post = await withDbRetry(() => prisma.blog.findUnique({ where: { slug } }), `blog metadata ${slug}`);
 
-  if (!post) return { title: "Article Not Found" };
+  if (!post) return { title: "Article Not Found", robots: { index: false, follow: false } };
 
   const seoTitle = post.seoTitle || post.title;
   const seoDesc = post.seoDescription || post.excerpt || `Read our expert guide about ${post.title}.`;
@@ -212,10 +211,10 @@ export default async function BlogPostPage({ params }: Props) {
   // instead of being in the static <head> that crawlers actually see. Real
   // visitors (the overwhelming majority of requests, and the only ones that
   // matter for SEO) never touch auth(), so this path stays fully static.
-  let post = null;
-  try {
-    post = await prisma.blog.findFirst({ where: { slug, status: "PUBLISHED" } });
-  } catch { /* DB offline fallback */ }
+  let post = await withDbRetry(
+    () => prisma.blog.findFirst({ where: { slug, status: "PUBLISHED" } }),
+    `blog ${slug}`
+  );
 
   // Only fall back to the dynamic admin-preview-a-draft path when no
   // published post matched.

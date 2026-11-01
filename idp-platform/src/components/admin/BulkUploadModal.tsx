@@ -7,7 +7,7 @@ import * as XLSX from "xlsx";
 interface BulkUploadModalProps {
   isOpen: boolean;
   onClose: () => void;
-  entityType: "destinations" | "blogs" | "pages";
+  entityType: "blogs" | "pages";
   onImportSuccess: () => void;
 }
 
@@ -218,9 +218,7 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
         setParsedData(rows);
       } else {
         // Fallback default headers if no header row
-        const defaultHeaders = entityType === "destinations"
-          ? ["country", "cityName", "region", "pageType", "bodyContent", "insiderTip"]
-          : entityType === "blogs"
+        const defaultHeaders = entityType === "blogs"
           ? ["title", "content", "category", "excerpt", "tags", "status", "structuredData"]
           : ["title", "content", "category", "status", "seoTitle", "seoDescription", "structuredData"];
         
@@ -258,44 +256,8 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
       const item: any = {};
       Object.keys(row).forEach((key) => {
         const normalizedKey = key.trim().toLowerCase();
-        // Destination Page mappings
-        if (entityType === "destinations") {
-          if (normalizedKey === "country") item.country = row[key];
-          // City / Hub Name (exact Excel header and common variants)
-          else if (normalizedKey === "city / hub name" || normalizedKey === "city" || normalizedKey === "cityname" || normalizedKey === "city_name" || normalizedKey === "hub name" || normalizedKey === "hub") item.cityName = row[key];
-          else if (normalizedKey === "region") item.region = row[key];
-          // Page Type (exact Excel header and common variants)
-          else if (normalizedKey === "page type" || normalizedKey === "type" || normalizedKey === "pagetype" || normalizedKey === "page_type") item.pageType = row[key];
-          // Page URL Slug (exact Excel header and common variants)
-          else if (normalizedKey === "page url slug" || normalizedKey === "slug" || normalizedKey === "url slug") item.slug = row[key];
-          else if (normalizedKey === "url" || normalizedKey === "urlpath" || normalizedKey === "url_path") item.urlPath = row[key];
-          // H1 Heading (exact Excel header)
-          else if (normalizedKey === "h1 heading" || normalizedKey === "h1" || normalizedKey === "heading") item.h1 = row[key];
-          // Main Content Body (exact Excel header and common variants)
-          else if (normalizedKey === "main content body" || normalizedKey === "body" || normalizedKey === "bodycontent" || normalizedKey === "body_content" || normalizedKey === "content body" || normalizedKey === "main content") item.bodyContent = row[key];
-          // Local Insider Tip (exact Excel header and common variants)
-          else if (normalizedKey === "local insider tip" || normalizedKey === "insider tip" || normalizedKey === "tip" || normalizedKey === "insidertip" || normalizedKey === "insider_tip" || normalizedKey === "local tip") item.insiderTip = row[key];
-          else if (normalizedKey === "disclaimer" || normalizedKey === "disclaimer / compliance note") item.disclaimer = row[key];
-          // Meta Title with special chars (≤60 chars) — normalised will strip the ≤ symbol
-          else if (normalizedKey.startsWith("meta title")) item.metaTitle = row[key];
-          // Meta Description with special chars (≤160 chars)
-          else if (normalizedKey.startsWith("meta description")) item.metaDescription = row[key];
-          // Internal Link Logic
-          else if (normalizedKey === "internal link logic" || normalizedKey === "internal links") item.internalLinks = row[key];
-          // Canonical URL
-          else if (normalizedKey === "canonical url" || normalizedKey === "canonicalurl" || normalizedKey === "canonical_url") item.canonicalUrl = row[key];
-          // Structured Data / JSON-LD Schema — matches Excel header "Structured Data / JSON-LD Schema (Optional)"
-          else if (
-            normalizedKey === "structured_data" ||
-            normalizedKey === "structureddata" ||
-            normalizedKey === "json_ld" ||
-            normalizedKey === "jsonld" ||
-            normalizedKey === "schema" ||
-            (normalizedKey.includes("structured") && (normalizedKey.includes("schema") || normalizedKey.includes("json")))
-          ) item.structuredData = row[key];
-        }
         // Blog mappings
-        else if (entityType === "blogs") {
+        if (entityType === "blogs") {
           if (normalizedKey === "title") item.title = row[key];
           else if (normalizedKey === "content" || normalizedKey === "body" || normalizedKey === "article") item.content = row[key];
           else if (normalizedKey === "excerpt" || normalizedKey === "description" || normalizedKey === "summary") item.excerpt = row[key];
@@ -341,60 +303,7 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
       });
 
       // Default fields mapping if not specified in excel/csv headers
-      if (entityType === "destinations") {
-        if (!item.country && row.country) item.country = row.country;
-        if (!item.country && row.Country) item.country = row.Country;
-        // City / Hub Name fallbacks
-        if (!item.cityName && row.cityName) item.cityName = row.cityName;
-        if (!item.cityName && row['City / Hub Name']) item.cityName = row['City / Hub Name'];
-        if (!item.cityName && row.City) item.cityName = row.City;
-        // Page Type fallbacks
-        if (!item.pageType && row['Page Type']) item.pageType = row['Page Type'];
-        if (!item.pageType && row.pageType) item.pageType = row.pageType;
-        if (!item.pageType && row.Type) item.pageType = row.Type;
-        if (!item.region && row.Region) item.region = row.Region;
-        // Main Content Body fallbacks
-        if (!item.bodyContent && row['Main Content Body']) item.bodyContent = row['Main Content Body'];
-        if (!item.bodyContent && row.bodyContent) item.bodyContent = row.bodyContent;
-        // Local Insider Tip fallbacks
-        if (!item.insiderTip && row['Local Insider Tip']) item.insiderTip = row['Local Insider Tip'];
-        if (!item.insiderTip && row.insiderTip) item.insiderTip = row.insiderTip;
-        // H1 Heading fallbacks
-        if (!item.h1 && row['H1 Heading']) item.h1 = row['H1 Heading'];
-        // Meta title/description — handle Excel column names with special characters (≤60, ≤160)
-        if (!item.metaTitle) {
-          const metaTitleKey = Object.keys(row).find(k => k.toLowerCase().startsWith('meta title'));
-          if (metaTitleKey) item.metaTitle = row[metaTitleKey];
-        }
-        if (!item.metaDescription) {
-          const metaDescKey = Object.keys(row).find(k => k.toLowerCase().startsWith('meta description'));
-          if (metaDescKey) item.metaDescription = row[metaDescKey];
-        }
-        // Slug: if Page URL Slug starts with '/', strip it to get slug
-        if (!item.slug && row['Page URL Slug']) {
-          const urlSlug = String(row['Page URL Slug']).trim();
-          item.urlPath = urlSlug;
-          item.slug = urlSlug.replace(/^\//, '');
-        }
-        // Canonical URL fallbacks
-        if (!item.canonicalUrl && row['Canonical URL']) item.canonicalUrl = row['Canonical URL'];
-        if (!item.canonicalUrl && row.canonicalUrl) item.canonicalUrl = row.canonicalUrl;
-        // Structured Data fallback — catches "Structured Data / JSON-LD Schema (Optional)"
-        if (!item.structuredData) {
-          const schemaKey = Object.keys(row).find(k => {
-            const lk = k.toLowerCase();
-            return (
-              lk === 'structureddata' ||
-              lk === 'structured_data' ||
-              lk === 'jsonld' ||
-              lk === 'json_ld' ||
-              lk === 'schema' ||
-              (lk.includes('structured') && (lk.includes('schema') || lk.includes('json')))
-            );
-          });
-          if (schemaKey && row[schemaKey]) item.structuredData = row[schemaKey];
-        }
-      } else if (entityType === "blogs") {
+      if (entityType === "blogs") {
         if (!item.title && row.title) item.title = row.title;
         if (!item.title && row.Title) item.title = row.Title;
         if (!item.content && row.content) item.content = row.content;
@@ -442,23 +351,17 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
 
     // Validate payload values before sending
     const invalidRows = payload.filter((item: any) => {
-      if (entityType === "destinations") {
-        return !item.country;
-      } else {
-        return !item.title || !item.content;
-      }
+      return !item.title || !item.content;
     });
 
     if (invalidRows.length > 0) {
-      setError(`Some rows are missing required fields. Destinations require 'Country'. Blogs and Pages require 'Title' and 'Content'.`);
+      setError(`Some rows are missing required fields. Blogs and Pages require 'Title' and 'Content'.`);
       setLoading(false);
       return;
     }
 
     try {
-      const url = entityType === "destinations" 
-        ? "/api/admin/destinations/bulk" 
-        : entityType === "blogs"
+      const url = entityType === "blogs"
         ? "/api/admin/blogs/bulk"
         : "/api/admin/pages/bulk";
       const response = await fetch(url, {
@@ -482,9 +385,6 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
   };
 
   const getTemplateExample = () => {
-    if (entityType === "destinations") {
-      return `Country,CityName,Region,PageType,BodyContent,InsiderTip\nSpain,Madrid,Europe,CITY,Driving in Spain is straightforward...,Stay on the right side of the road.\nFrance,,Europe,HUB,Welcome to France driving guide...,Carry a warning triangle in the trunk.`;
-    }
     if (entityType === "blogs") {
       return `Title,Content,Category,Excerpt,Tags,Status\nDriving Tips in Italy,Detailed tips on Italian roads...,Driving,How to drive safely in Rome.,italy;tips;driving,PUBLISHED\nUSA Highway Guide,Exploring the long scenic routes...,Travel,Guide to road trips.,usa;guide;travel,DRAFT`;
     }
@@ -498,7 +398,7 @@ export function BulkUploadModal({ isOpen, onClose, entityType, onImportSuccess }
         {/* Header */}
         <div className="px-6 py-5 bg-navy text-white flex justify-between items-center">
           <div>
-            <h2 className="font-sora text-lg font-black tracking-tight">Bulk Import: {entityType === "destinations" ? "Destinations" : entityType === "blogs" ? "Blogs" : "Pages"}</h2>
+            <h2 className="font-sora text-lg font-black tracking-tight">Bulk Import: {entityType === "blogs" ? "Blogs" : "Pages"}</h2>
             <p className="text-xs text-white/70 mt-0.5">Upload files or paste raw data to add multiple items at once</p>
           </div>
           <button 

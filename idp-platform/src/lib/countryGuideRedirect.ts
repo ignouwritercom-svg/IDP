@@ -68,7 +68,7 @@ export async function getTravelGuideSlugForCountry(countryNameOrSlug: string): P
 
 /**
  * Returns a map of country names / slugs to their matching Travel Guide slug.
- * Useful for bulk client components like CountryList or IDPListClient.
+ * Useful for bulk client components like CountryList.
  */
 export async function getAllCountryTravelGuideMap(): Promise<Record<string, string>> {
   const map: Record<string, string> = {};

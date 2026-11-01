@@ -272,28 +272,6 @@ model Media {
   createdAt    DateTime @default(now())
 }
 
-model DestinationPage {
-  id              String   @id @default(cuid())
-  slug            String   @unique
-  urlPath         String   @unique
-  pageType        String
-  region          String
-  country         String
-  cityName        String
-  metaTitle       String
-  metaDescription String
-  h1              String
-  bodyContent     String
-  insiderTip      String
-  internalLinks   String
-  disclaimer      String
-  structuredData  String?
-  canonicalUrl    String?
-  isActive        Boolean  @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-}
-
 model PartnerRequest {
   id        String   @id @default(cuid())
   name      String
