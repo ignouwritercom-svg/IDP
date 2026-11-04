@@ -8,6 +8,8 @@ import { Coins } from "lucide-react";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "./CookieConsent";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import dynamic from "next/dynamic";
+import { useCMS } from "@/components/CMSProvider";
+import { FOOTER_BUSINESS_NAME_KEY, FOOTER_BUSINESS_LOCATION_KEY, FOOTER_REGISTRATIONS_KEY, DEFAULT_FOOTER_BUSINESS_NAME, DEFAULT_FOOTER_BUSINESS_LOCATION, DEFAULT_FOOTER_REGISTRATIONS, parseChips } from "@/lib/footerRegistrations";
 
 const PartnerModal = dynamic(() => import("@/components/PartnerModal").then((m) => m.PartnerModal), {
   ssr: false,
@@ -41,6 +43,10 @@ const CURRENCIES = [
 export function Footer() {
   const { setGeo } = useGeoStore();
   const [isPartnerOpen, setIsPartnerOpen] = useState(false);
+  const { getCmsText } = useCMS();
+  const businessName = getCmsText(FOOTER_BUSINESS_NAME_KEY, DEFAULT_FOOTER_BUSINESS_NAME);
+  const businessLocation = getCmsText(FOOTER_BUSINESS_LOCATION_KEY, DEFAULT_FOOTER_BUSINESS_LOCATION);
+  const registrations = parseChips(getCmsText(FOOTER_REGISTRATIONS_KEY, DEFAULT_FOOTER_REGISTRATIONS));
 
   return (
     <>
@@ -69,10 +75,14 @@ export function Footer() {
                   WhatsApp: +66 934 531 077
                 </a>
               </div>
-              <div className="inline-block bg-white/5 border border-white/10 rounded-2xl p-4 text-[10px] text-white/50 leading-relaxed">
-                <p>™ Trademark Protected Global Identity</p>
-                <p>© Copyright 2026 Reserved Content & Design</p>
-              </div>
+              <Link
+                href="/registered-business"
+                className="block max-w-sm bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 transition-colors"
+              >
+                <p className="font-sora text-xs font-black text-white/90 mb-1.5">Registered Business</p>
+                <p className="text-[11px] text-white/60 leading-relaxed">{businessName}</p>
+                <p className="text-[11px] text-white/60 leading-relaxed">{businessLocation}</p>
+              </Link>
             </div>
 
             {/* Column 2: Navigate */}
@@ -89,6 +99,11 @@ export function Footer() {
                 <li>
                   <Link href="/about" className="hover:text-white transition-colors">
                     About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/corporate-profile" className="hover:text-white transition-colors">
+                    Corporate Profile
                   </Link>
                 </li>
                 <li>
@@ -181,24 +196,34 @@ export function Footer() {
                     Cookie Settings
                   </button>
                 </li>
-                <li>
-                  <Link href="/registered-business" className="hover:text-white transition-colors">
-                    Registered Business
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/organization-registration" className="hover:text-white transition-colors">
-                    Organization Registration
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/corporate-profile" className="hover:text-white transition-colors">
-                    Corporate Profile
-                  </Link>
-                </li>
               </ul>
             </div>
           </div>
+
+          {/* Organizational Registrations */}
+          {registrations.length > 0 && (
+            <div className="border-t border-white/10 py-6">
+              <h4 className="font-sora text-xs font-black uppercase tracking-wider text-white/90 mb-3">
+                Organizational Registrations
+              </h4>
+              <div className="flex flex-wrap items-center gap-2">
+                {registrations.map((r) => (
+                  <span
+                    key={r}
+                    className="bg-white/5 border border-white/10 text-white/70 text-[10px] font-bold px-2.5 py-1 rounded-full"
+                  >
+                    {r}
+                  </span>
+                ))}
+              </div>
+              <Link
+                href="/organization-registration"
+                className="inline-block mt-3 text-[11px] font-bold text-[#FFD700] hover:underline"
+              >
+                View Registration Details →
+              </Link>
+            </div>
+          )}
 
           {/* Social Links Row */}
           <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">

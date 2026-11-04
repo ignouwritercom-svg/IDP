@@ -7,6 +7,8 @@ import { getApiErrorMessage } from "@/lib/utils";
 import { CredentialsEditor } from "@/components/admin/CredentialsEditor";
 import { CREDENTIALS_KEY, parseCredentials } from "@/lib/credentials";
 import { AboutHtmlEditor } from "@/components/admin/AboutHtmlEditor";
+import { FooterRegistrationsEditor } from "@/components/admin/FooterRegistrationsEditor";
+import { FOOTER_BUSINESS_NAME_KEY, FOOTER_BUSINESS_LOCATION_KEY, FOOTER_REGISTRATIONS_KEY, DEFAULT_FOOTER_BUSINESS_NAME, DEFAULT_FOOTER_BUSINESS_LOCATION, DEFAULT_FOOTER_REGISTRATIONS } from "@/lib/footerRegistrations";
 import { ABOUT_HTML_KEY, ABOUT_HTML_ENABLED_KEY } from "@/lib/pageHtmlKeys";
 import {
   Save,
@@ -230,6 +232,9 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
     "site_edit:legal:refunds_intro": initialSettings["site_edit:legal:refunds_intro"] || "Everything in one place — Driving International Association's complete policy framework for International Driving Permit services.",
     "site_edit:legal:privacy_intro": initialSettings["site_edit:legal:privacy_intro"] || "We value your privacy and security. This policy outlines how we handle and protect your personal information.",
     [CREDENTIALS_KEY]: JSON.stringify(parseCredentials(initialSettings[CREDENTIALS_KEY])),
+    [FOOTER_BUSINESS_NAME_KEY]: initialSettings[FOOTER_BUSINESS_NAME_KEY] ?? DEFAULT_FOOTER_BUSINESS_NAME,
+    [FOOTER_BUSINESS_LOCATION_KEY]: initialSettings[FOOTER_BUSINESS_LOCATION_KEY] ?? DEFAULT_FOOTER_BUSINESS_LOCATION,
+    [FOOTER_REGISTRATIONS_KEY]: initialSettings[FOOTER_REGISTRATIONS_KEY] ?? DEFAULT_FOOTER_REGISTRATIONS,
     [ABOUT_HTML_KEY]: initialSettings[ABOUT_HTML_KEY] ?? "",
     [ABOUT_HTML_ENABLED_KEY]: initialSettings[ABOUT_HTML_ENABLED_KEY] ?? "false",
     "site_edit:legal:disclaimer_intro": initialSettings["site_edit:legal:disclaimer_intro"] || "Important notice about the legal standing, scope, and use cases of the documentation provided by DIA.",
@@ -1784,6 +1789,7 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
               value={formData[CREDENTIALS_KEY]}
               onChange={(v) => handleChange(CREDENTIALS_KEY, v)}
             />
+            <FooterRegistrationsEditor values={formData} onChange={handleChange} />
           </div>
         )}
 
