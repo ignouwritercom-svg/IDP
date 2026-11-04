@@ -229,6 +229,7 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
     { url: `${APP_URL}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${APP_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${APP_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${APP_URL}/cookie-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${APP_URL}/refunds`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
   const staticSection: SitemapSection = { entries: staticEntries, count: staticEntries.length, enabled: true, error: null };

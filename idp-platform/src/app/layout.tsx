@@ -9,7 +9,6 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternational
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MKGSBD37";
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18268535877";
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
 const IS_PROD = process.env.NODE_ENV === "production";
 
 const dmSans = DM_Sans({
@@ -75,6 +74,7 @@ import { LanguageTranslator } from "@/components/LanguageTranslator";
 import { CMSProvider } from "@/components/CMSProvider";
 import { ClerkProvider } from "@/lib/clerk";
 import { getCmsDataSafe } from "@/lib/cmsData";
+import { CookieConsent } from "@/components/CookieConsent";
 
 export default async function RootLayout({
   children,
@@ -145,18 +145,6 @@ export default async function RootLayout({
               </>
             )}
 
-            {/* Microsoft Clarity */}
-            {CLARITY_ID && (
-              <Script id="clarity-tracking" strategy="lazyOnload">
-                {`
-                  (function(c,l,a,r,i,t,y){
-                      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-                  })(window,document,"clarity","script","${CLARITY_ID}");
-                `}
-              </Script>
-            )}
           </>
         )}
         <OrganizationJsonLd />
@@ -165,6 +153,7 @@ export default async function RootLayout({
             <GeoProvider>
               {children}
               <LanguageTranslator />
+              <CookieConsent />
             </GeoProvider>
           </ClerkProvider>
         </CMSProvider>

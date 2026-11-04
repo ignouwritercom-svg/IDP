@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useGeoStore } from "@/store/geoStore";
 import { getCurrencySymbol } from "@/lib/currency";
 import { Coins } from "lucide-react";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "./CookieConsent";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import dynamic from "next/dynamic";
 
@@ -163,7 +164,36 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/legal-disclaimer" className="hover:text-white transition-colors">
-                    Legal Disclaimer
+                    Disclaimer
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/cookie-policy" className="hover:text-white transition-colors">
+                    Cookie Policy
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
+                    className="hover:text-white transition-colors text-left"
+                  >
+                    Cookie Settings
+                  </button>
+                </li>
+                <li>
+                  <Link href="/registered-business" className="hover:text-white transition-colors">
+                    Registered Business
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/organization-registration" className="hover:text-white transition-colors">
+                    Organization Registration
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/corporate-profile" className="hover:text-white transition-colors">
+                    Corporate Profile
                   </Link>
                 </li>
               </ul>
