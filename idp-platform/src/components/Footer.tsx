@@ -274,7 +274,7 @@ export function Footer() {
             </div>
 
             <p className="text-[11px] md:text-xs text-white/30 leading-relaxed text-justify">
-              Driving International Association (DIA) is a private, independent global consultancy operating through a strategic joint venture with Conduccion International Association. We specialize in providing professional IDP assistance and multilingual document translation services in strict adherence to the 1949 Geneva and 1968 Vienna Conventions on Road Traffic. We are a private, non-governmental organisation (NGO) and are NOT affiliated with, endorsed by, or connected to any government authority, Ministry of Transport, RTO, DMV, or licensing body in any country. Our services focus on driving awareness, road safety education, and professional multilingual translation support for domestic licenses. The documents provided by DIA are private multilingual translations intended to overcome language barriers and must always be used alongside a valid domestic driving authorisation. We do not issue official government-issued licenses or permits. Our service fee includes expert document review, professional translation, 24/7 global support, and international express shipping.
+              Driving International Association is an independent private organization. Its private translation documents are not government-issued IDPs and do not replace an officially authorized permit where required.
             </p>
           </div>
         </div>
