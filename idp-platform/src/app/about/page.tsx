@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { getCmsDataSafe } from "@/lib/cmsData";
 import { CREDENTIALS_KEY, parseCredentials } from "@/lib/credentials";
 import { CredentialsSection } from "@/components/about/CredentialsSection";
+import { getAboutCustomHtml, CREDENTIALS_TOKEN } from "@/lib/pageHtml";
 import { WebPageJsonLd, CustomStructuredData } from "@/components/JsonLd";
 import {
   ShieldCheck,
@@ -37,6 +38,8 @@ export default async function AboutPage() {
   // Registrations & credentials block (edited in Admin → Site Edit → About Page)
   const cms = await getCmsDataSafe();
   const credentials = parseCredentials(cms[CREDENTIALS_KEY]);
+  // Optional admin-written HTML that replaces the built-in layout (Admin → Site Edit → About Page)
+  const customAbout = await getAboutCustomHtml();
   const stats = [
     { num: "189+", label: "Countries Recognised", icon: <Globe className="w-5 h-5 text-blue" /> },
     { num: "50K+", label: "IDPs Issued", icon: <Award className="w-5 h-5 text-blue" /> },
@@ -135,6 +138,25 @@ export default async function AboutPage() {
         `
       }} />
 
+      {customAbout.enabled ? (
+        (() => {
+          const [before, after] = customAbout.html.split(CREDENTIALS_TOKEN);
+          return (
+            <>
+              <div data-custom-about dangerouslySetInnerHTML={{ __html: before }} />
+              {after !== undefined ? (
+                <>
+                  <CredentialsSection data={credentials} />
+                  <div data-custom-about dangerouslySetInnerHTML={{ __html: after }} />
+                </>
+              ) : (
+                <CredentialsSection data={credentials} />
+              )}
+            </>
+          );
+        })()
+      ) : (
+        <>
       {/* Hero Section */}
       <section className="dark-bg-pattern text-white pt-24 pb-36 px-4 text-center relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -438,6 +460,9 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+
+        </>
+      )}
 
       <Footer />
     </main>

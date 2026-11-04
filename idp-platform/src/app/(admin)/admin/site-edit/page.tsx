@@ -6,9 +6,11 @@ export const dynamic = "force-dynamic";
 export default async function AdminSiteEditPage() {
   const settings = await prisma.setting.findMany({
     where: {
-      key: {
-        startsWith: "site_edit:",
-      },
+      OR: [
+        { key: { startsWith: "site_edit:" } },
+        // Admin-editable raw page HTML + its on/off flag (page_html:*, page_html_enabled:*)
+        { key: { startsWith: "page_html" } },
+      ],
     },
   });
 

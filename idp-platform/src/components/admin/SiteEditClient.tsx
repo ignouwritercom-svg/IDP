@@ -6,6 +6,8 @@ import { useCMS } from "@/components/CMSProvider";
 import { getApiErrorMessage } from "@/lib/utils";
 import { CredentialsEditor } from "@/components/admin/CredentialsEditor";
 import { CREDENTIALS_KEY, parseCredentials } from "@/lib/credentials";
+import { AboutHtmlEditor } from "@/components/admin/AboutHtmlEditor";
+import { ABOUT_HTML_KEY, ABOUT_HTML_ENABLED_KEY } from "@/lib/pageHtmlKeys";
 import {
   Save,
   Loader2,
@@ -228,6 +230,8 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
     "site_edit:legal:refunds_intro": initialSettings["site_edit:legal:refunds_intro"] || "Everything in one place — Driving International Association's complete policy framework for International Driving Permit services.",
     "site_edit:legal:privacy_intro": initialSettings["site_edit:legal:privacy_intro"] || "We value your privacy and security. This policy outlines how we handle and protect your personal information.",
     [CREDENTIALS_KEY]: JSON.stringify(parseCredentials(initialSettings[CREDENTIALS_KEY])),
+    [ABOUT_HTML_KEY]: initialSettings[ABOUT_HTML_KEY] ?? "",
+    [ABOUT_HTML_ENABLED_KEY]: initialSettings[ABOUT_HTML_ENABLED_KEY] ?? "false",
     "site_edit:legal:disclaimer_intro": initialSettings["site_edit:legal:disclaimer_intro"] || "Important notice about the legal standing, scope, and use cases of the documentation provided by DIA.",
     "site_edit:legal:terms_intro": initialSettings["site_edit:legal:terms_intro"] || "Please read these Terms & Conditions carefully before using our platform or ordering an IDP.",
   });
@@ -1769,10 +1773,18 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
         )}
 
         {activeTab === "about" && (
-          <CredentialsEditor
-            value={formData[CREDENTIALS_KEY]}
-            onChange={(v) => handleChange(CREDENTIALS_KEY, v)}
-          />
+          <div className="space-y-10">
+            <AboutHtmlEditor
+              html={formData[ABOUT_HTML_KEY]}
+              enabled={formData[ABOUT_HTML_ENABLED_KEY] === "true"}
+              onHtmlChange={(v) => handleChange(ABOUT_HTML_KEY, v)}
+              onEnabledChange={(v) => handleChange(ABOUT_HTML_ENABLED_KEY, v ? "true" : "false")}
+            />
+            <CredentialsEditor
+              value={formData[CREDENTIALS_KEY]}
+              onChange={(v) => handleChange(CREDENTIALS_KEY, v)}
+            />
+          </div>
         )}
 
         {activeTab === "legal" && (
