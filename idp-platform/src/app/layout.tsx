@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { DM_Sans, Sora, Geist_Mono } from "next/font/google";
+import { Sora, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { GeoProvider } from "@/components/GeoProvider";
 import { OrganizationJsonLd } from "@/components/JsonLd";
 import Script from "next/script";
@@ -11,12 +12,14 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MKGSBD37";
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18268535877";
 const IS_PROD = process.env.NODE_ENV === "production";
 
-const dmSans = DM_Sans({
+// DM Sans is self-hosted (variable font, weights 100-1000, latin subset; SIL OFL licence in ./fonts).
+// It used to load through next/font/google, whose build-time download of this one font broke the
+// Vercel (Turbopack) build with "next/font/google queries have exactly one entry".
+const dmSans = localFont({
+  src: [{ path: "./fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", style: "normal" }],
   variable: "--font-dmsans",
-  subsets: ["latin"],
   display: "swap",
   preload: true,
-  weight: ["400", "500", "600", "700", "800", "900"],
 });
 const sora = Sora({
   variable: "--font-sora",
