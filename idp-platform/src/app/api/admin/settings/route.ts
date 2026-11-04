@@ -52,6 +52,7 @@ export async function POST(req: NextRequest) {
     try {
       revalidateTag("cms", { expire: 0 });
       revalidatePath("/");
+      revalidatePath("/about");
       revalidatePath("/contact");
     } catch (revErr) {
       console.warn("Revalidation warning:", revErr);

@@ -4,6 +4,9 @@ import { Footer } from "@/components/Footer";
 import { getSeoMetadata, DEFAULT_METADATA } from "@/lib/seo";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import { getCmsDataSafe } from "@/lib/cmsData";
+import { CREDENTIALS_KEY, parseCredentials } from "@/lib/credentials";
+import { CredentialsSection } from "@/components/about/CredentialsSection";
 import { WebPageJsonLd, CustomStructuredData } from "@/components/JsonLd";
 import {
   ShieldCheck,
@@ -31,6 +34,9 @@ export default async function AboutPage() {
   try {
     seo = await prisma.seoMeta.findUnique({ where: { pageKey: "about" } });
   } catch { /* DB offline or missing env fallback */ }
+  // Registrations & credentials block (edited in Admin → Site Edit → About Page)
+  const cms = await getCmsDataSafe();
+  const credentials = parseCredentials(cms[CREDENTIALS_KEY]);
   const stats = [
     { num: "189+", label: "Countries Recognised", icon: <Globe className="w-5 h-5 text-blue" /> },
     { num: "50K+", label: "IDPs Issued", icon: <Award className="w-5 h-5 text-blue" /> },
@@ -407,6 +413,9 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Registrations & credentials (admin-editable) */}
+      <CredentialsSection data={credentials} />
 
       {/* Pre-Footer CTA */}
       <section className="dark-bg-pattern text-white py-20 px-4 text-center relative overflow-hidden">

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCMS } from "@/components/CMSProvider";
 import { getApiErrorMessage } from "@/lib/utils";
+import { CredentialsEditor } from "@/components/admin/CredentialsEditor";
+import { CREDENTIALS_KEY, parseCredentials } from "@/lib/credentials";
 import {
   Save,
   Loader2,
@@ -17,6 +19,7 @@ import {
   ArrowUp,
   ArrowDown,
   Layers,
+  Award,
 } from "lucide-react";
 
 export interface CustomSection {
@@ -38,7 +41,7 @@ interface SiteEditClientProps {
 export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
   const router = useRouter();
   const { refetch } = useCMS();
-  const [activeTab, setActiveTab] = useState<"home" | "contact" | "legal">("home");
+  const [activeTab, setActiveTab] = useState<"home" | "contact" | "legal" | "about">("home");
   const [formData, setFormData] = useState<Record<string, string>>({
     // Home Section Toggles
     "site_edit:home:show_hero": initialSettings["site_edit:home:show_hero"] ?? "true",
@@ -224,6 +227,7 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
     // Legal Defaults
     "site_edit:legal:refunds_intro": initialSettings["site_edit:legal:refunds_intro"] || "Everything in one place — Driving International Association's complete policy framework for International Driving Permit services.",
     "site_edit:legal:privacy_intro": initialSettings["site_edit:legal:privacy_intro"] || "We value your privacy and security. This policy outlines how we handle and protect your personal information.",
+    [CREDENTIALS_KEY]: JSON.stringify(parseCredentials(initialSettings[CREDENTIALS_KEY])),
     "site_edit:legal:disclaimer_intro": initialSettings["site_edit:legal:disclaimer_intro"] || "Important notice about the legal standing, scope, and use cases of the documentation provided by DIA.",
     "site_edit:legal:terms_intro": initialSettings["site_edit:legal:terms_intro"] || "Please read these Terms & Conditions carefully before using our platform or ordering an IDP.",
   });
@@ -410,6 +414,17 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
         >
           <ShieldAlert className="w-4 h-4" />
           Legal Policies
+        </button>
+        <button
+          onClick={() => setActiveTab("about")}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            activeTab === "about"
+              ? "bg-white text-blue shadow-sm"
+              : "text-slate-500 hover:text-navy hover:bg-white/50"
+          }`}
+        >
+          <Award className="w-4 h-4" />
+          About Page
         </button>
       </div>
 
@@ -1751,6 +1766,13 @@ export function SiteEditClient({ initialSettings }: SiteEditClientProps) {
               </div>
             </div>
           </div>
+        )}
+
+        {activeTab === "about" && (
+          <CredentialsEditor
+            value={formData[CREDENTIALS_KEY]}
+            onChange={(v) => handleChange(CREDENTIALS_KEY, v)}
+          />
         )}
 
         {activeTab === "legal" && (
