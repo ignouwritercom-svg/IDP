@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Sora, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { GeoProvider } from "@/components/GeoProvider";
 import { OrganizationJsonLd } from "@/components/JsonLd";
@@ -21,16 +20,16 @@ const dmSans = localFont({
   display: "swap",
   preload: true,
 });
-const sora = Sora({
+// Sora and Geist Mono are self-hosted for the same reason (variable fonts, latin subset, SIL OFL licences in ./fonts).
+const sora = localFont({
+  src: [{ path: "./fonts/sora-latin-wght-normal.woff2", weight: "100 800", style: "normal" }],
   variable: "--font-sora",
-  subsets: ["latin"],
   display: "swap",
   preload: true,
-  weight: ["700", "800"],
 });
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: [{ path: "./fonts/geist-mono-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-geist-mono",
-  subsets: ["latin"],
   display: "swap",
   preload: false, // Only used in admin/code blocks
 });
