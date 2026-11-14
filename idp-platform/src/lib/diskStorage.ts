@@ -125,6 +125,31 @@ export function verifyToken(token: string, action: LinkAction): TokenPayload | n
   return payload;
 }
 
+/**
+ * Recovers the storage key from one of our own signed links
+ * (https://host/api/files/download?token=...). The signature must be valid, but
+ * expiry is ignored, so a form that was open for hours can still be saved.
+ * Returns null for anything that is not a genuine link we issued.
+ */
+export function keyFromSignedUrl(link: string): string | null {
+  try {
+    const url = new URL(link);
+    if (url.pathname !== '/api/files/download' && url.pathname !== '/api/files/upload') return null;
+    const token = url.searchParams.get('token') ?? '';
+    const pieces = token.split('.');
+    if (pieces.length !== 2 || !pieces[0] || !pieces[1]) return null;
+    const expected = sign(pieces[0]);
+    const given = Buffer.from(pieces[1], 'base64url');
+    if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
+    const payload = JSON.parse(Buffer.from(pieces[0], 'base64url').toString('utf8'));
+    if (!payload || typeof payload.k !== 'string') return null;
+    resolveKeyPath(payload.k);
+    return payload.k;
+  } catch {
+    return null;
+  }
+}
+
 export function signedUrl(action: LinkAction, key: string, expiresInSeconds: number, mimeType?: string): string {
   resolveKeyPath(key); // reject bad keys before signing
   const token = createToken({

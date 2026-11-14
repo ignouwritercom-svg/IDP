@@ -26,6 +26,9 @@ const CLOUDFRONT_DOMAIN = process.env.CLOUDFRONT_DOMAIN!;
 
 export function getS3KeyFromUrl(urlOrKey: string): string {
   if (urlOrKey.startsWith("http://") || urlOrKey.startsWith("https://")) {
+    // Our own signed links (local-disk storage): the key is inside the signed token.
+    const signedKey = disk.keyFromSignedUrl(urlOrKey);
+    if (signedKey) return signedKey;
     try {
       const url = new URL(urlOrKey);
       // Remove leading slash if present
