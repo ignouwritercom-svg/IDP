@@ -6,15 +6,41 @@ import {
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
-const s3 = new S3Client({
-  region: process.env.AWS_REGION!,
+// Storage backend: AWS S3 by default. Set S3_ENDPOINT to use an S3-compatible
+// server (MinIO on the VPS) instead:
+//   S3_ENDPOINT           public URL used inside presigned links (browser-facing)
+//   S3_INTERNAL_ENDPOINT  optional server-side URL (e.g. http://127.0.0.1:9000)
+//   S3_REGION, S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY
+// AWS_* variables stay in use for SES and as fallbacks. With none of the S3_*
+// variables set, behaviour is identical to the original AWS S3 setup.
+const S3_ENDPOINT = process.env.S3_ENDPOINT || undefined;
+const S3_INTERNAL_ENDPOINT = process.env.S3_INTERNAL_ENDPOINT || S3_ENDPOINT;
+
+const clientConfig = {
+  region: process.env.S3_REGION || (S3_ENDPOINT ? 'us-east-1' : process.env.AWS_REGION!),
   credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
+    accessKeyId: (process.env.S3_ACCESS_KEY_ID || process.env.AWS_ACCESS_KEY_ID)!,
+    secretAccessKey: (process.env.S3_SECRET_ACCESS_KEY || process.env.AWS_SECRET_ACCESS_KEY)!,
   },
+  ...(S3_ENDPOINT
+    ? {
+        forcePathStyle: true,
+        requestChecksumCalculation: 'WHEN_REQUIRED' as const,
+        responseChecksumValidation: 'WHEN_REQUIRED' as const,
+      }
+    : {}),
+};
+
+// Server-side reads, writes and deletes.
+const s3 = new S3Client({
+  ...clientConfig,
+  ...(S3_INTERNAL_ENDPOINT ? { endpoint: S3_INTERNAL_ENDPOINT } : {}),
 });
 
-const BUCKET = process.env.AWS_S3_BUCKET!;
+// Presigned URLs are opened by browsers, so they must be signed for the public host.
+const s3Signer = S3_ENDPOINT ? new S3Client({ ...clientConfig, endpoint: S3_ENDPOINT }) : s3;
+
+const BUCKET = (process.env.S3_BUCKET || process.env.AWS_S3_BUCKET)!;
 const CLOUDFRONT_DOMAIN = process.env.CLOUDFRONT_DOMAIN!;
 
 export async function uploadFile(
@@ -42,7 +68,7 @@ export async function getPresignedUploadUrl(
   expiresIn = 300
 ): Promise<string> {
   return getSignedUrl(
-    s3,
+    s3Signer,
     new PutObjectCommand({
       Bucket: BUCKET,
       Key: key,
@@ -71,7 +97,7 @@ export async function getPresignedDownloadUrl(
 ): Promise<string> {
   const key = getS3KeyFromUrl(keyOrUrl);
   return getSignedUrl(
-    s3,
+    s3Signer,
     new GetObjectCommand({
       Bucket: BUCKET,
       Key: key,
