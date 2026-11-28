@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { createRequire } = require('node:module');
 const ts = require('typescript');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
@@ -18,7 +19,13 @@ function loadSource(relative, mocks = {}) {
     },
   }).outputText;
   const module = { exports: {} };
-  const localRequire = id => Object.hasOwn(mocks, id) ? mocks[id] : require(id);
+  const sourceRequire = createRequire(filename);
+  const localRequire = id => {
+    if (id === 'entities' || id.startsWith('entities/')) {
+      throw new Error('CMS text rendering must not require an external entity decoder');
+    }
+    return Object.hasOwn(mocks, id) ? mocks[id] : sourceRequire(id);
+  };
   new Function('require', 'module', 'exports', output)(localRequire, module, module.exports);
   return module.exports;
 }
@@ -30,6 +37,22 @@ test('decodes named, decimal, hexadecimal and repeatedly encoded CMS text', () =
   assert.equal(cms.decodeCmsText('Cura&ccedil;ao &ndash; &ldquo;IDP&rdquo;'), 'Curaçao – “IDP”');
   assert.equal(cms.decodeCmsText('Rules &amp;amp; IDP &amp;#x2014; permits'), 'Rules & IDP — permits');
   assert.equal(cms.decodeCmsText('AT&T / 20% / &unknown; / &#x110000;'), 'AT&T / 20% / &unknown; / \uFFFD');
+});
+
+test('decodes the complete checked-in HTML named-reference table without an external decoder', () => {
+  const named = require('../src/lib/htmlNamedEntities.json');
+  assert.equal(Object.keys(named).length, 2125);
+  for (const [name, expected] of Object.entries(named)) {
+    assert.equal(cms.decodeCmsText(`&${name};`), expected, name);
+  }
+  assert.equal(cms.decodeCmsText('&constructor; &toString; &AMP; &Amp;'), '&constructor; &toString; & &Amp;');
+  assert.equal(cms.decodeCmsText('AT&T and &amp without semicolons'), 'AT&T and &amp without semicolons');
+});
+
+test('handles supplementary Unicode, invalid code points and legacy numeric references', () => {
+  assert.equal(cms.decodeCmsText('&#x1F697; &#128663;'), '\u{1F697} \u{1F697}');
+  assert.equal(cms.decodeCmsText('&#0; &#55296; &#xDFFF; &#1114112;'), '\uFFFD \uFFFD \uFFFD \uFFFD');
+  assert.equal(cms.decodeCmsText('&#128; &#x93;IDP&#x94; &#151;'), '\u20AC \u201CIDP\u201D \u2014');
 });
 
 test('removes Markdown heading markers while preserving legitimate hashes and spacing', () => {
