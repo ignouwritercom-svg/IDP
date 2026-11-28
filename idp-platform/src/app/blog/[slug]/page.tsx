@@ -1,3 +1,4 @@
+import { decodeCmsText, normalizeCmsEntry, normalizeCmsHeadingText } from "@/lib/cmsText";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
@@ -68,16 +69,16 @@ function renderTiptapJsonToHtml(jsonString: string): string {
   }
 }
 
-function renderNodes(nodes: any[]): string {
+function renderNodes(nodes: any[], inHeading = false): string {
   if (!Array.isArray(nodes)) return "";
-  return nodes.map(renderNode).join("");
+  return nodes.map((node) => renderNode(node, inHeading)).join("");
 }
 
-function renderNode(node: any): string {
+function renderNode(node: any, inHeading = false): string {
   if (!node) return "";
   
   if (node.type === "text") {
-    let text = escapeHtml(node.text || "");
+    let text = escapeHtml(inHeading ? decodeCmsText(node.text || "") : node.text || "");
     if (Array.isArray(node.marks)) {
       for (const mark of node.marks) {
         if (mark.type === "bold") {
@@ -94,7 +95,13 @@ function renderNode(node: any): string {
     return text;
   }
   
-  const childHtml = renderNodes(node.content);
+  const isHeading = node.type === "heading";
+  const children = isHeading && Array.isArray(node.content)
+    ? node.content.map((child: any, index: number) => index === 0 && child.type === "text"
+      ? { ...child, text: normalizeCmsHeadingText(child.text || "") }
+      : child)
+    : node.content;
+  const childHtml = renderNodes(children, inHeading || isHeading);
   
   switch (node.type) {
     case "paragraph":
@@ -139,7 +146,8 @@ function escapeHtml(unsafe: string): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   // A DB failure must throw (never look like "not found") so ISR does not cache a false 404.
-  const post = await withDbRetry(() => prisma.blog.findUnique({ where: { slug } }), `blog metadata ${slug}`);
+  const storedPost = await withDbRetry(() => prisma.blog.findUnique({ where: { slug } }), `blog metadata ${slug}`);
+  const post = storedPost && normalizeCmsEntry(storedPost);
 
   if (!post) return { title: "Article Not Found", robots: { index: false, follow: false } };
 
@@ -245,6 +253,8 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
+  const relatedCategory = post.category || undefined;
+  post = normalizeCmsEntry(post);
   const parsedHtml = renderTiptapJsonToHtml(post.content);
 
   // Retrieve related articles (same category or recent, excluding current)
@@ -256,7 +266,7 @@ export default async function BlogPostPage({ params }: Props) {
         NOT: {
           id: post.id,
         },
-        category: post.category || undefined,
+        category: relatedCategory,
       },
       take: 3,
       orderBy: {
@@ -293,6 +303,7 @@ export default async function BlogPostPage({ params }: Props) {
     } catch { /* DB offline fallback */ }
   }
 
+  finalRelated = finalRelated.map(normalizeCmsEntry);
   const publishDate = post.publishedAt || post.createdAt;
   const tagsList = post.tags ? post.tags.split(",").map((t) => t.trim()) : [];
   const authorName = getBlogAuthor(post.slug);
@@ -337,7 +348,7 @@ export default async function BlogPostPage({ params }: Props) {
         <Script
           id={`article-jsonld-${post.id}`}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c") }}
           strategy="beforeInteractive"
         />
       )}

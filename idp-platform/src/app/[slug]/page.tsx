@@ -1,3 +1,4 @@
+import { decodeCmsText, normalizeCmsEntry, normalizeCmsHeadingText } from "@/lib/cmsText";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
@@ -46,15 +47,15 @@ function escapeHtml(s: string): string {
     .replace(/'/g, "&#039;");
 }
 
-function renderNodes(nodes: any[]): string {
+function renderNodes(nodes: any[], inHeading = false): string {
   if (!Array.isArray(nodes)) return "";
-  return nodes.map(renderNode).join("");
+  return nodes.map((node) => renderNode(node, inHeading)).join("");
 }
 
-function renderNode(node: any): string {
+function renderNode(node: any, inHeading = false): string {
   if (!node) return "";
   if (node.type === "text") {
-    let text = escapeHtml(node.text || "");
+    let text = escapeHtml(inHeading ? decodeCmsText(node.text || "") : node.text || "");
     if (Array.isArray(node.marks)) {
       for (const mark of node.marks) {
         if (mark.type === "bold") text = `<strong>${text}</strong>`;
@@ -72,7 +73,13 @@ function renderNode(node: any): string {
     return text;
   }
 
-  const childHtml = renderNodes(node.content);
+  const isHeading = node.type === "heading";
+  const children = isHeading && Array.isArray(node.content)
+    ? node.content.map((child: any, index: number) => index === 0 && child.type === "text"
+      ? { ...child, text: normalizeCmsHeadingText(child.text || "") }
+      : child)
+    : node.content;
+  const childHtml = renderNodes(children, inHeading || isHeading);
   switch (node.type) {
     case "paragraph": return `<p>${childHtml || "&nbsp;"}</p>`;
     case "heading": {
@@ -115,7 +122,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
   // A DB failure must throw (never look like "page not found") so ISR does not cache a false 404/noindex.
-  const page = await withDbRetry(() => prisma.page.findUnique({ where: { slug } }), `page metadata ${slug}`);
+  const storedPage = await withDbRetry(() => prisma.page.findUnique({ where: { slug } }), `page metadata ${slug}`);
+  const page = storedPage && normalizeCmsEntry(storedPage);
 
   if (!page) return { title: "Page Not Found", robots: { index: false, follow: false } };
 
@@ -195,7 +203,8 @@ export default async function CmsPage({ params }: Props) {
   const { slug } = await params;
 
   // A DB failure must throw (never look like "page not found") so ISR does not cache a false 404.
-  const page = await withDbRetry(() => prisma.page.findUnique({ where: { slug } }), `page ${slug}`);
+  const storedPage = await withDbRetry(() => prisma.page.findUnique({ where: { slug } }), `page ${slug}`);
+  const page = storedPage && normalizeCmsEntry(storedPage);
 
   if (!page) notFound();
 
@@ -273,7 +282,7 @@ export default async function CmsPage({ params }: Props) {
         <Script
           id={`cms-page-jsonld-${page.id}`}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd).replace(/</g, "\\u003c") }}
           strategy="beforeInteractive"
         />
       )}

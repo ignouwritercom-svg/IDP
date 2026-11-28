@@ -1,5 +1,6 @@
 "use client";
 
+import { normalizeCmsEntry } from "@/lib/cmsText";
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,7 +34,8 @@ function getReadTime(content: string): string {
   return `${minutes} min read`;
 }
 
-export function BlogClientPage({ initialBlogs }: BlogClientPageProps) {
+export function BlogClientPage({ initialBlogs: rawEntries }: BlogClientPageProps) {
+  const initialBlogs = useMemo(() => rawEntries.map(normalizeCmsEntry), [rawEntries]);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { normalizeCmsEntry } from "@/lib/cmsText";
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { Search, X, BookOpen } from "lucide-react";
@@ -49,7 +50,8 @@ const CATEGORY_META: Record<string, { icon: string; color: string; desc: string 
   },
 };
 
-export function KnowMoreClientPage({ initialPages }: KnowMoreClientPageProps) {
+export function KnowMoreClientPage({ initialPages: rawEntries }: KnowMoreClientPageProps) {
+  const initialPages = useMemo(() => rawEntries.map(normalizeCmsEntry), [rawEntries]);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
 

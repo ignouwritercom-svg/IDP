@@ -1,3 +1,4 @@
+import { decodeCmsText } from "@/lib/cmsText";
 import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/dbRetry";
 
@@ -50,7 +51,7 @@ export async function getCountryGuides(): Promise<CountryGuideItem[]> {
         name,
         flag: flagByName.get(name.toLowerCase()) || "🌍",
         description:
-          (p.seoDescription || "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 240) ||
+          decodeCmsText((p.seoDescription || "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim().slice(0, 240) ||
           `International Driving Permit requirements, driving rules and local tips for ${name}.`,
       };
     })
