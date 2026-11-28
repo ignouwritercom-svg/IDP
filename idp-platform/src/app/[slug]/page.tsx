@@ -10,6 +10,8 @@ import { CustomStructuredData } from "@/components/JsonLd";
 import { auth } from "@clerk/nextjs/server";
 import { AlertTriangle } from "lucide-react";
 import { ApplyCTACard } from "@/components/ApplyCTACard";
+import { CountryDetailEnhancements } from "@/components/country-explorer/CountryExplorer";
+import { getCountryProfile } from "@/components/country-explorer/profiles";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
@@ -231,7 +233,10 @@ export default async function CmsPage({ params }: Props) {
     if (!isAdmin) notFound();
   }
 
-  const parsedHtml = renderTiptapJsonToHtml(page.content);
+  const countryProfile = getCountryProfile(slug);
+  // The country-page shell owns the H1; preserve other CMS pages unchanged.
+  const contentHtml = renderTiptapJsonToHtml(page.content);
+  const parsedHtml = countryProfile ? contentHtml.replace(/<(\/?)h1(?=[\s>])/gi, '<$1h2') : contentHtml;
   const destinationName = getDestinationName(page.title);
 
   let requiresPhysical = false;
@@ -298,6 +303,8 @@ export default async function CmsPage({ params }: Props) {
         </div>
       </div>
 
+      {countryProfile && <CountryDetailEnhancements profile={countryProfile} />}
+
       {/* Cover Image */}
       {page.featuredImageUrl && (
         <div className="max-w-6xl mx-auto px-4 mt-10">
@@ -315,7 +322,7 @@ export default async function CmsPage({ params }: Props) {
       )}
 
       {/* Content Layout with Main Article & Sticky Sidebar CTA */}
-      <section className="py-12 md:py-16 px-4 max-w-6xl mx-auto w-full">
+      <section id="country-guide-article" className="py-12 md:py-16 px-4 max-w-6xl mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* LEFT: Article Content + End of Travel Guide CTA */}
           <article className="lg:col-span-7 xl:col-span-8 min-w-0">

@@ -1,0 +1,9 @@
+﻿Feature,Original presentation,Added behaviour,Location
+Country cards,Flag and name,"Authority, accepted formats, driving side, bookmark and comparison",Homepage country section + guide hub
+Issuing information,No structured issuing-authority field,Named authority or explicit unconfirmed/not-issued status,All 113 reference panels
+Convention information,Mixed into prose / existing database fields,Accepted and locally issued formats shown separately,Country overview + comparison
+Local eligibility,No dedicated local-issuance panel,"Non-resident and local-licence eligibility, labelled for local applications",Country overview
+Trip planning,No country shortlist or compare view,Saved shortlist + 3-country comparison + downloadable comparison,Cards and country pages
+Document preparation,Existing application remains working,Saved country checklist + motorcycle reminder + trip-card download,Added before existing article
+Source context,Article-level information,Country-specific review date and primary references where available,Country overview
+Core business flows,"Working application, checkout and PDF generation",Preserved at GitHub baseline,No migration or backend change

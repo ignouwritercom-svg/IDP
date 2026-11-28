@@ -1,0 +1,988 @@
+[
+  {
+    "key": "albania",
+    "countryReference": "https://internationaldrivingpermit.org/country/albania/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "andorra",
+    "countryReference": "https://internationaldrivingpermit.org/country/andorra/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "argentina",
+    "countryReference": "https://internationaldrivingpermit.org/country/argentina/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "armenia",
+    "countryReference": "https://internationaldrivingpermit.org/country/armenia/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "australia",
+    "countryReference": "https://internationaldrivingpermit.org/country/australia/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "austria",
+    "countryReference": "https://internationaldrivingpermit.org/country/austria/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "azerbaijan",
+    "countryReference": "https://internationaldrivingpermit.org/country/azerbaijan/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "bahrain",
+    "countryReference": "https://internationaldrivingpermit.org/country/bahrain/",
+    "referenceUpdated": "Information last updated: June 14, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "bangladesh",
+    "countryReference": "https://internationaldrivingpermit.org/country/bangladesh/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "belarus",
+    "countryReference": "https://internationaldrivingpermit.org/country/belarus/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "belgium",
+    "countryReference": "https://internationaldrivingpermit.org/country/belgium/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "bosnia-and-herzegovina",
+    "countryReference": "https://internationaldrivingpermit.org/country/bosnia-and-herzegovina/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "brazil",
+    "countryReference": "https://internationaldrivingpermit.org/country/brazil/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "brunei",
+    "countryReference": "https://internationaldrivingpermit.org/country/brunei-darussalam/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "bulgaria",
+    "countryReference": "https://internationaldrivingpermit.org/country/bulgaria/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "cambodia",
+    "countryReference": "https://internationaldrivingpermit.org/country/cambodia/",
+    "referenceUpdated": "Information last updated: June 14, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "canada",
+    "countryReference": "https://internationaldrivingpermit.org/country/canada/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "chile",
+    "countryReference": "https://internationaldrivingpermit.org/country/chile/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "china",
+    "countryReference": "https://internationaldrivingpermit.org/country/china/",
+    "referenceUpdated": "Information last updated: May 28, 2026",
+    "primaryReferences": [
+      {
+        "label": "GOV.UK: driving in China",
+        "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security"
+      }
+    ],
+    "notes": "No convention IDP issuing body is listed in the reviewed reference.",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "colombia",
+    "countryReference": "https://internationaldrivingpermit.org/country/colombia/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "costa-rica",
+    "countryReference": "https://internationaldrivingpermit.org/country/costa-rica/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "croatia",
+    "countryReference": "https://internationaldrivingpermit.org/country/croatia/",
+    "referenceUpdated": "Information last updated: September 24, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "cyprus",
+    "countryReference": "https://internationaldrivingpermit.org/country/cyprus/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "czech-republic",
+    "countryReference": "https://internationaldrivingpermit.org/country/czech-republic/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "denmark",
+    "countryReference": "https://internationaldrivingpermit.org/country/denmark/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "dominican-republic",
+    "countryReference": "https://internationaldrivingpermit.org/country/dominican-republic/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "ecuador",
+    "countryReference": "https://internationaldrivingpermit.org/country/ecuador/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "egypt",
+    "countryReference": "https://internationaldrivingpermit.org/country/egypt/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "estonia",
+    "countryReference": "https://internationaldrivingpermit.org/country/estonia/",
+    "referenceUpdated": "Information last updated: June 14, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "faroe-islands",
+    "countryReference": null,
+    "referenceUpdated": null,
+    "primaryReferences": [
+      {
+        "label": "Nordic cooperation: Faroese licensing authority",
+        "url": "https://www.norden.org/en/info-norden/driving-licence-faroe-islands"
+      }
+    ],
+    "notes": "Local licensing contact: Akstovan. This is not a confirmed IDP issuing-body listing.",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "finland",
+    "countryReference": "https://internationaldrivingpermit.org/country/finland/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "france",
+    "countryReference": "https://internationaldrivingpermit.org/country/france/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [
+      {
+        "label": "Service Public: French-licence IDP applications",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R50828"
+      },
+      {
+        "label": "Service Public: short-stay foreign licences",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1459?lang=en"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "georgia",
+    "countryReference": "https://internationaldrivingpermit.org/country/georgia/",
+    "referenceUpdated": "Information last updated: June 14, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "germany",
+    "countryReference": "https://internationaldrivingpermit.org/country/germany/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "greece",
+    "countryReference": "https://internationaldrivingpermit.org/country/greece/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "hong-kong",
+    "countryReference": "https://internationaldrivingpermit.org/country/hong-kong-sar/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [
+      {
+        "label": "Hong Kong: IDP application guidance",
+        "url": "https://www.1823.gov.hk/en/faq/how-to-apply-for-an-international-driving-permit-idp"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "hungary",
+    "countryReference": "https://internationaldrivingpermit.org/country/hungary/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "iceland",
+    "countryReference": "https://internationaldrivingpermit.org/country/iceland/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "india",
+    "countryReference": "https://internationaldrivingpermit.org/country/india/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [
+      {
+        "label": "Parivahan: Indian-licence IDPs",
+        "url": "https://mparivahan.parivahan.gov.in/mstatic/english/dl-info-international.html"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "indonesia",
+    "countryReference": "https://internationaldrivingpermit.org/country/indonesia/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [
+      {
+        "label": "Korlantas Polri: local IDP applications",
+        "url": "https://siminternasional.korlantas.polri.go.id/"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "iran",
+    "countryReference": "https://internationaldrivingpermit.org/country/iran-islamic-republic-of/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "iraq",
+    "countryReference": "https://internationaldrivingpermit.org/country/iraq/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "ireland",
+    "countryReference": "https://internationaldrivingpermit.org/country/ireland/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "israel",
+    "countryReference": "https://internationaldrivingpermit.org/country/israel/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "italy",
+    "countryReference": "https://internationaldrivingpermit.org/country/italy/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "japan",
+    "countryReference": "https://internationaldrivingpermit.org/country/japan/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [
+      {
+        "label": "Tokyo Police: local IDP applications",
+        "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai01.html"
+      },
+      {
+        "label": "Japan NPA: paper IDPs and vehicle categories",
+        "url": "https://www.npa.go.jp/english/bureau/traffic/English20240112.pdf"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "jordan",
+    "countryReference": "https://internationaldrivingpermit.org/country/jordan/",
+    "referenceUpdated": "Information last updated: June 14, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "kazakhstan",
+    "countryReference": "https://internationaldrivingpermit.org/country/kazakhstan/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "No convention IDP issuing body is listed in the reviewed reference.",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "kosovo",
+    "countryReference": "https://internationaldrivingpermit.org/country/kosovo/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "kuwait",
+    "countryReference": "https://internationaldrivingpermit.org/country/kuwait/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "kyrgyzstan",
+    "countryReference": "https://internationaldrivingpermit.org/country/kyrgyzstan/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "laos",
+    "countryReference": "https://internationaldrivingpermit.org/country/lao-peoples-democratic-republic/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "latvia",
+    "countryReference": "https://internationaldrivingpermit.org/country/latvia/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "lebanon",
+    "countryReference": "https://internationaldrivingpermit.org/country/lebanon/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "liechtenstein",
+    "countryReference": "https://internationaldrivingpermit.org/country/liechtenstein/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "lithuania",
+    "countryReference": "https://internationaldrivingpermit.org/country/lithuania/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "luxembourg",
+    "countryReference": "https://internationaldrivingpermit.org/country/luxembourg/",
+    "referenceUpdated": "Information last updated: June 14, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "macau",
+    "countryReference": "https://internationaldrivingpermit.org/country/macao-sar/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "malaysia",
+    "countryReference": "https://internationaldrivingpermit.org/country/malaysia/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "malta",
+    "countryReference": "https://internationaldrivingpermit.org/country/malta/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "mexico",
+    "countryReference": "https://internationaldrivingpermit.org/country/mexico/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "moldova",
+    "countryReference": "https://internationaldrivingpermit.org/country/moldova-republic-of/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "monaco",
+    "countryReference": "https://internationaldrivingpermit.org/country/monaco/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "mongolia",
+    "countryReference": "https://internationaldrivingpermit.org/country/mongolia/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "montenegro",
+    "countryReference": "https://internationaldrivingpermit.org/country/montenegro/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "morocco",
+    "countryReference": "https://internationaldrivingpermit.org/country/morocco/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "myanmar",
+    "countryReference": "https://internationaldrivingpermit.org/country/myanmar/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "nepal",
+    "countryReference": "https://internationaldrivingpermit.org/country/nepal/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [
+      {
+        "label": "Nepal Police: driving-licence guidance",
+        "url": "https://www.nepalpolice.gov.np/ne/public-services/general-police-services/11"
+      }
+    ],
+    "notes": "A current IDP issuing body has not been confirmed in the reviewed reference.",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "netherlands",
+    "countryReference": "https://internationaldrivingpermit.org/country/netherlands/",
+    "referenceUpdated": "Information last updated: November 20, 2026",
+    "primaryReferences": [
+      {
+        "label": "NetherlandsWorldwide: Dutch-licence IDPs",
+        "url": "https://www.netherlandsworldwide.nl/driving-licence-abroad/international-driving-licence"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "new-zealand",
+    "countryReference": "https://internationaldrivingpermit.org/country/new-zealand/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "north-korea",
+    "countryReference": "https://internationaldrivingpermit.org/country/korea-north/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "No convention IDP issuing body is listed in the reviewed reference.",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "north-macedonia",
+    "countryReference": "https://internationaldrivingpermit.org/country/north-macedonia/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "norway",
+    "countryReference": "https://internationaldrivingpermit.org/country/norway/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "oman",
+    "countryReference": "https://internationaldrivingpermit.org/country/oman/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "pakistan",
+    "countryReference": "https://internationaldrivingpermit.org/country/pakistan/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "palestine",
+    "countryReference": "https://internationaldrivingpermit.org/country/palestine-state-of/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "panama",
+    "countryReference": "https://internationaldrivingpermit.org/country/panama/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "peru",
+    "countryReference": "https://internationaldrivingpermit.org/country/peru/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "philippines",
+    "countryReference": "https://internationaldrivingpermit.org/country/philippines/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "poland",
+    "countryReference": "https://internationaldrivingpermit.org/country/poland/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "portugal",
+    "countryReference": "https://internationaldrivingpermit.org/country/portugal/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "qatar",
+    "countryReference": "https://internationaldrivingpermit.org/country/qatar/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "romania",
+    "countryReference": "https://internationaldrivingpermit.org/country/romania/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "russia",
+    "countryReference": "https://internationaldrivingpermit.org/country/russian-federation/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "san-marino",
+    "countryReference": "https://internationaldrivingpermit.org/country/san-marino/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "saudi-arabia",
+    "countryReference": "https://internationaldrivingpermit.org/country/saudi-arabia/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "serbia",
+    "countryReference": "https://internationaldrivingpermit.org/country/serbia/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "singapore",
+    "countryReference": "https://internationaldrivingpermit.org/country/singapore/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "slovakia",
+    "countryReference": "https://internationaldrivingpermit.org/country/slovakia/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "slovenia",
+    "countryReference": "https://internationaldrivingpermit.org/country/slovenia/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "south-africa",
+    "countryReference": "https://internationaldrivingpermit.org/country/south-africa/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "south-korea",
+    "countryReference": "https://internationaldrivingpermit.org/country/korea-republic-of/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "spain",
+    "countryReference": "https://internationaldrivingpermit.org/country/spain/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "sri-lanka",
+    "countryReference": "https://internationaldrivingpermit.org/country/sri-lanka/",
+    "referenceUpdated": "Information last updated: September 29, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "sweden",
+    "countryReference": "https://internationaldrivingpermit.org/country/sweden/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "switzerland",
+    "countryReference": "https://internationaldrivingpermit.org/country/switzerland/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "syria",
+    "countryReference": "https://internationaldrivingpermit.org/country/syrian-arab-republic/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "taiwan",
+    "countryReference": null,
+    "referenceUpdated": null,
+    "primaryReferences": [
+      {
+        "label": "Taiwan Highway Bureau: local IDP applications",
+        "url": "https://www.thb.gov.tw/en/cp.aspx?n=631"
+      },
+      {
+        "label": "Taipei Motor Vehicles Office: visiting with an IDP",
+        "url": "https://tpcmv.thb.gov.tw/en/cp.aspx?n=10288"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "tajikistan",
+    "countryReference": "https://internationaldrivingpermit.org/country/tajikistan/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "thailand",
+    "countryReference": "https://internationaldrivingpermit.org/country/thailand/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [
+      {
+        "label": "Thailand DLT: foreign-vehicle driving documents",
+        "url": "https://fvp.dlt.go.th/Manual2"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "timor-leste",
+    "countryReference": "https://internationaldrivingpermit.org/country/timor-leste/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "A current IDP issuing body has not been confirmed in the reviewed reference.",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "tunisia",
+    "countryReference": "https://internationaldrivingpermit.org/country/tunisia/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "turkey",
+    "countryReference": "https://internationaldrivingpermit.org/country/t-rkiye/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "turkmenistan",
+    "countryReference": "https://internationaldrivingpermit.org/country/turkmenistan/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "No convention IDP issuing body is listed in the reviewed reference.",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "uae",
+    "countryReference": "https://internationaldrivingpermit.org/country/united-arab-emirates/",
+    "referenceUpdated": "Information last updated: June 15, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "uk",
+    "countryReference": "https://internationaldrivingpermit.org/country/united-kingdom/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [
+      {
+        "label": "GOV.UK: UK-licence IDPs",
+        "url": "https://www.gov.uk/driving-abroad/get-an-idp"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "ukraine",
+    "countryReference": "https://internationaldrivingpermit.org/country/ukraine/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "usa",
+    "countryReference": "https://internationaldrivingpermit.org/country/united-states-of-america/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [
+      {
+        "label": "USAGov: U.S.-licence IDPs",
+        "url": "https://www.usa.gov/international-drivers-license"
+      }
+    ],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "uzbekistan",
+    "countryReference": "https://internationaldrivingpermit.org/country/uzbekistan/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [
+      {
+        "label": "Uzbekistan: foreign driving licences",
+        "url": "https://gov.uz/ru/advice/616/document/2507"
+      }
+    ],
+    "notes": "A current IDP issuing body has not been confirmed in the reviewed reference.",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "vatican-city",
+    "countryReference": "https://internationaldrivingpermit.org/country/holy-see-vatican-city/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "venezuela",
+    "countryReference": "https://internationaldrivingpermit.org/country/venezuela-bolivarian-republic-of/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "vietnam",
+    "countryReference": "https://internationaldrivingpermit.org/country/viet-nam/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "key": "yemen",
+    "countryReference": "https://internationaldrivingpermit.org/country/yemen/",
+    "referenceUpdated": "Information last updated: September 27, 2026",
+    "primaryReferences": [],
+    "notes": "",
+    "checkedAt": "2026-11-28"
+  }
+]

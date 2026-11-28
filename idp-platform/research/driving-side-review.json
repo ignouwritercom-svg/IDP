@@ -1,0 +1,236 @@
+{
+  "reference": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/",
+  "checkedAt": "2026-11-28",
+  "updated": [
+    {
+      "key": "andorra",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "armenia",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "azerbaijan",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "bahrain",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "bangladesh",
+      "drivingSide": "Left",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "belarus",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "bosnia-and-herzegovina",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "brunei",
+      "drivingSide": "Left",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "bulgaria",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "cyprus",
+      "drivingSide": "Left",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "czech-republic",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "dominican-republic",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "ecuador",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "estonia",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "hong-kong",
+      "drivingSide": "Left",
+      "source": "https://www.td.gov.hk/en/road_safety/road_users_code/index/chapter_5_for_all_drivers/on_the_road_/index.html"
+    },
+    {
+      "key": "iran",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "iraq",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "kazakhstan",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "kyrgyzstan",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "laos",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "latvia",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "lebanon",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "liechtenstein",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "lithuania",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "luxembourg",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "malta",
+      "drivingSide": "Left",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "moldova",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "monaco",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "mongolia",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "montenegro",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "myanmar",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "north-korea",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "north-macedonia",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "palestine",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "panama",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "san-marino",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "slovakia",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "slovenia",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "syria",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "tajikistan",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "timor-leste",
+      "drivingSide": "Left",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "tunisia",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "turkmenistan",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "uzbekistan",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "venezuela",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    },
+    {
+      "key": "yemen",
+      "drivingSide": "Right",
+      "source": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { GeoProvider } from "@/components/GeoProvider";
 import { OrganizationJsonLd } from "@/components/JsonLd";
 import Script from "next/script";
 import "./globals.css";
+import "@/components/country-explorer/country-explorer.css";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 

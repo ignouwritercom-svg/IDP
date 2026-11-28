@@ -7,6 +7,8 @@ import { prisma } from "@/lib/prisma";
 import { withDbRetry } from "@/lib/dbRetry";
 import { getTravelGuideRedirectUrlForCountry } from "@/lib/countryGuideRedirect";
 import { ChevronRight, ShieldAlert, FileWarning, AlertTriangle, ArrowLeft } from "lucide-react";
+import { CountryDetailEnhancements } from "@/components/country-explorer/CountryExplorer";
+import { getCountryProfile } from "@/components/country-explorer/profiles";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
@@ -78,6 +80,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   const isNotAccepted = country.status === "NOT_ACCEPTED";
   const isLimited = country.status === "LIMITED";
   const isPhysicalOnly = country.requiresPhysical;
+  const countryProfile = getCountryProfile(country.name) || getCountryProfile(slug);
 
   return (
     <main className="flex-1 flex flex-col bg-white">
@@ -146,8 +149,10 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      {countryProfile && <CountryDetailEnhancements profile={countryProfile} />}
+
       {/* Content Sections */}
-      <div className="py-16 px-4">
+      <div id="country-guide-article" className="py-16 px-4">
         <div className="max-w-3xl mx-auto space-y-16">
           
           {/* Quick Answer */}

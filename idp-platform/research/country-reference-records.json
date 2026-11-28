@@ -1,0 +1,3049 @@
+{
+  "directory_names": [
+    "afghanistan",
+    "albania",
+    "algeria",
+    "andorra",
+    "angola",
+    "antigua and barbuda",
+    "argentina",
+    "armenia",
+    "australia",
+    "austria",
+    "azerbaijan",
+    "bahamas",
+    "bahrain",
+    "bangladesh",
+    "barbados",
+    "belarus",
+    "belgium",
+    "belize",
+    "benin",
+    "bhutan",
+    "bolivia",
+    "bosnia and herzegovina",
+    "botswana",
+    "brazil",
+    "brunei darussalam",
+    "bulgaria",
+    "burkina faso",
+    "burundi",
+    "cabo verde",
+    "cambodia",
+    "cameroon",
+    "canada",
+    "central african republic",
+    "chad",
+    "chile",
+    "china",
+    "colombia",
+    "comoros",
+    "congo, republic of the (brazzaville)",
+    "costa rica",
+    "côte d’ivoire",
+    "croatia",
+    "cuba",
+    "cyprus",
+    "czechia",
+    "democratic republic of the congo",
+    "denmark",
+    "djibouti",
+    "dominica",
+    "dominican republic",
+    "ecuador",
+    "egypt",
+    "el salvador",
+    "equatorial guinea",
+    "eritrea",
+    "estonia",
+    "eswatini",
+    "ethiopia",
+    "fiji",
+    "finland",
+    "france",
+    "gabon",
+    "gambia",
+    "georgia",
+    "germany",
+    "ghana",
+    "greece",
+    "grenada",
+    "guatemala",
+    "guinea",
+    "guinea-bissau",
+    "guyana",
+    "haiti",
+    "holy see (vatican city)",
+    "honduras",
+    "hong kong sar",
+    "hungary",
+    "iceland",
+    "india",
+    "indonesia",
+    "iran (islamic republic of)",
+    "iraq",
+    "ireland",
+    "israel",
+    "italy",
+    "jamaica",
+    "japan",
+    "jordan",
+    "kazakhstan",
+    "kenya",
+    "kiribati",
+    "korea (north)",
+    "korea (republic of)",
+    "kosovo",
+    "kuwait",
+    "kyrgyzstan",
+    "lao people’s democratic republic",
+    "latvia",
+    "lebanon",
+    "lesotho",
+    "liberia",
+    "libya",
+    "liechtenstein",
+    "lithuania",
+    "luxembourg",
+    "macao sar",
+    "madagascar",
+    "malawi",
+    "malaysia",
+    "maldives",
+    "mali",
+    "malta",
+    "marshall islands",
+    "mauritania",
+    "mauritius",
+    "mexico",
+    "micronesia (federated states of)",
+    "moldova (republic of)",
+    "monaco",
+    "mongolia",
+    "montenegro",
+    "morocco",
+    "mozambique",
+    "myanmar",
+    "namibia",
+    "nauru",
+    "nepal",
+    "netherlands",
+    "new zealand",
+    "nicaragua",
+    "niger",
+    "nigeria",
+    "north macedonia",
+    "norway",
+    "oman",
+    "pakistan",
+    "palau",
+    "palestine (state of)",
+    "panama",
+    "papua new guinea",
+    "paraguay",
+    "peru",
+    "philippines",
+    "poland",
+    "portugal",
+    "qatar",
+    "romania",
+    "russian federation",
+    "rwanda",
+    "saint kitts and nevis",
+    "saint lucia",
+    "saint vincent and the grenadines",
+    "samoa",
+    "san marino",
+    "sao tome and principe",
+    "saudi arabia",
+    "senegal",
+    "serbia",
+    "seychelles",
+    "sierra leone",
+    "singapore",
+    "slovakia",
+    "slovenia",
+    "solomon islands",
+    "somalia",
+    "south africa",
+    "south sudan",
+    "spain",
+    "sri lanka",
+    "sudan",
+    "suriname",
+    "sweden",
+    "switzerland",
+    "syrian arab republic",
+    "tajikistan",
+    "tanzania (united republic of)",
+    "thailand",
+    "timor-leste",
+    "togo",
+    "tonga",
+    "trinidad and tobago",
+    "tunisia",
+    "türkiye",
+    "turkmenistan",
+    "tuvalu",
+    "uganda",
+    "ukraine",
+    "united arab emirates",
+    "united kingdom",
+    "united states of america",
+    "uruguay",
+    "uzbekistan",
+    "vanuatu",
+    "venezuela (bolivarian republic of)",
+    "viet nam",
+    "yemen",
+    "zambia",
+    "zimbabwe"
+  ],
+  "records": [
+    {
+      "slug": "idp-albania-complete-guide",
+      "key": "albania",
+      "name": "Albania",
+      "code": "AL",
+      "authorities": [
+        {
+          "name": "General Directorate of Road Transport Services (DPSHTRR)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/albania/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-andorra-complete-guide",
+      "key": "andorra",
+      "name": "Andorra",
+      "code": "AD",
+      "authorities": [
+        {
+          "name": "Automòbil Club d’Andorra (ACA)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/andorra/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-argentina-complete-guide",
+      "key": "argentina",
+      "name": "Argentina",
+      "code": "AR",
+      "authorities": [
+        {
+          "name": "Automóvil Club Argentino (ACA)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1943, 1949",
+      "idpFields": [
+        "1943, 1949",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/argentina/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-armenia-complete-guide",
+      "key": "armenia",
+      "name": "Armenia",
+      "code": "AM",
+      "authorities": [
+        {
+          "name": "Road Police of the Police of the Republic of Armenia",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/armenia/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-australia-complete-guide",
+      "key": "australia",
+      "name": "Australia",
+      "code": "AU",
+      "authorities": [
+        {
+          "name": "Australian Automobile Association (AAA) motoring clubs",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/australia/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-austria-complete-guide",
+      "key": "austria",
+      "name": "Austria",
+      "code": "AT",
+      "authorities": [
+        {
+          "name": "ARBÖ",
+          "kind": "Club"
+        },
+        {
+          "name": "ÖAMTC",
+          "kind": "Club"
+        },
+        {
+          "name": "VCÖ",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/austria/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-azerbaijan-complete-guide",
+      "key": "azerbaijan",
+      "name": "Azerbaijan",
+      "code": "AZ",
+      "authorities": [
+        {
+          "name": "State Traffic Police (Baş Dövlət Yol Polisi, DYP)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/azerbaijan/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-bahrain-complete-guide",
+      "key": "bahrain",
+      "name": "Bahrain",
+      "code": "BH",
+      "authorities": [
+        {
+          "name": "General Directorate of Traffic (Ministry of Interior)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/bahrain/",
+      "sourceUpdated": "Information last updated: June 14, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-bangladesh-complete-guide",
+      "key": "bangladesh",
+      "name": "Bangladesh",
+      "code": "BD",
+      "authorities": [
+        {
+          "name": "Automobile Association of Bangladesh (AAB)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/bangladesh/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-belarus-complete-guide",
+      "key": "belarus",
+      "name": "Belarus",
+      "code": "BY",
+      "authorities": [
+        {
+          "name": "Government (Ministry of Internal Affairs, MVD)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/belarus/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-belgium-complete-guide",
+      "key": "belgium",
+      "name": "Belgium",
+      "code": "BE",
+      "authorities": [
+        {
+          "name": "Local Municipal Administration (Commune/Gemeente)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/belgium/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-bosnia-and-herzegovina-complete-guide",
+      "key": "bosnia-and-herzegovina",
+      "name": "Bosnia and Herzegovina",
+      "code": "BA",
+      "authorities": [
+        {
+          "name": "BIHAMK",
+          "kind": "Club"
+        },
+        {
+          "name": "AMSuBiH",
+          "kind": "Club"
+        },
+        {
+          "name": "AMS RS",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/bosnia-and-herzegovina/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-brazil-complete-guide",
+      "key": "brazil",
+      "name": "Brazil",
+      "code": "BR",
+      "authorities": [
+        {
+          "name": "Federal Executive Road-Traffic Authority (SENATRAN)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943, 1968",
+      "idpFields": [
+        "1943, 1968",
+        "1943, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/brazil/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-brunei-complete-guide",
+      "key": "brunei",
+      "name": "Brunei Darussalam",
+      "code": "BN",
+      "authorities": [
+        {
+          "name": "Jabatan Pengangkutan Darat (JPD) — Land Transport Department, MTIC",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/brunei-darussalam/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-bulgaria-complete-guide",
+      "key": "bulgaria",
+      "name": "Bulgaria",
+      "code": "BG",
+      "authorities": [
+        {
+          "name": "Union of Bulgarian Motorists (СБА)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/bulgaria/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-cambodia-complete-guide",
+      "key": "cambodia",
+      "name": "Cambodia",
+      "code": "KH",
+      "authorities": [
+        {
+          "name": "Ministry of Public Works and Transport (MPWT)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/cambodia/",
+      "sourceUpdated": "Information last updated: June 14, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-canada-complete-guide",
+      "key": "canada",
+      "name": "Canada",
+      "code": "CA",
+      "authorities": [
+        {
+          "name": "Canadian Automobile Association (CAA)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943, 1949",
+      "idpFields": [
+        "1943, 1949",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/canada/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-chile-complete-guide",
+      "key": "chile",
+      "name": "Chile",
+      "code": "CL",
+      "authorities": [
+        {
+          "name": "Automóvil Club de Chile (ACCHI)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1943, 1949, signatory 1968",
+      "idpFields": [
+        "1943, 1949",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/chile/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-china-complete-guide",
+      "key": "china",
+      "name": "China",
+      "code": "CN",
+      "authorities": [],
+      "conventions": "Convention Status Not ratified",
+      "idpFields": [],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/china/",
+      "sourceUpdated": "Information last updated: May 28, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-colombia-complete-guide",
+      "key": "colombia",
+      "name": "Colombia",
+      "code": "CO",
+      "authorities": [
+        {
+          "name": "Automóvil Club de Colombia (ACC)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943",
+      "idpFields": [
+        "1943",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/colombia/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-costa-rica-complete-guide",
+      "key": "costa-rica",
+      "name": "Costa Rica",
+      "code": "CR",
+      "authorities": [
+        {
+          "name": "Automóvil Club de Costa Rica (ACCR)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1943, signatory 1968",
+      "idpFields": [
+        "1943, 1949, 1968",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/costa-rica/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-croatia-complete-guide",
+      "key": "croatia",
+      "name": "Croatia",
+      "code": "HR",
+      "authorities": [
+        {
+          "name": "Hrvatski autoklub (HAK)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/croatia/",
+      "sourceUpdated": "Information last updated: September 24, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-cyprus-complete-guide",
+      "key": "cyprus",
+      "name": "Cyprus",
+      "code": "CY",
+      "authorities": [
+        {
+          "name": "Department of Road Transport, Ministry of Transport, Communications & Works",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/cyprus/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-czech-republic-complete-guide",
+      "key": "czech-republic",
+      "name": "Czechia",
+      "code": "CZ",
+      "authorities": [
+        {
+          "name": "Municipal Authorities with Extended Competence (ORP)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/czech-republic/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-denmark-complete-guide",
+      "key": "denmark",
+      "name": "Denmark",
+      "code": "DK",
+      "authorities": [
+        {
+          "name": "Municipal Borgerservice (local citizen service centres)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/denmark/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-dominican-republic-complete-guide",
+      "key": "dominican-republic",
+      "name": "Dominican Republic",
+      "code": "DO",
+      "authorities": [
+        {
+          "name": "Automóvil Club Dominicano (ACD)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943, 1949",
+      "idpFields": [
+        "1943, 1949, 1968",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/dominican-republic/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-ecuador-complete-guide",
+      "key": "ecuador",
+      "name": "Ecuador",
+      "code": "EC",
+      "authorities": [
+        {
+          "name": "Agencia Nacional de Tránsito (ANT)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943, 1949",
+      "idpFields": [
+        "1943, 1949",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/ecuador/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-egypt-complete-guide",
+      "key": "egypt",
+      "name": "Egypt",
+      "code": "EG",
+      "authorities": [
+        {
+          "name": "Automobile & Touring Club of Egypt (ATCE)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/egypt/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-estonia-complete-guide",
+      "key": "estonia",
+      "name": "Estonia",
+      "code": "EE",
+      "authorities": [
+        {
+          "name": "Viceministerio de Transporte (VMT) through the Dirección General de Tránsito",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/estonia/",
+      "sourceUpdated": "Information last updated: June 14, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-faroe-islands-complete-guide",
+      "key": "faroe-islands",
+      "name": "faroe islands",
+      "error": "No exact directory match"
+    },
+    {
+      "slug": "idp-finland-complete-guide",
+      "key": "finland",
+      "name": "Finland",
+      "code": "FI",
+      "authorities": [
+        {
+          "name": "Autoliitto (Finnish Automobile and Touring Club)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? Yes",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/finland/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-france-complete-guide",
+      "key": "france",
+      "name": "France",
+      "code": "FR",
+      "authorities": [
+        {
+          "name": "French State (Ministry of the Interior) via the national ANTS portal",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/france/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-georgia-complete-guide",
+      "key": "georgia",
+      "name": "Georgia",
+      "code": "GE",
+      "authorities": [
+        {
+          "name": "LEPL Service Agency of the Ministry of Internal Affairs of Georgia",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/georgia/",
+      "sourceUpdated": "Information last updated: June 14, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-germany-complete-guide",
+      "key": "germany",
+      "name": "Germany",
+      "code": "DE",
+      "authorities": [
+        {
+          "name": "Local Driver’s Licensing Authorities (Fahrerlaubnisbehörde)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1968",
+      "idpFields": [
+        "1926, 1968",
+        "1926, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/germany/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-greece-complete-guide",
+      "key": "greece",
+      "name": "Greece",
+      "code": "GR",
+      "authorities": [
+        {
+          "name": "Hellenic Automobile and Touring Club (ΕΛΠΑ)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/greece/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-hong-kong-complete-guide",
+      "key": "hong-kong",
+      "name": "Hong Kong SAR",
+      "code": "CN",
+      "authorities": [
+        {
+          "name": "Transport Department (TD)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/hong-kong-sar/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-hungary-complete-guide",
+      "key": "hungary",
+      "name": "Hungary",
+      "code": "HU",
+      "authorities": [
+        {
+          "name": "District Offices’ “Kormányablak” and the Central Document Office / KEKKH",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? Yes",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/hungary/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-iceland-complete-guide",
+      "key": "iceland",
+      "name": "Iceland",
+      "code": "IS",
+      "authorities": [
+        {
+          "name": "Sýslumenn (District Commissioners)",
+          "kind": "Agency"
+        },
+        {
+          "name": "FÍB (Icelandic Automobile Association)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/iceland/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-india-complete-guide",
+      "key": "india",
+      "name": "India",
+      "code": "IN",
+      "authorities": [
+        {
+          "name": "Licensing Authorities (Regional/State Transport Offices, “RTO/DTO”)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/india/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-indonesia-complete-guide",
+      "key": "indonesia",
+      "name": "Indonesia",
+      "code": "ID",
+      "authorities": [
+        {
+          "name": "Licensing Authorities (Regional/State Transport Offices, “RTO/DTO”)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified Signatory 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/indonesia/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-iran-complete-guide",
+      "key": "iran",
+      "name": "Iran (Islamic Republic of)",
+      "code": "IR",
+      "authorities": [
+        {
+          "name": "Touring & Automobile Club of the Islamic Republic of Iran (TACI)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/iran-islamic-republic-of/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-iraq-complete-guide",
+      "key": "iraq",
+      "name": "Iraq",
+      "code": "IQ",
+      "authorities": [
+        {
+          "name": "General Directorate of Traffic (Ministry of Interior)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/iraq/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-ireland-complete-guide",
+      "key": "ireland",
+      "name": "Ireland",
+      "code": "IE",
+      "authorities": [
+        {
+          "name": "AA Ireland (Automobile Association)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1949",
+      "idpFields": [
+        "1926, 1949",
+        "1926, 1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/ireland/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-israel-complete-guide",
+      "key": "israel",
+      "name": "Israel",
+      "code": "IL",
+      "authorities": [
+        {
+          "name": "Ministry of Transport and Road Safety + A&T Club of Israel – MEMSI",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/israel/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-italy-complete-guide",
+      "key": "italy",
+      "name": "Italy",
+      "code": "IT",
+      "authorities": [
+        {
+          "name": "Motorizzazione Civile (Ministry of Infrastructure and Transport)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/italy/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-japan-complete-guide",
+      "key": "japan",
+      "name": "Japan",
+      "code": "JP",
+      "authorities": [
+        {
+          "name": "Prefectural Public Safety Commissions via Driver’s License / Testing Center",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/japan/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-jordan-complete-guide",
+      "key": "jordan",
+      "name": "Jordan",
+      "code": "JO",
+      "authorities": [
+        {
+          "name": "Royal Automobile Club of Jordan (RACJ)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/jordan/",
+      "sourceUpdated": "Information last updated: June 14, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-kazakhstan-complete-guide",
+      "key": "kazakhstan",
+      "name": "Kazakhstan",
+      "code": "KZ",
+      "authorities": [],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "None",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/kazakhstan/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-kosovo-complete-guide",
+      "key": "kosovo",
+      "name": "Kosovo",
+      "code": "XK",
+      "authorities": [
+        {
+          "name": "Agency for Civil Registry (Agjencia për Regjistrim Civil, ARC)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Not ratified",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/kosovo/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-kuwait-complete-guide",
+      "key": "kuwait",
+      "name": "Kuwait",
+      "code": "KW",
+      "authorities": [
+        {
+          "name": "Kuwait International Automobile Club (KIAC)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Not Ratified",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/kuwait/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-kyrgyzstan-complete-guide",
+      "key": "kyrgyzstan",
+      "name": "Kyrgyzstan",
+      "code": "KG",
+      "authorities": [
+        {
+          "name": "State Agency for Registration of Vehicles and Drivers",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/kyrgyzstan/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-laos-complete-guide",
+      "key": "laos",
+      "name": "Lao People’s Democratic Republic",
+      "code": "LA",
+      "authorities": [
+        {
+          "name": "Department of Transport, Ministry of Public Works and Transport (MPWT)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/lao-peoples-democratic-republic/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-latvia-complete-guide",
+      "key": "latvia",
+      "name": "Latvia",
+      "code": "LV",
+      "authorities": [
+        {
+          "name": "CSDD (the state Road Traffic Safety Directorate)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/latvia/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-lebanon-complete-guide",
+      "key": "lebanon",
+      "name": "Lebanon",
+      "code": "LB",
+      "authorities": [
+        {
+          "name": "Automobile et Touring Club du Liban (ATCL)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/lebanon/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-liechtenstein-complete-guide",
+      "key": "liechtenstein",
+      "name": "Liechtenstein",
+      "code": "LI",
+      "authorities": [
+        {
+          "name": "Amt für Strassenverkehr (ASV; National Road Office)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/liechtenstein/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-lithuania-complete-guide",
+      "key": "lithuania",
+      "name": "Lithuania",
+      "code": "LT",
+      "authorities": [
+        {
+          "name": "\"Regitra” State Enterprise (under the Ministry of Transport / Interior)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968, signatory 1949",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/lithuania/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-luxembourg-complete-guide",
+      "key": "luxembourg",
+      "name": "Luxembourg",
+      "code": "LU",
+      "authorities": [
+        {
+          "name": "Automobile Club du Luxembourg (ACL)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/luxembourg/",
+      "sourceUpdated": "Information last updated: June 14, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-macau-complete-guide",
+      "key": "macau",
+      "name": "Macao SAR",
+      "code": "CN",
+      "authorities": [
+        {
+          "name": "Macao Special Administrative Region Government Transport Bureau",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? Yes",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/macao-sar/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-malaysia-complete-guide",
+      "key": "malaysia",
+      "name": "Malaysia",
+      "code": "MY",
+      "authorities": [
+        {
+          "name": "Jabatan Pengangkutan Jalan (JPJ)",
+          "kind": "Agency"
+        },
+        {
+          "name": "Persatuan Automobil Malaysia (AAM)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/malaysia/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-malta-complete-guide",
+      "key": "malta",
+      "name": "Malta",
+      "code": "MT",
+      "authorities": [
+        {
+          "name": "Transport Malta (Land Transport Directorate)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/malta/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-mexico-complete-guide",
+      "key": "mexico",
+      "name": "Mexico",
+      "code": "MX",
+      "authorities": [
+        {
+          "name": "ANA Automóvil Club A.C. (Asociación Nacional Automovilística)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943, signatory 1968",
+      "idpFields": [
+        "1943, 1949, 1968",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/mexico/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-moldova-complete-guide",
+      "key": "moldova",
+      "name": "Moldova (Republic of)",
+      "code": "MD",
+      "authorities": [
+        {
+          "name": "Public Services Agency (ASP)",
+          "kind": "Agency"
+        },
+        {
+          "name": "Automobil Club din Moldova (ACM)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/moldova-republic-of/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-monaco-complete-guide",
+      "key": "monaco",
+      "name": "Monaco",
+      "code": "MC",
+      "authorities": [
+        {
+          "name": "Service des Titres de Circulation (STC)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/monaco/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-mongolia-complete-guide",
+      "key": "mongolia",
+      "name": "Mongolia",
+      "code": "MN",
+      "authorities": [
+        {
+          "name": "The General Police Department’s Permit & Service Center",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/mongolia/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-montenegro-complete-guide",
+      "key": "montenegro",
+      "name": "Montenegro",
+      "code": "ME",
+      "authorities": [
+        {
+          "name": "Ministry of Interior (Ministarstvo unutrašnjih poslova – MUP)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/montenegro/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-morocco-complete-guide",
+      "key": "morocco",
+      "name": "Morocco",
+      "code": "MA",
+      "authorities": [
+        {
+          "name": "Touring Club du Maroc (TCM)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/morocco/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-myanmar-complete-guide",
+      "key": "myanmar",
+      "name": "Myanmar",
+      "code": "MM",
+      "authorities": [
+        {
+          "name": "Road Transport Administration Department (RTAD)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/myanmar/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-nepal-complete-guide",
+      "key": "nepal",
+      "name": "Nepal",
+      "code": "NP",
+      "authorities": [],
+      "conventions": "Convention Status Not ratified",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/nepal/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-netherlands-complete-guide",
+      "key": "netherlands",
+      "name": "Netherlands",
+      "code": "NL",
+      "authorities": [
+        {
+          "name": "Royal Dutch Touring Club (ANWB)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1926, 1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/netherlands/",
+      "sourceUpdated": "Information last updated: November 20, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-new-zealand-complete-guide",
+      "key": "new-zealand",
+      "name": "New Zealand",
+      "code": "NZ",
+      "authorities": [
+        {
+          "name": "New Zealand Automobile Association (AA)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/new-zealand/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-north-korea-complete-guide",
+      "key": "north-korea",
+      "name": "Korea (North)",
+      "code": "KP",
+      "authorities": [],
+      "conventions": "Convention Status Not ratified",
+      "idpFields": [
+        "None",
+        "None"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/korea-north/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-north-macedonia-complete-guide",
+      "key": "north-macedonia",
+      "name": "North Macedonia",
+      "code": "MK",
+      "authorities": [
+        {
+          "name": "Auto-Moto Sojuz na Makedonija (AMSM)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/north-macedonia/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-norway-complete-guide",
+      "key": "norway",
+      "name": "Norway",
+      "code": "NO",
+      "authorities": [
+        {
+          "name": "NAF – Norges Automobilforbund",
+          "kind": "Club"
+        },
+        {
+          "name": "KNA – Kongelig Norsk Automobilklub",
+          "kind": "Club"
+        },
+        {
+          "name": "MA – Rusfri Trafikk",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/norway/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-oman-complete-guide",
+      "key": "oman",
+      "name": "Oman",
+      "code": "OM",
+      "authorities": [
+        {
+          "name": "Oman Automobile Association (OAA)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/oman/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-pakistan-complete-guide",
+      "key": "pakistan",
+      "name": "Pakistan",
+      "code": "PK",
+      "authorities": [
+        {
+          "name": "Provincial/Territorial Traffic-Licensing Authorities (police/licensing branches)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/pakistan/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-palestine-complete-guide",
+      "key": "palestine",
+      "name": "Palestine (State of)",
+      "code": "PS",
+      "authorities": [
+        {
+          "name": "Palestinian Automobile Club",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? Yes",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/palestine-state-of/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-panama-complete-guide",
+      "key": "panama",
+      "name": "Panama",
+      "code": "PA",
+      "authorities": [
+        {
+          "name": "Asociación Automovilística de Touring y Deportes de Panamá (ASAI)",
+          "kind": "Agency"
+        },
+        {
+          "name": "Automóvil Club de Panamá",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943",
+      "idpFields": [
+        "1943",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/panama/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-peru-complete-guide",
+      "key": "peru",
+      "name": "Peru",
+      "code": "PE",
+      "authorities": [
+        {
+          "name": "Touring y Automóvil Club del Perú (TACP)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943, 1949",
+      "idpFields": [
+        "1943, 1949",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/peru/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-philippines-complete-guide",
+      "key": "philippines",
+      "name": "Philippines",
+      "code": "PH",
+      "authorities": [
+        {
+          "name": "ICT Administration + Automobile Association of Pakistan (AAP)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/philippines/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-poland-complete-guide",
+      "key": "poland",
+      "name": "Poland",
+      "code": "PL",
+      "authorities": [
+        {
+          "name": "County Authorities (the starosta — i.e., county office / city with county rights)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/poland/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-portugal-complete-guide",
+      "key": "portugal",
+      "name": "Portugal",
+      "code": "PT",
+      "authorities": [
+        {
+          "name": "IMT (Instituto da Mobilidade e dos Transportes)",
+          "kind": "Club"
+        },
+        {
+          "name": "Automóvel Club de Portugal (ACP)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/portugal/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-qatar-complete-guide",
+      "key": "qatar",
+      "name": "Qatar",
+      "code": "QA",
+      "authorities": [
+        {
+          "name": "Qatar Automobile & Touring Club (QATC)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/qatar/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-romania-complete-guide",
+      "key": "romania",
+      "name": "Romania",
+      "code": "RO",
+      "authorities": [
+        {
+          "name": "DGPCI, MAI + Automobil Clubul Român (ACR)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/romania/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-russia-complete-guide",
+      "key": "russia",
+      "name": "Russian Federation",
+      "code": "RU",
+      "authorities": [
+        {
+          "name": "Ministry of Internal Affairs (МВД) via the State Traffic Safety Inspectorate (ГИБДД)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/russian-federation/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-san-marino-complete-guide",
+      "key": "san-marino",
+      "name": "San Marino",
+      "code": "SM",
+      "authorities": [
+        {
+          "name": "Ufficio Registro Automobili e Trasporti under the Department of Economy & Finance",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/san-marino/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-saudi-arabia-complete-guide",
+      "key": "saudi-arabia",
+      "name": "Saudi Arabia",
+      "code": "SA",
+      "authorities": [
+        {
+          "name": "Saudi Automobile & Touring Association",
+          "kind": "Club"
+        },
+        {
+          "name": "Middle East Automobile & Tourism Club",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/saudi-arabia/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-serbia-complete-guide",
+      "key": "serbia",
+      "name": "Serbia",
+      "code": "RS",
+      "authorities": [
+        {
+          "name": "Auto-Moto Association of Serbia (AMSS)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/serbia/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-singapore-complete-guide",
+      "key": "singapore",
+      "name": "Singapore",
+      "code": "SG",
+      "authorities": [
+        {
+          "name": "Automobile Association of Singapore (AA Singapore)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/singapore/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-slovakia-complete-guide",
+      "key": "slovakia",
+      "name": "Slovakia",
+      "code": "SK",
+      "authorities": [
+        {
+          "name": "District Police Directorate under the Ministry of Interior",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/slovakia/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-slovenia-complete-guide",
+      "key": "slovenia",
+      "name": "Slovenia",
+      "code": "SI",
+      "authorities": [
+        {
+          "name": "Automobile and Motorcycle Association of Slovenia (AMZS)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/slovenia/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-south-africa-complete-guide",
+      "key": "south-africa",
+      "name": "South Africa",
+      "code": "ZA",
+      "authorities": [
+        {
+          "name": "Automobile Association of South Africa (AASA / AA South Africa)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? Yes",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/south-africa/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-south-korea-complete-guide",
+      "key": "south-korea",
+      "name": "Korea (Republic of)",
+      "code": "KR",
+      "authorities": [
+        {
+          "name": "Korea Road Traffic Authority (KoROAD)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, signatory 1968",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/korea-republic-of/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-spain-complete-guide",
+      "key": "spain",
+      "name": "Spain",
+      "code": "ES",
+      "authorities": [
+        {
+          "name": "Dirección General de Tráfico (DGT)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1949, signatory 1968",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/spain/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-sri-lanka-complete-guide",
+      "key": "sri-lanka",
+      "name": "Sri Lanka",
+      "code": "LK",
+      "authorities": [
+        {
+          "name": "Automobile Association of Ceylon (AAC)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/sri-lanka/",
+      "sourceUpdated": "Information last updated: September 29, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-sweden-complete-guide",
+      "key": "sweden",
+      "name": "Sweden",
+      "code": "SE",
+      "authorities": [
+        {
+          "name": "Kungliga Automobil Klubben (KAK)",
+          "kind": "Club"
+        },
+        {
+          "name": "Riksförbundet M Sverige (M)",
+          "kind": "Club"
+        },
+        {
+          "name": "Motorförarnas Helnykterhetsförbund (MHF)",
+          "kind": "Club"
+        },
+        {
+          "name": "Caravan Club (CC)",
+          "kind": "Club"
+        },
+        {
+          "name": "OK Förlag (OK)",
+          "kind": "Club"
+        },
+        {
+          "name": "Sveriges MotorCyklister (SMC)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/sweden/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-switzerland-complete-guide",
+      "key": "switzerland",
+      "name": "Switzerland",
+      "code": "CH",
+      "authorities": [
+        {
+          "name": "Cantonal Road Traffic Offices",
+          "kind": "Agency"
+        },
+        {
+          "name": "ACS",
+          "kind": "Club"
+        },
+        {
+          "name": "TCS",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968, signatory 1949",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/switzerland/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-syria-complete-guide",
+      "key": "syria",
+      "name": "Syrian Arab Republic",
+      "code": "SY",
+      "authorities": [
+        {
+          "name": "Syrian Automobile Club (SAC)",
+          "kind": "Club"
+        },
+        {
+          "name": "Syrian Automobile Club (SAC)",
+          "kind": "Club"
+        },
+        {
+          "name": "Syrian Automobile and Touring Club",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/syrian-arab-republic/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-taiwan-complete-guide",
+      "key": "taiwan",
+      "name": "taiwan",
+      "error": "No exact directory match"
+    },
+    {
+      "slug": "idp-tajikistan-complete-guide",
+      "key": "tajikistan",
+      "name": "Tajikistan",
+      "code": "TJ",
+      "authorities": [
+        {
+          "name": "State Traffic Police (ГАИ) under the Ministry of Internal Affairs (MVD)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/tajikistan/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-thailand-complete-guide",
+      "key": "thailand",
+      "name": "Thailand",
+      "code": "TH",
+      "authorities": [
+        {
+          "name": "Department of Land Transport (DLT), Ministry of Transport",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/thailand/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-timor-leste-complete-guide",
+      "key": "timor-leste",
+      "name": "Timor-Leste",
+      "code": "TL",
+      "authorities": [],
+      "conventions": "Convention Status Not ratified",
+      "idpFields": [
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/timor-leste/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-tunisia-complete-guide",
+      "key": "tunisia",
+      "name": "Tunisia",
+      "code": "TN",
+      "authorities": [
+        {
+          "name": "National Automobile Club de Tunisie",
+          "kind": "Club"
+        },
+        {
+          "name": "Association Touring Club de Tunisie",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/tunisia/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-turkey-complete-guide",
+      "key": "turkey",
+      "name": "Türkiye",
+      "code": "TR",
+      "authorities": [
+        {
+          "name": "Türkiye Turing ve Otomobil Kurumu (Türkiye Turing ve Otomobil Kurumu – “TURİNG”)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/t-rkiye/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-turkmenistan-complete-guide",
+      "key": "turkmenistan",
+      "name": "Turkmenistan",
+      "code": "TM",
+      "authorities": [],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "None",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/turkmenistan/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-uae-complete-guide",
+      "key": "uae",
+      "name": "United Arab Emirates",
+      "code": "AE",
+      "authorities": [
+        {
+          "name": "Automobile & Touring Club of the UAE (ATCUAE)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1949, 1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/united-arab-emirates/",
+      "sourceUpdated": "Information last updated: June 15, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-uk-complete-guide",
+      "key": "uk",
+      "name": "United Kingdom",
+      "code": "GB",
+      "authorities": [
+        {
+          "name": "Driver and Vehicle Licensing Agency (DVLA) via PayPoint retailers",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1926, 1949, 1968",
+      "idpFields": [
+        "1926, 1949, 1968",
+        "1926, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/united-kingdom/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-ukraine-complete-guide",
+      "key": "ukraine",
+      "name": "Ukraine",
+      "code": "UA",
+      "authorities": [
+        {
+          "name": "Territorial Service Centers of the Ministry of Internal Affairs (МВС)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/ukraine/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-usa-complete-guide",
+      "key": "usa",
+      "name": "United States of America",
+      "code": "US",
+      "authorities": [
+        {
+          "name": "American Automobile Association",
+          "kind": "Club"
+        },
+        {
+          "name": "American Automobile Touring Alliance",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943, 1949",
+      "idpFields": [
+        "1943, 1949",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/united-states-of-america/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-uzbekistan-complete-guide",
+      "key": "uzbekistan",
+      "name": "Uzbekistan",
+      "code": "UZ",
+      "authorities": [],
+      "conventions": "Convention Status Convention ratified 1968",
+      "idpFields": [
+        "1968",
+        "1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/uzbekistan/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-vatican-city-complete-guide",
+      "key": "vatican-city",
+      "name": "Holy See (Vatican City)",
+      "code": "VA",
+      "authorities": [
+        {
+          "name": "Registro Veicoli Vaticani under the Governatorato (by the Secretary-General)",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified Signatory 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/holy-see-vatican-city/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-venezuela-complete-guide",
+      "key": "venezuela",
+      "name": "Venezuela (Bolivarian Republic of)",
+      "code": "VE",
+      "authorities": [
+        {
+          "name": "Touring y Automóvil Club de Venezuela (TACV)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1943, 1949, signatory 1968",
+      "idpFields": [
+        "1943, 1949",
+        "1943, 1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? No"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/venezuela-bolivarian-republic-of/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    },
+    {
+      "slug": "idp-vietnam-complete-guide",
+      "key": "vietnam",
+      "name": "Viet Nam",
+      "code": "VN",
+      "authorities": [
+        {
+          "name": "Vietnam Road Administration",
+          "kind": "Agency"
+        },
+        {
+          "name": "Provincial Departments of Transport",
+          "kind": "Agency"
+        }
+      ],
+      "conventions": "Convention Status Convention ratified 1949, 1968",
+      "idpFields": [
+        "1968",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/viet-nam/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": false
+    },
+    {
+      "slug": "idp-yemen-complete-guide",
+      "key": "yemen",
+      "name": "Yemen",
+      "code": "YE",
+      "authorities": [
+        {
+          "name": "Yemen Club for Touring & Automobile (YCTA)",
+          "kind": "Club"
+        }
+      ],
+      "conventions": "Convention Status Not ratified",
+      "idpFields": [
+        "1949",
+        "1949, 1968"
+      ],
+      "permissions": [
+        "Permissions Non-residents allowed: Can non-resident apply for an IDP in this country? No",
+        "Permissions Non-holders (DDP) allowed: Can a driver without a local driving license apply for an IDP in this country? Yes"
+      ],
+      "source": "https://internationaldrivingpermit.org/country/yemen/",
+      "sourceUpdated": "Information last updated: September 27, 2026",
+      "checkedAt": "2026-11-28",
+      "bookletReferenceAvailable": true
+    }
+  ],
+  "note": "Factual country-reference research. No text, images or branding from the competitor are used in the product. Directory-derived fields must not be represented as independently government-verified."
+}
