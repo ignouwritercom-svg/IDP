@@ -1,4 +1,5 @@
 import { decodeCmsText, normalizeCmsEntry, normalizeCmsHeadingText } from "@/lib/cmsText";
+import { getCountrySeoTitle } from "@/lib/countrySeoTitles";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
@@ -136,6 +137,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const seoTitle = page.seoTitle || page.title;
+  const approvedCountryTitle = getCountrySeoTitle(slug, seoTitle);
   const seoDesc = page.seoDescription || `${page.title} — Driving International Association`;
   const canonical = page.canonicalUrl || `${APP_URL}/${page.slug}`;
   const ogImg = page.ogImage || `${APP_URL}/og-home.jpg`;
@@ -143,7 +145,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isNoIndex = robotsDirective.includes("noindex");
 
   return {
-    title: seoTitle,
+    title: approvedCountryTitle ? { absolute: approvedCountryTitle } : seoTitle,
     description: seoDesc,
     alternates: { canonical },
     robots: {
