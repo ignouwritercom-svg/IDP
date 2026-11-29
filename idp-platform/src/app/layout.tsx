@@ -75,7 +75,6 @@ export const metadata: Metadata = {
 
 import { LanguageTranslator } from "@/components/LanguageTranslator";
 import { CMSProvider } from "@/components/CMSProvider";
-import { ClerkProvider } from "@/lib/clerk";
 import { getCmsDataSafe } from "@/lib/cmsData";
 import { CookieConsent } from "@/components/CookieConsent";
 
@@ -152,13 +151,11 @@ export default async function RootLayout({
         )}
         <OrganizationJsonLd />
         <CMSProvider initialData={cmsInitialData}>
-          <ClerkProvider>
-            <GeoProvider>
-              {children}
-              <LanguageTranslator />
-              <CookieConsent />
-            </GeoProvider>
-          </ClerkProvider>
+          <GeoProvider>
+            {children}
+            <LanguageTranslator />
+            <CookieConsent />
+          </GeoProvider>
         </CMSProvider>
       </body>
     </html>

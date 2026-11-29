@@ -1,10 +1,15 @@
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AdminLayoutShell } from "@/components/admin/AdminLayoutShell";
+import { ClerkProvider } from "@/lib/clerk";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   await requireRole("ADMIN");
 
   // Fetch pending review applications count for notification badge
@@ -18,8 +23,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <AdminLayoutShell pendingCount={pendingCount}>
-      {children}
-    </AdminLayoutShell>
+    <ClerkProvider>
+      <AdminLayoutShell pendingCount={pendingCount}>
+        {children}
+      </AdminLayoutShell>
+    </ClerkProvider>
   );
 }

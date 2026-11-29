@@ -6,13 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 
-const DesktopAuth = dynamic(() => import("./header/AuthenticatedActions").then(m => m.DesktopAuth), {
-  ssr: false,
-});
-
-const MobileAuth = dynamic(() => import("./header/AuthenticatedActions").then(m => m.MobileAuth), {
-  ssr: false,
-});
+import { DesktopAuth, MobileAuth } from "./header/AuthActions";
 
 const QrScannerModal = dynamic(() => import("./header/QrScannerModal"), {
   ssr: false,

@@ -1,13 +1,20 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
+import { ClerkProvider } from "@/lib/clerk";
 
 export const dynamic = "force-dynamic";
 
-export default async function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const { userId } = await auth();
   if (!userId) redirect("/sign-in");
   return (
-    <DashboardLayout>{children}</DashboardLayout>
+    <ClerkProvider>
+      <DashboardLayout>{children}</DashboardLayout>
+    </ClerkProvider>
   );
 }

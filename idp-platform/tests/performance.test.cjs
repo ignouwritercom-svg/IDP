@@ -4,6 +4,70 @@ const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const { cms, loadSource, fixture, routeMocks } = require('./cms-test-helpers.cjs');
 
+const linkMock = ({ href, children, ...props }) => React.createElement('a', { href, ...props }, children);
+
+test('public account links render on the server without loading the account SDK island', () => {
+  const guests = loadSource('src/components/header/GuestActions.tsx', { 'next/link': linkMock });
+  let accountLoads = 0;
+  const actions = loadSource('src/components/header/AuthActions.tsx', {
+    './GuestActions': guests,
+    'next/dynamic': () => () => { accountLoads++; throw new Error('Account SDK loaded for a guest'); },
+  });
+  const html = renderToStaticMarkup(React.createElement(React.Fragment, null,
+    React.createElement(actions.DesktopAuth),
+    React.createElement(actions.MobileAuth, { onCloseMobile: () => {} }),
+  ));
+  assert.match(html, /Sign In/);
+  assert.match(html, /href="\/sign-in"/);
+  assert.match(html, /href="\/partner"/);
+  assert.match(html, /href="\/apply-now"/);
+  assert.equal(accountLoads, 0);
+});
+
+test('account loading hints distinguish a session from anonymous Clerk cookies', () => {
+  const { hasAccountCookie } = loadSource('src/components/header/AuthActions.tsx', {
+    './GuestActions': {}, 'next/dynamic': () => () => null,
+  });
+  for (const cookie of ['', 'foo=bar', '__session=', '__client_uat=0', '__client_uat=invalid', '__session_other=']) {
+    assert.equal(hasAccountCookie(cookie), false, cookie);
+  }
+  for (const cookie of ['__session=token', 'foo=bar; __session_other=token', '__client_uat=1780000000', '__client_uat_other=1780000000', 'clerk-db-session=token']) {
+    assert.equal(hasAccountCookie(cookie), true, cookie);
+  }
+});
+
+test('account island keeps dashboard and user controls backed by SDK state', () => {
+  const guests = loadSource('src/components/header/GuestActions.tsx', { 'next/link': linkMock });
+  const state = { userId: 'traveller', user: { primaryEmailAddress: { emailAddress: 'traveller@example.test' } } };
+  const { default: Account } = loadSource('src/components/header/AuthenticatedActions.tsx', {
+    'next/link': linkMock, './GuestActions': guests,
+    '@/lib/clerk': {
+      ClerkProvider: ({ children }) => children,
+      useAuth: () => state, useUser: () => state,
+      UserButton: () => React.createElement('button', null, 'Account menu'),
+    },
+  });
+  const signedIn = renderToStaticMarkup(React.createElement(Account));
+  assert.match(signedIn, /href="\/dashboard"/);
+  assert.match(signedIn, /Account menu/);
+  state.user.primaryEmailAddress.emailAddress = 'diaofficial101@gmail.com';
+  assert.match(renderToStaticMarkup(React.createElement(Account, { mobile: true })), /href="\/admin"/);
+  state.userId = null;
+  assert.doesNotMatch(renderToStaticMarkup(React.createElement(Account)), /Account menu/);
+});
+
+test('sign-in, sign-up and partner layouts always provide stable auth context', () => {
+  for (const route of ['sign-in', 'sign-up', 'partner']) {
+    let providers = 0;
+    const { default: Layout } = loadSource(`src/app/${route}/layout.tsx`, {
+      '@/lib/clerk': { ClerkProvider: ({ children }) => { providers++; return children; } },
+    });
+    const html = renderToStaticMarkup(React.createElement(Layout, null, React.createElement('form', null, 'Existing form')));
+    assert.equal(providers, 1, route);
+    assert.match(html, /Existing form/);
+  }
+});
+
 test('production auth context is present during SSR instead of wrapping the page after a timer', () => {
   let providers = 0;
   const sdk = {
