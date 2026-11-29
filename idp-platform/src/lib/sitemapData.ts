@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
+import { filterSitemapEntries, type SitemapPagePolicy } from '@/lib/sitemapPolicy';
+import { resolveCountryGuideRedirect } from '@/lib/countryGuideMatching';
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://drivinginternationalassociation.com';
 
@@ -39,6 +41,7 @@ const SITEMAP_SETTING_KEYS = [
   'sitemap_include_countries',
   'sitemap_include_blogs',
   'sitemap_include_pages',
+  'country_redirects_map',
 ];
 
 export interface SitemapSection {
@@ -93,7 +96,6 @@ function emptySection(enabled: boolean): SitemapSection {
  * cache sitting in between.
  */
 export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<SitemapBuildResult> {
-  const now = new Date();
 
   const settingsResult = await withRetry(
     () => prisma.setting.findMany({ where: { key: { in: SITEMAP_SETTING_KEYS } } }),
@@ -113,6 +115,40 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
     settingsMap['sitemap_use_raw_override'] === 'true' &&
     /<url>[\s\S]*?<loc>/i.test(settingsMap['sitemap_raw_xml_override'] || '');
 
+  // Read publication/SEO policy even for manual XML: overrides must not advertise
+  // drafts, noindex pages, checkout screens or non-canonical aliases.
+  const pagePolicyResult = await withRetry(() => prisma.page.findMany({
+    select: { slug: true, title: true, category: true, updatedAt: true, isActive: true, robots: true, canonicalUrl: true },
+  }), 'page.findMany (sitemap policy)');
+  const blogPolicyResult = await withRetry(() => prisma.blog.findMany({
+    select: { slug: true, updatedAt: true, status: true, robots: true, canonicalUrl: true },
+  }), 'blog.findMany (sitemap policy)');
+  const countryPolicyResult = await withRetry(() => prisma.country.findMany({
+    where: { isActive: true }, select: { slug: true, name: true, updatedAt: true },
+  }), 'country.findMany (sitemap policy)');
+  const staticPaths = new Set(['/', '/about', '/pricing', '/country-guides', '/faq', '/blog', '/know-more', '/apply-now', '/contact', '/terms', '/privacy', '/cookie-policy', '/refunds', '/author-daniel-carter']);
+  const policies = new Map<string, SitemapPagePolicy>();
+  for (const page of pagePolicyResult.data || []) {
+    if (!staticPaths.has(`/${page.slug}`)) policies.set(`/${page.slug}`, {
+      published: page.isActive, robots: page.robots, canonicalUrl: page.canonicalUrl,
+    });
+  }
+  for (const blog of blogPolicyResult.data || []) policies.set(`/blog/${blog.slug}`, {
+    published: blog.status === 'PUBLISHED', robots: blog.robots, canonicalUrl: blog.canonicalUrl,
+  });
+  let redirectOverrides: Record<string, string> = {};
+  try {
+    const parsed = JSON.parse(settingsMap['country_redirects_map'] || '{}');
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) redirectOverrides = parsed;
+  } catch { /* Preserve automatic guide matching when the saved map is malformed. */ }
+  const travelGuides = (pagePolicyResult.data || []).filter(p => p.isActive && p.category === 'Travel Guides');
+  const redirects = new Map<string, string>();
+  for (const country of countryPolicyResult.data || []) {
+    const target = resolveCountryGuideRedirect(country.slug, country.name, travelGuides, redirectOverrides);
+    if (target) redirects.set(`/countries/${country.slug}`, target);
+  }
+  const normalizeEntries = (entries: MetadataRoute.Sitemap) => filterSitemapEntries(entries, APP_URL, policies, redirects);
+
   // Raw XML override short-circuit (skipped for dynamic previews)
   if (!options.ignoreRawOverride && savedRawOverrideActive) {
     try {
@@ -128,7 +164,7 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
         const priorityMatch = block.match(/<priority>(.*?)<\/priority>/i);
 
         if (locMatch && locMatch[1]) {
-          let parsedDate = now;
+          let parsedDate: Date | undefined;
           if (lastmodMatch && lastmodMatch[1]) {
             const candidate = new Date(lastmodMatch[1].trim());
             if (!isNaN(candidate.getTime())) {
@@ -144,17 +180,18 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
         }
       }
       if (parsedEntries.length > 0) {
+        const normalizedEntries = normalizeEntries(parsedEntries);
         return {
-          entries: parsedEntries,
+          entries: normalizedEntries,
           usedRawOverride: true,
           savedRawOverrideActive: true,
           settingsError,
           sections: {
             static: emptySection(false),
-            countries: emptySection(false),
-            blogs: emptySection(false),
-            pages: emptySection(false),
-            custom: { entries: parsedEntries, count: parsedEntries.length, enabled: true, error: null },
+            countries: { ...emptySection(false), error: countryPolicyResult.error },
+            blogs: { ...emptySection(false), error: blogPolicyResult.error },
+            pages: { ...emptySection(false), error: pagePolicyResult.error },
+            custom: { entries: normalizedEntries, count: normalizedEntries.length, enabled: true, error: null },
           },
         };
       }
@@ -218,29 +255,27 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
   // (no duplicates like /apply-now.php or /legal-idp-facilitation-india, and no
   // /countries since it has no index page).
   const staticEntries: MetadataRoute.Sitemap = [
-    { url: `${APP_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${APP_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${APP_URL}/pricing`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${APP_URL}/country-guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${APP_URL}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${APP_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${APP_URL}/apply`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${APP_URL}/apply-now`, lastModified: now, changeFrequency: 'monthly', priority: 0.95 },
-    { url: `${APP_URL}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${APP_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${APP_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${APP_URL}/cookie-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${APP_URL}/refunds`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${APP_URL}/`, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${APP_URL}/about`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${APP_URL}/pricing`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${APP_URL}/country-guides`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${APP_URL}/faq`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${APP_URL}/blog`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${APP_URL}/know-more`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${APP_URL}/author-daniel-carter`, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${APP_URL}/apply-now`, changeFrequency: 'monthly', priority: 0.95 },
+    { url: `${APP_URL}/contact`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${APP_URL}/terms`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${APP_URL}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${APP_URL}/cookie-policy`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${APP_URL}/refunds`, changeFrequency: 'yearly', priority: 0.3 },
   ];
   const staticSection: SitemapSection = { entries: staticEntries, count: staticEntries.length, enabled: true, error: null };
 
   // Country pages
-  const countriesSection: SitemapSection = emptySection(includeCountries);
+  const countriesSection: SitemapSection = { ...emptySection(includeCountries), error: countryPolicyResult.error };
   if (includeCountries) {
-    const result = await withRetry(
-      () => prisma.country.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
-      'country.findMany'
-    );
+    const result = countryPolicyResult;
     countriesSection.error = result.error;
     if (result.data) {
       countriesSection.entries = result.data.map((c) => ({
@@ -254,19 +289,12 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
   }
 
   // Blog posts (published only)
-  const blogsSection: SitemapSection = emptySection(includeBlogs);
+  const blogsSection: SitemapSection = { ...emptySection(includeBlogs), error: blogPolicyResult.error };
   if (includeBlogs) {
-    const result = await withRetry(
-      () =>
-        prisma.blog.findMany({
-          where: { status: 'PUBLISHED' }, // same rule the public /blog pages use
-          select: { slug: true, updatedAt: true },
-        }),
-      'blog.findMany'
-    );
+    const result = blogPolicyResult;
     blogsSection.error = result.error;
     if (result.data) {
-      blogsSection.entries = result.data.map((b) => ({
+      blogsSection.entries = result.data.filter(b => b.status === 'PUBLISHED').map((b) => ({
         url: `${APP_URL}/blog/${b.slug}`,
         lastModified: b.updatedAt,
         changeFrequency: 'monthly' as const,
@@ -277,17 +305,14 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
   }
 
   // CMS Pages (active/published only)
-  const pagesSection: SitemapSection = emptySection(includePages);
+  const pagesSection: SitemapSection = { ...emptySection(includePages), error: pagePolicyResult.error };
   if (includePages) {
-    const result = await withRetry(
-      () => prisma.page.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
-      'page.findMany'
-    );
+    const result = pagePolicyResult;
     pagesSection.error = result.error;
     if (result.data) {
       const staticSlugs = new Set(['terms', 'privacy', 'refunds', 'about', 'contact', 'faq', 'pricing']);
       pagesSection.entries = result.data
-        .filter((p) => !staticSlugs.has(p.slug))
+        .filter((p) => p.isActive && !staticPaths.has(`/${p.slug}`) && !staticSlugs.has(p.slug))
         .map((p) => ({
           url: `${APP_URL}/${p.slug}`,
           lastModified: p.updatedAt,
@@ -308,7 +333,7 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
       }
       return {
         url: fullUrl,
-        lastModified: entry.lastModified ? new Date(entry.lastModified) : now,
+        lastModified: entry.lastModified ? new Date(entry.lastModified) : undefined,
         changeFrequency: entry.changeFrequency || 'monthly',
         priority: typeof entry.priority === 'number' ? entry.priority : 0.7,
       };
@@ -348,7 +373,10 @@ export async function buildSitemap(options: BuildSitemapOptions = {}): Promise<S
   }
 
   return {
-    entries: finalSitemap,
+    entries: normalizeEntries(finalSitemap).filter(entry => {
+      const path = new URL(entry.url).pathname.replace(/\/$/, '') || '/';
+      return !excludedSet.has(path.toLowerCase()) && !excludedSet.has(entry.url.toLowerCase().replace(/\/$/, ''));
+    }),
     usedRawOverride: false,
     savedRawOverrideActive,
     settingsError,
@@ -371,10 +399,10 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function toIsoString(date: Date | string | undefined): string {
-  if (!date) return new Date().toISOString();
+function toIsoString(date: Date | string | undefined): string | null {
+  if (!date) return null;
   const d = date instanceof Date ? date : new Date(date);
-  return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+  return isNaN(d.getTime()) ? null : d.toISOString();
 }
 
 /** Serialises sitemap entries to sitemap.xml text. Shared by the public route and the admin preview. */
@@ -387,7 +415,7 @@ export function sitemapEntriesToXml(entries: MetadataRoute.Sitemap): string {
         (e) =>
           `<url>\n` +
           `<loc>${escapeXml(e.url)}</loc>\n` +
-          `<lastmod>${toIsoString(e.lastModified as any)}</lastmod>\n` +
+          (toIsoString(e.lastModified as any) ? `<lastmod>${toIsoString(e.lastModified as any)}</lastmod>\n` : '') +
           `<changefreq>${e.changeFrequency || 'monthly'}</changefreq>\n` +
           `<priority>${e.priority ?? 0.7}</priority>\n` +
           `</url>`

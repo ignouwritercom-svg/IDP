@@ -61,6 +61,34 @@ export function normalizeCmsTitle(value: string): string {
   return normalizeCmsHeadingText(value).trim();
 }
 
+/** Extract readable preview text; never expose imported styles, scripts or editor JSON. */
+export function normalizeCmsDescription(value: string): string {
+  let text = decodeCmsText(value).trim();
+  if (/^\s*\{\s*"type"\s*:\s*"doc"/.test(text)) {
+    try {
+      const read = (node: { text?: string; content?: unknown[] }): string =>
+        typeof node.text === "string" ? node.text : Array.isArray(node.content)
+          ? node.content.map(child => read(child as Parameters<typeof read>[0])).join(" ") : "";
+      text = read(JSON.parse(text));
+    } catch {
+      return "";
+    }
+  }
+  text = text
+    .replace(/<!--[^]*?(?:-->|$)/g, " ")
+    .replace(/<(style|script|noscript|template)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, " ")
+    .replace(/<\/?[a-z](?:[^>"']|"[^"]*"|'[^']*')*>/gi, " ")
+    .replace(/<\/?[a-z][^>]*$/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  // Some imports saved an already-truncated stylesheet without its <style> tag.
+  // Reject that fragment so callers use their readable, page-specific fallback.
+  if (/[{}]/.test(text) && /(?:font-family|font-size|line-height|background(?:-color)?|margin(?:-\w+)?|padding(?:-\w+)?|border-collapse|display|grid-template-columns)\s*:/i.test(text)) {
+    return "";
+  }
+  return text;
+}
+
 interface CmsTextFields {
   title: string;
   seoTitle?: string | null;
@@ -73,8 +101,8 @@ interface CmsTextFields {
 export function normalizeCmsEntry<T extends CmsTextFields>(entry: T): T {
   const normalized = { ...entry, title: normalizeCmsTitle(entry.title) };
   if (entry.seoTitle != null) normalized.seoTitle = normalizeCmsTitle(entry.seoTitle);
-  if (entry.seoDescription != null) normalized.seoDescription = decodeCmsText(entry.seoDescription);
-  if (entry.excerpt != null) normalized.excerpt = decodeCmsText(entry.excerpt);
+  if (entry.seoDescription != null) normalized.seoDescription = normalizeCmsDescription(entry.seoDescription);
+  if (entry.excerpt != null) normalized.excerpt = normalizeCmsDescription(entry.excerpt);
   if (entry.category != null) normalized.category = decodeCmsText(entry.category);
   return normalized;
 }

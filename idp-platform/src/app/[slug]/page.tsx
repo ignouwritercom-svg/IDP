@@ -126,7 +126,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const storedPage = await withDbRetry(() => prisma.page.findUnique({ where: { slug } }), `page metadata ${slug}`);
   const page = storedPage && normalizeCmsEntry(storedPage);
 
-  if (!page) return { title: "Page Not Found", robots: { index: false, follow: false } };
+  if (!page) notFound();
 
   // Draft pages get noindex metadata (admin can still see the page via page render)
   if (!page.isActive) {
@@ -138,11 +138,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const seoTitle = page.seoTitle || page.title;
   const approvedCountryTitle = getCountrySeoTitle(slug, seoTitle);
-  const seoDesc = page.seoDescription || `${page.title} — Driving International Association`;
+  const countryProfile = getCountryProfile(slug);
+  const seoDesc = page.seoDescription || (countryProfile?.name
+    ? `International Driving Permit requirements, driving documents and local driving guidance for ${countryProfile.name}.`
+    : `${page.title} — Driving International Association`);
   const canonical = page.canonicalUrl || `${APP_URL}/${page.slug}`;
   const ogImg = page.ogImage || `${APP_URL}/og-home.jpg`;
-  const robotsDirective = page.robots || "index, follow";
-  const isNoIndex = robotsDirective.includes("noindex");
+  const robotsDirective = (page.robots || "index, follow").toLowerCase();
+  const isNoIndex = robotsDirective.includes("noindex") || robotsDirective.includes("none");
 
   return {
     title: approvedCountryTitle ? { absolute: approvedCountryTitle } : seoTitle,
@@ -150,8 +153,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical },
     robots: {
       index: !isNoIndex,
-      follow: !robotsDirective.includes("nofollow"),
-      googleBot: { index: !isNoIndex, follow: !robotsDirective.includes("nofollow") },
+      follow: !robotsDirective.includes("nofollow") && !robotsDirective.includes("none"),
+      googleBot: { index: !isNoIndex, follow: !robotsDirective.includes("nofollow") && !robotsDirective.includes("none") },
     },
     openGraph: {
       type: "website",

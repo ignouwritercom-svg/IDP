@@ -1,4 +1,4 @@
-import { decodeCmsText, normalizeCmsTitle } from "@/lib/cmsText";
+import { normalizeCmsDescription, normalizeCmsTitle } from "@/lib/cmsText";
 import { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 
@@ -59,9 +59,9 @@ export async function getSeoMetadata(pageKey: string): Promise<Metadata> {
 
     if (seo) {
       const title = normalizeCmsTitle(seo.title || defaults.title);
-      const description = decodeCmsText(seo.description || defaults.description);
+      const description = normalizeCmsDescription(seo.description || "") || defaults.description;
       const ogTitle = normalizeCmsTitle(seo.ogTitle || title);
-      const ogDescription = decodeCmsText(seo.ogDescription || description);
+      const ogDescription = normalizeCmsDescription(seo.ogDescription || "") || description;
       const ogImg = seo.ogImage || `${APP_URL}/og-home.jpg`;
       const canonical = seo.canonicalUrl || `${APP_URL}/${getPagePath(pageKey)}`;
 

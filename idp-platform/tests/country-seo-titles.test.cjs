@@ -123,9 +123,7 @@ test('draft and missing pages keep existing noindex/not-found metadata', async (
     title: 'Draft & original', robots: { index: false, follow: false },
   });
   h.setRecord(null);
-  assert.deepEqual(await h.route.generateMetadata(props('idp-greece-complete-guide')), {
-    title: 'Page Not Found', robots: { index: false, follow: false },
-  });
+  await assert.rejects(h.route.generateMetadata(props('idp-greece-complete-guide')), /Unexpected 404/);
 });
 
 test('published article HTML, H1, schema, content and links are unaffected by title overrides', async () => {

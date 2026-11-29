@@ -149,14 +149,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const storedPost = await withDbRetry(() => prisma.blog.findUnique({ where: { slug } }), `blog metadata ${slug}`);
   const post = storedPost && normalizeCmsEntry(storedPost);
 
-  if (!post) return { title: "Article Not Found", robots: { index: false, follow: false } };
+  if (!post) notFound();
+  if (post.status !== "PUBLISHED") {
+    return { title: post.seoTitle || post.title, robots: { index: false, follow: false } };
+  }
 
   const seoTitle = post.seoTitle || post.title;
   const seoDesc = post.seoDescription || post.excerpt || `Read our expert guide about ${post.title}.`;
   const ogImg = post.ogImage || post.featuredImageUrl || `${APP_URL}/og-home.jpg`;
   const canonical = post.canonicalUrl || `${APP_URL}/blog/${post.slug}`;
-  const robotsDirective = post.robots || "index, follow";
-  const isNoIndex = robotsDirective.includes("noindex");
+  const robotsDirective = (post.robots || "index, follow").toLowerCase();
+  const isNoIndex = robotsDirective.includes("noindex") || robotsDirective.includes("none");
 
   return {
     title: seoTitle,
@@ -164,8 +167,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical },
     robots: {
       index: !isNoIndex,
-      follow: !robotsDirective.includes("nofollow"),
-      googleBot: { index: !isNoIndex, follow: !robotsDirective.includes("nofollow") },
+      follow: !robotsDirective.includes("nofollow") && !robotsDirective.includes("none"),
+      googleBot: { index: !isNoIndex, follow: !robotsDirective.includes("nofollow") && !robotsDirective.includes("none") },
     },
     openGraph: {
       type: "article",

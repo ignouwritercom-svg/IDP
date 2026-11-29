@@ -12,7 +12,8 @@ interface BlogPost {
   id: string;
   title: string;
   slug: string;
-  content: string;
+  content?: string;
+  readTime?: string;
   excerpt: string | null;
   featuredImageUrl: string | null;
   category: string | null;
@@ -200,7 +201,7 @@ export function BlogClientPage({ initialBlogs: rawEntries }: BlogClientPageProps
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
-                    {getReadTime(featuredPost.content)}
+                    {featuredPost.readTime || getReadTime(featuredPost.content || "")}
                   </span>
                 </div>
 
@@ -281,7 +282,7 @@ function BlogCard({ post }: { post: BlogPost }) {
             </span>
             <span className="flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
-              {getReadTime(post.content)}
+              {post.readTime || getReadTime(post.content || "")}
             </span>
           </div>
 

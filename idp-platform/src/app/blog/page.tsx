@@ -5,6 +5,7 @@ import { Sparkles } from "lucide-react";
 import { BlogClientPage } from "@/components/BlogClientPage";
 import Link from "next/link";
 import { WebPageJsonLd } from "@/components/JsonLd";
+import { normalizeCmsDescription } from "@/lib/cmsText";
 
 // Estimate reading time dynamically
 function getReadTime(content: string): string {
@@ -52,14 +53,19 @@ export default async function BlogFeedPage() {
       orderBy: {
         publishedAt: "desc",
       },
+      select: {
+        id: true, title: true, slug: true, excerpt: true, featuredImageUrl: true,
+        category: true, tags: true, status: true, publishedAt: true,
+        createdAt: true, updatedAt: true, content: true,
+      },
     });
   } catch { /* DB offline fallback */ }
 
-  const featuredPost = blogs[0];
-  const remainingPosts = blogs.slice(1);
-
-  // Dynamically extract categories
-  const categories = ["All", ...Array.from(new Set(blogs.map(b => b.category).filter(Boolean)))];
+  // The listing only needs reading time, not every full article in its hydration payload.
+  const listingBlogs = blogs.map(({ content, ...post }) => ({
+    ...post,
+    readTime: getReadTime(normalizeCmsDescription(content || "")),
+  }));
 
   return (
     <main className="flex-1 flex flex-col bg-white">
@@ -86,7 +92,7 @@ export default async function BlogFeedPage() {
         </div>
       </section>
 
-      <BlogClientPage initialBlogs={JSON.parse(JSON.stringify(blogs))} />
+      <BlogClientPage initialBlogs={JSON.parse(JSON.stringify(listingBlogs))} />
 
       {/* Dynamic CTA Banner */}
       <section className="bg-bg-custom border-t border-border-custom py-16 px-4 text-center">

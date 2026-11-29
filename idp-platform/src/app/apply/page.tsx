@@ -4,8 +4,9 @@ import { ApplicationForm } from "@/components/application/ApplicationForm";
 import { prisma } from "@/lib/prisma";
 
 export const metadata = {
-  title: "Apply for IDP — Driving International Association",
-  description: "Apply for your International Driving Permit online. Takes 5 minutes.",
+  title: "IDP Application Form — Driving International Association",
+  description: "Complete your application details, review your selected plan and securely pay for your driving-document service.",
+  robots: { index: false, follow: true },
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com"}/apply`,
   },

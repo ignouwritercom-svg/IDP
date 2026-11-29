@@ -1,4 +1,5 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { cache } from "react";
 import { SafeImage } from "@/components/SafeImage";
 import Link from "next/link";
 import { Header } from "@/components/Header";
@@ -11,6 +12,10 @@ import { CountryDetailEnhancements } from "@/components/country-explorer/Country
 import { getCountryProfile } from "@/components/country-explorer/profiles";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
+const getCountry = cache((slug: string) => withDbRetry(
+  () => prisma.country.findUnique({ where: { slug } }), `country ${slug}`,
+));
+const getGuideRedirect = cache(getTravelGuideRedirectUrlForCountry);
 
 // IMPORTANT: this route previously had no generateStaticParams and no
 // revalidate export at all, which meant Next.js rendered every /countries/*
@@ -22,7 +27,7 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternational
 // route static/ISR-cached like the other content routes.
 export async function generateStaticParams() {
   try {
-    const countries = await prisma.country.findMany({ select: { slug: true } });
+    const countries = await prisma.country.findMany({ where: { isActive: true }, select: { slug: true } });
     // Vercel sets VERCEL="1" (not "true") - same bug fixed elsewhere.
     const isCloudBuild = process.env.NETLIFY === 'true' || !!process.env.VERCEL;
     if (!isCloudBuild) {
@@ -39,8 +44,10 @@ export const revalidate = 86400; // 24 hours ISR
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   // A DB failure must throw (never look like "not found") so ISR does not cache a false 404.
-  const country = await withDbRetry(() => prisma.country.findUnique({ where: { slug } }), `country metadata ${slug}`);
-  if (!country) return { title: 'Not Found', robots: { index: false, follow: false } };
+  const country = await getCountry(slug);
+  if (!country || country.isActive === false) notFound();
+  const target = await getGuideRedirect(slug, country.name);
+  if (target) permanentRedirect(target);
   return {
     title: country.seoTitle || `International Driving Permit for ${country.name}`,
     description: country.seoDescription || `Apply for an International Driving Permit in ${country.name}.`,
@@ -58,24 +65,15 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   // this page, the same failure mode fixed in idp/[slug]/page.tsx and
   // blog/[slug]/page.tsx earlier.
   // A DB failure must throw (never look like "not found") so ISR does not cache a false 404.
-  const country = await withDbRetry(() => prisma.country.findUnique({ where: { slug } }), `country ${slug}`);
+  const country = await getCountry(slug);
 
-  if (!country) {
+  if (!country || country.isActive === false) {
     notFound();
   }
 
   // Redirect to manual redirect target or matching Know More Travel Guide if it exists
-  try {
-    const redirectUrl = await getTravelGuideRedirectUrlForCountry(slug, country.name);
-    if (redirectUrl) {
-      redirect(redirectUrl);
-    }
-  } catch (err) {
-    if (err && typeof err === 'object' && 'digest' in err && String((err as { digest?: unknown }).digest).startsWith('NEXT_REDIRECT')) {
-      throw err;
-    }
-    console.error(`Failed to resolve travel guide redirect for country slug ${slug}:`, err);
-  }
+  const redirectUrl = await getGuideRedirect(slug, country.name);
+  if (redirectUrl) permanentRedirect(redirectUrl);
 
   const isNotAccepted = country.status === "NOT_ACCEPTED";
   const isLimited = country.status === "LIMITED";

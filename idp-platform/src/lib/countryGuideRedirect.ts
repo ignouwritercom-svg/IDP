@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { findTravelGuideSlug, resolveCountryGuideRedirect } from "@/lib/countryGuideMatching";
 
 /**
  * Returns the slug of the matching "Travel Guides" page under Know More for a given country name or slug.
@@ -19,47 +20,7 @@ export async function getTravelGuideSlugForCountry(countryNameOrSlug: string): P
       },
     });
 
-    if (!guides.length) return null;
-
-    const raw = countryNameOrSlug.trim().toLowerCase();
-
-    // Normalize country name / slug (e.g. "albania-international-driving-permit" -> "albania")
-    const countryBaseName = raw
-      .replace(/-international-driving-permit$/i, "")
-      .replace(/-/g, " ")
-      .trim();
-
-    const countrySlugBase = countryBaseName.replace(/\s+/g, "-");
-
-    // 1. Exact or prefix match on title (e.g., "Albania Complete Driving...")
-    let match = guides.find((g) => {
-      const titleLower = g.title.toLowerCase();
-      return (
-        titleLower.startsWith(countryBaseName + " ") ||
-        titleLower.startsWith(countryBaseName + ":") ||
-        titleLower.startsWith(countryBaseName + "—") ||
-        titleLower.startsWith(countryBaseName + " -")
-      );
-    });
-
-    // 2. Prefix match on slug (e.g., "albania-complete-driving...")
-    if (!match) {
-      match = guides.find((g) => {
-        const slugLower = g.slug.toLowerCase();
-        return slugLower === countrySlugBase || slugLower.startsWith(countrySlugBase + "-");
-      });
-    }
-
-    // 3. Word boundary match in title
-    if (!match) {
-      match = guides.find((g) => {
-        const titleLower = g.title.toLowerCase();
-        const regex = new RegExp(`\\b${countryBaseName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-        return regex.test(titleLower);
-      });
-    }
-
-    return match ? match.slug : null;
+    return findTravelGuideSlug(countryNameOrSlug, guides);
   } catch (error) {
     console.error("Error finding travel guide for country:", error);
     return null;
@@ -115,39 +76,19 @@ export async function getTravelGuideRedirectUrlForCountry(
   const slugKey = countrySlug ? countrySlug.trim().toLowerCase() : "";
   const nameKey = countryName ? countryName.trim().toLowerCase() : "";
 
-  // 1. Check DB for custom manual redirects mapping
-  try {
-    const setting = await prisma.setting.findUnique({
-      where: { key: "country_redirects_map" },
-    });
-
-    if (setting && setting.value) {
-      const redirectsMap: Record<string, string> = JSON.parse(setting.value);
-      const customTarget =
-        redirectsMap[slugKey] || (nameKey ? redirectsMap[nameKey] : undefined);
-
-      if (customTarget && customTarget.trim()) {
-        const target = customTarget.trim();
-        // If explicitly set to "default", "none", or self country URL -> do not redirect
-        if (
-          target.toLowerCase() === "none" ||
-          target.toLowerCase() === "default" ||
-          target.toLowerCase() === `/countries/${slugKey}`
-        ) {
-          return null;
-        }
-        return target.startsWith("/") || target.startsWith("http") ? target : `/${target}`;
-      }
-    }
-  } catch (err) {
-    console.error("Error reading country_redirects_map:", err);
+  const [setting, guides] = await Promise.all([
+    prisma.setting.findUnique({ where: { key: "country_redirects_map" } }),
+    prisma.page.findMany({
+      where: { isActive: true, category: "Travel Guides" },
+      select: { slug: true, title: true },
+    }),
+  ]);
+  let overrides: Record<string, string> = {};
+  if (setting?.value) {
+    try {
+      const parsed = JSON.parse(setting.value);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) overrides = parsed;
+    } catch { /* Keep auto-matching if the saved map is malformed. */ }
   }
-
-  // 2. Fallback to auto-detected travel guide
-  const autoSlug = await getTravelGuideSlugForCountry(countryName || countrySlug);
-  if (autoSlug) {
-    return `/${autoSlug}`;
-  }
-
-  return null;
+  return resolveCountryGuideRedirect(slugKey, nameKey, guides, overrides);
 }

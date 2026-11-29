@@ -4,7 +4,8 @@ import type { NextConfig } from 'next';
  * The old "destination pages" feature (/idp and /idp/<slug>) was removed. Google still has
  * those URLs indexed, so they are permanently redirected instead of returning 404:
  *   /idp/idp-<country>   -> /idp-<country>-complete-guide   (the matching country guide)
- *   everything else /idp -> /country-guides                  (the new hub)
+ *   /idp                -> /country-guides                  (the new hub)
+ * Unknown destination URLs retain a real not-found response.
  * Slugs below are the country guides that existed when the redirect was written.
  */
 const GUIDE_COUNTRIES = [
@@ -42,17 +43,21 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: '/apply-now.php', destination: '/apply-now', permanent: true },
       ...GUIDE_COUNTRIES.map((c) => ({
         source: `/idp/idp-${c}`,
         destination: `/idp-${c}-complete-guide`,
         permanent: true,
       })),
       { source: '/idp', destination: '/country-guides', permanent: true },
-      { source: '/idp/:path*', destination: '/country-guides', permanent: true },
     ];
   },
   async headers() {
     return [
+      ...['/apply', '/apply/:path*', '/admin/:path*', '/dashboard/:path*', '/partner/:path*',
+        '/sign-in/:path*', '/sign-up/:path*', '/verify/:path*', '/card/:path*', '/booklet/:path*'].map(source => ({
+        source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      })),
       {
         source: '/(.*)',
         headers: [
