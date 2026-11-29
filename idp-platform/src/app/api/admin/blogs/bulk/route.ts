@@ -73,6 +73,7 @@ export async function POST(req: NextRequest) {
         }
       });
       results.push(upserted);
+      revalidatePath(`/blog/${upserted.slug}`);
     }
 
     // Revalidate sitemap once after all upserts

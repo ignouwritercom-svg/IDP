@@ -19,7 +19,9 @@ export const getCmsData = unstable_cache(
     return data;
   },
   ["cms-site-edit-data"],
-  { revalidate: 60, tags: ["cms"] }
+  // Admin settings saves expire the "cms" tag immediately. A one-hour fallback
+  // avoids making every public route regenerate each minute without an edit.
+  { revalidate: 3600, tags: ["cms"] }
 );
 
 export async function getCmsDataSafe(): Promise<Record<string, string>> {

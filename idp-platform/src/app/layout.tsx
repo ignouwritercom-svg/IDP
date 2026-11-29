@@ -8,8 +8,8 @@ import "@/components/country-explorer/country-explorer.css";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MKGSBD37";
-const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18268535877";
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-MKGSBD37";
+const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-18268535877";
 const IS_PROD = process.env.NODE_ENV === "production";
 
 // DM Sans is self-hosted (variable font, weights 100-1000, latin subset; SIL OFL licence in ./fonts).
@@ -105,8 +105,9 @@ export default async function RootLayout({
               `}
             </Script>
 
-            {/* Google Tag (gtag.js) */}
-            {GOOGLE_ADS_ID && (
+            {/* GTM already loads the configured Ads tag. Use the standalone
+                loader only when GTM is disabled, avoiding two Ads downloads. */}
+            {GOOGLE_ADS_ID && !GTM_ID && (
               <>
                 <Script
                   src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}

@@ -71,6 +71,8 @@ export async function POST(req: NextRequest) {
     }
 
     revalidatePath("/");
+    revalidatePath("/country-guides");
+    revalidatePath("/know-more");
     revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ success: true, count: results.length, data: results });

@@ -186,28 +186,19 @@ export async function generateStaticParams() {
       where: { isActive: true },
       select: { slug: true },
     });
-    // Vercel sets VERCEL="1" (not "true") in its build environment — the old
-    // check here never matched on an actual Vercel build, so only the first
-    // 5 pages were ever statically pre-rendered in production. Every other
-    // "complete guide" page had to be rendered on-demand at request time,
-    // which is fine on its own (Next.js ISR falls back to that automatically)
-    // but meant far more pages were hitting the database per request than
-    // intended.
-    const isCloudBuild = process.env.NETLIFY === 'true' || !!process.env.VERCEL;
-    if (!isCloudBuild) {
-      return pages.slice(0, 5).map((p) => ({ slug: p.slug }));
-    }
+    // VPS deployments also need every published guide ready before traffic
+    // arrives. Limiting these to five left most first visits waiting on the DB.
     return pages.map((p) => ({ slug: p.slug }));
   } catch {
     return [];
   }
 }
 
-export const revalidate = 60;
+export const revalidate = 3600;
 // NOTE: Removed force-dynamic — it conflicts with generateStaticParams/revalidate
 // and caused metadata to be flushed via RSC stream (after </head>) instead of
 // being included in the initial <head>, which Screaming Frog reports as tags
-// outside <head>. ISR with revalidate=60 handles freshness correctly.
+// outside <head>. ISR plus admin-triggered invalidation keeps content fresh.
 
 // ─── Page Renderer ─────────────────────────────────────────────────────────
 export default async function CmsPage({ params }: Props) {

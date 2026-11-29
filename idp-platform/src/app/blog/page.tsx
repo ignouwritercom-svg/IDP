@@ -15,7 +15,7 @@ function getReadTime(content: string): string {
   return `${minutes} min read`;
 }
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
 

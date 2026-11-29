@@ -15,7 +15,7 @@ import { WebPageJsonLd, CustomStructuredData } from "@/components/JsonLd";
 // Screaming Frog was flagging. ISR with a revalidate window still keeps the
 // page reasonably fresh after admin edits without paying that cost on
 // every single request.
-export const revalidate = 60;
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   return getSeoMetadata("home");

@@ -198,18 +198,14 @@ export async function generateStaticParams() {
       where: { status: "PUBLISHED" },
       select: { slug: true },
     });
-    // Vercel sets VERCEL="1" (not "true") — same bug as [slug]/page.tsx and
-    // idp/[slug]/page.tsx, which silently capped this to 5 pre-rendered
-    // posts in production.
-    const isCloudBuild = process.env.NETLIFY === 'true' || !!process.env.VERCEL;
-    if (!isCloudBuild) {
-      return posts.slice(0, 5).map((p) => ({ slug: p.slug }));
-    }
+    // Pre-render all published posts on VPS builds as well as cloud builds.
     return posts.map((p) => ({ slug: p.slug }));
   } catch {
     return [];
   }
 }
+
+export const revalidate = 3600;
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;

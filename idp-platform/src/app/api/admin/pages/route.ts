@@ -100,6 +100,8 @@ export async function POST(req: NextRequest) {
     // Revalidate the live page and sitemap immediately
     revalidatePath(`/${page.slug}`);
     revalidatePath("/");
+    revalidatePath("/country-guides");
+    revalidatePath("/know-more");
     revalidatePath("/sitemap.xml");
 
     return NextResponse.json(page);
@@ -187,6 +189,8 @@ export async function PUT(req: NextRequest) {
     revalidatePath(`/${existing.slug}`);
     revalidatePath(`/${updated.slug}`);
     revalidatePath("/");
+    revalidatePath("/country-guides");
+    revalidatePath("/know-more");
     revalidatePath("/sitemap.xml");
 
     return NextResponse.json(updated);
@@ -209,6 +213,8 @@ export async function DELETE(req: NextRequest) {
       revalidatePath(`/${existing.slug}`);
     }
     revalidatePath("/");
+    revalidatePath("/country-guides");
+    revalidatePath("/know-more");
     revalidatePath("/sitemap.xml");
     return NextResponse.json({ success: true });
   } catch (error: any) {
