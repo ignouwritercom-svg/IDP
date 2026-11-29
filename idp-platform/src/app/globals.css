@@ -332,6 +332,22 @@ body.translated-rtl {
   font-size: 1.125rem;
   line-height: 1.85;
   color: #1e293b;
+  overflow-wrap: break-word;
+}
+/* Keep wide CMS tables scrollable without widening the mobile page. */
+.rich-text-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.rich-text-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.rich-text-content iframe,
+.rich-text-content video {
+  max-width: 100%;
 }
 .rich-text-content p {
   margin-bottom: 1.75rem;
