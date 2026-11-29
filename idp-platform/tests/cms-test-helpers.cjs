@@ -28,6 +28,7 @@ function loadSource(relative, mocks = {}) {
 }
 
 const cms = loadSource('src/lib/cmsText.ts');
+const contentDate = loadSource('src/lib/contentDate.ts');
 
 const fixture = overrides => ({
   id: 'fixture', slug: 'idp-argentina-complete-guide', isActive: true, status: 'PUBLISHED',
@@ -49,6 +50,7 @@ function routeMocks(record) {
   const empty = () => null;
   return {
     '@/lib/cmsText': cms,
+    '@/lib/contentDate': contentDate,
     '@/lib/countrySeoTitles': { getCountrySeoTitle: () => undefined },
     '@/lib/prisma': { queries, prisma: {
       page: { findUnique: async () => record },

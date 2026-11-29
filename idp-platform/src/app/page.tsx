@@ -1,9 +1,8 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HomeClient } from "@/components/HomeClient";
-import { getSeoMetadata, DEFAULT_METADATA } from "@/lib/seo";
+import { getSeoMetadata, getSeoRecord, DEFAULT_METADATA } from "@/lib/seo";
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
 import { WebPageJsonLd, CustomStructuredData } from "@/components/JsonLd";
 
 // IMPORTANT: this used to be force-dynamic with revalidate=0, which forced
@@ -25,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   let seo = null;
   try {
-    seo = await prisma.seoMeta.findUnique({ where: { pageKey: "home" } });
+    seo = await getSeoRecord("home");
   } catch (err) {
     console.error("Home page DB error:", err);
   }

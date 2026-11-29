@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { normalizeCmsDescription, normalizeCmsTitle } from "@/lib/cmsText";
 import { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
@@ -49,13 +50,14 @@ function getPagePath(pageKey: string): string {
   return PAGE_PATH_MAP[pageKey] ?? pageKey;
 }
 
+// Share metadata/JSON-LD reads within a request without caching private state.
+export const getSeoRecord = cache((pageKey: string) => prisma.seoMeta.findUnique({ where: { pageKey } }));
+
 export async function getSeoMetadata(pageKey: string): Promise<Metadata> {
   const defaults = DEFAULT_METADATA[pageKey] || DEFAULT_METADATA.home;
   
   try {
-    const seo = await prisma.seoMeta.findUnique({
-      where: { pageKey },
-    });
+    const seo = await getSeoRecord(pageKey);
 
     if (seo) {
       const title = normalizeCmsTitle(seo.title || defaults.title);

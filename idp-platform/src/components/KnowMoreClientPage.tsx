@@ -1,4 +1,5 @@
 "use client";
+import { formatContentDate } from "@/lib/contentDate";
 
 import { normalizeCmsEntry } from "@/lib/cmsText";
 import React, { useState, useMemo } from "react";
@@ -217,10 +218,7 @@ export function KnowMoreClientPage({ initialPages: rawEntries }: KnowMoreClientP
                       </div>
                       <p className="text-[10px] text-muted font-bold mt-2 uppercase tracking-wider">
                         Updated{" "}
-                        {new Date(page.updatedAt).toLocaleDateString("en-US", {
-                          month: "short",
-                          year: "numeric",
-                        })}
+                        {formatContentDate(page.updatedAt, "month")}
                       </p>
                     </Link>
                   ))}

@@ -13,86 +13,10 @@ function isLocalHost() {
   return false;
 }
 
-let clerkInitialized = false;
-
+// Keep the production provider in the same position during SSR and hydration.
+// Adding it after a timer remounted the entire page, resetting forms and LCP.
 export function ClerkProvider({ children, ...props }: any) {
-  const [mounted, setMounted] = React.useState(false);
-  const [clerkReady, setClerkReady] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-    
-    if (isLocalHost() || isDev) {
-      clerkInitialized = true;
-      setClerkReady(true);
-      return;
-    }
-
-    // Check if we should mount immediately or defer
-    const isPublic = !window.location.pathname.startsWith("/dashboard") && 
-                     !window.location.pathname.startsWith("/admin") &&
-                     !window.location.pathname.startsWith("/sign-in") &&
-                     !window.location.pathname.startsWith("/sign-up");
-                     
-    const hasSession = document.cookie.includes("__session") || document.cookie.includes("clerk-db-session");
-
-    if (!isPublic || hasSession) {
-      clerkInitialized = true;
-      setClerkReady(true);
-    } else {
-      // Defer Clerk initialization until user interaction or timeout to optimize FCP/LCP/TBT
-      const loadClerk = () => {
-        clerkInitialized = true;
-        setClerkReady(true);
-      };
-      
-      let loaded = false;
-      const triggerLoad = () => {
-        if (loaded) return;
-        loaded = true;
-        loadClerk();
-        
-        // Clean up listeners
-        window.removeEventListener("scroll", triggerLoad);
-        window.removeEventListener("mousemove", triggerLoad);
-        window.removeEventListener("touchstart", triggerLoad);
-      };
-
-      // Add scroll/interaction listeners
-      window.addEventListener("scroll", triggerLoad, { passive: true });
-      window.addEventListener("mousemove", triggerLoad, { passive: true });
-      window.addEventListener("touchstart", triggerLoad, { passive: true });
-
-      // Fallback timeout to ensure it eventually loads
-      const timeoutId = setTimeout(triggerLoad, 3000);
-
-      return () => {
-        clearTimeout(timeoutId);
-        window.removeEventListener("scroll", triggerLoad);
-        window.removeEventListener("mousemove", triggerLoad);
-        window.removeEventListener("touchstart", triggerLoad);
-      };
-    }
-  }, []);
-
-  if (isDev) {
-    return <>{children}</>;
-  }
-
-  // During SSR, render children directly
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
-  // On client, if running locally, bypass Clerk to avoid SSL handshake hangs
-  if (isLocalHost()) {
-    return <>{children}</>;
-  }
-
-  if (!clerkReady) {
-    return <>{children}</>;
-  }
-
+  if (isDev) return <>{children}</>;
   return <ClerkReal.ClerkProvider {...props}>{children}</ClerkReal.ClerkProvider>;
 }
 
@@ -102,15 +26,6 @@ export function useAuth() {
       userId: "dev_mock_admin",
       isLoaded: true,
       isSignedIn: true,
-      signOut: () => {},
-    };
-  }
-
-  if (!clerkInitialized) {
-    return {
-      userId: null,
-      isLoaded: false,
-      isSignedIn: false,
       signOut: () => {},
     };
   }
@@ -148,14 +63,6 @@ export function useUser() {
     };
   }
 
-  if (!clerkInitialized) {
-    return {
-      user: null,
-      isLoaded: false,
-      isSignedIn: false,
-    };
-  }
-
   try {
     return ClerkReal.useUser();
   } catch (err) {
@@ -176,10 +83,6 @@ export function UserButton(props: any) {
         </div>
       </div>
     );
-  }
-
-  if (!clerkInitialized) {
-    return <div className="w-8 h-8 rounded-full bg-slate-200 animate-pulse" />;
   }
 
   return <ClerkReal.UserButton {...props} />;

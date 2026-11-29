@@ -5,7 +5,7 @@ import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Clock, ArrowRight, BookOpen, Search, X, Sparkles, User } from "lucide-react";
-import { format } from "date-fns";
+import { formatContentDate } from "@/lib/contentDate";
 import { getBlogAuthor } from "@/lib/utils";
 
 interface BlogPost {
@@ -197,7 +197,7 @@ export function BlogClientPage({ initialBlogs: rawEntries }: BlogClientPageProps
                   </span>
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" />
-                    {format(new Date(featuredPost.publishedAt || featuredPost.createdAt), "dd MMM yyyy")}
+                    {formatContentDate(featuredPost.publishedAt || featuredPost.createdAt)}
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
@@ -278,7 +278,7 @@ function BlogCard({ post }: { post: BlogPost }) {
             </span>
             <span className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
-              {format(new Date(post.publishedAt || post.createdAt), "dd MMM yyyy")}
+              {formatContentDate(post.publishedAt || post.createdAt)}
             </span>
             <span className="flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />

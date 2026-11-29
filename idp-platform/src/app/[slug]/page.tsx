@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { decodeCmsText, normalizeCmsEntry, normalizeCmsHeadingText } from "@/lib/cmsText";
 import { getCountrySeoTitle } from "@/lib/countrySeoTitles";
 import { Header } from "@/components/Header";
@@ -17,6 +18,11 @@ import { getCountryProfile } from "@/components/country-explorer/profiles";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://drivinginternationalassociation.com";
+
+// Metadata and body share one database read during the same server request.
+const getPageBySlug = cache((slug: string) => withDbRetry(
+  () => prisma.page.findUnique({ where: { slug } }), `page ${slug}`,
+));
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -123,7 +129,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
   // A DB failure must throw (never look like "page not found") so ISR does not cache a false 404/noindex.
-  const storedPage = await withDbRetry(() => prisma.page.findUnique({ where: { slug } }), `page metadata ${slug}`);
+  const storedPage = await getPageBySlug(slug);
   const page = storedPage && normalizeCmsEntry(storedPage);
 
   if (!page) notFound();
@@ -208,7 +214,7 @@ export default async function CmsPage({ params }: Props) {
   const { slug } = await params;
 
   // A DB failure must throw (never look like "page not found") so ISR does not cache a false 404.
-  const storedPage = await withDbRetry(() => prisma.page.findUnique({ where: { slug } }), `page ${slug}`);
+  const storedPage = await getPageBySlug(slug);
   const page = storedPage && normalizeCmsEntry(storedPage);
 
   if (!page) notFound();

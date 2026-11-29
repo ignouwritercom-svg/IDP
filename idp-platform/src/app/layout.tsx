@@ -111,9 +111,9 @@ export default async function RootLayout({
               <>
                 <Script
                   src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
-                  strategy="afterInteractive"
+                  strategy="lazyOnload"
                 />
-                <Script id="google-gtag" strategy="afterInteractive">
+                <Script id="google-gtag" strategy="lazyOnload">
                   {`
                     window.dataLayer = window.dataLayer || [];
                     function gtag(){dataLayer.push(arguments);}
@@ -128,7 +128,7 @@ export default async function RootLayout({
             {/* Google Tag Manager */}
             {GTM_ID && (
               <>
-                <Script id="gtm-core" strategy="afterInteractive">
+                <Script id="gtm-core" strategy="lazyOnload">
                   {`
                     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
                     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
