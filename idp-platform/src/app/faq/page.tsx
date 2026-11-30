@@ -49,13 +49,13 @@ export default async function FAQPage() {
             International Driving Permit <em className="text-[#FFD700] not-italic">— FAQs</em>
           </h1>
           <p className="text-white/85 text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed font-sans">
-            20 expert answers to the most common IDP questions. Everything you need to know before applying.
+            Answers to common questions about driving documents, applications and delivery.
           </p>
 
           {/* Quick Stats Grid */}
           <div className="flex justify-center items-center gap-8 md:gap-16 flex-wrap max-w-2xl mx-auto">
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-sora font-black text-[#FFD700]">20</div>
+              <div className="text-3xl md:text-4xl font-sora font-black text-[#FFD700]">{faqs.length}</div>
               <div className="text-white/70 text-xs font-sora font-bold mt-1 uppercase tracking-wider">Expert Answers</div>
             </div>
             <div className="w-px h-8 bg-white/20 hidden sm:block" />

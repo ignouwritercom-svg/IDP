@@ -6,7 +6,6 @@ import { useGeoStore } from "@/store/geoStore";
 import { getCurrencySymbol } from "@/lib/currency";
 import { Coins } from "lucide-react";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "./CookieConsent";
-import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import dynamic from "next/dynamic";
 import { useCMS } from "@/components/CMSProvider";
 import { FOOTER_BUSINESS_NAME_KEY, FOOTER_BUSINESS_LOCATION_KEY, FOOTER_REGISTRATIONS_KEY, DEFAULT_FOOTER_BUSINESS_NAME, DEFAULT_FOOTER_BUSINESS_LOCATION, DEFAULT_FOOTER_REGISTRATIONS, parseChips } from "@/lib/footerRegistrations";
@@ -305,8 +304,6 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Floating WhatsApp CTA */}
-      <FloatingWhatsApp />
 
       {isPartnerOpen && (
         <PartnerModal isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />

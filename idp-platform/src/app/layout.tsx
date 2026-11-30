@@ -77,11 +77,16 @@ import { LanguageTranslator } from "@/components/LanguageTranslator";
 import { CMSProvider } from "@/components/CMSProvider";
 import { getCmsDataSafe } from "@/lib/cmsData";
 import { CookieConsent } from "@/components/CookieConsent";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { HOME_FAQS_KEY } from "@/lib/homeFaqs";
 
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const cmsInitialData = await getCmsDataSafe();
+  // The homepage receives these answers separately. Avoid shipping the whole
+  // FAQ list in the shared CMS payload on every country/account page.
+  const clientCmsData = Object.fromEntries(Object.entries(cmsInitialData).filter(([key]) => key !== HOME_FAQS_KEY));
   return (
     <html
       lang="en"
@@ -151,11 +156,12 @@ export default async function RootLayout({
           </>
         )}
         <OrganizationJsonLd />
-        <CMSProvider initialData={cmsInitialData}>
+        <CMSProvider initialData={clientCmsData}>
           <GeoProvider>
             {children}
             <LanguageTranslator />
             <CookieConsent />
+            <FloatingWhatsApp />
           </GeoProvider>
         </CMSProvider>
       </body>

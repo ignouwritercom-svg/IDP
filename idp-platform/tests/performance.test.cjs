@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const { cms, loadSource, fixture, routeMocks } = require('./cms-test-helpers.cjs');
+const homeFaqs = loadSource('src/lib/homeFaqs.ts');
 
 const linkMock = ({ href, children, ...props }) => React.createElement('a', { href, ...props }, children);
 
@@ -10,6 +11,7 @@ test('root tracking preserves Ads independently of GTM configuration and keeps t
   const saved = {NODE_ENV:process.env.NODE_ENV,NEXT_PUBLIC_GTM_ID:process.env.NEXT_PUBLIC_GTM_ID,NEXT_PUBLIC_GOOGLE_ADS_ID:process.env.NEXT_PUBLIC_GOOGLE_ADS_ID};
   const empty = () => null;
   const passthrough = ({children}) => children;
+  let clientCmsData;
   const mocks = {
     'next/font/local': () => ({variable:'fixture-font'}),
     'next/script': ({strategy,children,...props}) => React.createElement('script', {'data-strategy':strategy,...props},children),
@@ -17,9 +19,11 @@ test('root tracking preserves Ads independently of GTM configuration and keeps t
     '@/components/GeoProvider':{GeoProvider:passthrough},
     '@/components/JsonLd':{OrganizationJsonLd:empty},
     '@/components/LanguageTranslator':{LanguageTranslator:empty},
-    '@/components/CMSProvider':{CMSProvider:passthrough},
-    '@/lib/cmsData':{getCmsDataSafe:async()=>({})},
+    '@/components/CMSProvider':{CMSProvider:({children,initialData})=>{clientCmsData=initialData;return children;}},
+    '@/lib/cmsData':{getCmsDataSafe:async()=>({[homeFaqs.HOME_FAQS_KEY]:'Heavy homepage-only FAQ data','site_edit:home:title':'Public title'})},
+    '@/lib/homeFaqs':homeFaqs,
     '@/components/CookieConsent':{CookieConsent:empty},
+    '@/components/FloatingWhatsApp':{FloatingWhatsApp:empty},
   };
   try {
     process.env.NODE_ENV='production';
@@ -31,6 +35,8 @@ test('root tracking preserves Ads independently of GTM configuration and keeps t
       assert.match(html, /id="google-consent-mode"/);
       assert.match(html, /beforeInteractive/);
       assert.match(html, /<h1>Public content<\/h1>/);
+      assert.equal(clientCmsData[homeFaqs.HOME_FAQS_KEY],undefined);
+      assert.equal(clientCmsData['site_edit:home:title'],'Public title');
       assert.match(html,/gtag\/js\?id=AW-18268535877/);
       assert.match(html,/id="google-gtag"/);
       if (gtm) {
@@ -93,6 +99,7 @@ test('shared CMS cache has a longer fallback while admin saves immediately expir
   const expired = [];
   let writes = 0;
   const api = loadSource('src/app/api/admin/settings/route.ts', {
+    '@/lib/homeFaqs': homeFaqs,
     '@/lib/auth': { checkRoleApi: async () => true },
     '@/lib/prisma': { prisma: { setting: { upsert: async () => { writes++; } } } },
     'next/cache': { revalidateTag: (...args) => expired.push(args), revalidatePath: () => {} },

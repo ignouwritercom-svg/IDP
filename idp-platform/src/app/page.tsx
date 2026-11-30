@@ -3,7 +3,13 @@ import { Footer } from "@/components/Footer";
 import { HomeClient } from "@/components/HomeClient";
 import { getSeoMetadata, getSeoRecord, DEFAULT_METADATA } from "@/lib/seo";
 import type { Metadata } from "next";
-import { WebPageJsonLd, CustomStructuredData } from "@/components/JsonLd";
+import {
+  WebPageJsonLd,
+  CustomStructuredData,
+  FaqJsonLd,
+} from "@/components/JsonLd";
+import { getCmsDataSafe } from "@/lib/cmsData";
+import { HOME_FAQS_KEY, readHomeFaqs } from "@/lib/homeFaqs";
 
 // IMPORTANT: this used to be force-dynamic with revalidate=0, which forced
 // the HOMEPAGE - the single most important page on the site - to render
@@ -30,16 +36,21 @@ export default async function Home() {
   }
   const name = seo?.title || DEFAULT_METADATA.home.title;
   const description = seo?.description || DEFAULT_METADATA.home.description;
+  const cms = await getCmsDataSafe();
+  const faqs = readHomeFaqs(cms[HOME_FAQS_KEY]);
 
   return (
     <main className="flex-1 flex flex-col bg-bg-custom">
       {seo?.structuredData ? (
-        <CustomStructuredData data={seo.structuredData} />
+        <CustomStructuredData data={seo.structuredData} excludeFaq />
       ) : (
         <WebPageJsonLd name={name} description={description} urlPath="" />
       )}
       <Header />
-      <HomeClient />
+      <HomeClient faqs={faqs} />
+      {cms["site_edit:home:show_faqs"] !== "false" && faqs.length > 0 && (
+        <FaqJsonLd faqs={faqs} />
+      )}
       <Footer />
     </main>
   );

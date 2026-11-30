@@ -6,6 +6,7 @@ import { useTranslation } from "@/hooks/useTranslation";
 import { useCMS } from "@/components/CMSProvider";
 import { AlertTriangle } from "lucide-react";
 import dynamic from "next/dynamic";
+import { DEFAULT_HOME_FAQS, type HomeFaq } from "@/lib/homeFaqs";
 
 const ThreeStepProcess = dynamic(() => import("./home/ThreeStepProcess").then(m => m.ThreeStepProcess), {
   ssr: true,
@@ -52,7 +53,7 @@ const PartnerModal = lazy(() =>
   import("@/components/PartnerModal").then((m) => ({ default: m.PartnerModal }))
 );
 
-export function HomeClient() {
+export function HomeClient({ faqs = DEFAULT_HOME_FAQS }: { faqs?: HomeFaq[] }) {
   const { t } = useTranslation();
   const { getCmsText } = useCMS();
   const [isPartnerOpen, setIsPartnerOpen] = useState(false);
@@ -354,7 +355,7 @@ export function HomeClient() {
         })}
 
       {/* SECTION 12: Accordion FAQs */}
-      {showFaqs && (
+      {showFaqs && faqs.length > 0 && (
         <section className="py-20 px-4 bg-slate-50 border-t border-slate-200/50 w-full">
           <div className="max-w-4xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14 space-y-4">
@@ -369,7 +370,7 @@ export function HomeClient() {
               </p>
             </div>
 
-            <FaqAccordion />
+            <FaqAccordion faqs={faqs} />
           </div>
         </section>
       )}

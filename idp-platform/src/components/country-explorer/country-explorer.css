@@ -12,3 +12,6 @@
 /* Card photos and flags load near the viewport rather than competing with the hero. */
 .cg-card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cg-card-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 5%,rgba(0,22,72,.42));pointer-events:none}
+
+/* Keep comparison controls clear of the global contact dock and below dialogs. */
+.dia-countries .cg-comparison-tray{bottom:calc(6.5rem + env(safe-area-inset-bottom,0px));z-index:45}

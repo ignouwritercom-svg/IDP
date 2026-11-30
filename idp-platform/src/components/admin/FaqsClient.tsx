@@ -4,9 +4,13 @@ import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Edit, Trash2, ArrowUp, ArrowDown, HelpCircle, Save, X, Loader2, Search, Globe, Check, ChevronDown } from "lucide-react";
 
+import { HomepageFaqsEditor } from "./HomepageFaqsEditor";
+import { DEFAULT_HOME_FAQS, type HomeFaq } from "@/lib/homeFaqs";
+
 interface FaqsClientProps {
   faqs: any[];
   seoMeta?: any;
+  homeFaqs?: HomeFaq[];
 }
 
 const DEFAULT_FAQ_SEO = {
@@ -22,7 +26,75 @@ const CATEGORY_MAP: Record<string, { label: string; bg: string; text: string }> 
   policy: { label: "Refund & Policy", bg: "bg-[#FFEBEE]", text: "text-[#CC0000]" },
 };
 
-export function FaqsClient({ faqs: initialFaqs, seoMeta }: FaqsClientProps) {
+export function FaqsClient({
+  homeFaqs = DEFAULT_HOME_FAQS,
+  ...props
+}: FaqsClientProps) {
+  const [tab, setTab] = useState("home");
+  return (
+    <div className="space-y-6">
+      <div
+        role="tablist"
+        aria-label="FAQ location"
+        className="flex flex-wrap gap-3"
+      >
+        {[
+          ["home", "Homepage FAQs"],
+          ["faq", "/faq page"],
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            id={`faq-tab-${id}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            aria-controls={`faq-panel-${id}`}
+            tabIndex={tab === id ? 0 : -1}
+            onClick={() => setTab(id)}
+            onKeyDown={(event) => {
+              if (
+                ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
+              ) {
+                event.preventDefault();
+                const next =
+                  event.key === "Home"
+                    ? "home"
+                    : event.key === "End"
+                      ? "faq"
+                      : tab === "home"
+                        ? "faq"
+                        : "home";
+                setTab(next);
+                document.getElementById(`faq-tab-${next}`)?.focus();
+              }
+            }}
+            className={`rounded-xl border px-5 py-3 text-sm font-bold ${tab === id ? "bg-blue text-white" : "bg-white text-navy"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div
+        id="faq-panel-home"
+        role="tabpanel"
+        aria-labelledby="faq-tab-home"
+        hidden={tab !== "home"}
+      >
+        <HomepageFaqsEditor initialFaqs={homeFaqs} />
+      </div>
+      <div
+        id="faq-panel-faq"
+        role="tabpanel"
+        aria-labelledby="faq-tab-faq"
+        hidden={tab !== "faq"}
+      >
+        <FaqPageEditor {...props} />
+      </div>
+    </div>
+  );
+}
+
+function FaqPageEditor({ faqs: initialFaqs, seoMeta }: FaqsClientProps) {
   const router = useRouter();
   const [faqs, setFaqs] = useState(initialFaqs);
   const [searchQuery, setSearchQuery] = useState("");

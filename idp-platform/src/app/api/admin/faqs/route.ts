@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRoleApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 
 export async function GET(req: NextRequest) {
   const isAdmin = await checkRoleApi("ADMIN");
@@ -34,6 +35,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    revalidatePath("/faq");
     return NextResponse.json(faq);
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
@@ -57,6 +59,7 @@ export async function PUT(req: NextRequest) {
         })
       );
       await prisma.$transaction(tx);
+      revalidatePath("/faq");
       return NextResponse.json({ success: true });
     } else {
       // Standard edit
@@ -70,6 +73,7 @@ export async function PUT(req: NextRequest) {
           order,
         },
       });
+      revalidatePath("/faq");
       return NextResponse.json(faq);
     }
   } catch (error: any) {
@@ -84,6 +88,7 @@ export async function DELETE(req: NextRequest) {
   try {
     const { id } = await req.json();
     await prisma.fAQ.delete({ where: { id } });
+    revalidatePath("/faq");
     return NextResponse.json({ success: true });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });

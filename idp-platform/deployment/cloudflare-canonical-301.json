@@ -1,0 +1,16 @@
+{
+  "ref": "idp_canonical_https_www_301",
+  "description": "Browser-only 301 to HTTPS www. Place before existing 308 redirects so other methods keep their current behavior.",
+  "expression": "(http.host in {\"drivinginternationalassociation.com\" \"www.drivinginternationalassociation.com\"}) and (http.request.method in {\"GET\" \"HEAD\"}) and (http.host eq \"drivinginternationalassociation.com\" or http.request.scheme eq \"http\")",
+  "action": "redirect",
+  "action_parameters": {
+    "from_value": {
+      "status_code": 301,
+      "target_url": {
+        "expression": "concat(\"https://www.drivinginternationalassociation.com\", http.request.uri.path)"
+      },
+      "preserve_query_string": true
+    }
+  },
+  "enabled": true
+}
