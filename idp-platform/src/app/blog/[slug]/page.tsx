@@ -1,4 +1,5 @@
-import { decodeCmsText, normalizeCmsEntry, normalizeCmsHeadingText } from "@/lib/cmsText";
+import { normalizeCmsEntry } from "@/lib/cmsText";
+import { renderTiptapJsonToHtml } from "@/lib/blogContent";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
@@ -6,10 +7,9 @@ import { withDbRetry } from "@/lib/dbRetry";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Calendar, Clock, ArrowLeft, Tag, BookOpen, ChevronRight, User, AlertTriangle } from "lucide-react";
+import { Calendar, Clock, ArrowLeft, Tag, BookOpen, ChevronRight, User } from "lucide-react";
 import { format } from "date-fns";
 import type { Metadata } from "next";
-import { auth } from "@clerk/nextjs/server";
 import Script from "next/script";
 import { CustomStructuredData } from "@/components/JsonLd";
 import { getBlogAuthor } from "@/lib/utils";
@@ -49,99 +49,6 @@ function getReadTime(content: string): string {
   return `${minutes} min read`;
 }
 
-// Convert TipTap JSON schema to clean semantic HTML strings
-function renderTiptapJsonToHtml(jsonString: string): string {
-  if (!jsonString) return "";
-  
-  if (!jsonString.trim().startsWith("{")) {
-    return jsonString; // Fallback if raw HTML/plain-text is saved
-  }
-  
-  try {
-    const doc = JSON.parse(jsonString);
-    if (!doc || doc.type !== "doc" || !Array.isArray(doc.content)) {
-      return jsonString;
-    }
-    
-    return renderNodes(doc.content);
-  } catch (e) {
-    return jsonString;
-  }
-}
-
-function renderNodes(nodes: any[], inHeading = false): string {
-  if (!Array.isArray(nodes)) return "";
-  return nodes.map((node) => renderNode(node, inHeading)).join("");
-}
-
-function renderNode(node: any, inHeading = false): string {
-  if (!node) return "";
-  
-  if (node.type === "text") {
-    let text = escapeHtml(inHeading ? decodeCmsText(node.text || "") : node.text || "");
-    if (Array.isArray(node.marks)) {
-      for (const mark of node.marks) {
-        if (mark.type === "bold") {
-          text = `<strong>${text}</strong>`;
-        } else if (mark.type === "italic") {
-          text = `<em>${text}</em>`;
-        } else if (mark.type === "link") {
-          const href = mark.attrs?.href || "#";
-          const target = mark.attrs?.target || "_blank";
-          text = `<a href="${escapeHtml(href)}" target="${escapeHtml(target)}" rel="noopener noreferrer">${text}</a>`;
-        }
-      }
-    }
-    return text;
-  }
-  
-  const isHeading = node.type === "heading";
-  const children = isHeading && Array.isArray(node.content)
-    ? node.content.map((child: any, index: number) => index === 0 && child.type === "text"
-      ? { ...child, text: normalizeCmsHeadingText(child.text || "") }
-      : child)
-    : node.content;
-  const childHtml = renderNodes(children, inHeading || isHeading);
-  
-  switch (node.type) {
-    case "paragraph":
-      return `<p>${childHtml || "&nbsp;"}</p>`;
-    case "heading": {
-      const level = node.attrs?.level || 1;
-      return `<h${level}>${childHtml}</h${level}>`;
-    }
-    case "bulletList":
-      return `<ul>${childHtml}</ul>`;
-    case "orderedList":
-      return `<ol>${childHtml}</ol>`;
-    case "listItem":
-      return `<li>${childHtml}</li>`;
-    case "blockquote":
-      return `<blockquote>${childHtml}</blockquote>`;
-    case "image": {
-      const src = node.attrs?.src || "";
-      const alt = node.attrs?.alt || "";
-      const title = node.attrs?.title || "";
-      return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" title="${escapeHtml(title)}" loading="lazy" class="my-6 max-w-full rounded-xl border border-border-custom shadow-md" />`;
-    }
-    case "horizontalRule":
-      return "<hr />";
-    case "hardBreak":
-      return "<br />";
-    default:
-      return childHtml;
-  }
-}
-
-function escapeHtml(unsafe: string): string {
-  return unsafe
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
 // Dynamic SEO metadata generation — full OG + Twitter + canonical + robots
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -149,10 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const storedPost = await withDbRetry(() => prisma.blog.findUnique({ where: { slug } }), `blog metadata ${slug}`);
   const post = storedPost && normalizeCmsEntry(storedPost);
 
-  if (!post) notFound();
-  if (post.status !== "PUBLISHED") {
-    return { title: post.seoTitle || post.title, robots: { index: false, follow: false } };
-  }
+  if (!post || post.status !== "PUBLISHED") notFound();
 
   const seoTitle = post.seoTitle || post.title;
   const seoDesc = post.seoDescription || post.excerpt || `Read our expert guide about ${post.title}.`;
@@ -210,47 +114,13 @@ export const revalidate = 3600;
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
 
-  // IMPORTANT: try the published post first, with NO call to auth() at all.
-  // Calling auth() (or any dynamic API reading headers/cookies) unconditionally
-  // here used to force Next.js to render every blog post dynamically on every
-  // request, bypassing generateStaticParams/ISR entirely - which is why
-  // canonical/title/robots/meta-description were streamed in after </head>
-  // instead of being in the static <head> that crawlers actually see. Real
-  // visitors (the overwhelming majority of requests, and the only ones that
-  // matter for SEO) never touch auth(), so this path stays fully static.
+  // Keep every public path static, including missing and unpublished slugs.
+  // Authenticated draft previews live under /admin/blogs/[id]/preview.
   let post = await withDbRetry(
     () => prisma.blog.findFirst({ where: { slug, status: "PUBLISHED" } }),
     `blog ${slug}`
   );
-
-  // Only fall back to the dynamic admin-preview-a-draft path when no
-  // published post matched.
-  if (!post) {
-    let isAdmin = false;
-    if (process.env.NODE_ENV === "development") {
-      isAdmin = true;
-    } else {
-      try {
-        const { userId } = await auth();
-        if (userId) {
-          const dbUser = await prisma.user.findUnique({
-            where: { clerkId: userId },
-            select: { role: true },
-          });
-          isAdmin = dbUser?.role === "ADMIN";
-        }
-      } catch { /* Auth error fallback */ }
-    }
-    if (isAdmin) {
-      try {
-        post = await prisma.blog.findFirst({ where: { slug } });
-      } catch { /* DB offline fallback */ }
-    }
-  }
-
-  if (!post) {
-    notFound();
-  }
+  if (!post || post.status !== "PUBLISHED") notFound();
 
   const relatedCategory = post.category || undefined;
   post = normalizeCmsEntry(post);
@@ -352,14 +222,6 @@ export default async function BlogPostPage({ params }: Props) {
         />
       )}
       <Header />
-
-      {/* Admin Preview Mode Warning Bar */}
-      {post.status === "DRAFT" && (
-        <div className="bg-amber-50 border-b border-amber-200 py-3 px-4 flex items-center justify-center gap-2 text-xs font-bold text-amber-800">
-          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-          <span>PREVIEW MODE: This is a Draft post. Public visitors will see a 404 page, but you are authorized to view it.</span>
-        </div>
-      )}
 
       {/* Back to Blog Breadcrumb bar */}
       <div className="bg-bg-custom border-b border-border-custom py-4 px-4">

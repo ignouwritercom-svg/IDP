@@ -204,11 +204,11 @@ export function BlogsClient({ blogs }: BlogsClientProps) {
                   <td className="px-6 py-4 text-right">
                     <div className="flex gap-1 justify-end">
                       <a
-                        href={`/blog/${blog.slug}`}
+                        href={blog.status === "PUBLISHED" ? `/blog/${blog.slug}` : `/admin/blogs/${blog.id}/preview`}
                         target="_blank"
                         rel="noreferrer"
                         className="p-1.5 hover:bg-blue/10 text-blue rounded-lg transition-colors"
-                        title="View live post"
+                        title={blog.status === "PUBLISHED" ? "View live post" : "Preview saved draft"}
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>

@@ -74,11 +74,9 @@ for (const source of ['src/app/[slug]/page.tsx','src/app/blog/[slug]/page.tsx'])
   });
 }
 
-test('draft blog metadata is noindex without exposing an indexable draft URL', async () => {
+test('draft blog metadata returns not-found without exposing a public draft URL', async () => {
   const route = loadSource('src/app/blog/[slug]/page.tsx', routeMocks(fixture({ status: 'DRAFT' })));
-  const meta = await route.generateMetadata({ params: Promise.resolve({ slug: 'draft' }) });
-  assert.deepEqual(meta.robots, { index: false, follow: false });
-  assert.equal(meta.alternates, undefined);
+  await assert.rejects(route.generateMetadata({ params: Promise.resolve({ slug: 'draft' }) }), /Unexpected 404/);
 });
 
 test('country matching prefers canonical guides and handles aliases and manual overrides', () => {
