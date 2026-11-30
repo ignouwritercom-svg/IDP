@@ -1,10 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { MessageSquare, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 
-// Floating WhatsApp CTA — same design as the yoga project's FloatingWhatsApp:
-// round WhatsApp-green button with a pulse ring and a "Chat on WhatsApp" label (hidden on mobile).
+// Mobile application and call actions alongside the round WhatsApp button.
+// The WhatsApp text label stays hidden on mobile.
 // Number can be overridden with NEXT_PUBLIC_WHATSAPP_NUMBER (digits only, with country code).
 
 const WHATSAPP_NUMBER = (
@@ -45,13 +45,11 @@ export function FloatingWhatsApp() {
         style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
       >
         <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={pathname === "/apply" ? "#" : "/apply"}
           className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-white/30 bg-navy px-3 py-3.5 text-xs font-bold text-white shadow-lg"
         >
-          <MessageSquare size={18} className="shrink-0" />
-          <span className="truncate">Ask on WhatsApp</span>
+          <span className="truncate">Apply Now</span>
+          <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
         </a>
         <a
           href={`tel:+${PHONE_NUMBER}`}

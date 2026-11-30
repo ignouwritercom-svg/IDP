@@ -79,7 +79,10 @@ test('floating contact appears on all visitor routes and stays out of printed/ac
     const html=renderToStaticMarkup(React.createElement(FloatingWhatsApp));
     if(/^\/(sign-in|dashboard|admin|card|booklet)(\/|$)/.test(pathname))assert.equal(html,'',pathname);
     else{
-      assert.match(html,/Ask on WhatsApp/,pathname);assert.match(html,/href="tel:\+\d+"/);assert.match(html,/data-floating-contact="bubble"/);assert.match(html,/safe-area-inset-bottom/);assert.doesNotMatch(html,/India Yoga|918800919486/);
+      const applyLink=html.match(/<a\b[^>]*href="(?:\/apply|#)"[^>]*>[\s\S]*?<\/a>/)?.[0];
+      assert.ok(applyLink,pathname);assert.match(applyLink,/Apply Now/,pathname);assert.doesNotMatch(applyLink,/target="_blank"/);
+      assert.ok(applyLink.includes(`href="${pathname==='/apply'?'#':'/apply'}"`),pathname);
+      assert.match(html,/href="https:\/\/wa\.me\/\d+\?text=/);assert.match(html,/href="tel:\+\d+"/);assert.match(html,/data-floating-contact="bubble"/);assert.match(html,/safe-area-inset-bottom/);assert.doesNotMatch(html,/Ask on WhatsApp|India Yoga|918800919486/);
     }
   }
 });
