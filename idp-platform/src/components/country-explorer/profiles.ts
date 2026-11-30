@@ -858,7 +858,7 @@ export const COUNTRY_PROFILES: CountryProfile[] = [
     "region": "Europe",
     "drivingSide": "Right",
     "issuingBodies": [
-      "Viceministerio de Transporte (VMT) through the Dirección General de Tránsito"
+      "Estonian Transport Administration (Transpordiamet)"
     ],
     "authorityNote": "",
     "issuedFormats": [
@@ -878,7 +878,12 @@ export const COUNTRY_PROFILES: CountryProfile[] = [
     "withoutLocalLicence": false,
     "reviewedAt": "2026-11-28",
     "visitorNote": "",
-    "sources": [],
+    "sources": [
+      {
+        "label": "Transpordiamet: international driving permit",
+        "url": "https://www.transpordiamet.ee/en/international-driving-permit"
+      }
+    ],
     "roadSource": {
       "label": "RAC: driving-side reference",
       "url": "https://www.rac.co.uk/drive/travel/advice/driving-on-the-left-or-right-across-the-world/"
@@ -1072,7 +1077,7 @@ export const COUNTRY_PROFILES: CountryProfile[] = [
     "key": "hong-kong",
     "slug": "idp-hong-kong-complete-guide",
     "name": "Hong Kong",
-    "code": "CN",
+    "code": "HK",
     "region": "Asia",
     "drivingSide": "Left",
     "issuingBodies": [
@@ -1759,7 +1764,7 @@ export const COUNTRY_PROFILES: CountryProfile[] = [
     "key": "macau",
     "slug": "idp-macau-complete-guide",
     "name": "Macau",
-    "code": "CN",
+    "code": "MO",
     "region": "Asia",
     "drivingSide": "Left",
     "issuingBodies": [
@@ -2392,7 +2397,7 @@ export const COUNTRY_PROFILES: CountryProfile[] = [
     "region": "Asia",
     "drivingSide": "Right",
     "issuingBodies": [
-      "ICT Administration + Automobile Association of Pakistan (AAP)"
+      "Automobile Association Philippines (AAP)"
     ],
     "authorityNote": "",
     "issuedFormats": [
@@ -2412,7 +2417,12 @@ export const COUNTRY_PROFILES: CountryProfile[] = [
     "withoutLocalLicence": false,
     "reviewedAt": "2026-11-28",
     "visitorNote": "",
-    "sources": []
+    "sources": [
+      {
+        "label": "AAP: Philippine International Driving Permit",
+        "url": "https://www.aap.org.ph/services/international-driving-permit/"
+      }
+    ]
   },
   {
     "key": "poland",
@@ -2941,7 +2951,6 @@ export const COUNTRY_PROFILES: CountryProfile[] = [
     "region": "Middle East",
     "drivingSide": "Right",
     "issuingBodies": [
-      "Syrian Automobile Club (SAC)",
       "Syrian Automobile Club (SAC)",
       "Syrian Automobile and Touring Club"
     ],

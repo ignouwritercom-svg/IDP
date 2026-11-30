@@ -232,9 +232,15 @@
     "key": "estonia",
     "countryReference": "https://internationaldrivingpermit.org/country/estonia/",
     "referenceUpdated": "Information last updated: June 14, 2026",
-    "primaryReferences": [],
-    "notes": "",
-    "checkedAt": "2026-11-28"
+    "primaryReferences": [
+      {
+        "label": "Transpordiamet: international driving permit",
+        "url": "https://www.transpordiamet.ee/en/international-driving-permit"
+      }
+    ],
+    "notes": "Issuer name corrected using the official issuing organisation. The imported reference had incorrectly listed Viceministerio de Transporte (VMT) through the Dirección General de Tránsito. Other country requirements were not changed by this issuer correction.",
+    "checkedAt": "2026-11-28",
+    "authorityCheckedAt": "2026-11-30"
   },
   {
     "key": "faroe-islands",
@@ -308,8 +314,19 @@
         "url": "https://www.1823.gov.hk/en/faq/how-to-apply-for-an-international-driving-permit-idp"
       }
     ],
-    "notes": "",
-    "checkedAt": "2026-11-28"
+    "notes": "Corrected the flag asset code from CN to HK.",
+    "checkedAt": "2026-11-28",
+    "flagCodeCheckedAt": "2026-11-30",
+    "flagReferences": [
+      {
+        "label": "ISO 3166 codes published by Portugal Tax Authority",
+        "url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/IRS/Documents/Tabela_Paises_cod_Norma_ISO_3166.pdf"
+      },
+      {
+        "label": "Flag SVG asset (Flagpedia / FlagCDN)",
+        "url": "https://flagcdn.com/hk.svg"
+      }
+    ]
   },
   {
     "key": "hungary",
@@ -503,8 +520,19 @@
     "countryReference": "https://internationaldrivingpermit.org/country/macao-sar/",
     "referenceUpdated": "Information last updated: June 15, 2026",
     "primaryReferences": [],
-    "notes": "",
-    "checkedAt": "2026-11-28"
+    "notes": "Corrected the flag asset code from CN to MO.",
+    "checkedAt": "2026-11-28",
+    "flagCodeCheckedAt": "2026-11-30",
+    "flagReferences": [
+      {
+        "label": "ISO 3166 codes published by Portugal Tax Authority",
+        "url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/IRS/Documents/Tabela_Paises_cod_Norma_ISO_3166.pdf"
+      },
+      {
+        "label": "Flag SVG asset (Flagpedia / FlagCDN)",
+        "url": "https://flagcdn.com/mo.svg"
+      }
+    ]
   },
   {
     "key": "malaysia",
@@ -680,9 +708,15 @@
     "key": "philippines",
     "countryReference": "https://internationaldrivingpermit.org/country/philippines/",
     "referenceUpdated": "Information last updated: September 27, 2026",
-    "primaryReferences": [],
-    "notes": "",
-    "checkedAt": "2026-11-28"
+    "primaryReferences": [
+      {
+        "label": "AAP: Philippine International Driving Permit",
+        "url": "https://www.aap.org.ph/services/international-driving-permit/"
+      }
+    ],
+    "notes": "Issuer name corrected using the official issuing organisation. The imported reference had incorrectly listed ICT Administration + Automobile Association of Pakistan (AAP). Other country requirements were not changed by this issuer correction.",
+    "checkedAt": "2026-11-28",
+    "authorityCheckedAt": "2026-11-30"
   },
   {
     "key": "poland",

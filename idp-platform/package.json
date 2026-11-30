@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:cms-text": "node --test tests/cms-text.test.cjs",
     "test:country-titles": "node --test tests/country-seo-titles.test.cjs",
+    "test:country-authorities": "node --test tests/country-authorities.test.cjs",
     "test:seo": "node --test tests/cms-text.test.cjs tests/country-seo-titles.test.cjs tests/seo-hygiene.test.cjs",
     "test:performance": "node --test tests/performance.test.cjs"
   },
