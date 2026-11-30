@@ -6,7 +6,7 @@ const { cms, loadSource, fixture, routeMocks } = require('./cms-test-helpers.cjs
 
 const linkMock = ({ href, children, ...props }) => React.createElement('a', { href, ...props }, children);
 
-test('root tracking has a single loader, with a standalone Ads fallback and working consent queue', async () => {
+test('root tracking preserves Ads independently of GTM configuration and keeps the consent queue working', async () => {
   const saved = {NODE_ENV:process.env.NODE_ENV,NEXT_PUBLIC_GTM_ID:process.env.NEXT_PUBLIC_GTM_ID,NEXT_PUBLIC_GOOGLE_ADS_ID:process.env.NEXT_PUBLIC_GOOGLE_ADS_ID};
   const empty = () => null;
   const passthrough = ({children}) => children;
@@ -31,12 +31,11 @@ test('root tracking has a single loader, with a standalone Ads fallback and work
       assert.match(html, /id="google-consent-mode"/);
       assert.match(html, /beforeInteractive/);
       assert.match(html, /<h1>Public content<\/h1>/);
+      assert.match(html,/gtag\/js\?id=AW-18268535877/);
+      assert.match(html,/id="google-gtag"/);
       if (gtm) {
         assert.match(html,/id="gtm-core"/);
-        assert.doesNotMatch(html,/gtag\/js|id="google-gtag"/);
       } else {
-        assert.match(html,/gtag\/js\?id=AW-18268535877/);
-        assert.match(html,/id="google-gtag"/);
         assert.doesNotMatch(html,/id="gtm-core"/);
       }
       const consent=html.match(/<script[^>]*id="google-consent-mode"[^>]*>([\s\S]*?)<\/script>/)[1];

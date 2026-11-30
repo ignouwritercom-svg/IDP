@@ -105,9 +105,9 @@ export default async function RootLayout({
               `}
             </Script>
 
-            {/* GTM already loads the configured Ads tag. Use the standalone
-                loader only when GTM is disabled, avoiding two Ads downloads. */}
-            {GOOGLE_ADS_ID && !GTM_ID && (
+            {/* A GTM container may have no Ads tag configured. Preserve the
+                standalone Ads setup until ownership is verified in GTM. */}
+            {GOOGLE_ADS_ID && (
               <>
                 <Script
                   src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
