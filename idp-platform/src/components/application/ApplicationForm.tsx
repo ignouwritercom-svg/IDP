@@ -1,17 +1,18 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
-import Script from "next/script";
 import { useCartStore } from "@/store/cartStore";
 import { useGeoStore } from "@/store/geoStore";
 import { Check, ChevronRight, ShieldCheck, HelpCircle, ArrowRight, ArrowLeft, MapPin } from "lucide-react";
 import { SearchableCountrySelect } from "./SearchableCountrySelect";
 import { loadStripe } from "@stripe/stripe-js";
-import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { Elements } from "@stripe/react-stripe-js";
+import { StripePaymentForm } from "./StripePaymentForm";
+import { formatCheckoutAmount, getStripeCheckoutQuote, loadRazorpayCheckout } from "@/lib/checkout-client";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "");
 
@@ -358,7 +359,7 @@ function Step1({
           <div>{activeValidity} Year — {activeProduct === "NFC_KIT" ? "Print + Digital IDP" : "Digital IDP Only"}</div>
         </div>
         <div className="text-lg font-black text-blue">
-          {currency === "INR" ? "₹" : (currency === "USD" ? "$" : (currency === localCurrency ? localSymbol : currency))}{finalPrice}
+          {formatCheckoutAmount(finalPrice, currency)}
         </div>
       </div>
 
@@ -1058,110 +1059,6 @@ function Step2({
   );
 }
 
-function StripePaymentForm({
-  clientSecret,
-  finalAmount,
-  currency,
-  paymentLoading,
-  setPaymentLoading,
-  buildApplicationData,
-  onNext,
-  setError,
-}: {
-  clientSecret: string;
-  finalAmount: number;
-  currency: string;
-  paymentLoading: boolean;
-  setPaymentLoading: (loading: boolean) => void;
-  buildApplicationData: () => any;
-  onNext: (appId: string) => void;
-  setError: (err: string | null) => void;
-}) {
-  const stripe = useStripe();
-  const elements = useElements();
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!stripe || !elements) return;
-
-    setPaymentLoading(true);
-    setError(null);
-
-    try {
-      const { error: submitError } = await elements.submit();
-      if (submitError) {
-        setError(submitError.message || "Payment submission failed");
-        setPaymentLoading(false);
-        return;
-      }
-
-      const result = await stripe.confirmPayment({
-        elements,
-        redirect: "if_required",
-      });
-
-      if (result.error) {
-        setError(result.error.message || "Stripe payment failed");
-        setPaymentLoading(false);
-      } else if (result.paymentIntent && result.paymentIntent.status === "succeeded") {
-        const confirmRes = await fetch("/api/payments/stripe/confirm", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            paymentIntentId: result.paymentIntent.id,
-            applicationData: buildApplicationData(),
-          }),
-        });
-
-        const confirmData = await confirmRes.json();
-        if (!confirmRes.ok || !confirmData.success) {
-          throw new Error(confirmData.error || "Failed to confirm payment on server");
-        }
-
-        onNext(confirmData.applicationId);
-      } else {
-        setError("Payment status unconfirmed");
-        setPaymentLoading(false);
-      }
-    } catch (err: any) {
-      setError(err.message || "Payment processing failed");
-      setPaymentLoading(false);
-    }
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <PaymentElement
-        options={{
-          layout: "tabs",
-          wallets: {
-            applePay: "auto",
-            googlePay: "auto",
-          },
-        }}
-      />
-      <button
-        type="submit"
-        disabled={!stripe || paymentLoading}
-        className="w-full py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 text-white shadow-md cursor-pointer"
-        style={{ background: "linear-gradient(135deg, #635bff 0%, #4b45e4 100%)" }}
-      >
-        {paymentLoading ? (
-          <>
-            <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            Processing Stripe Payment...
-          </>
-        ) : (
-          <>
-            <span>💳</span>
-            Pay {currency === "INR" ? "₹" : "$"}{finalAmount} via Stripe (Apple Pay / Card)
-          </>
-        )}
-      </button>
-    </form>
-  );
-}
-
 // ── STEP 3: PAYMENT ────────────────────────────────────────────────────────
 function Step3({
   onNext,
@@ -1208,6 +1105,12 @@ function Step3({
   };
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const paymentAttempt = useRef(false);
+  const [paidProvider, setPaidProvider] = useState<"RAZORPAY" | "STRIPE" | null>(null);
+  const paidProviderRef = useRef<"RAZORPAY" | "STRIPE" | null>(null);
+  const razorpayReceipt = useRef<{ response: Record<string, string>; applicationData: Record<string, unknown> } | null>(null);
+
+  useEffect(() => { void loadRazorpayCheckout().catch(() => {}); }, []);
 
   const buildApplicationData = () => {
     // Format license address (residential)
@@ -1249,9 +1152,32 @@ function Step3({
   };
 
   const handleRazorpay = async () => {
+    if (paymentAttempt.current || paymentLoading || paidProviderRef.current === "STRIPE") return;
+    paymentAttempt.current = true;
     setPaymentLoading(true);
     setError(null);
+    let modalOpened = false;
+    const releasePayment = () => { paymentAttempt.current = false; setPaymentLoading(false); };
+    const verifyPayment = async () => {
+      if (!razorpayReceipt.current) return;
+      const verifyRes = await fetch("/api/payments/razorpay/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...razorpayReceipt.current.response, applicationData: razorpayReceipt.current.applicationData }),
+      });
+      const result = await verifyRes.json();
+      if (!verifyRes.ok || !result.success || !result.applicationId) {
+        throw new Error("Payment received. Select Complete order to retry confirmation without paying again.");
+      }
+      onNext(result.applicationId);
+    };
     try {
+      if (razorpayReceipt.current) {
+        await verifyPayment();
+        return;
+      }
+      // Wait for the SDK before creating an order, including on slow mobile connections.
+      const Razorpay = await loadRazorpayCheckout();
       const appData = buildApplicationData();
       const createRes = await fetch("/api/payments/razorpay/create", {
         method: "POST",
@@ -1272,74 +1198,80 @@ function Step3({
 
       const options = {
         key: keyId,
-        amount: amount * 100,
+        amount: Math.round(amount * 100),
         currency: gatewayCurrency || currency,
         name: "Driving International Association",
         description: `IDP — ${productType === "NFC_KIT" ? "NFC Smart Kit" : "Digital IDP"}`,
         order_id: orderId,
         handler: async (response: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) => {
+          razorpayReceipt.current = { response, applicationData: appData };
+          paidProviderRef.current = "RAZORPAY";
+          setPaidProvider("RAZORPAY");
           setPaymentLoading(true);
           try {
-            const verifyRes = await fetch("/api/payments/razorpay/verify", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ ...response, applicationData: appData }),
-            });
-            const result = await verifyRes.json();
-            if (result.success) {
-              onNext(result.applicationId);
-            } else {
-              setError(result.error || "Payment verification failed");
-            }
-          } catch (err: any) {
-            setError(err.message || "Payment verification failed");
+            await verifyPayment();
+          } catch {
+            setError("Payment received. Select Complete order to finish confirmation without paying again.");
           } finally {
-            setPaymentLoading(false);
+            releasePayment();
           }
         },
+        prefill: { name: appData.fullName, email: appData.email, contact: appData.phone },
+        modal: { ondismiss: () => { if (!razorpayReceipt.current) releasePayment(); } },
         theme: { color: "#0033CC" },
       };
 
-      const Razorpay = (window as any).Razorpay;
       new Razorpay(options).open();
+      modalOpened = true;
     } catch (err: any) {
       setError(err.message || "Payment initialization failed");
     } finally {
-      setPaymentLoading(false);
+      if (!modalOpened) releasePayment();
     }
   };
 
-  const [stripeClientSecret, setStripeClientSecret] = useState<string | null>(null);
+  const stripeQuote = getStripeCheckoutQuote(currency, finalAmount, baseAmount, getDynamicPrice(activeProduct, activeValidity, "USD"));
+  const stripeRequestKey = JSON.stringify([stripeQuote.amount, stripeQuote.currency, personalData.email, activeProduct, activeValidity]);
+  const [stripeIntent, setStripeIntent] = useState<{ key: string; clientSecret: string } | null>(null);
+  const stripeClientSecret = stripeIntent?.key === stripeRequestKey ? stripeIntent.clientSecret : null;
+  const stripeOptions = useMemo(() => ({ clientSecret: stripeClientSecret || undefined, appearance: { theme: "stripe" as const } }), [stripeClientSecret]);
+  const [stripeInitError, setStripeInitError] = useState<string | null>(null);
+  const [stripeRetry, setStripeRetry] = useState(0);
 
   useEffect(() => {
-    let isMounted = true;
-    const stripeCurrency = currency === "INR" ? "USD" : currency;
-    const usdBase = getDynamicPrice(activeProduct, activeValidity, "USD");
-    const stripeAmount = currency === "INR" ? Math.max(0.5, usdBase - discount) : finalAmount;
-
+    const controller = new AbortController();
+    let disposed = false;
+    setStripeIntent(null);
+    setStripeInitError(null);
+    if (!stripeQuote.available) return;
+    const [amount, stripeCurrency, email] = JSON.parse(stripeRequestKey);
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     fetch("/api/payments/stripe/create-intent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        amount: stripeAmount,
-        currency: stripeCurrency,
-        email: personalData.email,
-      }),
+      signal: controller.signal,
+      body: JSON.stringify({ amount, currency: stripeCurrency, email }),
     })
-      .then((res) => res.json())
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok || !data.clientSecret) throw new Error("Could not initialize card payment.");
+        return data;
+      })
       .then((data) => {
-        if (isMounted && data.clientSecret) {
-          setStripeClientSecret(data.clientSecret);
-        }
+        if (!controller.signal.aborted) setStripeIntent({ key: stripeRequestKey, clientSecret: data.clientSecret });
       })
       .catch((err) => {
         console.error("Failed to initialize Stripe PaymentIntent:", err);
-      });
+        if (!disposed) setStripeInitError("Card checkout could not load. Retry or use Razorpay above.");
+      })
+      .finally(() => window.clearTimeout(timeout));
 
     return () => {
-      isMounted = false;
+      disposed = true;
+      window.clearTimeout(timeout);
+      controller.abort();
     };
-  }, [finalAmount, currency, discount, activeProduct, activeValidity, personalData.email]);
+  }, [stripeRequestKey, stripeQuote.available, stripeRetry]);
 
   const applicantName = `${personalData.firstName} ${personalData.lastName || ""}`.trim();
 
@@ -1373,12 +1305,12 @@ function Step3({
           {discount > 0 && (
             <div className="flex justify-between text-green-600 pb-2 border-b border-dashed border-slate-200">
               <span>Discount</span>
-              <span>-{currency === "INR" ? "₹" : "$"}{discount}</span>
+              <span>-{formatCheckoutAmount(discount, currency)}</span>
             </div>
           )}
           <div className="flex justify-between text-base font-black pt-3 text-navy">
             <span>Total</span>
-            <span className="text-blue">{currency === "INR" ? "₹" : "$"}{finalAmount} {currency}</span>
+            <span className="text-blue">{formatCheckoutAmount(finalAmount, currency)} {currency}</span>
           </div>
         </div>
       </div>
@@ -1413,8 +1345,9 @@ function Step3({
             </div>
           )}
           <button
+            type="button"
             onClick={handleRazorpay}
-            disabled={paymentLoading}
+            disabled={paymentLoading || paidProvider === "STRIPE"}
             className="w-full py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60"
             style={{ background: "linear-gradient(135deg, #0d55fb 0%, #1a75ff 100%)", color: "#fff" }}
           >
@@ -1426,7 +1359,7 @@ function Step3({
             ) : (
               <>
                 <span>🔒</span>
-                Pay {currency === "INR" ? "₹" : "$"}{finalAmount} via Razorpay
+                {paidProvider === "RAZORPAY" ? "Complete order" : `Pay ${formatCheckoutAmount(finalAmount, currency)} via Razorpay`}
               </>
             )}
           </button>
@@ -1452,19 +1385,32 @@ function Step3({
               <span className="bg-slate-100 px-1.5 py-0.5 rounded">Amex</span>
             </div>
           </div>
-          {stripeClientSecret ? (
-            <Elements stripe={stripePromise} options={{ clientSecret: stripeClientSecret, appearance: { theme: 'stripe' } }}>
+          {!stripeQuote.available ? (
+            <p className="text-xs text-muted">For this order, please use UPI, net banking or cards via Razorpay above.</p>
+          ) : stripeClientSecret ? (
+            <Elements key={stripeClientSecret} stripe={stripePromise} options={stripeOptions}>
               <StripePaymentForm
-                clientSecret={stripeClientSecret}
-                finalAmount={finalAmount}
-                currency={currency}
+                finalAmount={stripeQuote.amount}
+                currency={stripeQuote.currency}
                 paymentLoading={paymentLoading}
-                setPaymentLoading={setPaymentLoading}
+                disabled={paidProvider === "RAZORPAY"}
+                claimPayment={() => {
+                  if (paymentAttempt.current || paidProviderRef.current === "RAZORPAY") return false;
+                  paymentAttempt.current = true;
+                  setPaymentLoading(true);
+                  return true;
+                }}
+                releasePayment={() => { paymentAttempt.current = false; setPaymentLoading(false); }}
                 buildApplicationData={buildApplicationData}
                 onNext={onNext}
-                setError={setError}
+                onPaymentReceived={() => { paidProviderRef.current = "STRIPE"; setPaidProvider("STRIPE"); }}
               />
             </Elements>
+          ) : stripeInitError ? (
+            <div className="space-y-2">
+              <p role="alert" className="text-red-500 text-xs">{stripeInitError}</p>
+              <button type="button" className="text-xs font-bold text-blue underline" onClick={() => setStripeRetry((attempt) => attempt + 1)}>Retry card checkout</button>
+            </div>
           ) : (
             <div className="animate-pulse bg-slate-100 rounded-xl h-14 flex items-center justify-center text-[10px] font-bold text-muted">
               Initializing Stripe USA Gateway...
@@ -1478,7 +1424,9 @@ function Step3({
       {/* Back & Backing */}
       <div className="space-y-4 pt-2 border-t border-slate-100">
         <button
+          type="button"
           onClick={onBack}
+          disabled={paymentLoading || paidProvider !== null}
           className="w-full border border-border-custom rounded-xl py-3 font-bold text-xs text-muted hover:border-blue hover:text-blue transition-colors bg-white"
         >
           ← Back
@@ -1761,9 +1709,6 @@ export function ApplicationForm({
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
-      {/* Preload Razorpay checkout script */}
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
-
       <div className="bg-white border border-border-custom rounded-3xl shadow-xl shadow-navy/5 p-6 md:p-8">
         <MiniHeader />
         <StepIndicator current={step} />

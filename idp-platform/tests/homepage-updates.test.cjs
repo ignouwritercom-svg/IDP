@@ -73,11 +73,11 @@ test('homepage FAQ saves require admin, validate the whole batch before writes a
   assert.equal(writes[1].create.value,'[]');
 });
 
-test('floating contact appears on all visitor routes and stays out of printed/account/admin screens',()=>{
-  for(const pathname of ['/','/country-guides','/idp-philippines-complete-guide','/apply','/verify/test','/contact','/about','/sign-in','/dashboard','/admin/faqs','/card/test','/booklet/test']){
+test('floating contact appears on visitor pages and stays out of checkout/printed/account/admin screens',()=>{
+  for(const pathname of ['/','/country-guides','/idp-philippines-complete-guide','/apply','/apply/','/apply/success','/apply-now','/apply-now/','/apply-now.php','/verify/test','/contact','/about','/sign-in','/dashboard','/admin/faqs','/card/test','/booklet/test']){
     const {FloatingWhatsApp}=loadSource('src/components/FloatingWhatsApp.tsx',{'next/navigation':{usePathname:()=>pathname}});
     const html=renderToStaticMarkup(React.createElement(FloatingWhatsApp));
-    if(/^\/(sign-in|dashboard|admin|card|booklet)(\/|$)/.test(pathname))assert.equal(html,'',pathname);
+    if(/^\/(apply|apply-now|apply-now\.php|sign-in|dashboard|admin|card|booklet)(\/|$)/.test(pathname))assert.equal(html,'',pathname);
     else{
       const applyLink=html.match(/<a\b[^>]*href="(?:\/apply|#)"[^>]*>[\s\S]*?<\/a>/)?.[0];
       assert.ok(applyLink,pathname);assert.match(applyLink,/Apply Now/,pathname);assert.doesNotMatch(applyLink,/target="_blank"/);

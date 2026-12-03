@@ -18,9 +18,12 @@ const PHONE_NUMBER = (
 
 export function FloatingWhatsApp() {
   const pathname = usePathname() || "/";
-  // Printed documents and account/admin screens keep their existing layout.
+  // Keep checkout controls clear of fixed application/contact buttons.
   if (
     [
+      "/apply",
+      "/apply-now",
+      "/apply-now.php",
       "/admin",
       "/dashboard",
       "/partner",
